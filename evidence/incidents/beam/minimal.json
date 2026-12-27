@@ -1,0 +1,20 @@
+{
+  "brake": 8,
+  "bus": 7,
+  "cycle": 360,
+  "dwell": 32,
+  "faults": [
+    {
+      "at": 196,
+      "kind": "glint",
+      "span": 1
+    }
+  ],
+  "lot": "G",
+  "mismatch": 0,
+  "offset": 0,
+  "rx": 4,
+  "scan": 10,
+  "speed": 1000,
+  "tx": 3
+}

@@ -1,0 +1,218 @@
+{
+  "case": {
+    "brake": 8,
+    "bus": 7,
+    "cycle": 360,
+    "dwell": 32,
+    "faults": [
+      {
+        "at": 1000,
+        "kind": "pause",
+        "span": 65
+      }
+    ],
+    "lot": "GRG",
+    "mismatch": 0,
+    "offset": 0,
+    "rx": 4,
+    "scan": 10,
+    "speed": 1000,
+    "tx": 3
+  },
+  "discovery_runs": 1,
+  "explanation": "The busy pause at 1060 ms cleared the booked ID to 0. At 1070 ms the PLC credited receipt 1 again. The plant had made 1 deposits. No second deposit explains that increment.",
+  "failure": {
+    "code": "overcount",
+    "detail": "PLC 2 good / 0 reject, deposited 1 good / 0 reject",
+    "ms": 1070
+  },
+  "hypotheses": [
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "intervention": "remove pause",
+      "result": null,
+      "same_signature": false
+    },
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1000,
+            "kind": "pause",
+            "span": 65
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 4,
+        "speed": 1000,
+        "tx": 3
+      },
+      "intervention": "shorter scan",
+      "result": {
+        "code": "overcount",
+        "detail": "PLC 2 good / 0 reject, deposited 1 good / 0 reject",
+        "ms": 1068
+      },
+      "same_signature": true
+    },
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1000,
+            "kind": "pause",
+            "span": 65
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 0,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 0
+      },
+      "intervention": "no propagation delay",
+      "result": {
+        "code": "overcount",
+        "detail": "PLC 2 good / 0 reject, deposited 1 good / 0 reject",
+        "ms": 1070
+      },
+      "same_signature": true
+    },
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1000,
+            "kind": "pause",
+            "span": 65
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 800,
+        "tx": 3
+      },
+      "intervention": "change belt speed",
+      "result": null,
+      "same_signature": false
+    },
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 490,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1000,
+            "kind": "pause",
+            "span": 65
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "intervention": "change robot cycle",
+      "result": null,
+      "same_signature": false
+    },
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 65,
+        "faults": [
+          {
+            "at": 1000,
+            "kind": "pause",
+            "span": 65
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "intervention": "change inspection dwell",
+      "result": null,
+      "same_signature": false
+    }
+  ],
+  "minimization_runs": 7,
+  "minimized": {
+    "brake": 8,
+    "bus": 7,
+    "cycle": 360,
+    "dwell": 32,
+    "faults": [
+      {
+        "at": 1000,
+        "kind": "pause",
+        "span": 1
+      }
+    ],
+    "lot": "GR",
+    "mismatch": 0,
+    "offset": 0,
+    "rx": 4,
+    "scan": 10,
+    "speed": 1000,
+    "tx": 3
+  },
+  "operation": "Retain the receipt cursor across a pause",
+  "original_sha256": "9cd693a25dfb0ca535b438ace83bf301f21202dbd77d697dc0e3d502c95d2a9e",
+  "original_trace": "bbc0cc93c8b7057e7ac231122b278f13321fe1beef3a7a2371d86a57c67998c2",
+  "patch_sha256": "4bb0a797658c231ed6025efea636948f5edf5cb0bd04f96d51d9a03a8959325a",
+  "project": "restart",
+  "proposed_sha256": "5e043a19bbe4857fa8d74c99dbfe3a0bb074842032a2d30d65a016c61954deb2",
+  "repaired_trace": "3d44b6038cfe6bfcf66c147003979e2697ac76ed3e7ac00d9b037d58f693896c",
+  "source": "controllers/Cell.st",
+  "trials": [
+    [
+      "Retain the receipt cursor across a pause",
+      "proposed"
+    ]
+  ]
+}

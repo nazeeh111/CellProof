@@ -1,0 +1,11 @@
+--- a/controllers/specimens/servo.st
++++ b/controllers/specimens/servo.st
+@@ -30,7 +30,7 @@
+     END_IF;
+     IF NOT ArmOK AND Busy THEN
+         HoldArm := TRUE;
+-    ELSIF ArmOK AND NOT Busy THEN
++    ELSIF ArmOK THEN
+         HoldArm := FALSE;
+     END_IF;
+     IF Seated AND NOT ImageOK THEN

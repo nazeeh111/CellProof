@@ -1,0 +1,11 @@
+--- a/controllers/specimens/brake.st
++++ b/controllers/specimens/brake.st
+@@ -56,7 +56,7 @@
+     END_IF;
+     Servo := ArmOK AND NOT HoldArm;
+     Located := Seated AND Beam;
+-    Stopped := NOT Moving OR (BrakeScans >= 6);
++    Stopped := NOT Moving;
+     Ready := ImageOK;
+     IF Busy THEN
+         Phase := 4;

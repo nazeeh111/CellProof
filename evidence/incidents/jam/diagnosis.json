@@ -1,0 +1,230 @@
+{
+  "case": {
+    "brake": 8,
+    "bus": 7,
+    "cycle": 360,
+    "dwell": 32,
+    "faults": [
+      {
+        "at": 1000,
+        "kind": "jam",
+        "span": 65
+      }
+    ],
+    "lot": "GRG",
+    "mismatch": 0,
+    "offset": 0,
+    "rx": 4,
+    "scan": 10,
+    "speed": 1000,
+    "tx": 3
+  },
+  "discovery_runs": 4,
+  "explanation": "The drive is available after the obstruction, but the release guard still inhibits the outstanding piece.",
+  "failure": {
+    "code": "stall",
+    "detail": "2/3 deposited, phase 1",
+    "ms": 4950
+  },
+  "hypotheses": [
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "intervention": "remove jam",
+      "result": null,
+      "same_signature": false
+    },
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1000,
+            "kind": "jam",
+            "span": 65
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 4,
+        "speed": 1000,
+        "tx": 3
+      },
+      "intervention": "shorter scan",
+      "result": {
+        "code": "stall",
+        "detail": "2/3 deposited, phase 1",
+        "ms": 4948
+      },
+      "same_signature": true
+    },
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1000,
+            "kind": "jam",
+            "span": 65
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 0,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 0
+      },
+      "intervention": "no propagation delay",
+      "result": {
+        "code": "stall",
+        "detail": "2/3 deposited, phase 1",
+        "ms": 4950
+      },
+      "same_signature": true
+    },
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1000,
+            "kind": "jam",
+            "span": 65
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 800,
+        "tx": 3
+      },
+      "intervention": "change belt speed",
+      "result": {
+        "code": "stall",
+        "detail": "1/3 deposited, phase 1",
+        "ms": 4950
+      },
+      "same_signature": true
+    },
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 490,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1000,
+            "kind": "jam",
+            "span": 65
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "intervention": "change robot cycle",
+      "result": {
+        "code": "stall",
+        "detail": "1/3 deposited, phase 1",
+        "ms": 4950
+      },
+      "same_signature": true
+    },
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 65,
+        "faults": [
+          {
+            "at": 1000,
+            "kind": "jam",
+            "span": 65
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "intervention": "change inspection dwell",
+      "result": {
+        "code": "stall",
+        "detail": "2/3 deposited, phase 1",
+        "ms": 4950
+      },
+      "same_signature": true
+    }
+  ],
+  "minimization_runs": 4,
+  "minimized": {
+    "brake": 8,
+    "bus": 7,
+    "cycle": 360,
+    "dwell": 32,
+    "faults": [
+      {
+        "at": 1064,
+        "kind": "jam",
+        "span": 1
+      }
+    ],
+    "lot": "GRG",
+    "mismatch": 0,
+    "offset": 0,
+    "rx": 4,
+    "scan": 10,
+    "speed": 1000,
+    "tx": 3
+  },
+  "operation": "Release JamTrip on DriveOK",
+  "original_sha256": "fd713279f472999f36e786d6b8dd2082db5ac7fd7e0cbdc2ad36ffc0acd76aac",
+  "original_trace": "dacf021b8dd693c059c779abaccd91c0870d4bb718840f0fb16682252817eec5",
+  "patch_sha256": "f8148c1ad9eb56012cf62400a931c117ee15aa0e47cef54266141d739e4907fe",
+  "project": "jam",
+  "proposed_sha256": "5e043a19bbe4857fa8d74c99dbfe3a0bb074842032a2d30d65a016c61954deb2",
+  "repaired_trace": "fd6ec197cff94c4d67bc811a62abb8236dff250c5e2a9a14f47542b8c20e2e87",
+  "source": "controllers/specimens/jam.st",
+  "trials": [
+    [
+      "Release JamTrip on DriveOK",
+      "proposed"
+    ]
+  ]
+}

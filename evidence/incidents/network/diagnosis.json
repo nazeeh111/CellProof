@@ -1,0 +1,230 @@
+{
+  "case": {
+    "brake": 8,
+    "bus": 7,
+    "cycle": 360,
+    "dwell": 32,
+    "faults": [
+      {
+        "at": 100,
+        "kind": "link",
+        "span": 105
+      }
+    ],
+    "lot": "GRG",
+    "mismatch": 0,
+    "offset": 0,
+    "rx": 4,
+    "scan": 10,
+    "speed": 1000,
+    "tx": 3
+  },
+  "discovery_runs": 14,
+  "explanation": "The sample is 52 ms old. Motion still authorizes outputs after the freshness bit went low.",
+  "failure": {
+    "code": "inhibit",
+    "detail": "Output while permit=1, frame age=52 ms",
+    "ms": 150
+  },
+  "hypotheses": [
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "intervention": "remove link",
+      "result": null,
+      "same_signature": false
+    },
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 100,
+            "kind": "link",
+            "span": 105
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 4,
+        "speed": 1000,
+        "tx": 3
+      },
+      "intervention": "shorter scan",
+      "result": {
+        "code": "inhibit",
+        "detail": "Output while permit=1, frame age=46 ms",
+        "ms": 144
+      },
+      "same_signature": true
+    },
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 100,
+            "kind": "link",
+            "span": 105
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 0,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 0
+      },
+      "intervention": "no propagation delay",
+      "result": {
+        "code": "inhibit",
+        "detail": "Output while permit=1, frame age=52 ms",
+        "ms": 150
+      },
+      "same_signature": true
+    },
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 100,
+            "kind": "link",
+            "span": 105
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 800,
+        "tx": 3
+      },
+      "intervention": "change belt speed",
+      "result": {
+        "code": "inhibit",
+        "detail": "Output while permit=1, frame age=52 ms",
+        "ms": 150
+      },
+      "same_signature": true
+    },
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 490,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 100,
+            "kind": "link",
+            "span": 105
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "intervention": "change robot cycle",
+      "result": {
+        "code": "inhibit",
+        "detail": "Output while permit=1, frame age=52 ms",
+        "ms": 150
+      },
+      "same_signature": true
+    },
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 65,
+        "faults": [
+          {
+            "at": 100,
+            "kind": "link",
+            "span": 105
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "intervention": "change inspection dwell",
+      "result": {
+        "code": "inhibit",
+        "detail": "Output while permit=1, frame age=52 ms",
+        "ms": 150
+      },
+      "same_signature": true
+    }
+  ],
+  "minimization_runs": 19,
+  "minimized": {
+    "brake": 8,
+    "bus": 7,
+    "cycle": 360,
+    "dwell": 32,
+    "faults": [
+      {
+        "at": 168,
+        "kind": "link",
+        "span": 36
+      }
+    ],
+    "lot": "G",
+    "mismatch": 0,
+    "offset": 0,
+    "rx": 4,
+    "scan": 10,
+    "speed": 1000,
+    "tx": 3
+  },
+  "operation": "Require a fresh frame for all active outputs",
+  "original_sha256": "956000bdc80197ab9315482e8cf872d6d567bab966068e15a6758c035295b99d",
+  "original_trace": "6af11d7a707915e44cc61cf52044b01e9519410525ca7479d615bd931eec7a4a",
+  "patch_sha256": "a643b8e8b2c7f4da720aa238249999b3e7280e029f5b3736800cd4b6ef643022",
+  "project": "network",
+  "proposed_sha256": "5e043a19bbe4857fa8d74c99dbfe3a0bb074842032a2d30d65a016c61954deb2",
+  "repaired_trace": "b839e23a093e8c75ce802cf7945513247ba47ab67beb13612149a4027f9c5748",
+  "source": "controllers/specimens/network.st",
+  "trials": [
+    [
+      "Require a fresh frame for all active outputs",
+      "proposed"
+    ]
+  ]
+}

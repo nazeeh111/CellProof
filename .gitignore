@@ -1,0 +1,16 @@
+.work/
+.venv*/
+**/__pycache__/
+*.py[cod]
+build/
+out/
+.taste-skill/
+.stackplus-review/
+.DS_Store
+.env*
+*.log
+*.aux
+*.synctex.gz
+*.egg-info/
+.pytest_cache/
+.ruff_cache/

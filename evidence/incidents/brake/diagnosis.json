@@ -1,0 +1,230 @@
+{
+  "case": {
+    "brake": 8,
+    "bus": 7,
+    "cycle": 360,
+    "dwell": 32,
+    "faults": [
+      {
+        "at": 240,
+        "kind": "brake",
+        "span": 198
+      }
+    ],
+    "lot": "GRG",
+    "mismatch": 0,
+    "offset": 0,
+    "rx": 4,
+    "scan": 10,
+    "speed": 1000,
+    "tx": 3
+  },
+  "discovery_runs": 17,
+  "explanation": "The grip began with rollers at 700 mm/s. A scan timeout substituted for a measured stop.",
+  "failure": {
+    "code": "coast",
+    "detail": "Part 1, observed value 700",
+    "ms": 323
+  },
+  "hypotheses": [
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "intervention": "remove brake",
+      "result": null,
+      "same_signature": false
+    },
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 240,
+            "kind": "brake",
+            "span": 198
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 4,
+        "speed": 1000,
+        "tx": 3
+      },
+      "intervention": "shorter scan",
+      "result": {
+        "code": "coast",
+        "detail": "Part 1, observed value 784",
+        "ms": 295
+      },
+      "same_signature": true
+    },
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 240,
+            "kind": "brake",
+            "span": 198
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 0,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 0
+      },
+      "intervention": "no propagation delay",
+      "result": {
+        "code": "coast",
+        "detail": "Part 1, observed value 700",
+        "ms": 300
+      },
+      "same_signature": true
+    },
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 240,
+            "kind": "brake",
+            "span": 198
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 800,
+        "tx": 3
+      },
+      "intervention": "change belt speed",
+      "result": {
+        "code": "coast",
+        "detail": "Part 1, observed value 550",
+        "ms": 383
+      },
+      "same_signature": true
+    },
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 490,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 240,
+            "kind": "brake",
+            "span": 198
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "intervention": "change robot cycle",
+      "result": {
+        "code": "coast",
+        "detail": "Part 1, observed value 700",
+        "ms": 323
+      },
+      "same_signature": true
+    },
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 65,
+        "faults": [
+          {
+            "at": 240,
+            "kind": "brake",
+            "span": 198
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "intervention": "change inspection dwell",
+      "result": {
+        "code": "coast",
+        "detail": "Part 1, observed value 640",
+        "ms": 333
+      },
+      "same_signature": true
+    }
+  ],
+  "minimization_runs": 26,
+  "minimized": {
+    "brake": 8,
+    "bus": 7,
+    "cycle": 360,
+    "dwell": 32,
+    "faults": [
+      {
+        "at": 273,
+        "kind": "brake",
+        "span": 45
+      }
+    ],
+    "lot": "G",
+    "mismatch": 0,
+    "offset": 0,
+    "rx": 4,
+    "scan": 10,
+    "speed": 1000,
+    "tx": 3
+  },
+  "operation": "Remove a timer override of Stopped",
+  "original_sha256": "e14f51859b3ade0d17d3172cd37b84264811f926f8c212ee3dc05b9a4d02ea8f",
+  "original_trace": "69aee1d88f239320cd94eb2e552fd2074827dd6acac28022adac4aecce301c98",
+  "patch_sha256": "9efe1ae9064337a58950156c6251c43b1af39fc41616db7a16030b3e48aaa034",
+  "project": "brake",
+  "proposed_sha256": "5e043a19bbe4857fa8d74c99dbfe3a0bb074842032a2d30d65a016c61954deb2",
+  "repaired_trace": "4acd13a3169f243f76d6eaf69dab8dfeddf9e9a202e8b54b441eff13b9906917",
+  "source": "controllers/specimens/brake.st",
+  "trials": [
+    [
+      "Remove a timer override of Stopped",
+      "proposed"
+    ]
+  ]
+}

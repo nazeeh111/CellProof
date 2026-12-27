@@ -1,0 +1,230 @@
+{
+  "case": {
+    "brake": 8,
+    "bus": 7,
+    "cycle": 360,
+    "dwell": 32,
+    "faults": [
+      {
+        "at": 240,
+        "kind": "camera",
+        "span": 198
+      }
+    ],
+    "lot": "GRG",
+    "mismatch": 0,
+    "offset": 0,
+    "rx": 4,
+    "scan": 10,
+    "speed": 1000,
+    "tx": 3
+  },
+  "discovery_runs": 20,
+  "explanation": "The timer allowed a transfer without a camera verdict. A missing reject bit is not a good inspection.",
+  "failure": {
+    "code": "uninspected",
+    "detail": "Part 1, observed value 0",
+    "ms": 363
+  },
+  "hypotheses": [
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "intervention": "remove camera",
+      "result": null,
+      "same_signature": false
+    },
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 240,
+            "kind": "camera",
+            "span": 198
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 4,
+        "speed": 1000,
+        "tx": 3
+      },
+      "intervention": "shorter scan",
+      "result": {
+        "code": "uninspected",
+        "detail": "Part 1, observed value 0",
+        "ms": 295
+      },
+      "same_signature": true
+    },
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 240,
+            "kind": "camera",
+            "span": 198
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 0,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 0
+      },
+      "intervention": "no propagation delay",
+      "result": {
+        "code": "uninspected",
+        "detail": "Part 1, observed value 0",
+        "ms": 340
+      },
+      "same_signature": true
+    },
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 240,
+            "kind": "camera",
+            "span": 198
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 800,
+        "tx": 3
+      },
+      "intervention": "change belt speed",
+      "result": {
+        "code": "uninspected",
+        "detail": "Part 1, observed value 0",
+        "ms": 423
+      },
+      "same_signature": true
+    },
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 490,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 240,
+            "kind": "camera",
+            "span": 198
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "intervention": "change robot cycle",
+      "result": {
+        "code": "uninspected",
+        "detail": "Part 1, observed value 0",
+        "ms": 363
+      },
+      "same_signature": true
+    },
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 65,
+        "faults": [
+          {
+            "at": 240,
+            "kind": "camera",
+            "span": 198
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "intervention": "change inspection dwell",
+      "result": {
+        "code": "uninspected",
+        "detail": "Part 1, observed value 0",
+        "ms": 363
+      },
+      "same_signature": true
+    }
+  ],
+  "minimization_runs": 25,
+  "minimized": {
+    "brake": 8,
+    "bus": 7,
+    "cycle": 360,
+    "dwell": 32,
+    "faults": [
+      {
+        "at": 288,
+        "kind": "camera",
+        "span": 75
+      }
+    ],
+    "lot": "G",
+    "mismatch": 0,
+    "offset": 0,
+    "rx": 4,
+    "scan": 10,
+    "speed": 1000,
+    "tx": 3
+  },
+  "operation": "Remove a timer override of Ready",
+  "original_sha256": "677e90033fa1d75319cf337b54e013902c7c171825ccb7cd92cdaea7625fc408",
+  "original_trace": "4af409994238ba8f1d8c2bcac8c360f11694d45cdd53168642e0ac82a77624f8",
+  "patch_sha256": "8e9f77daa687f421310fa6af80f3b9c038482970677ee323a0749a63129dfc43",
+  "project": "vision",
+  "proposed_sha256": "5e043a19bbe4857fa8d74c99dbfe3a0bb074842032a2d30d65a016c61954deb2",
+  "repaired_trace": "bbefc8c6ce3acfdf5cde0dbf7adaa32165d6ed93c24c970c21d5eddae7574b3c",
+  "source": "controllers/specimens/vision.st",
+  "trials": [
+    [
+      "Remove a timer override of Ready",
+      "proposed"
+    ]
+  ]
+}

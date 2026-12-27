@@ -1,0 +1,1291 @@
+{
+  "after": {
+    "deposits": [
+      554,
+      1214,
+      1874
+    ],
+    "failures": {},
+    "home_ms": 1982,
+    "limit_ms": 3855,
+    "passed": true
+  },
+  "before": {
+    "deposits": [
+      664,
+      1334,
+      2004
+    ],
+    "failures": {
+      "A02": {
+        "ms": 113,
+        "reason": "Empty grip"
+      },
+      "A06": {
+        "ms": 110,
+        "reason": "Pick lacks a valid ready ticket"
+      }
+    },
+    "home_ms": 2112,
+    "limit_ms": 3855,
+    "passed": false
+  },
+  "changed_outputs": 11,
+  "first_changed_scan": 11,
+  "passed": 38,
+  "project": "beam",
+  "recorded_inputs": 496,
+  "requirements_sha256": "2d5692fa33308e68ac0ad09dcdd1820d7d4597754ec50b10f8aa277b4eac705f",
+  "tests": [
+    {
+      "case_id": "productive",
+      "deposits": [
+        554,
+        1214,
+        1874,
+        2544
+      ],
+      "failures": {},
+      "home_ms": 2652,
+      "limit_ms": 4950,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [],
+        "lot": "RGRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "case_id": "all-good",
+      "deposits": [
+        554,
+        1214,
+        1874
+      ],
+      "failures": {},
+      "home_ms": 1982,
+      "limit_ms": 3750,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [],
+        "lot": "GGG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "case_id": "all-reject",
+      "deposits": [
+        554,
+        1214,
+        1874
+      ],
+      "failures": {},
+      "home_ms": 1982,
+      "limit_ms": 3750,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [],
+        "lot": "RRR",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "case_id": "early",
+      "deposits": [
+        634,
+        1304
+      ],
+      "failures": {},
+      "home_ms": 1412,
+      "limit_ms": 2637,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 0,
+            "kind": "pause",
+            "span": 87
+          }
+        ],
+        "lot": "RG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "case_id": "two-pauses",
+      "deposits": [
+        644,
+        1353,
+        2014
+      ],
+      "failures": {},
+      "home_ms": 2122,
+      "limit_ms": 3875,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 393,
+            "kind": "pause",
+            "span": 83
+          },
+          {
+            "at": 1094,
+            "kind": "pause",
+            "span": 42
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "case_id": "perturbed",
+      "deposits": [
+        627,
+        1494,
+        2231
+      ],
+      "failures": {},
+      "home_ms": 2345,
+      "limit_ms": 3849,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1302,
+            "kind": "pause",
+            "span": 99
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 1,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "case_id": "bounce-0",
+      "deposits": [
+        818,
+        1531,
+        2246
+      ],
+      "failures": {},
+      "home_ms": 2348,
+      "limit_ms": 4000,
+      "passed": true,
+      "scenario": {
+        "brake": 36,
+        "bus": 10,
+        "cycle": 341,
+        "dwell": 64,
+        "faults": [
+          {
+            "at": 424,
+            "kind": "bounce",
+            "span": 250
+          }
+        ],
+        "lot": "GGR",
+        "mismatch": 0,
+        "offset": 1,
+        "rx": 10,
+        "scan": 11,
+        "speed": 972,
+        "tx": 6
+      }
+    },
+    {
+      "case_id": "reflection-0",
+      "deposits": [
+        695,
+        1528,
+        2361
+      ],
+      "failures": {},
+      "home_ms": 2495,
+      "limit_ms": 3885,
+      "passed": true,
+      "scenario": {
+        "brake": 17,
+        "bus": 14,
+        "cycle": 448,
+        "dwell": 35,
+        "faults": [
+          {
+            "at": 78,
+            "kind": "reflection",
+            "span": 135
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 0,
+        "offset": 2,
+        "rx": 4,
+        "scan": 17,
+        "speed": 842,
+        "tx": 8
+      }
+    },
+    {
+      "case_id": "inertia-0",
+      "deposits": [
+        741,
+        1511,
+        2292
+      ],
+      "failures": {},
+      "home_ms": 2423,
+      "limit_ms": 3962,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 13,
+        "cycle": 437,
+        "dwell": 30,
+        "faults": [
+          {
+            "at": 237,
+            "kind": "inertia",
+            "span": 212
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 0,
+        "offset": 4,
+        "rx": 3,
+        "scan": 11,
+        "speed": 906,
+        "tx": 7
+      }
+    },
+    {
+      "case_id": "wedge-0",
+      "deposits": [
+        835,
+        1495,
+        2155
+      ],
+      "failures": {},
+      "home_ms": 2255,
+      "limit_ms": 3990,
+      "passed": true,
+      "scenario": {
+        "brake": 25,
+        "bus": 14,
+        "cycle": 334,
+        "dwell": 68,
+        "faults": [
+          {
+            "at": 229,
+            "kind": "wedge",
+            "span": 240
+          }
+        ],
+        "lot": "GGR",
+        "mismatch": 0,
+        "offset": 1,
+        "rx": 0,
+        "scan": 11,
+        "speed": 1102,
+        "tx": 8
+      }
+    },
+    {
+      "case_id": "brownout-0",
+      "deposits": [
+        729,
+        1395,
+        2067
+      ],
+      "failures": {},
+      "home_ms": 2172,
+      "limit_ms": 3900,
+      "passed": true,
+      "scenario": {
+        "brake": 17,
+        "bus": 15,
+        "cycle": 351,
+        "dwell": 51,
+        "faults": [
+          {
+            "at": 400,
+            "kind": "brownout",
+            "span": 150
+          }
+        ],
+        "lot": "RGG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 6,
+        "scan": 12,
+        "speed": 1202,
+        "tx": 10
+      }
+    },
+    {
+      "case_id": "lens-0",
+      "deposits": [
+        697,
+        1362,
+        2027
+      ],
+      "failures": {},
+      "home_ms": 2133,
+      "limit_ms": 3905,
+      "passed": true,
+      "scenario": {
+        "brake": 10,
+        "bus": 3,
+        "cycle": 356,
+        "dwell": 55,
+        "faults": [
+          {
+            "at": 216,
+            "kind": "lens",
+            "span": 155
+          }
+        ],
+        "lot": "GGR",
+        "mismatch": 0,
+        "offset": 1,
+        "rx": 10,
+        "scan": 7,
+        "speed": 1154,
+        "tx": 7
+      }
+    },
+    {
+      "case_id": "reorder-0",
+      "deposits": [
+        692,
+        1396,
+        2100
+      ],
+      "failures": {},
+      "home_ms": 2196,
+      "limit_ms": 3880,
+      "passed": true,
+      "scenario": {
+        "brake": 18,
+        "bus": 8,
+        "cycle": 320,
+        "dwell": 49,
+        "faults": [
+          {
+            "at": 178,
+            "kind": "reorder",
+            "span": 130
+          }
+        ],
+        "lot": "GGR",
+        "mismatch": 0,
+        "offset": 4,
+        "rx": 5,
+        "scan": 16,
+        "speed": 855,
+        "tx": 5
+      }
+    },
+    {
+      "case_id": "occlusion-0",
+      "deposits": [
+        546,
+        1191,
+        1851,
+        2496
+      ],
+      "failures": {},
+      "home_ms": 2607,
+      "limit_ms": 5080,
+      "passed": true,
+      "scenario": {
+        "brake": 33,
+        "bus": 9,
+        "cycle": 372,
+        "dwell": 39,
+        "faults": [
+          {
+            "at": 313,
+            "kind": "occlusion",
+            "span": 130
+          }
+        ],
+        "lot": "GRRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 3,
+        "scan": 15,
+        "speed": 1220,
+        "tx": 1
+      }
+    },
+    {
+      "case_id": "bounce-1",
+      "deposits": [
+        918,
+        1793,
+        2643
+      ],
+      "failures": {},
+      "home_ms": 2789,
+      "limit_ms": 3962,
+      "passed": true,
+      "scenario": {
+        "brake": 35,
+        "bus": 5,
+        "cycle": 465,
+        "dwell": 41,
+        "faults": [
+          {
+            "at": 503,
+            "kind": "bounce",
+            "span": 212
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 1,
+        "offset": 1,
+        "rx": 9,
+        "scan": 14,
+        "speed": 1170,
+        "tx": 6
+      }
+    },
+    {
+      "case_id": "reflection-1",
+      "deposits": [
+        704,
+        1570,
+        2405
+      ],
+      "failures": {},
+      "home_ms": 2529,
+      "limit_ms": 3967,
+      "passed": true,
+      "scenario": {
+        "brake": 23,
+        "bus": 13,
+        "cycle": 391,
+        "dwell": 63,
+        "faults": [
+          {
+            "at": 95,
+            "kind": "reflection",
+            "span": 217
+          }
+        ],
+        "lot": "RGG",
+        "mismatch": 1,
+        "offset": 5,
+        "rx": 10,
+        "scan": 17,
+        "speed": 1002,
+        "tx": 8
+      }
+    },
+    {
+      "case_id": "inertia-1",
+      "deposits": [
+        820,
+        1683,
+        2519
+      ],
+      "failures": {},
+      "home_ms": 2648,
+      "limit_ms": 3963,
+      "passed": true,
+      "scenario": {
+        "brake": 26,
+        "bus": 4,
+        "cycle": 410,
+        "dwell": 51,
+        "faults": [
+          {
+            "at": 270,
+            "kind": "inertia",
+            "span": 213
+          }
+        ],
+        "lot": "GGR",
+        "mismatch": 1,
+        "offset": 0,
+        "rx": 5,
+        "scan": 7,
+        "speed": 908,
+        "tx": 4
+      }
+    },
+    {
+      "case_id": "wedge-1",
+      "deposits": [
+        881,
+        1626,
+        2347,
+        3104
+      ],
+      "failures": {},
+      "home_ms": 3218,
+      "limit_ms": 5183,
+      "passed": true,
+      "scenario": {
+        "brake": 20,
+        "bus": 8,
+        "cycle": 334,
+        "dwell": 43,
+        "faults": [
+          {
+            "at": 105,
+            "kind": "wedge",
+            "span": 233
+          }
+        ],
+        "lot": "GRRG",
+        "mismatch": 1,
+        "offset": 2,
+        "rx": 12,
+        "scan": 13,
+        "speed": 1099,
+        "tx": 5
+      }
+    },
+    {
+      "case_id": "brownout-1",
+      "deposits": [
+        791,
+        1535,
+        2239
+      ],
+      "failures": {},
+      "home_ms": 2351,
+      "limit_ms": 3936,
+      "passed": true,
+      "scenario": {
+        "brake": 29,
+        "bus": 12,
+        "cycle": 353,
+        "dwell": 61,
+        "faults": [
+          {
+            "at": 448,
+            "kind": "brownout",
+            "span": 186
+          }
+        ],
+        "lot": "RGG",
+        "mismatch": 1,
+        "offset": 1,
+        "rx": 1,
+        "scan": 8,
+        "speed": 1185,
+        "tx": 0
+      }
+    },
+    {
+      "case_id": "lens-1",
+      "deposits": [
+        769,
+        1630,
+        2469
+      ],
+      "failures": {},
+      "home_ms": 2584,
+      "limit_ms": 3920,
+      "passed": true,
+      "scenario": {
+        "brake": 27,
+        "bus": 4,
+        "cycle": 362,
+        "dwell": 46,
+        "faults": [
+          {
+            "at": 249,
+            "kind": "lens",
+            "span": 170
+          }
+        ],
+        "lot": "RGG",
+        "mismatch": 1,
+        "offset": 2,
+        "rx": 8,
+        "scan": 13,
+        "speed": 781,
+        "tx": 3
+      }
+    },
+    {
+      "case_id": "reorder-1",
+      "deposits": [
+        857,
+        1750,
+        2617
+      ],
+      "failures": {},
+      "home_ms": 2745,
+      "limit_ms": 3890,
+      "passed": true,
+      "scenario": {
+        "brake": 13,
+        "bus": 9,
+        "cycle": 404,
+        "dwell": 49,
+        "faults": [
+          {
+            "at": 132,
+            "kind": "reorder",
+            "span": 140
+          }
+        ],
+        "lot": "RGG",
+        "mismatch": 1,
+        "offset": 3,
+        "rx": 5,
+        "scan": 12,
+        "speed": 791,
+        "tx": 3
+      }
+    },
+    {
+      "case_id": "occlusion-1",
+      "deposits": [
+        797,
+        1659,
+        2496
+      ],
+      "failures": {},
+      "home_ms": 2634,
+      "limit_ms": 3898,
+      "passed": true,
+      "scenario": {
+        "brake": 28,
+        "bus": 4,
+        "cycle": 437,
+        "dwell": 65,
+        "faults": [
+          {
+            "at": 287,
+            "kind": "occlusion",
+            "span": 148
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 1,
+        "offset": 0,
+        "rx": 12,
+        "scan": 6,
+        "speed": 1117,
+        "tx": 3
+      }
+    },
+    {
+      "case_id": "bounce-2",
+      "deposits": [
+        652,
+        1492,
+        2257
+      ],
+      "failures": {},
+      "home_ms": 2374,
+      "limit_ms": 3894,
+      "passed": true,
+      "scenario": {
+        "brake": 39,
+        "bus": 7,
+        "cycle": 393,
+        "dwell": 54,
+        "faults": [
+          {
+            "at": 904,
+            "kind": "bounce",
+            "span": 144
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 0,
+        "offset": 2,
+        "rx": 0,
+        "scan": 15,
+        "speed": 825,
+        "tx": 2
+      }
+    },
+    {
+      "case_id": "reflection-2",
+      "deposits": [
+        698,
+        1531,
+        2347,
+        3180
+      ],
+      "failures": {},
+      "home_ms": 3308,
+      "limit_ms": 5113,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 10,
+        "cycle": 428,
+        "dwell": 40,
+        "faults": [
+          {
+            "at": 124,
+            "kind": "reflection",
+            "span": 163
+          }
+        ],
+        "lot": "GRRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 6,
+        "scan": 17,
+        "speed": 799,
+        "tx": 8
+      }
+    },
+    {
+      "case_id": "inertia-2",
+      "deposits": [
+        652,
+        1362,
+        2072
+      ],
+      "failures": {},
+      "home_ms": 2183,
+      "limit_ms": 3906,
+      "passed": true,
+      "scenario": {
+        "brake": 28,
+        "bus": 4,
+        "cycle": 372,
+        "dwell": 53,
+        "faults": [
+          {
+            "at": 212,
+            "kind": "inertia",
+            "span": 156
+          }
+        ],
+        "lot": "RGG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 1,
+        "scan": 10,
+        "speed": 915,
+        "tx": 2
+      }
+    },
+    {
+      "case_id": "wedge-2",
+      "deposits": [
+        806,
+        1553,
+        2300
+      ],
+      "failures": {},
+      "home_ms": 2415,
+      "limit_ms": 3905,
+      "passed": true,
+      "scenario": {
+        "brake": 36,
+        "bus": 5,
+        "cycle": 386,
+        "dwell": 57,
+        "faults": [
+          {
+            "at": 198,
+            "kind": "wedge",
+            "span": 155
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 0,
+        "offset": 5,
+        "rx": 2,
+        "scan": 9,
+        "speed": 866,
+        "tx": 5
+      }
+    },
+    {
+      "case_id": "brownout-2",
+      "deposits": [
+        833,
+        1498,
+        2170,
+        2842
+      ],
+      "failures": {},
+      "home_ms": 2955,
+      "limit_ms": 5203,
+      "passed": true,
+      "scenario": {
+        "brake": 14,
+        "bus": 8,
+        "cycle": 377,
+        "dwell": 49,
+        "faults": [
+          {
+            "at": 472,
+            "kind": "brownout",
+            "span": 253
+          }
+        ],
+        "lot": "GRRG",
+        "mismatch": 0,
+        "offset": 4,
+        "rx": 1,
+        "scan": 14,
+        "speed": 1156,
+        "tx": 3
+      }
+    },
+    {
+      "case_id": "lens-2",
+      "deposits": [
+        850,
+        1630,
+        2410,
+        3190
+      ],
+      "failures": {},
+      "home_ms": 3328,
+      "limit_ms": 5176,
+      "passed": true,
+      "scenario": {
+        "brake": 21,
+        "bus": 15,
+        "cycle": 463,
+        "dwell": 60,
+        "faults": [
+          {
+            "at": 215,
+            "kind": "lens",
+            "span": 226
+          }
+        ],
+        "lot": "GRRG",
+        "mismatch": 0,
+        "offset": 3,
+        "rx": 11,
+        "scan": 5,
+        "speed": 1091,
+        "tx": 1
+      }
+    },
+    {
+      "case_id": "reorder-2",
+      "deposits": [
+        789,
+        1541,
+        2293,
+        3037
+      ],
+      "failures": {},
+      "home_ms": 3169,
+      "limit_ms": 5164,
+      "passed": true,
+      "scenario": {
+        "brake": 28,
+        "bus": 5,
+        "cycle": 441,
+        "dwell": 63,
+        "faults": [
+          {
+            "at": 101,
+            "kind": "reorder",
+            "span": 214
+          }
+        ],
+        "lot": "GRRG",
+        "mismatch": 0,
+        "offset": 1,
+        "rx": 2,
+        "scan": 8,
+        "speed": 1063,
+        "tx": 1
+      }
+    },
+    {
+      "case_id": "occlusion-2",
+      "deposits": [
+        745,
+        1483,
+        2239
+      ],
+      "failures": {},
+      "home_ms": 2355,
+      "limit_ms": 3930,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 4,
+        "cycle": 389,
+        "dwell": 51,
+        "faults": [
+          {
+            "at": 274,
+            "kind": "occlusion",
+            "span": 180
+          }
+        ],
+        "lot": "GGR",
+        "mismatch": 0,
+        "offset": 3,
+        "rx": 0,
+        "scan": 18,
+        "speed": 909,
+        "tx": 5
+      }
+    },
+    {
+      "case_id": "bounce-3",
+      "deposits": [
+        791,
+        1614,
+        2359,
+        3119
+      ],
+      "failures": {},
+      "home_ms": 3241,
+      "limit_ms": 5204,
+      "passed": true,
+      "scenario": {
+        "brake": 37,
+        "bus": 7,
+        "cycle": 363,
+        "dwell": 44,
+        "faults": [
+          {
+            "at": 439,
+            "kind": "bounce",
+            "span": 188
+          },
+          {
+            "at": 1329,
+            "kind": "bounce",
+            "span": 66
+          }
+        ],
+        "lot": "GRRG",
+        "mismatch": 1,
+        "offset": 2,
+        "rx": 12,
+        "scan": 12,
+        "speed": 1104,
+        "tx": 1
+      }
+    },
+    {
+      "case_id": "reflection-3",
+      "deposits": [
+        703,
+        1623,
+        2465
+      ],
+      "failures": {},
+      "home_ms": 2601,
+      "limit_ms": 4065,
+      "passed": true,
+      "scenario": {
+        "brake": 12,
+        "bus": 6,
+        "cycle": 431,
+        "dwell": 41,
+        "faults": [
+          {
+            "at": 116,
+            "kind": "reflection",
+            "span": 249
+          },
+          {
+            "at": 1393,
+            "kind": "bounce",
+            "span": 66
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 1,
+        "offset": 2,
+        "rx": 9,
+        "scan": 7,
+        "speed": 972,
+        "tx": 6
+      }
+    },
+    {
+      "case_id": "inertia-3",
+      "deposits": [
+        747,
+        1585,
+        2321
+      ],
+      "failures": {},
+      "home_ms": 2437,
+      "limit_ms": 3970,
+      "passed": true,
+      "scenario": {
+        "brake": 28,
+        "bus": 4,
+        "cycle": 365,
+        "dwell": 40,
+        "faults": [
+          {
+            "at": 293,
+            "kind": "inertia",
+            "span": 154
+          },
+          {
+            "at": 1305,
+            "kind": "bounce",
+            "span": 66
+          }
+        ],
+        "lot": "RGG",
+        "mismatch": 1,
+        "offset": 4,
+        "rx": 1,
+        "scan": 10,
+        "speed": 974,
+        "tx": 0
+      }
+    },
+    {
+      "case_id": "wedge-3",
+      "deposits": [
+        930,
+        1873,
+        2714
+      ],
+      "failures": {},
+      "home_ms": 2858,
+      "limit_ms": 3980,
+      "passed": true,
+      "scenario": {
+        "brake": 30,
+        "bus": 14,
+        "cycle": 460,
+        "dwell": 53,
+        "faults": [
+          {
+            "at": 221,
+            "kind": "wedge",
+            "span": 164
+          },
+          {
+            "at": 1170,
+            "kind": "bounce",
+            "span": 66
+          }
+        ],
+        "lot": "GGR",
+        "mismatch": 1,
+        "offset": 3,
+        "rx": 6,
+        "scan": 9,
+        "speed": 1124,
+        "tx": 9
+      }
+    },
+    {
+      "case_id": "brownout-3",
+      "deposits": [
+        862,
+        1703,
+        2474
+      ],
+      "failures": {},
+      "home_ms": 2585,
+      "limit_ms": 4025,
+      "passed": true,
+      "scenario": {
+        "brake": 19,
+        "bus": 11,
+        "cycle": 350,
+        "dwell": 45,
+        "faults": [
+          {
+            "at": 358,
+            "kind": "brownout",
+            "span": 209
+          },
+          {
+            "at": 919,
+            "kind": "bounce",
+            "span": 66
+          }
+        ],
+        "lot": "GGR",
+        "mismatch": 1,
+        "offset": 5,
+        "rx": 8,
+        "scan": 11,
+        "speed": 945,
+        "tx": 2
+      }
+    },
+    {
+      "case_id": "lens-3",
+      "deposits": [
+        816,
+        1712,
+        2494
+      ],
+      "failures": {},
+      "home_ms": 2597,
+      "limit_ms": 4068,
+      "passed": true,
+      "scenario": {
+        "brake": 26,
+        "bus": 8,
+        "cycle": 321,
+        "dwell": 51,
+        "faults": [
+          {
+            "at": 213,
+            "kind": "lens",
+            "span": 252
+          },
+          {
+            "at": 994,
+            "kind": "bounce",
+            "span": 66
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 1,
+        "offset": 0,
+        "rx": 12,
+        "scan": 11,
+        "speed": 873,
+        "tx": 10
+      }
+    },
+    {
+      "case_id": "reorder-3",
+      "deposits": [
+        870,
+        1756,
+        2544
+      ],
+      "failures": {},
+      "home_ms": 2677,
+      "limit_ms": 4041,
+      "passed": true,
+      "scenario": {
+        "brake": 6,
+        "bus": 4,
+        "cycle": 423,
+        "dwell": 34,
+        "faults": [
+          {
+            "at": 184,
+            "kind": "reorder",
+            "span": 225
+          },
+          {
+            "at": 1259,
+            "kind": "bounce",
+            "span": 66
+          }
+        ],
+        "lot": "GGR",
+        "mismatch": 1,
+        "offset": 2,
+        "rx": 10,
+        "scan": 10,
+        "speed": 1106,
+        "tx": 2
+      }
+    },
+    {
+      "case_id": "occlusion-3",
+      "deposits": [
+        648,
+        1519,
+        2291
+      ],
+      "failures": {},
+      "home_ms": 2423,
+      "limit_ms": 3944,
+      "passed": true,
+      "scenario": {
+        "brake": 14,
+        "bus": 5,
+        "cycle": 417,
+        "dwell": 39,
+        "faults": [
+          {
+            "at": 319,
+            "kind": "occlusion",
+            "span": 128
+          },
+          {
+            "at": 890,
+            "kind": "bounce",
+            "span": 66
+          }
+        ],
+        "lot": "GGR",
+        "mismatch": 1,
+        "offset": 0,
+        "rx": 10,
+        "scan": 5,
+        "speed": 1156,
+        "tx": 4
+      }
+    }
+  ]
+}

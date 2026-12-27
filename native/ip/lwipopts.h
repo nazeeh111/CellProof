@@ -1,0 +1,23 @@
+#pragma once
+#define NO_SYS 1
+#define SYS_LIGHTWEIGHT_PROT 0
+#define LWIP_SOCKET 0
+#define LWIP_NETCONN 0
+#define LWIP_IPV6 0
+#define LWIP_NETIF_LOOPBACK 1
+#define LWIP_NETIF_LOOPBACK_MULTITHREADING 0
+#define LWIP_HAVE_LOOPIF 1
+#define LWIP_DHCP 0
+#define LWIP_DNS 0
+#define LWIP_UDP 0
+#define LWIP_RAW 0
+#define LWIP_ICMP 0
+#define LWIP_ETHERNET 0
+#define LWIP_ARP 0
+#define IP_FORWARD 0
+#define IP_REASSEMBLY 0
+#define IP_FRAG 0
+#define MEM_ALIGNMENT 8
+#define MEM_SIZE 65536
+#define MEMP_NUM_TCP_PCB 24
+#define LWIP_HOOK_FILENAME "capture.h"

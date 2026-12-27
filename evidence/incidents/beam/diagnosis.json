@@ -1,0 +1,230 @@
+{
+  "case": {
+    "brake": 8,
+    "bus": 7,
+    "cycle": 360,
+    "dwell": 32,
+    "faults": [
+      {
+        "at": 100,
+        "kind": "glint",
+        "span": 105
+      }
+    ],
+    "lot": "GRG",
+    "mismatch": 0,
+    "offset": 0,
+    "rx": 4,
+    "scan": 10,
+    "speed": 1000,
+    "tx": 3
+  },
+  "discovery_runs": 9,
+  "explanation": "The photoeye triggered a grip at 95.5 mm, before the 240 mm nest confirmed seating.",
+  "failure": {
+    "code": "empty",
+    "detail": "Part 1, observed value 95500",
+    "ms": 113
+  },
+  "hypotheses": [
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "intervention": "remove glint",
+      "result": null,
+      "same_signature": false
+    },
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 100,
+            "kind": "glint",
+            "span": 105
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 4,
+        "speed": 1000,
+        "tx": 3
+      },
+      "intervention": "shorter scan",
+      "result": {
+        "code": "empty",
+        "detail": "Part 1, observed value 103500",
+        "ms": 115
+      },
+      "same_signature": true
+    },
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 100,
+            "kind": "glint",
+            "span": 105
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 0,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 0
+      },
+      "intervention": "no propagation delay",
+      "result": {
+        "code": "empty",
+        "detail": "Part 1, observed value 105500",
+        "ms": 110
+      },
+      "same_signature": true
+    },
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 100,
+            "kind": "glint",
+            "span": 105
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 800,
+        "tx": 3
+      },
+      "intervention": "change belt speed",
+      "result": {
+        "code": "empty",
+        "detail": "Part 1, observed value 76400",
+        "ms": 113
+      },
+      "same_signature": true
+    },
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 490,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 100,
+            "kind": "glint",
+            "span": 105
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "intervention": "change robot cycle",
+      "result": {
+        "code": "empty",
+        "detail": "Part 1, observed value 95500",
+        "ms": 113
+      },
+      "same_signature": true
+    },
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 65,
+        "faults": [
+          {
+            "at": 100,
+            "kind": "glint",
+            "span": 105
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "intervention": "change inspection dwell",
+      "result": {
+        "code": "empty",
+        "detail": "Part 1, observed value 95500",
+        "ms": 113
+      },
+      "same_signature": true
+    }
+  ],
+  "minimization_runs": 9,
+  "minimized": {
+    "brake": 8,
+    "bus": 7,
+    "cycle": 360,
+    "dwell": 32,
+    "faults": [
+      {
+        "at": 196,
+        "kind": "glint",
+        "span": 1
+      }
+    ],
+    "lot": "G",
+    "mismatch": 0,
+    "offset": 0,
+    "rx": 4,
+    "scan": 10,
+    "speed": 1000,
+    "tx": 3
+  },
+  "operation": "Require the normal location and inspection path",
+  "original_sha256": "bd16112f8f2e4ae89ae5ba017b75912ddb95fb8836e7cf55c7781d2957792fd8",
+  "original_trace": "ba91d04c0a948136893287e0cf67fc8daebdc1b8029e657b020442450536742d",
+  "patch_sha256": "71d5c66e91302c4c7b6cf3d6697a1012abd92373456573c0d0cf4bd75298d8f6",
+  "project": "beam",
+  "proposed_sha256": "5e043a19bbe4857fa8d74c99dbfe3a0bb074842032a2d30d65a016c61954deb2",
+  "repaired_trace": "46547b85ad79eada786faf3f3592d01ef5bc281006b0abe0e5857496d323dbba",
+  "source": "controllers/specimens/beam.st",
+  "trials": [
+    [
+      "Require the normal location and inspection path",
+      "proposed"
+    ]
+  ]
+}

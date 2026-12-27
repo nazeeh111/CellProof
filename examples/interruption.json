@@ -1,0 +1,4 @@
+{
+  "lot": "GRG",
+  "faults": [{"kind": "pause", "at": 1000, "span": 65}]
+}

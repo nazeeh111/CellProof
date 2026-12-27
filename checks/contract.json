@@ -1,0 +1,17 @@
+{
+  "revision": 1,
+  "station_um": 240000,
+  "oldest_valid_sample_ms": 42,
+  "useful_ms_per_piece": 1200,
+  "startup_allowance_ms": 150,
+  "outage_credit_max_ms": 900,
+  "require": [
+    "A01 ordered load, seating, completed inspection, grip, deposit and return for every issued ID",
+    "A02 no empty, moving, uninspected or incorrectly routed transfer",
+    "A03 no motor, servo or pick request when paused or using expired data",
+    "A04 count each receipt once, on the first permitted fresh scan, with the correct disposition",
+    "A05 finish all work, reconcile both counts and return to idle within the useful time bound",
+    "A06 a pick requires both position channels, vision, stillness, readiness and the correct ticket",
+    "A07 complete fixed horizon and consistent time, receipt and physical count histories"
+  ]
+}

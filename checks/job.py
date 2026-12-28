@@ -30,6 +30,11 @@ def check_job(folder, seed, controller):
         "Wrong source project",
     )
     require(doc["status"] == "proposed" and doc["steps"], "No qualifying edit chain")
+    development = [Case.from_dict(d) for d in doc["development"]]
+    require(
+        Case() in development and len(set(development)) == len(development),
+        "Missing nominal job or repeated development case",
+    )
     result = dict(requirements=EXPECTED, original=digest(code), seed=seed, chain=[], tests=[])
     extra = []
     current = code
@@ -44,6 +49,7 @@ def check_job(folder, seed, controller):
         )
         old, new = compile_st(current), compile_st(candidate)
         case = Case.from_dict(record["case"])
+        require(case in development, "Final suite must include the original failing job")
         mini = Case.load(base / "minimal.json")
         extra.append(mini)
         before = simulate(old, case)
@@ -65,6 +71,19 @@ def check_job(folder, seed, controller):
             short_repaired=inspect(simulate(new, mini)),
             changed_scans=changed,
         )
+        # If the sole functional error is accounting, a candidate must not
+        # evade a count by changing any action or preventing a physical event.
+        failures = set(step["original"]["failures"])
+        if "A04" in failures and failures <= {"A04", "A05"}:
+            require(
+                bytes(before.events) == bytes(after.events)
+                and replay == [r.y[:] for r in after.rows]
+                and all(
+                    a.record()[:29] == b.record()[:29] and a.y[8] == b.y[8]
+                    for a, b in zip(before.rows, after.rows, strict=True)
+                ),
+                "Accounting repair altered motion or observations",
+            )
         step["accepted"] = (
             not step["original"]["passed"]
             and not step["short_original"]["passed"]
@@ -81,7 +100,7 @@ def check_job(folder, seed, controller):
     )
     final = compile_st(current)
     # Reconstruct the exact reported input set, then add checker-owned fresh cases.
-    cases = [("development", Case.from_dict(d)) for d in doc["development"]]
+    cases = [("development", c) for c in development]
     cases.extend(("minimal", c) for c in extra)
     cases.extend(paired(seed))
     for label, case in cases:

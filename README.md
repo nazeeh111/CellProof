@@ -2,9 +2,9 @@
 
 **A virtual commissioning studio for finding and replaying controller failures.** Run a simulated work order, change the scan or communication timing, and compare a proposed Structured Text edit with the original controller at the same instant.
 
-[Download the self-contained studio](https://raw.githubusercontent.com/nazeeh111/CellProof/main/output/CellProof.html) · [Paper](output/pdf/timing-repair.pdf) · [LaTeX source](output/timing-repair-arxiv.zip) · [Results](results/summary.csv) · [Editable models](models)
+[Download the self-contained studio](https://raw.githubusercontent.com/nazeeh111/CellProof/main/output/CellProof.html) · [IEC projects](output/controller-projects.zip) · [Paper](output/pdf/timing-repair.pdf) · [LaTeX source](output/timing-repair-arxiv.zip) · [Results](results/summary.csv) · [Editable models](models)
 
-Save the HTML file and open it locally in a modern WebAssembly-capable browser. GitHub may display its source. The downloaded file includes all controllers, geometry, fonts, patches and audit records. It uses no server, account or device connection.
+Save the HTML file and open it locally in a modern WebAssembly-capable browser. GitHub may display its source. The downloaded file includes all eight library examples, their controller sources, geometry, fonts, patches and audit records. It uses no server, account or device connection.
 
 ![The simulated conveyor, photoeye, camera, two-axis gantry and two receiving bins during the interrupted transfer](docs/cell.png)
 
@@ -42,6 +42,18 @@ python3 -m checks.candidate evidence/incidents/restart/proposed.st --rounds 16
 
 The candidate checker freezes the supplied edit and draws a new scenario seed. It records that seed and per-case results. Reproduce the [270-case review](evidence/fresh-review.json) with the additional flag `--seed 1584041126`.
 
+## Run a complete IEC task
+
+Each of the eight [controller projects](controllers/README.md) includes the original and repaired Structured Text, a periodic task, the resource and configuration, a scenario and a diff. The separate native executables use the MATIEC-generated scheduler. Their process images are backed by the simulated cell. To build the [source bundle](output/controller-projects.zip) locally and check all 16 traces, run the following.
+
+~~~sh
+make projects
+out/iec/restart/original
+out/iec/restart/repaired
+~~~
+
+The [task checks](evidence/scheduled.json) require exactly one program invocation per 10 ms tick. They compare every scan and physical event against the archive. A deliberately mismatched 11 ms configuration must fail before the first scan. These runs test simulated scheduling only.
+
 ## Diagnose a local controller
 
 Use a trusted function block implementing the [SortCell interface](docs/model.md). The tools compile native code, so do not run untrusted programs. The following example combines four faults. Search never receives the corrected controller. Each accepted development step must fix its witness and keep earlier successful runs working.
@@ -52,6 +64,22 @@ python3 -m checks.job examples/compound.st out/my-review --seed 759984838
 ~~~
 
 Use a fresh output directory. The [four-step record](evidence/compound) contains original and edited traces, reduced triggers, interventions and unified diffs. The [separate verdict](evidence/compound-verdict.json) covers 138 jobs. The editor can abstain if the observed fault lies outside its small grammar. It never writes back to the source project or a controller.
+
+## A missed receipt
+
+The **Missed receipt** example uses a second controller design. It shows how a pause can also erase a credit. The usual 58 development cases miss this defect. Probing one scan before, on and after input changes finds it. The [reduced replay](evidence/edge/step-01/minimal.json) needs just one piece and a 1 ms pause.
+
+~~~sh
+python3 -m cellproof replay --project edge --wire
+python3 -m cellproof.commission examples/edge.st --transitions --out out/edge-search
+python3 -m checks.job examples/edge.st out/edge-search --seed 1797442087
+~~~
+
+Open **Verification** to compare the counts. Download both ST files and the patch under **Diagnosis & patch**. To replay an exported studio case, use the following command with the downloaded filename. It selects the recorded controller and compares both complete traces against native execution.
+
+~~~sh
+python3 -m cellproof replay --case cellproof-edge.json
+~~~
 
 ## Evidence by failure
 
@@ -71,13 +99,17 @@ Use a fresh output directory. The [four-step record](evidence/compound) contains
 
 In 672 matched jobs per view, joint timing reached a verified repair in **526** jobs and the collapsed model in **485**. With a miss charged as test 15, the mean score improved by 0.84. Among the 466 jobs both solved the difference was 0.27. Median charged compute time among successes was 2.34 s versus 2.26 s. The study supports fewer missed repairs under these assumptions. It supplies no evidence of faster execution.
 
-All seven programs share one design and converge on one corrected source. All 168 adaptive-policy successes under joint timing came during calibration or the first seven proposals, before feedback-based reallocation. The results cannot be attributed to learning. See the [protocol](experiments/protocol.md), [raw trials](results/raw), [timing windows](results/windows), [negative controls](evidence/controls.json) and [reproduction guide](docs/experiments.md).
+The seven benchmark programs share one design and converge on one corrected source. All 168 adaptive-policy successes under joint timing came during calibration or the first seven proposals, before feedback-based reallocation. The results cannot be attributed to learning. See the [protocol](experiments/protocol.md), [raw trials](results/raw), [timing windows](results/windows), [negative controls](evidence/controls.json) and [reproduction guide](docs/experiments.md).
+
+Two [follow-up tests](docs/experiments.md#post-hoc-transfer-check) show why the exact instant matters. Switching the plant law while preserving the selected disturbances retained 412 joint and 388 collapsed diagnoses. In the second controller, all 144 pauses coinciding with the first receipt scan lost a count. All 288 neighboring placements passed. The [edit](evidence/edge/combined.patch) passed all 432 placements with the same physical actions. These tests are separate from the matched comparison.
+
+For any accepted row, [extract its replay and patch](docs/experiments.md#reading-one-failure). The [reduction audit](results/minima.json) covers 1,184 distinct reduced failures across 2,469 accepted jobs.
 
 ## Engineering handoff
 
 - [Model and protocol](docs/model.md) covers the scan ABI, workpiece ledger and isolated TCP capture.
 - [Mechanical and electrical handoff](models/README.md) includes OpenSCAD, STEP, the bill of parts, ngspice models, signal mapping and analytical checks.
-- [Recorded robotics](models/robotics/README.md) includes a ROS 2 MCAP recording, URDF, SRDF, SDF and a MoveIt 2 / Gazebo replay package. The file and trajectory checks ran locally. The ROS graph, MoveIt collision run and Gazebo playback remain unverified.
+- [Recorded robotics](models/robotics/README.md) includes a ROS 2 MCAP recording, URDF, SRDF, SDF and a MoveIt 2 / Gazebo replay package. Run `make recording` to reconstruct the extra credit from [recorded observations](evidence/ros2/reconciliation.json) without running the simulator. The file and trajectory checks ran locally. The ROS graph, MoveIt collision run and Gazebo playback remain unverified.
 - [Build and evidence guide](docs/build.md) separates the optional dependencies, direct verification commands and remaining limits.
 
 **Simulation only.** The controller runs in software. No hardware-in-the-loop experiment, machinery connection, functional-safety assessment or safety certification is represented. The system cannot authorize operation, change safeguards or deploy a repair. There is no AI in the execution path.

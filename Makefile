@@ -4,7 +4,7 @@ Z3 ?= z3
 STUDY_DIR ?= out/study
 export Z3
 
-.PHONY: all bootstrap tcp test verify replay find check studio offline parity paper models electrical bag study report compare windows lint
+.PHONY: all bootstrap tcp projects test verify replay find check studio offline parity paper models electrical bag recording study report compare windows transfer edges minima lint
 all: test verify replay
 
 bootstrap: build/matiec/iec2c
@@ -16,6 +16,10 @@ tcp: build/loopback.so
 
 build/loopback.so: tools/build_tcp.py native/ip/loopback.c native/ip/lwipopts.h native/ip/arch/cc.h native/ip/capture.h
 	$(PYTHON) tools/build_tcp.py
+
+projects: bootstrap
+	$(PYTHON) -m checks.scheduled
+	cmp evidence/scheduled.json out/iec/validation.json
 
 replay: bootstrap tcp
 	$(PYTHON) -m cellproof replay --wire
@@ -33,6 +37,7 @@ find: bootstrap
 
 check: all parity
 	$(PYTHON) -m checks.job examples/compound.st evidence/compound --seed 759984838
+	$(PYTHON) -m checks.job examples/edge.st evidence/edge --seed 1797442087
 
 studio: bootstrap
 	$(PYTHON) -m tools.build_studio
@@ -60,6 +65,10 @@ models:
 electrical: bootstrap
 	$(PYTHON) -m checks.electrical
 
+recording:
+	$(PYTHON) -m checks.recording
+	cmp evidence/ros2/reconciliation.json out/ros2/reconciliation.json
+
 bag:
 	$(PYTHON) -m models.bag
 
@@ -77,6 +86,19 @@ compare:
 
 windows: bootstrap
 	$(PYTHON) -m experiments.phase_map
+
+transfer: bootstrap
+	$(PYTHON) -m checks.transfer
+	cmp results/transfer.csv out/transfer/transfer.csv
+	cmp results/transfer.json out/transfer/transfer.json
+
+minima: bootstrap
+	$(PYTHON) -m checks.witnesses audit
+	cmp results/minima.json out/minima.json
+
+edges: bootstrap
+	$(PYTHON) -m checks.receipt_edges
+	cmp results/receipt-edges.csv out/receipt-edges.csv
 
 lint:
 	ruff check cellproof checks controllers experiments models tests tools

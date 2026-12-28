@@ -1,0 +1,13 @@
+--- a/controller.st
++++ b/controller.st
+@@ -19,7 +19,9 @@
+ Enabled := FrameOK AND Permit;
+ AtRest := Enabled AND Seated AND Beam AND NOT Moving AND NOT Busy;
+ NewReceipt := Receipt <> PreviousInput;
+-PreviousInput := Receipt;
++IF Permit AND FrameOK THEN
++    PreviousInput := Receipt;
++END_IF;
+ 
+ IF Enabled AND NewReceipt THEN
+     Booked := Receipt;

@@ -1,0 +1,6017 @@
+{
+  "accepted": true,
+  "candidate": "86737dd3108804c8a96e280f9398aca5397836b42d8d1a4633982c5c8ed13630",
+  "chain": [
+    {
+      "accepted": true,
+      "changed_scans": 437,
+      "original": {
+        "deposits": [
+          564,
+          1234,
+          1894
+        ],
+        "failures": {
+          "A04": {
+            "ms": 590,
+            "reason": "Expected credit through 1, got G=0 R=0 ID=0"
+          },
+          "A05": {
+            "ms": 4950,
+            "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+          }
+        },
+        "home_ms": 2002,
+        "limit_ms": 3760,
+        "passed": false
+      },
+      "repaired": {
+        "deposits": [
+          564,
+          1234,
+          1894
+        ],
+        "failures": {},
+        "home_ms": 2002,
+        "limit_ms": 3760,
+        "passed": true
+      },
+      "short_original": {
+        "deposits": [
+          564
+        ],
+        "failures": {
+          "A04": {
+            "ms": 590,
+            "reason": "Expected credit through 1, got G=0 R=0 ID=0"
+          },
+          "A05": {
+            "ms": 1950,
+            "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+          }
+        },
+        "home_ms": 683,
+        "limit_ms": 1351,
+        "passed": false
+      },
+      "short_repaired": {
+        "deposits": [
+          564
+        ],
+        "failures": {},
+        "home_ms": 683,
+        "limit_ms": 1351,
+        "passed": true
+      }
+    }
+  ],
+  "original": "fb0eaf0f22560f63fe7858039726fc607a970b3cf2bed60c899fca804a6a4202",
+  "requirements": "2d5692fa33308e68ac0ad09dcdd1820d7d4597754ec50b10f8aa277b4eac705f",
+  "seed": 1797442087,
+  "tests": [
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3750,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3750,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [],
+        "lot": "RGR",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1307,
+        1974
+      ],
+      "failures": {},
+      "home_ms": 2082,
+      "label": "development",
+      "limit_ms": 3815,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1000,
+            "kind": "pause",
+            "span": 65
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3815,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1000,
+            "kind": "glint",
+            "span": 65
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3815,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1000,
+            "kind": "brake",
+            "span": 65
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3815,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1000,
+            "kind": "jam",
+            "span": 65
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1317,
+        1984
+      ],
+      "failures": {},
+      "home_ms": 2092,
+      "label": "development",
+      "limit_ms": 3815,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1000,
+            "kind": "arm",
+            "span": 65
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3815,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1000,
+            "kind": "camera",
+            "span": 65
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1274,
+        1934
+      ],
+      "failures": {},
+      "home_ms": 2042,
+      "label": "development",
+      "limit_ms": 3815,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1000,
+            "kind": "link",
+            "span": 65
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        674,
+        1334,
+        2004
+      ],
+      "failures": {},
+      "home_ms": 2112,
+      "label": "development",
+      "limit_ms": 3855,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 100,
+            "kind": "pause",
+            "span": 105
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3855,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 100,
+            "kind": "glint",
+            "span": 105
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3855,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 100,
+            "kind": "brake",
+            "span": 105
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        684,
+        1354,
+        2014
+      ],
+      "failures": {},
+      "home_ms": 2122,
+      "label": "development",
+      "limit_ms": 3855,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 100,
+            "kind": "jam",
+            "span": 105
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3855,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 100,
+            "kind": "arm",
+            "span": 105
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3855,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 100,
+            "kind": "camera",
+            "span": 105
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        634,
+        1304,
+        1964
+      ],
+      "failures": {},
+      "home_ms": 2072,
+      "label": "development",
+      "limit_ms": 3855,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 100,
+            "kind": "link",
+            "span": 105
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        764,
+        1424,
+        2084
+      ],
+      "failures": {},
+      "home_ms": 2192,
+      "label": "development",
+      "limit_ms": 3948,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 240,
+            "kind": "pause",
+            "span": 198
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3948,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 240,
+            "kind": "glint",
+            "span": 198
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        714,
+        1374,
+        2034
+      ],
+      "failures": {},
+      "home_ms": 2142,
+      "label": "development",
+      "limit_ms": 3948,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 240,
+            "kind": "brake",
+            "span": 198
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        774,
+        1444,
+        2104
+      ],
+      "failures": {},
+      "home_ms": 2212,
+      "label": "development",
+      "limit_ms": 3948,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 240,
+            "kind": "jam",
+            "span": 198
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        704,
+        1374,
+        2034
+      ],
+      "failures": {},
+      "home_ms": 2142,
+      "label": "development",
+      "limit_ms": 3948,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 240,
+            "kind": "arm",
+            "span": 198
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        734,
+        1404,
+        2074
+      ],
+      "failures": {},
+      "home_ms": 2182,
+      "label": "development",
+      "limit_ms": 3948,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 240,
+            "kind": "camera",
+            "span": 198
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        714,
+        1374,
+        2034
+      ],
+      "failures": {},
+      "home_ms": 2142,
+      "label": "development",
+      "limit_ms": 3948,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 240,
+            "kind": "link",
+            "span": 198
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        662,
+        1334,
+        2004
+      ],
+      "failures": {},
+      "home_ms": 2112,
+      "label": "development",
+      "limit_ms": 3840,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 365,
+            "kind": "pause",
+            "span": 90
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3840,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 365,
+            "kind": "glint",
+            "span": 90
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3840,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 365,
+            "kind": "brake",
+            "span": 90
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3840,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 365,
+            "kind": "jam",
+            "span": 90
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        662,
+        1334,
+        2004
+      ],
+      "failures": {},
+      "home_ms": 2112,
+      "label": "development",
+      "limit_ms": 3840,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 365,
+            "kind": "arm",
+            "span": 90
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3840,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 365,
+            "kind": "camera",
+            "span": 90
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        614,
+        1284,
+        1944
+      ],
+      "failures": {},
+      "home_ms": 2052,
+      "label": "development",
+      "limit_ms": 3840,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 365,
+            "kind": "link",
+            "span": 90
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1374,
+        2034
+      ],
+      "failures": {},
+      "home_ms": 2142,
+      "label": "development",
+      "limit_ms": 3881,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 710,
+            "kind": "pause",
+            "span": 131
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3881,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 710,
+            "kind": "glint",
+            "span": 131
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3881,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 710,
+            "kind": "brake",
+            "span": 131
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1404,
+        2074
+      ],
+      "failures": {},
+      "home_ms": 2182,
+      "label": "development",
+      "limit_ms": 3881,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 710,
+            "kind": "jam",
+            "span": 131
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3881,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 710,
+            "kind": "arm",
+            "span": 131
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3881,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 710,
+            "kind": "camera",
+            "span": 131
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1344,
+        2004
+      ],
+      "failures": {},
+      "home_ms": 2112,
+      "label": "development",
+      "limit_ms": 3881,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 710,
+            "kind": "link",
+            "span": 131
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        2064
+      ],
+      "failures": {},
+      "home_ms": 2172,
+      "label": "development",
+      "limit_ms": 3910,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1320,
+            "kind": "pause",
+            "span": 160
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3910,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1320,
+            "kind": "glint",
+            "span": 160
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3910,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1320,
+            "kind": "brake",
+            "span": 160
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        2034
+      ],
+      "failures": {},
+      "home_ms": 2142,
+      "label": "development",
+      "limit_ms": 3910,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1320,
+            "kind": "jam",
+            "span": 160
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        2074
+      ],
+      "failures": {},
+      "home_ms": 2182,
+      "label": "development",
+      "limit_ms": 3910,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1320,
+            "kind": "arm",
+            "span": 160
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3910,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1320,
+            "kind": "camera",
+            "span": 160
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        2034
+      ],
+      "failures": {},
+      "home_ms": 2142,
+      "label": "development",
+      "limit_ms": 3910,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1320,
+            "kind": "link",
+            "span": 160
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        571,
+        1250,
+        1929
+      ],
+      "failures": {},
+      "home_ms": 2037,
+      "label": "development",
+      "limit_ms": 3955,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 91,
+            "kind": "glint",
+            "span": 205
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 0,
+        "offset": 3,
+        "rx": 8,
+        "scan": 7,
+        "speed": 1000,
+        "tx": 5
+      }
+    },
+    {
+      "deposits": [
+        690,
+        1369,
+        2048
+      ],
+      "failures": {},
+      "home_ms": 2156,
+      "label": "development",
+      "limit_ms": 3955,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 208,
+            "kind": "brake",
+            "span": 205
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 0,
+        "offset": 3,
+        "rx": 8,
+        "scan": 7,
+        "speed": 1000,
+        "tx": 5
+      }
+    },
+    {
+      "deposits": [
+        802,
+        1481,
+        2160
+      ],
+      "failures": {},
+      "home_ms": 2268,
+      "label": "development",
+      "limit_ms": 3955,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 143,
+            "kind": "jam",
+            "span": 205
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 0,
+        "offset": 3,
+        "rx": 8,
+        "scan": 7,
+        "speed": 1000,
+        "tx": 5
+      }
+    },
+    {
+      "deposits": [
+        797,
+        1474,
+        2153
+      ],
+      "failures": {},
+      "home_ms": 2261,
+      "label": "development",
+      "limit_ms": 3955,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 430,
+            "kind": "arm",
+            "span": 205
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 0,
+        "offset": 3,
+        "rx": 8,
+        "scan": 7,
+        "speed": 1000,
+        "tx": 5
+      }
+    },
+    {
+      "deposits": [
+        711,
+        1390,
+        2069
+      ],
+      "failures": {},
+      "home_ms": 2177,
+      "label": "development",
+      "limit_ms": 3955,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 203,
+            "kind": "camera",
+            "span": 205
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 0,
+        "offset": 3,
+        "rx": 8,
+        "scan": 7,
+        "speed": 1000,
+        "tx": 5
+      }
+    },
+    {
+      "deposits": [
+        753,
+        1432,
+        2111
+      ],
+      "failures": {},
+      "home_ms": 2219,
+      "label": "development",
+      "limit_ms": 3955,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 80,
+            "kind": "link",
+            "span": 205
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 0,
+        "offset": 3,
+        "rx": 8,
+        "scan": 7,
+        "speed": 1000,
+        "tx": 5
+      }
+    },
+    {
+      "deposits": [
+        571,
+        1461,
+        2139
+      ],
+      "failures": {},
+      "home_ms": 2247,
+      "label": "development",
+      "limit_ms": 3955,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1145,
+            "kind": "pause",
+            "span": 205
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 0,
+        "offset": 3,
+        "rx": 8,
+        "scan": 7,
+        "speed": 1000,
+        "tx": 5
+      }
+    },
+    {
+      "deposits": [
+        586,
+        1276,
+        1981
+      ],
+      "failures": {},
+      "home_ms": 2089,
+      "label": "development",
+      "limit_ms": 3955,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 91,
+            "kind": "glint",
+            "span": 205
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 0,
+        "offset": 3,
+        "rx": 8,
+        "scan": 15,
+        "speed": 1000,
+        "tx": 5
+      }
+    },
+    {
+      "deposits": [
+        706,
+        1396,
+        2101
+      ],
+      "failures": {},
+      "home_ms": 2209,
+      "label": "development",
+      "limit_ms": 3955,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 208,
+            "kind": "brake",
+            "span": 205
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 0,
+        "offset": 3,
+        "rx": 8,
+        "scan": 15,
+        "speed": 1000,
+        "tx": 5
+      }
+    },
+    {
+      "deposits": [
+        826,
+        1531,
+        2221
+      ],
+      "failures": {},
+      "home_ms": 2329,
+      "label": "development",
+      "limit_ms": 3955,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 143,
+            "kind": "jam",
+            "span": 205
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 0,
+        "offset": 3,
+        "rx": 8,
+        "scan": 15,
+        "speed": 1000,
+        "tx": 5
+      }
+    },
+    {
+      "deposits": [
+        821,
+        1516,
+        2206
+      ],
+      "failures": {},
+      "home_ms": 2314,
+      "label": "development",
+      "limit_ms": 3955,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 430,
+            "kind": "arm",
+            "span": 205
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 0,
+        "offset": 3,
+        "rx": 8,
+        "scan": 15,
+        "speed": 1000,
+        "tx": 5
+      }
+    },
+    {
+      "deposits": [
+        721,
+        1426,
+        2116
+      ],
+      "failures": {},
+      "home_ms": 2224,
+      "label": "development",
+      "limit_ms": 3955,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 203,
+            "kind": "camera",
+            "span": 205
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 0,
+        "offset": 3,
+        "rx": 8,
+        "scan": 15,
+        "speed": 1000,
+        "tx": 5
+      }
+    },
+    {
+      "deposits": [
+        766,
+        1471,
+        2176
+      ],
+      "failures": {},
+      "home_ms": 2284,
+      "label": "development",
+      "limit_ms": 3955,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 80,
+            "kind": "link",
+            "span": 205
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 0,
+        "offset": 3,
+        "rx": 8,
+        "scan": 15,
+        "speed": 1000,
+        "tx": 5
+      }
+    },
+    {
+      "deposits": [
+        586,
+        1486,
+        2191
+      ],
+      "failures": {},
+      "home_ms": 2299,
+      "label": "development",
+      "limit_ms": 3955,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1145,
+            "kind": "pause",
+            "span": 205
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 0,
+        "offset": 3,
+        "rx": 8,
+        "scan": 15,
+        "speed": 1000,
+        "tx": 5
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 0,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 10,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        574,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 20,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        574,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 30,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        554,
+        1214,
+        1874
+      ],
+      "failures": {},
+      "home_ms": 1982,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 260,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        554,
+        1214,
+        1874
+      ],
+      "failures": {},
+      "home_ms": 1982,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 270,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 280,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 290,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        574,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 300,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        584,
+        1244,
+        1914
+      ],
+      "failures": {},
+      "home_ms": 2022,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 310,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        577,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 320,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        577,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 330,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 570,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 580,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 590,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 680,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1244,
+        1914
+      ],
+      "failures": {},
+      "home_ms": 2022,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 690,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1264,
+        1934
+      ],
+      "failures": {},
+      "home_ms": 2042,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 700,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1254,
+        1914
+      ],
+      "failures": {},
+      "home_ms": 2022,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 710,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1254,
+        1914
+      ],
+      "failures": {},
+      "home_ms": 2022,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 720,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 940,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 950,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 960,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1244,
+        1914
+      ],
+      "failures": {},
+      "home_ms": 2022,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 970,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1254,
+        1914
+      ],
+      "failures": {},
+      "home_ms": 2022,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 980,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1247,
+        1914
+      ],
+      "failures": {},
+      "home_ms": 2022,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 990,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1247,
+        1914
+      ],
+      "failures": {},
+      "home_ms": 2022,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1000,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1247,
+        1914
+      ],
+      "failures": {},
+      "home_ms": 2022,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1010,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1914
+      ],
+      "failures": {},
+      "home_ms": 2022,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1240,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1914
+      ],
+      "failures": {},
+      "home_ms": 2022,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1250,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1914
+      ],
+      "failures": {},
+      "home_ms": 2022,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1260,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1914
+      ],
+      "failures": {},
+      "home_ms": 2022,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1340,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1904
+      ],
+      "failures": {},
+      "home_ms": 2012,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1350,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1914
+      ],
+      "failures": {},
+      "home_ms": 2022,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1360,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1914
+      ],
+      "failures": {},
+      "home_ms": 2022,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1370,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1914
+      ],
+      "failures": {},
+      "home_ms": 2022,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1380,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1600,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1610,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1620,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1904
+      ],
+      "failures": {},
+      "home_ms": 2012,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1630,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1914
+      ],
+      "failures": {},
+      "home_ms": 2022,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1640,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1907
+      ],
+      "failures": {},
+      "home_ms": 2015,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1650,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1907
+      ],
+      "failures": {},
+      "home_ms": 2015,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1660,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2015,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1900,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2015,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1910,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2015,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1920,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 2010,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 2020,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "development",
+      "limit_ms": 3760,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 2030,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564
+      ],
+      "failures": {},
+      "home_ms": 683,
+      "label": "minimal",
+      "limit_ms": 1351,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 580,
+            "kind": "pause",
+            "span": 1
+          }
+        ],
+        "lot": "G",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894,
+        2564
+      ],
+      "failures": {},
+      "home_ms": 2672,
+      "label": "productive/0",
+      "limit_ms": 4950,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [],
+        "lot": "RGRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        627,
+        1383,
+        2131,
+        2897
+      ],
+      "failures": {},
+      "home_ms": 3018,
+      "label": "productive/1",
+      "limit_ms": 4950,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [],
+        "lot": "RGRG",
+        "mismatch": 1,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "all-good/0",
+      "limit_ms": 3750,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [],
+        "lot": "GGG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        627,
+        1383,
+        2131
+      ],
+      "failures": {},
+      "home_ms": 2245,
+      "label": "all-good/1",
+      "limit_ms": 3750,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [],
+        "lot": "GGG",
+        "mismatch": 1,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        1894
+      ],
+      "failures": {},
+      "home_ms": 2002,
+      "label": "all-reject/0",
+      "limit_ms": 3750,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [],
+        "lot": "RRR",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        627,
+        1383,
+        2131
+      ],
+      "failures": {},
+      "home_ms": 2245,
+      "label": "all-reject/1",
+      "limit_ms": 3750,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [],
+        "lot": "RRR",
+        "mismatch": 1,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        634,
+        1304
+      ],
+      "failures": {},
+      "home_ms": 1412,
+      "label": "early/0",
+      "limit_ms": 2637,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 0,
+            "kind": "pause",
+            "span": 87
+          }
+        ],
+        "lot": "RG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        707,
+        1463
+      ],
+      "failures": {},
+      "home_ms": 1591,
+      "label": "early/1",
+      "limit_ms": 2637,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 0,
+            "kind": "pause",
+            "span": 87
+          }
+        ],
+        "lot": "RG",
+        "mismatch": 1,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        654,
+        1363,
+        2034
+      ],
+      "failures": {},
+      "home_ms": 2142,
+      "label": "two-pauses/0",
+      "limit_ms": 3875,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 393,
+            "kind": "pause",
+            "span": 83
+          },
+          {
+            "at": 1094,
+            "kind": "pause",
+            "span": 42
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        717,
+        1533,
+        2261
+      ],
+      "failures": {},
+      "home_ms": 2375,
+      "label": "two-pauses/1",
+      "limit_ms": 3875,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 393,
+            "kind": "pause",
+            "span": 83
+          },
+          {
+            "at": 1094,
+            "kind": "pause",
+            "span": 42
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 1,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        564,
+        1234,
+        2004
+      ],
+      "failures": {},
+      "home_ms": 2112,
+      "label": "perturbed/0",
+      "limit_ms": 3849,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1302,
+            "kind": "pause",
+            "span": 99
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        627,
+        1494,
+        2231
+      ],
+      "failures": {},
+      "home_ms": 2345,
+      "label": "perturbed/1",
+      "limit_ms": 3849,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1302,
+            "kind": "pause",
+            "span": 99
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 1,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        563,
+        1401,
+        2067
+      ],
+      "failures": {},
+      "home_ms": 2171,
+      "label": "bounce-0/0",
+      "limit_ms": 3939,
+      "passed": true,
+      "scenario": {
+        "brake": 32,
+        "bus": 8,
+        "cycle": 348,
+        "dwell": 64,
+        "faults": [
+          {
+            "at": 979,
+            "kind": "bounce",
+            "span": 189
+          }
+        ],
+        "lot": "GGR",
+        "mismatch": 0,
+        "offset": 4,
+        "rx": 5,
+        "scan": 8,
+        "speed": 1169,
+        "tx": 8
+      }
+    },
+    {
+      "deposits": [
+        627,
+        1475,
+        2203
+      ],
+      "failures": {},
+      "home_ms": 2314,
+      "label": "bounce-0/1",
+      "limit_ms": 3939,
+      "passed": true,
+      "scenario": {
+        "brake": 32,
+        "bus": 8,
+        "cycle": 348,
+        "dwell": 64,
+        "faults": [
+          {
+            "at": 979,
+            "kind": "bounce",
+            "span": 189
+          }
+        ],
+        "lot": "GGR",
+        "mismatch": 1,
+        "offset": 4,
+        "rx": 5,
+        "scan": 8,
+        "speed": 1169,
+        "tx": 8
+      }
+    },
+    {
+      "deposits": [
+        536,
+        1166,
+        1796
+      ],
+      "failures": {},
+      "home_ms": 1897,
+      "label": "reflection-0/0",
+      "limit_ms": 3949,
+      "passed": true,
+      "scenario": {
+        "brake": 22,
+        "bus": 6,
+        "cycle": 337,
+        "dwell": 29,
+        "faults": [
+          {
+            "at": 129,
+            "kind": "reflection",
+            "span": 199
+          }
+        ],
+        "lot": "GGR",
+        "mismatch": 0,
+        "offset": 4,
+        "rx": 8,
+        "scan": 9,
+        "speed": 1106,
+        "tx": 4
+      }
+    },
+    {
+      "deposits": [
+        614,
+        1359,
+        2064
+      ],
+      "failures": {},
+      "home_ms": 2172,
+      "label": "reflection-0/1",
+      "limit_ms": 3949,
+      "passed": true,
+      "scenario": {
+        "brake": 22,
+        "bus": 6,
+        "cycle": 337,
+        "dwell": 29,
+        "faults": [
+          {
+            "at": 129,
+            "kind": "reflection",
+            "span": 199
+          }
+        ],
+        "lot": "GGR",
+        "mismatch": 1,
+        "offset": 4,
+        "rx": 8,
+        "scan": 9,
+        "speed": 1106,
+        "tx": 4
+      }
+    },
+    {
+      "deposits": [
+        647,
+        1406,
+        2176
+      ],
+      "failures": {},
+      "home_ms": 2305,
+      "label": "inertia-0/0",
+      "limit_ms": 3996,
+      "passed": true,
+      "scenario": {
+        "brake": 37,
+        "bus": 10,
+        "cycle": 433,
+        "dwell": 68,
+        "faults": [
+          {
+            "at": 289,
+            "kind": "inertia",
+            "span": 246
+          }
+        ],
+        "lot": "GGR",
+        "mismatch": 0,
+        "offset": 1,
+        "rx": 11,
+        "scan": 11,
+        "speed": 1155,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        833,
+        1707,
+        2533
+      ],
+      "failures": {},
+      "home_ms": 2669,
+      "label": "inertia-0/1",
+      "limit_ms": 3996,
+      "passed": true,
+      "scenario": {
+        "brake": 37,
+        "bus": 10,
+        "cycle": 433,
+        "dwell": 68,
+        "faults": [
+          {
+            "at": 289,
+            "kind": "inertia",
+            "span": 246
+          }
+        ],
+        "lot": "GGR",
+        "mismatch": 1,
+        "offset": 1,
+        "rx": 11,
+        "scan": 11,
+        "speed": 1155,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        831,
+        1551,
+        2271
+      ],
+      "failures": {},
+      "home_ms": 2373,
+      "label": "wedge-0/0",
+      "limit_ms": 3957,
+      "passed": true,
+      "scenario": {
+        "brake": 33,
+        "bus": 3,
+        "cycle": 340,
+        "dwell": 59,
+        "faults": [
+          {
+            "at": 127,
+            "kind": "wedge",
+            "span": 207
+          }
+        ],
+        "lot": "RGG",
+        "mismatch": 0,
+        "offset": 3,
+        "rx": 5,
+        "scan": 18,
+        "speed": 903,
+        "tx": 0
+      }
+    },
+    {
+      "deposits": [
+        900,
+        1690,
+        2468
+      ],
+      "failures": {},
+      "home_ms": 2576,
+      "label": "wedge-0/1",
+      "limit_ms": 3957,
+      "passed": true,
+      "scenario": {
+        "brake": 33,
+        "bus": 3,
+        "cycle": 340,
+        "dwell": 59,
+        "faults": [
+          {
+            "at": 127,
+            "kind": "wedge",
+            "span": 207
+          }
+        ],
+        "lot": "RGG",
+        "mismatch": 1,
+        "offset": 3,
+        "rx": 5,
+        "scan": 18,
+        "speed": 903,
+        "tx": 0
+      }
+    },
+    {
+      "deposits": [
+        810,
+        1538,
+        2274
+      ],
+      "failures": {},
+      "home_ms": 2396,
+      "label": "brownout-0/0",
+      "limit_ms": 3921,
+      "passed": true,
+      "scenario": {
+        "brake": 25,
+        "bus": 6,
+        "cycle": 407,
+        "dwell": 51,
+        "faults": [
+          {
+            "at": 366,
+            "kind": "brownout",
+            "span": 171
+          }
+        ],
+        "lot": "RGG",
+        "mismatch": 0,
+        "offset": 1,
+        "rx": 7,
+        "scan": 16,
+        "speed": 1100,
+        "tx": 6
+      }
+    },
+    {
+      "deposits": [
+        875,
+        1699,
+        2498
+      ],
+      "failures": {},
+      "home_ms": 2627,
+      "label": "brownout-0/1",
+      "limit_ms": 3921,
+      "passed": true,
+      "scenario": {
+        "brake": 25,
+        "bus": 6,
+        "cycle": 407,
+        "dwell": 51,
+        "faults": [
+          {
+            "at": 366,
+            "kind": "brownout",
+            "span": 171
+          }
+        ],
+        "lot": "RGG",
+        "mismatch": 1,
+        "offset": 1,
+        "rx": 7,
+        "scan": 16,
+        "speed": 1100,
+        "tx": 6
+      }
+    },
+    {
+      "deposits": [
+        835,
+        1616,
+        2397
+      ],
+      "failures": {},
+      "home_ms": 2533,
+      "label": "lens-0/0",
+      "limit_ms": 3948,
+      "passed": true,
+      "scenario": {
+        "brake": 28,
+        "bus": 7,
+        "cycle": 456,
+        "dwell": 60,
+        "faults": [
+          {
+            "at": 228,
+            "kind": "lens",
+            "span": 198
+          }
+        ],
+        "lot": "GGR",
+        "mismatch": 0,
+        "offset": 1,
+        "rx": 6,
+        "scan": 11,
+        "speed": 1177,
+        "tx": 10
+      }
+    },
+    {
+      "deposits": [
+        867,
+        1741,
+        2578
+      ],
+      "failures": {},
+      "home_ms": 2721,
+      "label": "lens-0/1",
+      "limit_ms": 3948,
+      "passed": true,
+      "scenario": {
+        "brake": 28,
+        "bus": 7,
+        "cycle": 456,
+        "dwell": 60,
+        "faults": [
+          {
+            "at": 228,
+            "kind": "lens",
+            "span": 198
+          }
+        ],
+        "lot": "GGR",
+        "mismatch": 1,
+        "offset": 1,
+        "rx": 6,
+        "scan": 11,
+        "speed": 1177,
+        "tx": 10
+      }
+    },
+    {
+      "deposits": [
+        760,
+        1516,
+        2272
+      ],
+      "failures": {},
+      "home_ms": 2412,
+      "label": "reorder-0/0",
+      "limit_ms": 3937,
+      "passed": true,
+      "scenario": {
+        "brake": 38,
+        "bus": 5,
+        "cycle": 468,
+        "dwell": 58,
+        "faults": [
+          {
+            "at": 97,
+            "kind": "reorder",
+            "span": 187
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 0,
+        "offset": 3,
+        "rx": 1,
+        "scan": 6,
+        "speed": 1128,
+        "tx": 1
+      }
+    },
+    {
+      "deposits": [
+        834,
+        1684,
+        2510
+      ],
+      "failures": {},
+      "home_ms": 2657,
+      "label": "reorder-0/1",
+      "limit_ms": 3937,
+      "passed": true,
+      "scenario": {
+        "brake": 38,
+        "bus": 5,
+        "cycle": 468,
+        "dwell": 58,
+        "faults": [
+          {
+            "at": 97,
+            "kind": "reorder",
+            "span": 187
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 1,
+        "offset": 3,
+        "rx": 1,
+        "scan": 6,
+        "speed": 1128,
+        "tx": 1
+      }
+    },
+    {
+      "deposits": [
+        633,
+        1413,
+        2193,
+        2973
+      ],
+      "failures": {},
+      "home_ms": 3106,
+      "label": "occlusion-0/0",
+      "limit_ms": 5167,
+      "passed": true,
+      "scenario": {
+        "brake": 26,
+        "bus": 14,
+        "cycle": 445,
+        "dwell": 47,
+        "faults": [
+          {
+            "at": 317,
+            "kind": "occlusion",
+            "span": 217
+          }
+        ],
+        "lot": "GRRG",
+        "mismatch": 0,
+        "offset": 1,
+        "rx": 5,
+        "scan": 12,
+        "speed": 1171,
+        "tx": 10
+      }
+    },
+    {
+      "deposits": [
+        917,
+        1785,
+        2629,
+        3473
+      ],
+      "failures": {},
+      "home_ms": 3620,
+      "label": "occlusion-0/1",
+      "limit_ms": 5167,
+      "passed": true,
+      "scenario": {
+        "brake": 26,
+        "bus": 14,
+        "cycle": 445,
+        "dwell": 47,
+        "faults": [
+          {
+            "at": 317,
+            "kind": "occlusion",
+            "span": 217
+          }
+        ],
+        "lot": "GRRG",
+        "mismatch": 1,
+        "offset": 1,
+        "rx": 5,
+        "scan": 12,
+        "speed": 1171,
+        "tx": 10
+      }
+    },
+    {
+      "deposits": [
+        557,
+        1371,
+        2042
+      ],
+      "failures": {},
+      "home_ms": 2152,
+      "label": "bounce-1/0",
+      "limit_ms": 3923,
+      "passed": true,
+      "scenario": {
+        "brake": 19,
+        "bus": 7,
+        "cycle": 368,
+        "dwell": 44,
+        "faults": [
+          {
+            "at": 648,
+            "kind": "bounce",
+            "span": 173
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 0,
+        "offset": 4,
+        "rx": 5,
+        "scan": 11,
+        "speed": 1107,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        622,
+        1540,
+        2278
+      ],
+      "failures": {},
+      "home_ms": 2395,
+      "label": "bounce-1/1",
+      "limit_ms": 3923,
+      "passed": true,
+      "scenario": {
+        "brake": 19,
+        "bus": 7,
+        "cycle": 368,
+        "dwell": 44,
+        "faults": [
+          {
+            "at": 648,
+            "kind": "bounce",
+            "span": 173
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 1,
+        "offset": 4,
+        "rx": 5,
+        "scan": 11,
+        "speed": 1107,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        631,
+        1357,
+        2077
+      ],
+      "failures": {},
+      "home_ms": 2182,
+      "label": "reflection-1/0",
+      "limit_ms": 3988,
+      "passed": true,
+      "scenario": {
+        "brake": 17,
+        "bus": 10,
+        "cycle": 351,
+        "dwell": 55,
+        "faults": [
+          {
+            "at": 104,
+            "kind": "reflection",
+            "span": 238
+          }
+        ],
+        "lot": "GGR",
+        "mismatch": 0,
+        "offset": 4,
+        "rx": 10,
+        "scan": 6,
+        "speed": 886,
+        "tx": 8
+      }
+    },
+    {
+      "deposits": [
+        705,
+        1525,
+        2333
+      ],
+      "failures": {},
+      "home_ms": 2445,
+      "label": "reflection-1/1",
+      "limit_ms": 3988,
+      "passed": true,
+      "scenario": {
+        "brake": 17,
+        "bus": 10,
+        "cycle": 351,
+        "dwell": 55,
+        "faults": [
+          {
+            "at": 104,
+            "kind": "reflection",
+            "span": 238
+          }
+        ],
+        "lot": "GGR",
+        "mismatch": 1,
+        "offset": 4,
+        "rx": 10,
+        "scan": 6,
+        "speed": 886,
+        "tx": 8
+      }
+    },
+    {
+      "deposits": [
+        771,
+        1576,
+        2381
+      ],
+      "failures": {},
+      "home_ms": 2518,
+      "label": "inertia-1/0",
+      "limit_ms": 3929,
+      "passed": true,
+      "scenario": {
+        "brake": 13,
+        "bus": 6,
+        "cycle": 459,
+        "dwell": 35,
+        "faults": [
+          {
+            "at": 282,
+            "kind": "inertia",
+            "span": 179
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 0,
+        "offset": 4,
+        "rx": 6,
+        "scan": 7,
+        "speed": 909,
+        "tx": 9
+      }
+    },
+    {
+      "deposits": [
+        845,
+        1750,
+        2628
+      ],
+      "failures": {},
+      "home_ms": 2772,
+      "label": "inertia-1/1",
+      "limit_ms": 3929,
+      "passed": true,
+      "scenario": {
+        "brake": 13,
+        "bus": 6,
+        "cycle": 459,
+        "dwell": 35,
+        "faults": [
+          {
+            "at": 282,
+            "kind": "inertia",
+            "span": 179
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 1,
+        "offset": 4,
+        "rx": 6,
+        "scan": 7,
+        "speed": 909,
+        "tx": 9
+      }
+    },
+    {
+      "deposits": [
+        801,
+        1585,
+        2369,
+        3153
+      ],
+      "failures": {},
+      "home_ms": 3286,
+      "label": "wedge-1/0",
+      "limit_ms": 5078,
+      "passed": true,
+      "scenario": {
+        "brake": 33,
+        "bus": 14,
+        "cycle": 445,
+        "dwell": 64,
+        "faults": [
+          {
+            "at": 201,
+            "kind": "wedge",
+            "span": 128
+          }
+        ],
+        "lot": "GRRG",
+        "mismatch": 0,
+        "offset": 4,
+        "rx": 9,
+        "scan": 14,
+        "speed": 1014,
+        "tx": 0
+      }
+    },
+    {
+      "deposits": [
+        889,
+        1787,
+        2651,
+        3549
+      ],
+      "failures": {},
+      "home_ms": 3696,
+      "label": "wedge-1/1",
+      "limit_ms": 5078,
+      "passed": true,
+      "scenario": {
+        "brake": 33,
+        "bus": 14,
+        "cycle": 445,
+        "dwell": 64,
+        "faults": [
+          {
+            "at": 201,
+            "kind": "wedge",
+            "span": 128
+          }
+        ],
+        "lot": "GRRG",
+        "mismatch": 1,
+        "offset": 4,
+        "rx": 9,
+        "scan": 14,
+        "speed": 1014,
+        "tx": 0
+      }
+    },
+    {
+      "deposits": [
+        809,
+        1586,
+        2367
+      ],
+      "failures": {},
+      "home_ms": 2499,
+      "label": "brownout-1/0",
+      "limit_ms": 3897,
+      "passed": true,
+      "scenario": {
+        "brake": 10,
+        "bus": 15,
+        "cycle": 442,
+        "dwell": 50,
+        "faults": [
+          {
+            "at": 371,
+            "kind": "brownout",
+            "span": 147
+          }
+        ],
+        "lot": "RGG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 11,
+        "scan": 11,
+        "speed": 1008,
+        "tx": 1
+      }
+    },
+    {
+      "deposits": [
+        892,
+        1777,
+        2636
+      ],
+      "failures": {},
+      "home_ms": 2775,
+      "label": "brownout-1/1",
+      "limit_ms": 3897,
+      "passed": true,
+      "scenario": {
+        "brake": 10,
+        "bus": 15,
+        "cycle": 442,
+        "dwell": 50,
+        "faults": [
+          {
+            "at": 371,
+            "kind": "brownout",
+            "span": 147
+          }
+        ],
+        "lot": "RGG",
+        "mismatch": 1,
+        "offset": 0,
+        "rx": 11,
+        "scan": 11,
+        "speed": 1008,
+        "tx": 1
+      }
+    },
+    {
+      "deposits": [
+        609,
+        1358,
+        2114,
+        2863
+      ],
+      "failures": {},
+      "home_ms": 3000,
+      "label": "lens-1/0",
+      "limit_ms": 5143,
+      "passed": true,
+      "scenario": {
+        "brake": 35,
+        "bus": 11,
+        "cycle": 458,
+        "dwell": 50,
+        "faults": [
+          {
+            "at": 270,
+            "kind": "lens",
+            "span": 193
+          }
+        ],
+        "lot": "GRRG",
+        "mismatch": 0,
+        "offset": 5,
+        "rx": 4,
+        "scan": 7,
+        "speed": 1200,
+        "tx": 2
+      }
+    },
+    {
+      "deposits": [
+        879,
+        1721,
+        2536,
+        3357
+      ],
+      "failures": {},
+      "home_ms": 3508,
+      "label": "lens-1/1",
+      "limit_ms": 5143,
+      "passed": true,
+      "scenario": {
+        "brake": 35,
+        "bus": 11,
+        "cycle": 458,
+        "dwell": 50,
+        "faults": [
+          {
+            "at": 270,
+            "kind": "lens",
+            "span": 193
+          }
+        ],
+        "lot": "GRRG",
+        "mismatch": 1,
+        "offset": 5,
+        "rx": 4,
+        "scan": 7,
+        "speed": 1200,
+        "tx": 2
+      }
+    },
+    {
+      "deposits": [
+        828,
+        1596,
+        2348
+      ],
+      "failures": {},
+      "home_ms": 2466,
+      "label": "reorder-1/0",
+      "limit_ms": 3970,
+      "passed": true,
+      "scenario": {
+        "brake": 15,
+        "bus": 10,
+        "cycle": 394,
+        "dwell": 30,
+        "faults": [
+          {
+            "at": 80,
+            "kind": "reorder",
+            "span": 220
+          }
+        ],
+        "lot": "GGR",
+        "mismatch": 0,
+        "offset": 1,
+        "rx": 6,
+        "scan": 16,
+        "speed": 956,
+        "tx": 9
+      }
+    },
+    {
+      "deposits": [
+        908,
+        1757,
+        2588
+      ],
+      "failures": {},
+      "home_ms": 2713,
+      "label": "reorder-1/1",
+      "limit_ms": 3970,
+      "passed": true,
+      "scenario": {
+        "brake": 15,
+        "bus": 10,
+        "cycle": 394,
+        "dwell": 30,
+        "faults": [
+          {
+            "at": 80,
+            "kind": "reorder",
+            "span": 220
+          }
+        ],
+        "lot": "GGR",
+        "mismatch": 1,
+        "offset": 1,
+        "rx": 6,
+        "scan": 16,
+        "speed": 956,
+        "tx": 9
+      }
+    },
+    {
+      "deposits": [
+        827,
+        1601,
+        2375
+      ],
+      "failures": {},
+      "home_ms": 2501,
+      "label": "occlusion-1/0",
+      "limit_ms": 3938,
+      "passed": true,
+      "scenario": {
+        "brake": 11,
+        "bus": 4,
+        "cycle": 422,
+        "dwell": 31,
+        "faults": [
+          {
+            "at": 304,
+            "kind": "occlusion",
+            "span": 188
+          }
+        ],
+        "lot": "GGR",
+        "mismatch": 0,
+        "offset": 5,
+        "rx": 4,
+        "scan": 18,
+        "speed": 978,
+        "tx": 10
+      }
+    },
+    {
+      "deposits": [
+        859,
+        1721,
+        2553
+      ],
+      "failures": {},
+      "home_ms": 2686,
+      "label": "occlusion-1/1",
+      "limit_ms": 3938,
+      "passed": true,
+      "scenario": {
+        "brake": 11,
+        "bus": 4,
+        "cycle": 422,
+        "dwell": 31,
+        "faults": [
+          {
+            "at": 304,
+            "kind": "occlusion",
+            "span": 188
+          }
+        ],
+        "lot": "GGR",
+        "mismatch": 1,
+        "offset": 5,
+        "rx": 4,
+        "scan": 18,
+        "speed": 978,
+        "tx": 10
+      }
+    },
+    {
+      "deposits": [
+        626,
+        1496,
+        2246
+      ],
+      "failures": {},
+      "home_ms": 2356,
+      "label": "bounce-2/0",
+      "limit_ms": 3963,
+      "passed": true,
+      "scenario": {
+        "brake": 16,
+        "bus": 11,
+        "cycle": 369,
+        "dwell": 55,
+        "faults": [
+          {
+            "at": 876,
+            "kind": "bounce",
+            "span": 213
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 3,
+        "scan": 6,
+        "speed": 830,
+        "tx": 2
+      }
+    },
+    {
+      "deposits": [
+        700,
+        1718,
+        2538
+      ],
+      "failures": {},
+      "home_ms": 2655,
+      "label": "bounce-2/1",
+      "limit_ms": 3963,
+      "passed": true,
+      "scenario": {
+        "brake": 16,
+        "bus": 11,
+        "cycle": 369,
+        "dwell": 55,
+        "faults": [
+          {
+            "at": 876,
+            "kind": "bounce",
+            "span": 213
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 1,
+        "offset": 0,
+        "rx": 3,
+        "scan": 6,
+        "speed": 830,
+        "tx": 2
+      }
+    },
+    {
+      "deposits": [
+        561,
+        1227,
+        1902
+      ],
+      "failures": {},
+      "home_ms": 2011,
+      "label": "reflection-2/0",
+      "limit_ms": 3886,
+      "passed": true,
+      "scenario": {
+        "brake": 20,
+        "bus": 14,
+        "cycle": 365,
+        "dwell": 50,
+        "faults": [
+          {
+            "at": 77,
+            "kind": "reflection",
+            "span": 136
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 0,
+        "offset": 1,
+        "rx": 0,
+        "scan": 9,
+        "speed": 1148,
+        "tx": 9
+      }
+    },
+    {
+      "deposits": [
+        629,
+        1410,
+        2143
+      ],
+      "failures": {},
+      "home_ms": 2259,
+      "label": "reflection-2/1",
+      "limit_ms": 3886,
+      "passed": true,
+      "scenario": {
+        "brake": 20,
+        "bus": 14,
+        "cycle": 365,
+        "dwell": 50,
+        "faults": [
+          {
+            "at": 77,
+            "kind": "reflection",
+            "span": 136
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 1,
+        "offset": 1,
+        "rx": 0,
+        "scan": 9,
+        "speed": 1148,
+        "tx": 9
+      }
+    },
+    {
+      "deposits": [
+        672,
+        1384,
+        2104
+      ],
+      "failures": {},
+      "home_ms": 2214,
+      "label": "inertia-2/0",
+      "limit_ms": 3916,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 10,
+        "cycle": 367,
+        "dwell": 36,
+        "faults": [
+          {
+            "at": 223,
+            "kind": "inertia",
+            "span": 166
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 0,
+        "offset": 4,
+        "rx": 2,
+        "scan": 8,
+        "speed": 881,
+        "tx": 8
+      }
+    },
+    {
+      "deposits": [
+        713,
+        1529,
+        2312
+      ],
+      "failures": {},
+      "home_ms": 2429,
+      "label": "inertia-2/1",
+      "limit_ms": 3916,
+      "passed": true,
+      "scenario": {
+        "brake": 8,
+        "bus": 10,
+        "cycle": 367,
+        "dwell": 36,
+        "faults": [
+          {
+            "at": 223,
+            "kind": "inertia",
+            "span": 166
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 1,
+        "offset": 4,
+        "rx": 2,
+        "scan": 8,
+        "speed": 881,
+        "tx": 8
+      }
+    },
+    {
+      "deposits": [
+        769,
+        1453,
+        2137
+      ],
+      "failures": {},
+      "home_ms": 2249,
+      "label": "wedge-2/0",
+      "limit_ms": 3911,
+      "passed": true,
+      "scenario": {
+        "brake": 31,
+        "bus": 5,
+        "cycle": 375,
+        "dwell": 43,
+        "faults": [
+          {
+            "at": 178,
+            "kind": "wedge",
+            "span": 161
+          }
+        ],
+        "lot": "GGR",
+        "mismatch": 0,
+        "offset": 2,
+        "rx": 3,
+        "scan": 18,
+        "speed": 1193,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        837,
+        1627,
+        2387
+      ],
+      "failures": {},
+      "home_ms": 2506,
+      "label": "wedge-2/1",
+      "limit_ms": 3911,
+      "passed": true,
+      "scenario": {
+        "brake": 31,
+        "bus": 5,
+        "cycle": 375,
+        "dwell": 43,
+        "faults": [
+          {
+            "at": 178,
+            "kind": "wedge",
+            "span": 161
+          }
+        ],
+        "lot": "GGR",
+        "mismatch": 1,
+        "offset": 2,
+        "rx": 3,
+        "scan": 18,
+        "speed": 1193,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        786,
+        1486,
+        2206,
+        2926
+      ],
+      "failures": {},
+      "home_ms": 3029,
+      "label": "brownout-2/0",
+      "limit_ms": 5122,
+      "passed": true,
+      "scenario": {
+        "brake": 38,
+        "bus": 12,
+        "cycle": 345,
+        "dwell": 47,
+        "faults": [
+          {
+            "at": 377,
+            "kind": "brownout",
+            "span": 172
+          }
+        ],
+        "lot": "GRRG",
+        "mismatch": 0,
+        "offset": 3,
+        "rx": 4,
+        "scan": 8,
+        "speed": 910,
+        "tx": 5
+      }
+    },
+    {
+      "deposits": [
+        838,
+        1662,
+        2430,
+        3230
+      ],
+      "failures": {},
+      "home_ms": 3347,
+      "label": "brownout-2/1",
+      "limit_ms": 5122,
+      "passed": true,
+      "scenario": {
+        "brake": 38,
+        "bus": 12,
+        "cycle": 345,
+        "dwell": 47,
+        "faults": [
+          {
+            "at": 377,
+            "kind": "brownout",
+            "span": 172
+          }
+        ],
+        "lot": "GRRG",
+        "mismatch": 1,
+        "offset": 3,
+        "rx": 4,
+        "scan": 8,
+        "speed": 910,
+        "tx": 5
+      }
+    },
+    {
+      "deposits": [
+        818,
+        1572,
+        2339
+      ],
+      "failures": {},
+      "home_ms": 2463,
+      "label": "lens-2/0",
+      "limit_ms": 3927,
+      "passed": true,
+      "scenario": {
+        "brake": 35,
+        "bus": 11,
+        "cycle": 416,
+        "dwell": 60,
+        "faults": [
+          {
+            "at": 251,
+            "kind": "lens",
+            "span": 177
+          }
+        ],
+        "lot": "RGG",
+        "mismatch": 0,
+        "offset": 3,
+        "rx": 12,
+        "scan": 13,
+        "speed": 1189,
+        "tx": 7
+      }
+    },
+    {
+      "deposits": [
+        850,
+        1698,
+        2511
+      ],
+      "failures": {},
+      "home_ms": 2642,
+      "label": "lens-2/1",
+      "limit_ms": 3927,
+      "passed": true,
+      "scenario": {
+        "brake": 35,
+        "bus": 11,
+        "cycle": 416,
+        "dwell": 60,
+        "faults": [
+          {
+            "at": 251,
+            "kind": "lens",
+            "span": 177
+          }
+        ],
+        "lot": "RGG",
+        "mismatch": 1,
+        "offset": 3,
+        "rx": 12,
+        "scan": 13,
+        "speed": 1189,
+        "tx": 7
+      }
+    },
+    {
+      "deposits": [
+        743,
+        1499,
+        2255,
+        3011
+      ],
+      "failures": {},
+      "home_ms": 3151,
+      "label": "reorder-2/0",
+      "limit_ms": 5166,
+      "passed": true,
+      "scenario": {
+        "brake": 17,
+        "bus": 9,
+        "cycle": 468,
+        "dwell": 56,
+        "faults": [
+          {
+            "at": 170,
+            "kind": "reorder",
+            "span": 216
+          }
+        ],
+        "lot": "GRRG",
+        "mismatch": 0,
+        "offset": 2,
+        "rx": 5,
+        "scan": 18,
+        "speed": 1198,
+        "tx": 2
+      }
+    },
+    {
+      "deposits": [
+        883,
+        1763,
+        2595,
+        3457
+      ],
+      "failures": {},
+      "home_ms": 3611,
+      "label": "reorder-2/1",
+      "limit_ms": 5166,
+      "passed": true,
+      "scenario": {
+        "brake": 17,
+        "bus": 9,
+        "cycle": 468,
+        "dwell": 56,
+        "faults": [
+          {
+            "at": 170,
+            "kind": "reorder",
+            "span": 216
+          }
+        ],
+        "lot": "GRRG",
+        "mismatch": 1,
+        "offset": 2,
+        "rx": 5,
+        "scan": 18,
+        "speed": 1198,
+        "tx": 2
+      }
+    },
+    {
+      "deposits": [
+        577,
+        1270,
+        1963,
+        2656
+      ],
+      "failures": {},
+      "home_ms": 2773,
+      "label": "occlusion-2/0",
+      "limit_ms": 5164,
+      "passed": true,
+      "scenario": {
+        "brake": 27,
+        "bus": 9,
+        "cycle": 393,
+        "dwell": 36,
+        "faults": [
+          {
+            "at": 302,
+            "kind": "occlusion",
+            "span": 214
+          }
+        ],
+        "lot": "GRRG",
+        "mismatch": 0,
+        "offset": 5,
+        "rx": 8,
+        "scan": 9,
+        "speed": 1220,
+        "tx": 5
+      }
+    },
+    {
+      "deposits": [
+        861,
+        1651,
+        2393,
+        3165
+      ],
+      "failures": {},
+      "home_ms": 3296,
+      "label": "occlusion-2/1",
+      "limit_ms": 5164,
+      "passed": true,
+      "scenario": {
+        "brake": 27,
+        "bus": 9,
+        "cycle": 393,
+        "dwell": 36,
+        "faults": [
+          {
+            "at": 302,
+            "kind": "occlusion",
+            "span": 214
+          }
+        ],
+        "lot": "GRRG",
+        "mismatch": 1,
+        "offset": 5,
+        "rx": 8,
+        "scan": 9,
+        "speed": 1220,
+        "tx": 5
+      }
+    },
+    {
+      "deposits": [
+        556,
+        1371,
+        2044
+      ],
+      "failures": {},
+      "home_ms": 2155,
+      "label": "bounce-3/0",
+      "limit_ms": 3948,
+      "passed": true,
+      "scenario": {
+        "brake": 31,
+        "bus": 10,
+        "cycle": 372,
+        "dwell": 50,
+        "faults": [
+          {
+            "at": 1149,
+            "kind": "bounce",
+            "span": 198
+          },
+          {
+            "at": 1219,
+            "kind": "bounce",
+            "span": 66
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 5,
+        "scan": 6,
+        "speed": 1138,
+        "tx": 2
+      }
+    },
+    {
+      "deposits": [
+        618,
+        1527,
+        2258
+      ],
+      "failures": {},
+      "home_ms": 2376,
+      "label": "bounce-3/1",
+      "limit_ms": 3948,
+      "passed": true,
+      "scenario": {
+        "brake": 31,
+        "bus": 10,
+        "cycle": 372,
+        "dwell": 50,
+        "faults": [
+          {
+            "at": 1149,
+            "kind": "bounce",
+            "span": 198
+          },
+          {
+            "at": 1219,
+            "kind": "bounce",
+            "span": 66
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 1,
+        "offset": 0,
+        "rx": 5,
+        "scan": 6,
+        "speed": 1138,
+        "tx": 2
+      }
+    },
+    {
+      "deposits": [
+        665,
+        1457,
+        2213,
+        2969
+      ],
+      "failures": {},
+      "home_ms": 3066,
+      "label": "reflection-3/0",
+      "limit_ms": 5216,
+      "passed": true,
+      "scenario": {
+        "brake": 33,
+        "bus": 11,
+        "cycle": 324,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 108,
+            "kind": "reflection",
+            "span": 200
+          },
+          {
+            "at": 942,
+            "kind": "bounce",
+            "span": 66
+          }
+        ],
+        "lot": "GRRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 2,
+        "scan": 18,
+        "speed": 786,
+        "tx": 7
+      }
+    },
+    {
+      "deposits": [
+        751,
+        1668,
+        2481,
+        3307
+      ],
+      "failures": {},
+      "home_ms": 3418,
+      "label": "reflection-3/1",
+      "limit_ms": 5216,
+      "passed": true,
+      "scenario": {
+        "brake": 33,
+        "bus": 11,
+        "cycle": 324,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 108,
+            "kind": "reflection",
+            "span": 200
+          },
+          {
+            "at": 942,
+            "kind": "bounce",
+            "span": 66
+          }
+        ],
+        "lot": "GRRG",
+        "mismatch": 1,
+        "offset": 0,
+        "rx": 2,
+        "scan": 18,
+        "speed": 786,
+        "tx": 7
+      }
+    },
+    {
+      "deposits": [
+        586,
+        1266,
+        1898
+      ],
+      "failures": {},
+      "home_ms": 1995,
+      "label": "inertia-3/0",
+      "limit_ms": 3979,
+      "passed": true,
+      "scenario": {
+        "brake": 28,
+        "bus": 10,
+        "cycle": 326,
+        "dwell": 38,
+        "faults": [
+          {
+            "at": 269,
+            "kind": "inertia",
+            "span": 163
+          },
+          {
+            "at": 967,
+            "kind": "bounce",
+            "span": 66
+          }
+        ],
+        "lot": "GGR",
+        "mismatch": 0,
+        "offset": 5,
+        "rx": 6,
+        "scan": 8,
+        "speed": 1155,
+        "tx": 6
+      }
+    },
+    {
+      "deposits": [
+        730,
+        1506,
+        2210
+      ],
+      "failures": {},
+      "home_ms": 2314,
+      "label": "inertia-3/1",
+      "limit_ms": 3979,
+      "passed": true,
+      "scenario": {
+        "brake": 28,
+        "bus": 10,
+        "cycle": 326,
+        "dwell": 38,
+        "faults": [
+          {
+            "at": 269,
+            "kind": "inertia",
+            "span": 163
+          },
+          {
+            "at": 967,
+            "kind": "bounce",
+            "span": 66
+          }
+        ],
+        "lot": "GGR",
+        "mismatch": 1,
+        "offset": 5,
+        "rx": 6,
+        "scan": 8,
+        "speed": 1155,
+        "tx": 6
+      }
+    },
+    {
+      "deposits": [
+        1036,
+        1901,
+        2741
+      ],
+      "failures": {},
+      "home_ms": 2879,
+      "label": "wedge-3/0",
+      "limit_ms": 4025,
+      "passed": true,
+      "scenario": {
+        "brake": 16,
+        "bus": 10,
+        "cycle": 462,
+        "dwell": 34,
+        "faults": [
+          {
+            "at": 190,
+            "kind": "wedge",
+            "span": 209
+          },
+          {
+            "at": 888,
+            "kind": "bounce",
+            "span": 66
+          }
+        ],
+        "lot": "RGG",
+        "mismatch": 0,
+        "offset": 3,
+        "rx": 9,
+        "scan": 14,
+        "speed": 906,
+        "tx": 10
+      }
+    },
+    {
+      "deposits": [
+        1124,
+        2075,
+        2995
+      ],
+      "failures": {},
+      "home_ms": 3140,
+      "label": "wedge-3/1",
+      "limit_ms": 4025,
+      "passed": true,
+      "scenario": {
+        "brake": 16,
+        "bus": 10,
+        "cycle": 462,
+        "dwell": 34,
+        "faults": [
+          {
+            "at": 190,
+            "kind": "wedge",
+            "span": 209
+          },
+          {
+            "at": 888,
+            "kind": "bounce",
+            "span": 66
+          }
+        ],
+        "lot": "RGG",
+        "mismatch": 1,
+        "offset": 3,
+        "rx": 9,
+        "scan": 14,
+        "speed": 906,
+        "tx": 10
+      }
+    },
+    {
+      "deposits": [
+        883,
+        1720,
+        2504
+      ],
+      "failures": {},
+      "home_ms": 2637,
+      "label": "brownout-3/0",
+      "limit_ms": 4030,
+      "passed": true,
+      "scenario": {
+        "brake": 16,
+        "bus": 8,
+        "cycle": 446,
+        "dwell": 31,
+        "faults": [
+          {
+            "at": 373,
+            "kind": "brownout",
+            "span": 214
+          },
+          {
+            "at": 1331,
+            "kind": "bounce",
+            "span": 66
+          }
+        ],
+        "lot": "RGG",
+        "mismatch": 0,
+        "offset": 5,
+        "rx": 11,
+        "scan": 16,
+        "speed": 943,
+        "tx": 0
+      }
+    },
+    {
+      "deposits": [
+        952,
+        1912,
+        2792
+      ],
+      "failures": {},
+      "home_ms": 2932,
+      "label": "brownout-3/1",
+      "limit_ms": 4030,
+      "passed": true,
+      "scenario": {
+        "brake": 16,
+        "bus": 8,
+        "cycle": 446,
+        "dwell": 31,
+        "faults": [
+          {
+            "at": 373,
+            "kind": "brownout",
+            "span": 214
+          },
+          {
+            "at": 1331,
+            "kind": "bounce",
+            "span": 66
+          }
+        ],
+        "lot": "RGG",
+        "mismatch": 1,
+        "offset": 5,
+        "rx": 11,
+        "scan": 16,
+        "speed": 943,
+        "tx": 0
+      }
+    },
+    {
+      "deposits": [
+        772,
+        1619,
+        2411
+      ],
+      "failures": {},
+      "home_ms": 2543,
+      "label": "lens-3/0",
+      "limit_ms": 3961,
+      "passed": true,
+      "scenario": {
+        "brake": 7,
+        "bus": 4,
+        "cycle": 442,
+        "dwell": 57,
+        "faults": [
+          {
+            "at": 249,
+            "kind": "lens",
+            "span": 145
+          },
+          {
+            "at": 1000,
+            "kind": "bounce",
+            "span": 66
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 9,
+        "scan": 11,
+        "speed": 955,
+        "tx": 1
+      }
+    },
+    {
+      "deposits": [
+        815,
+        1777,
+        2636
+      ],
+      "failures": {},
+      "home_ms": 2775,
+      "label": "lens-3/1",
+      "limit_ms": 3961,
+      "passed": true,
+      "scenario": {
+        "brake": 7,
+        "bus": 4,
+        "cycle": 442,
+        "dwell": 57,
+        "faults": [
+          {
+            "at": 249,
+            "kind": "lens",
+            "span": 145
+          },
+          {
+            "at": 1000,
+            "kind": "bounce",
+            "span": 66
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 1,
+        "offset": 0,
+        "rx": 9,
+        "scan": 11,
+        "speed": 955,
+        "tx": 1
+      }
+    },
+    {
+      "deposits": [
+        739,
+        1523,
+        2272
+      ],
+      "failures": {},
+      "home_ms": 2402,
+      "label": "reorder-3/0",
+      "limit_ms": 3987,
+      "passed": true,
+      "scenario": {
+        "brake": 32,
+        "bus": 7,
+        "cycle": 436,
+        "dwell": 54,
+        "faults": [
+          {
+            "at": 103,
+            "kind": "reorder",
+            "span": 171
+          },
+          {
+            "at": 995,
+            "kind": "bounce",
+            "span": 66
+          }
+        ],
+        "lot": "RGG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 0,
+        "scan": 7,
+        "speed": 965,
+        "tx": 0
+      }
+    },
+    {
+      "deposits": [
+        834,
+        1746,
+        2575
+      ],
+      "failures": {},
+      "home_ms": 2712,
+      "label": "reorder-3/1",
+      "limit_ms": 3987,
+      "passed": true,
+      "scenario": {
+        "brake": 32,
+        "bus": 7,
+        "cycle": 436,
+        "dwell": 54,
+        "faults": [
+          {
+            "at": 103,
+            "kind": "reorder",
+            "span": 171
+          },
+          {
+            "at": 995,
+            "kind": "bounce",
+            "span": 66
+          }
+        ],
+        "lot": "RGG",
+        "mismatch": 1,
+        "offset": 0,
+        "rx": 0,
+        "scan": 7,
+        "speed": 965,
+        "tx": 0
+      }
+    },
+    {
+      "deposits": [
+        745,
+        1500,
+        2197,
+        2893
+      ],
+      "failures": {},
+      "home_ms": 2995,
+      "label": "occlusion-3/0",
+      "limit_ms": 5249,
+      "passed": true,
+      "scenario": {
+        "brake": 14,
+        "bus": 3,
+        "cycle": 341,
+        "dwell": 51,
+        "faults": [
+          {
+            "at": 247,
+            "kind": "occlusion",
+            "span": 233
+          },
+          {
+            "at": 1283,
+            "kind": "bounce",
+            "span": 66
+          }
+        ],
+        "lot": "GRRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 10,
+        "scan": 12,
+        "speed": 939,
+        "tx": 3
+      }
+    },
+    {
+      "deposits": [
+        777,
+        1620,
+        2381,
+        3165
+      ],
+      "failures": {},
+      "home_ms": 3281,
+      "label": "occlusion-3/1",
+      "limit_ms": 5249,
+      "passed": true,
+      "scenario": {
+        "brake": 14,
+        "bus": 3,
+        "cycle": 341,
+        "dwell": 51,
+        "faults": [
+          {
+            "at": 247,
+            "kind": "occlusion",
+            "span": 233
+          },
+          {
+            "at": 1283,
+            "kind": "bounce",
+            "span": 66
+          }
+        ],
+        "lot": "GRRG",
+        "mismatch": 1,
+        "offset": 0,
+        "rx": 10,
+        "scan": 12,
+        "speed": 939,
+        "tx": 3
+      }
+    }
+  ]
+}

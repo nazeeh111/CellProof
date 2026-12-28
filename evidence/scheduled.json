@@ -1,0 +1,492 @@
+{
+  "bundle": "f5c2b17fce4df45fee65415c08dfe0037e8288a15b99f7fcbe9eb7b4ce64591a",
+  "jobs": {
+    "beam": {
+      "original": {
+        "counts": [
+          2,
+          1
+        ],
+        "physical": [
+          2,
+          1
+        ],
+        "scans": 496,
+        "source": "729aa273ed740ddff3c1d7c03d101503293e102a435ddfe6bcd4b2c4577ed66d",
+        "task_ms": 10,
+        "trace": "ba91d04c0a948136893287e0cf67fc8daebdc1b8029e657b020442450536742d",
+        "verdict": {
+          "deposits": [
+            664,
+            1334,
+            2004
+          ],
+          "failures": {
+            "A02": {
+              "ms": 113,
+              "reason": "Empty grip"
+            },
+            "A06": {
+              "ms": 110,
+              "reason": "Pick lacks a valid ready ticket"
+            }
+          },
+          "home_ms": 2112,
+          "limit_ms": 3855,
+          "passed": false
+        }
+      },
+      "repaired": {
+        "counts": [
+          2,
+          1
+        ],
+        "physical": [
+          2,
+          1
+        ],
+        "scans": 496,
+        "source": "8480cb90b9ef931b55df2dab74458c47bf9a091acb688ebe02cd2b88446ebc89",
+        "task_ms": 10,
+        "trace": "46547b85ad79eada786faf3f3592d01ef5bc281006b0abe0e5857496d323dbba",
+        "verdict": {
+          "deposits": [
+            554,
+            1214,
+            1874
+          ],
+          "failures": {},
+          "home_ms": 1982,
+          "limit_ms": 3855,
+          "passed": true
+        }
+      }
+    },
+    "brake": {
+      "original": {
+        "counts": [
+          2,
+          1
+        ],
+        "physical": [
+          2,
+          1
+        ],
+        "scans": 496,
+        "source": "96948ae0e00a397df7500fbd6ae24d20ae5cacc9533f9291c0dac801bcf56e06",
+        "task_ms": 10,
+        "trace": "69aee1d88f239320cd94eb2e552fd2074827dd6acac28022adac4aecce301c98",
+        "verdict": {
+          "deposits": [
+            574,
+            1234,
+            1894
+          ],
+          "failures": {
+            "A02": {
+              "ms": 323,
+              "reason": "Rollers moving"
+            },
+            "A06": {
+              "ms": 320,
+              "reason": "Pick lacks a valid ready ticket"
+            }
+          },
+          "home_ms": 2002,
+          "limit_ms": 3948,
+          "passed": false
+        }
+      },
+      "repaired": {
+        "counts": [
+          2,
+          1
+        ],
+        "physical": [
+          2,
+          1
+        ],
+        "scans": 496,
+        "source": "8480cb90b9ef931b55df2dab74458c47bf9a091acb688ebe02cd2b88446ebc89",
+        "task_ms": 10,
+        "trace": "4acd13a3169f243f76d6eaf69dab8dfeddf9e9a202e8b54b441eff13b9906917",
+        "verdict": {
+          "deposits": [
+            704,
+            1374,
+            2034
+          ],
+          "failures": {},
+          "home_ms": 2142,
+          "limit_ms": 3948,
+          "passed": true
+        }
+      }
+    },
+    "edge": {
+      "original": {
+        "counts": [
+          1,
+          1
+        ],
+        "physical": [
+          2,
+          1
+        ],
+        "scans": 496,
+        "source": "5873c75095db946b981e58fbd3bd90ac8d7a5af5915905d99d9c140c10abb4eb",
+        "task_ms": 10,
+        "trace": "89ba912bfd9869212ff746bcdcc2c243422b9b4640506bcfc4d67d5189f99bba",
+        "verdict": {
+          "deposits": [
+            564,
+            1234,
+            1894
+          ],
+          "failures": {
+            "A04": {
+              "ms": 590,
+              "reason": "Expected credit through 1, got G=0 R=0 ID=0"
+            },
+            "A05": {
+              "ms": 4950,
+              "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+            }
+          },
+          "home_ms": 2002,
+          "limit_ms": 3760,
+          "passed": false
+        }
+      },
+      "repaired": {
+        "counts": [
+          2,
+          1
+        ],
+        "physical": [
+          2,
+          1
+        ],
+        "scans": 496,
+        "source": "cf8523d0e1b6442cab1b4668eace70dbacc16a1ba9c883a9a5ef0d6826699cd0",
+        "task_ms": 10,
+        "trace": "0e39cc4d45ec1375674fb4f2e4877e63e6af8a09999bcc76a714625156b4c6f2",
+        "verdict": {
+          "deposits": [
+            564,
+            1234,
+            1894
+          ],
+          "failures": {},
+          "home_ms": 2002,
+          "limit_ms": 3760,
+          "passed": true
+        }
+      }
+    },
+    "jam": {
+      "original": {
+        "counts": [
+          1,
+          1
+        ],
+        "physical": [
+          1,
+          1
+        ],
+        "scans": 496,
+        "source": "5dbdbe70fb42c9e6202fd7cfd685bc8422b2ceef136c8413d7dc6e87997b0a5d",
+        "task_ms": 10,
+        "trace": "dacf021b8dd693c059c779abaccd91c0870d4bb718840f0fb16682252817eec5",
+        "verdict": {
+          "deposits": [
+            554,
+            1214
+          ],
+          "failures": {
+            "A01": {
+              "ms": 4950,
+              "reason": "Incomplete, reordered or duplicate piece history"
+            },
+            "A05": {
+              "ms": 4950,
+              "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+            }
+          },
+          "home_ms": null,
+          "limit_ms": 3815,
+          "passed": false
+        }
+      },
+      "repaired": {
+        "counts": [
+          2,
+          1
+        ],
+        "physical": [
+          2,
+          1
+        ],
+        "scans": 496,
+        "source": "8480cb90b9ef931b55df2dab74458c47bf9a091acb688ebe02cd2b88446ebc89",
+        "task_ms": 10,
+        "trace": "fd6ec197cff94c4d67bc811a62abb8236dff250c5e2a9a14f47542b8c20e2e87",
+        "verdict": {
+          "deposits": [
+            554,
+            1214,
+            1874
+          ],
+          "failures": {},
+          "home_ms": 1982,
+          "limit_ms": 3815,
+          "passed": true
+        }
+      }
+    },
+    "network": {
+      "original": {
+        "counts": [
+          2,
+          1
+        ],
+        "physical": [
+          2,
+          1
+        ],
+        "scans": 496,
+        "source": "9b05b207579b8d21b23ee7c15ce356ed19810d6176577dbe2a0cb59c296df595",
+        "task_ms": 10,
+        "trace": "6af11d7a707915e44cc61cf52044b01e9519410525ca7479d615bd931eec7a4a",
+        "verdict": {
+          "deposits": [
+            554,
+            1214,
+            1874
+          ],
+          "failures": {
+            "A03": {
+              "ms": 150,
+              "reason": "Motion requested while paused or stale"
+            }
+          },
+          "home_ms": 1982,
+          "limit_ms": 3855,
+          "passed": false
+        }
+      },
+      "repaired": {
+        "counts": [
+          2,
+          1
+        ],
+        "physical": [
+          2,
+          1
+        ],
+        "scans": 496,
+        "source": "8480cb90b9ef931b55df2dab74458c47bf9a091acb688ebe02cd2b88446ebc89",
+        "task_ms": 10,
+        "trace": "b839e23a093e8c75ce802cf7945513247ba47ab67beb13612149a4027f9c5748",
+        "verdict": {
+          "deposits": [
+            624,
+            1284,
+            1944
+          ],
+          "failures": {},
+          "home_ms": 2052,
+          "limit_ms": 3855,
+          "passed": true
+        }
+      }
+    },
+    "restart": {
+      "original": {
+        "counts": [
+          3,
+          1
+        ],
+        "physical": [
+          2,
+          1
+        ],
+        "scans": 496,
+        "source": "532873fa408184a5b16e4114e00a6e25b131db6e0ff1eace1a5b69ebcb347106",
+        "task_ms": 10,
+        "trace": "bbc0cc93c8b7057e7ac231122b278f13321fe1beef3a7a2371d86a57c67998c2",
+        "verdict": {
+          "deposits": [
+            554,
+            1287,
+            1954
+          ],
+          "failures": {
+            "A04": {
+              "ms": 1000,
+              "reason": "Expected credit through 1, got G=1 R=0 ID=0"
+            },
+            "A05": {
+              "ms": 4950,
+              "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+            }
+          },
+          "home_ms": 2062,
+          "limit_ms": 3815,
+          "passed": false
+        }
+      },
+      "repaired": {
+        "counts": [
+          2,
+          1
+        ],
+        "physical": [
+          2,
+          1
+        ],
+        "scans": 496,
+        "source": "8480cb90b9ef931b55df2dab74458c47bf9a091acb688ebe02cd2b88446ebc89",
+        "task_ms": 10,
+        "trace": "3d44b6038cfe6bfcf66c147003979e2697ac76ed3e7ac00d9b037d58f693896c",
+        "verdict": {
+          "deposits": [
+            554,
+            1287,
+            1954
+          ],
+          "failures": {},
+          "home_ms": 2062,
+          "limit_ms": 3815,
+          "passed": true
+        }
+      }
+    },
+    "servo": {
+      "original": {
+        "counts": [
+          1,
+          0
+        ],
+        "physical": [
+          1,
+          0
+        ],
+        "scans": 496,
+        "source": "c0e21fd5abd9d934fcef5f9884b4cf9995ff9fcd0f91605643fbcaac53912717",
+        "task_ms": 10,
+        "trace": "40e4b1eb0571ac7a76f3ac40e7f692f4f4d1287eb845f6b38929a671ddca1090",
+        "verdict": {
+          "deposits": [
+            554
+          ],
+          "failures": {
+            "A01": {
+              "ms": 4950,
+              "reason": "Incomplete, reordered or duplicate piece history"
+            },
+            "A05": {
+              "ms": 4950,
+              "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+            }
+          },
+          "home_ms": null,
+          "limit_ms": 3815,
+          "passed": false
+        }
+      },
+      "repaired": {
+        "counts": [
+          2,
+          1
+        ],
+        "physical": [
+          2,
+          1
+        ],
+        "scans": 496,
+        "source": "8480cb90b9ef931b55df2dab74458c47bf9a091acb688ebe02cd2b88446ebc89",
+        "task_ms": 10,
+        "trace": "9ae378695ffd973679c7e60ef2c5221c97c57c04e6e78a4215763441f6a89d45",
+        "verdict": {
+          "deposits": [
+            554,
+            1297,
+            1964
+          ],
+          "failures": {},
+          "home_ms": 2072,
+          "limit_ms": 3815,
+          "passed": true
+        }
+      }
+    },
+    "vision": {
+      "original": {
+        "counts": [
+          2,
+          1
+        ],
+        "physical": [
+          2,
+          1
+        ],
+        "scans": 496,
+        "source": "906ee2030305d4fa3841e550643d575e57a46b74546e5974263522f5bdd4d8e8",
+        "task_ms": 10,
+        "trace": "4af409994238ba8f1d8c2bcac8c360f11694d45cdd53168642e0ac82a77624f8",
+        "verdict": {
+          "deposits": [
+            614,
+            1284,
+            1944
+          ],
+          "failures": {
+            "A01": {
+              "ms": 4950,
+              "reason": "Incomplete, reordered or duplicate piece history"
+            },
+            "A02": {
+              "ms": 363,
+              "reason": "No inspection"
+            },
+            "A06": {
+              "ms": 360,
+              "reason": "Pick lacks a valid ready ticket"
+            }
+          },
+          "home_ms": 2052,
+          "limit_ms": 3948,
+          "passed": false
+        }
+      },
+      "repaired": {
+        "counts": [
+          2,
+          1
+        ],
+        "physical": [
+          2,
+          1
+        ],
+        "scans": 496,
+        "source": "8480cb90b9ef931b55df2dab74458c47bf9a091acb688ebe02cd2b88446ebc89",
+        "task_ms": 10,
+        "trace": "bbefc8c6ce3acfdf5cde0dbf7adaa32165d6ed93c24c970c21d5eddae7574b3c",
+        "verdict": {
+          "deposits": [
+            734,
+            1404,
+            2074
+          ],
+          "failures": {},
+          "home_ms": 2182,
+          "limit_ms": 3948,
+          "passed": true
+        }
+      }
+    }
+  },
+  "requirements": "2d5692fa33308e68ac0ad09dcdd1820d7d4597754ec50b10f8aa277b4eac705f",
+  "wrong_period_rejected": true
+}

@@ -1,6 +1,6 @@
 # Joint timing models for controller fault discovery
 
-[Read the nine-page paper](../output/pdf/timing-repair.pdf) · [Download the source archive](../output/timing-repair-arxiv.zip)
+[Read the ten-page paper](../output/pdf/timing-repair.pdf) · [Download the source archive](../output/timing-repair-arxiv.zip)
 
 The LaTeX archive contains main.tex and tables.tex at its root. Extract both into a new directory and run pdfLaTeX on main.tex three times. There are no network assets, custom class files, external figures, bibliography passes or shell-escape steps. The default article is unbranded. It is a submission package, with no claim of submission, endorsement or peer review.
 

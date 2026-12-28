@@ -191,7 +191,7 @@ accidentally rescued by transport delay remains a defect.
 \newpage
 \section{Paired experiment}
 
-We seeded seven defects in one function block. The affected decisions
+For the comparison we seeded seven defects in one function block. The affected decisions
 are the credit cursor at interruption, speculative grip on an early eye,
 a brake timeout, jam release, recovery of a busy servo, a vision timeout
 and an exception to the freshness guard. Each specimen contains one
@@ -254,7 +254,7 @@ is replayed on the designated reference, including negative tests. The
 first model and reference pair with the same consequential signature
 enters reduction and edit search. A campaign submits at most one candidate. We score an independently accepted edit by the index $J$ of
 that witness, with zero for a confirmed nominal failure and 15 for a miss.
-Thus $J$ combines discovery order and noncompletion. It is not a clock.
+Thus $J$ combines discovery order and noncompletion. It measures search order.
 Let $J_{ipmv}$ denote the score for profile $i$, policy $p$, mutant $m$
 and view $v$. Our primary paired contrast is
 \begin{equation}
@@ -424,6 +424,66 @@ execution. These are synthetic transport times, separate from the modeled
 delay in the discovery campaign.
 
 \newpage
+\section{Two post hoc tests of timing sensitivity}
+
+\phead{Do selected failures survive a change in dynamics?}
+We took the accepted jobs in the two primary views, fixed the original
+lot, clocks, disturbance and edit, and switched the reference plant to the
+alternate law. We allowed no new search. To retain a witness, the original
+had to fail the contract with the same monitor signature and the edited
+program had to pass. A passing edit alone provides little information
+when a different motion law moves a pause outside the vulnerable interval.
+
+\begin{table}[ht]
+\centering\small
+\caption{Witnesses retained under the alternate law, divided by the
+number accepted on the nominal reference. Columns condition on different
+selections from the same 672 jobs.}
+\medskip
+\begin{tabular}{lrr}
+\toprule
+Decision & Joint & Collapsed \\
+\midrule
+\TransferRows
+\midrule
+Total & 412/526 & 388/485\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent
+Every tested edit passed. The original still violated the contract
+in 422 and 400 cases, respectively. In 10 and 12 of these the original
+signature was absent or changed. Among the 466 jobs accepted by both
+views, joint retained 385 witnesses and collapsed retained 374.
+The ordering reverses for the receipt reset over all selected jobs.
+The joint model therefore offers no uniform advantage when transporting
+a specific failure time to a different line.
+
+\phead{What if a receipt is lost instead of counted twice?}
+After the main comparison we constructed a second controller that
+requires two stopped scans and detects changes in the receipt input.
+Let $e_k$ indicate a permitted fresh scan, $r_k$ the sampled receipt and
+$h_{k-1}$ the remembered receipt. This controller credits a piece when
+$e_k=1$ and $r_k\ne h_{k-1}$. Updating $h_k=r_k$ unconditionally consumes
+an edge even while credit is inhibited. A guard on the update gives
+\begin{equation}
+ h_k=e_k r_k+(1-e_k)h_{k-1},\qquad h_{-1}=0.
+\end{equation}
+The ordinary 58 development jobs missed the defect. We added 49 pauses
+around nominal input changes and extended the grammar to guard a receipt
+copy. A piece dropped at 564\,ms. Its receipt arrived on an inhibited scan
+at 580\,ms and was still visible at 590\,ms, when the original failed to
+credit it. One piece and a 1\,ms pause suffice.
+
+For each of the three tickets in each of the 24 profiles under both laws,
+we paused for 1\,ms on the first scan showing the receipt, or one scan
+either side. All 144 coincident pauses lost a credit. None of the 288
+neighboring pauses did. The edit passed all 432 checks with identical
+motion and commands. This targeted construction illustrates the mechanism.
+It contributes no observations to the policy comparison.
+
+\newpage
 \section{Generalization and limitations}
 
 The reserved generator withholds bouncing permits, pulsed reflections,
@@ -458,7 +518,7 @@ The reference and checker share a compiler and simulator. Agreement cannot
 exclude a common error in either. Profiles span constructed ranges rather
 than measured industrial distributions. The exposure and robot are timing
 models, the motion is serialized, and the queue has one carrier at a time.
-All faults end. No test establishes a safety property, an absolute
+All benchmark disturbances end. No test establishes a safety property, an absolute
 throughput guarantee or behavior under permanent loss of a component.
 The mechanical exchange model, circuit calculations and kinematic replay
 are supplementary engineering artifacts. No hardware or external robotics

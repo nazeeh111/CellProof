@@ -1,0 +1,2179 @@
+{
+  "candidate": "86737dd3108804c8a96e280f9398aca5397836b42d8d1a4633982c5c8ed13630",
+  "development": [
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [],
+      "lot": "RGR",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1000,
+          "kind": "pause",
+          "span": 65
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1000,
+          "kind": "glint",
+          "span": 65
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1000,
+          "kind": "brake",
+          "span": 65
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1000,
+          "kind": "jam",
+          "span": 65
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1000,
+          "kind": "arm",
+          "span": 65
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1000,
+          "kind": "camera",
+          "span": 65
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1000,
+          "kind": "link",
+          "span": 65
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 100,
+          "kind": "pause",
+          "span": 105
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 100,
+          "kind": "glint",
+          "span": 105
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 100,
+          "kind": "brake",
+          "span": 105
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 100,
+          "kind": "jam",
+          "span": 105
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 100,
+          "kind": "arm",
+          "span": 105
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 100,
+          "kind": "camera",
+          "span": 105
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 100,
+          "kind": "link",
+          "span": 105
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 240,
+          "kind": "pause",
+          "span": 198
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 240,
+          "kind": "glint",
+          "span": 198
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 240,
+          "kind": "brake",
+          "span": 198
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 240,
+          "kind": "jam",
+          "span": 198
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 240,
+          "kind": "arm",
+          "span": 198
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 240,
+          "kind": "camera",
+          "span": 198
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 240,
+          "kind": "link",
+          "span": 198
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 365,
+          "kind": "pause",
+          "span": 90
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 365,
+          "kind": "glint",
+          "span": 90
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 365,
+          "kind": "brake",
+          "span": 90
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 365,
+          "kind": "jam",
+          "span": 90
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 365,
+          "kind": "arm",
+          "span": 90
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 365,
+          "kind": "camera",
+          "span": 90
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 365,
+          "kind": "link",
+          "span": 90
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 710,
+          "kind": "pause",
+          "span": 131
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 710,
+          "kind": "glint",
+          "span": 131
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 710,
+          "kind": "brake",
+          "span": 131
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 710,
+          "kind": "jam",
+          "span": 131
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 710,
+          "kind": "arm",
+          "span": 131
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 710,
+          "kind": "camera",
+          "span": 131
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 710,
+          "kind": "link",
+          "span": 131
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1320,
+          "kind": "pause",
+          "span": 160
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1320,
+          "kind": "glint",
+          "span": 160
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1320,
+          "kind": "brake",
+          "span": 160
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1320,
+          "kind": "jam",
+          "span": 160
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1320,
+          "kind": "arm",
+          "span": 160
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1320,
+          "kind": "camera",
+          "span": 160
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1320,
+          "kind": "link",
+          "span": 160
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 91,
+          "kind": "glint",
+          "span": 205
+        }
+      ],
+      "lot": "RGR",
+      "mismatch": 0,
+      "offset": 3,
+      "rx": 8,
+      "scan": 7,
+      "speed": 1000,
+      "tx": 5
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 208,
+          "kind": "brake",
+          "span": 205
+        }
+      ],
+      "lot": "RGR",
+      "mismatch": 0,
+      "offset": 3,
+      "rx": 8,
+      "scan": 7,
+      "speed": 1000,
+      "tx": 5
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 143,
+          "kind": "jam",
+          "span": 205
+        }
+      ],
+      "lot": "RGR",
+      "mismatch": 0,
+      "offset": 3,
+      "rx": 8,
+      "scan": 7,
+      "speed": 1000,
+      "tx": 5
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 430,
+          "kind": "arm",
+          "span": 205
+        }
+      ],
+      "lot": "RGR",
+      "mismatch": 0,
+      "offset": 3,
+      "rx": 8,
+      "scan": 7,
+      "speed": 1000,
+      "tx": 5
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 203,
+          "kind": "camera",
+          "span": 205
+        }
+      ],
+      "lot": "RGR",
+      "mismatch": 0,
+      "offset": 3,
+      "rx": 8,
+      "scan": 7,
+      "speed": 1000,
+      "tx": 5
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 80,
+          "kind": "link",
+          "span": 205
+        }
+      ],
+      "lot": "RGR",
+      "mismatch": 0,
+      "offset": 3,
+      "rx": 8,
+      "scan": 7,
+      "speed": 1000,
+      "tx": 5
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1145,
+          "kind": "pause",
+          "span": 205
+        }
+      ],
+      "lot": "RGR",
+      "mismatch": 0,
+      "offset": 3,
+      "rx": 8,
+      "scan": 7,
+      "speed": 1000,
+      "tx": 5
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 91,
+          "kind": "glint",
+          "span": 205
+        }
+      ],
+      "lot": "RGR",
+      "mismatch": 0,
+      "offset": 3,
+      "rx": 8,
+      "scan": 15,
+      "speed": 1000,
+      "tx": 5
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 208,
+          "kind": "brake",
+          "span": 205
+        }
+      ],
+      "lot": "RGR",
+      "mismatch": 0,
+      "offset": 3,
+      "rx": 8,
+      "scan": 15,
+      "speed": 1000,
+      "tx": 5
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 143,
+          "kind": "jam",
+          "span": 205
+        }
+      ],
+      "lot": "RGR",
+      "mismatch": 0,
+      "offset": 3,
+      "rx": 8,
+      "scan": 15,
+      "speed": 1000,
+      "tx": 5
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 430,
+          "kind": "arm",
+          "span": 205
+        }
+      ],
+      "lot": "RGR",
+      "mismatch": 0,
+      "offset": 3,
+      "rx": 8,
+      "scan": 15,
+      "speed": 1000,
+      "tx": 5
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 203,
+          "kind": "camera",
+          "span": 205
+        }
+      ],
+      "lot": "RGR",
+      "mismatch": 0,
+      "offset": 3,
+      "rx": 8,
+      "scan": 15,
+      "speed": 1000,
+      "tx": 5
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 80,
+          "kind": "link",
+          "span": 205
+        }
+      ],
+      "lot": "RGR",
+      "mismatch": 0,
+      "offset": 3,
+      "rx": 8,
+      "scan": 15,
+      "speed": 1000,
+      "tx": 5
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1145,
+          "kind": "pause",
+          "span": 205
+        }
+      ],
+      "lot": "RGR",
+      "mismatch": 0,
+      "offset": 3,
+      "rx": 8,
+      "scan": 15,
+      "speed": 1000,
+      "tx": 5
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 0,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 10,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 20,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 30,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 260,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 270,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 280,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 290,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 300,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 310,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 320,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 330,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 570,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 580,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 590,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 680,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 690,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 700,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 710,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 720,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 940,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 950,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 960,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 970,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 980,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 990,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1000,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1010,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1240,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1250,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1260,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1340,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1350,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1360,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1370,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1380,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1600,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1610,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1620,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1630,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1640,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1650,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1660,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1900,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1910,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1920,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 2010,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 2020,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 2030,
+          "kind": "pause",
+          "span": 10
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    }
+  ],
+  "original": "fb0eaf0f22560f63fe7858039726fc607a970b3cf2bed60c899fca804a6a4202",
+  "status": "proposed",
+  "steps": [
+    {
+      "after": "86737dd3108804c8a96e280f9398aca5397836b42d8d1a4633982c5c8ed13630",
+      "attempts": [
+        {
+          "operation": "Advance PreviousInput only on a permitted fresh scan",
+          "sha256": "86737dd3108804c8a96e280f9398aca5397836b42d8d1a4633982c5c8ed13630",
+          "status": "selected"
+        }
+      ],
+      "before": "fb0eaf0f22560f63fe7858039726fc607a970b3cf2bed60c899fca804a6a4202",
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 580,
+            "kind": "pause",
+            "span": 10
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "directory": "step-01",
+      "edit": "Advance PreviousInput only on a permitted fresh scan",
+      "explanation": "Receipt 1 appeared at 580 ms during inhibition. At 590 ms it was still visible but the controller had only credited through ID 0. Check whether the edge detector advanced before accounting could resume.",
+      "finding": {
+        "code": "tally",
+        "detail": "Counts did not reconcile with the bill of work",
+        "ms": 4950
+      },
+      "reduction_calls": 9,
+      "trace": "89ba912bfd9869212ff746bcdcc2c243422b9b4640506bcfc4d67d5189f99bba"
+    }
+  ],
+  "transition_probes": 49
+}

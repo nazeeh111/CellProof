@@ -1,0 +1,49 @@
+{
+  "deposits": [
+    {
+      "bin": "good",
+      "first_sample_ms": 560
+    },
+    {
+      "bin": "reject",
+      "first_sample_ms": 1290
+    },
+    {
+      "bin": "good",
+      "first_sample_ms": 1960
+    }
+  ],
+  "edited_counts": [
+    2,
+    1
+  ],
+  "messages": 4464,
+  "original_counts": [
+    3,
+    1
+  ],
+  "original_updates_without_new_receipt": [
+    {
+      "credited": [
+        2,
+        0
+      ],
+      "physical": [
+        1,
+        0
+      ],
+      "receipt": 1,
+      "scan_ms": 1070
+    }
+  ],
+  "peak_sampled_m_s": {
+    "y_travel": 2.4548741,
+    "z_extension": 1.2367833
+  },
+  "physical_counts": [
+    2,
+    1
+  ],
+  "scans": 496,
+  "sha256": "dd5bba31148783b41ae98e20f76dbabb37f6e87d1d657581b06d19eb6c913c1b"
+}

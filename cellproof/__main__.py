@@ -6,7 +6,8 @@ from pathlib import Path
 
 from .cases import ROOT, Case
 from .diagnose import PROJECTS, diagnose
-from .runtime import compile_st, project, save, simulate
+from .library import INCIDENTS, LIBRARY, example
+from .runtime import canonical, compile_st, digest, save, simulate
 from .screen import screen
 
 
@@ -24,9 +25,9 @@ def main():
     find.add_argument("--case", type=Path, help="diagnose an explicit disturbance file")
     find.add_argument("--out", type=Path, default=ROOT / "out/incidents")
     play = sub.add_parser("replay", help="compare the original program and proposal")
-    play.add_argument("--project", choices=PROJECTS, default="restart")
+    play.add_argument("--project", choices=LIBRARY)
     play.add_argument("--case", type=Path)
-    play.add_argument("--incidents", type=Path, default=ROOT / "evidence/incidents")
+    play.add_argument("--incidents", type=Path, default=INCIDENTS)
     play.add_argument("--wire", action="store_true")
     run = sub.add_parser("run", help="run one trusted local SortCell function block")
     run.add_argument("controller", type=Path)
@@ -52,13 +53,25 @@ def main():
     else:
         from checks.audit import inspect
 
-        folder = args.incidents / args.project
-        record = json.loads((folder / "diagnosis.json").read_text())
-        case = scenario(args.case) if args.case else Case.from_dict(record["case"])
+        doc = json.loads(args.case.read_text()) if args.case else {}
+        if not isinstance(doc, dict):
+            parser.error("The scenario must be a JSON object")
+        exported = doc.get("project")
+        name = args.project or exported or "restart"
+        if name not in LIBRARY:
+            parser.error("Unknown studio project. Use --project to select the controller.")
+        compare_export = "original" in doc or "proposed" in doc
+        if compare_export and (
+            not {"scenario", "original", "proposed"} <= doc.keys() or exported != name
+        ):
+            parser.error("Expected a complete studio export for the selected project")
+        entry = example(name, args.incidents)
+        record = entry.record()
+        case = Case.from_dict(doc.get("scenario", doc.get("case", doc)) if args.case else record["case"])
         verdicts = []
         for stage, src in [
-            ("original", project(args.project)),
-            ("repaired", (folder / "proposed.st").read_text()),
+            ("original", entry.source.read_text()),
+            ("repaired", entry.proposed.read_text()),
         ]:
             module = compile_st(src)
             trace = simulate(module, case)
@@ -73,6 +86,10 @@ def main():
                 print("TCP", audit_pcap(packets, trace))
             if not args.case and trace.fingerprint() != record[stage + "_trace"]:
                 raise SystemExit(stage + " replay drift")
+            if compare_export:
+                label = "original" if stage == "original" else "proposed"
+                if digest(canonical(doc[label])) != trace.fingerprint():
+                    raise SystemExit(stage + " differs from the exported trace")
             verdict = inspect(trace)
             verdicts.append(verdict["passed"])
             r = trace.rows[-1]
@@ -83,6 +100,8 @@ def main():
             )
             if finding:
                 print(f"  {finding.code} at {finding.ms} ms. {finding.detail}")
+        if compare_export:
+            print("Both exported traces match native execution")
         if not verdicts[1] or (not args.case and verdicts[0]):
             raise SystemExit("Unexpected verification outcome")
 

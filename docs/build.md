@@ -4,24 +4,29 @@ From the repository root, `make replay` bootstraps the two native dependencies u
 
 | Command | Extra requirement | Observation |
 |---|---|---|
+| make projects | None | Compile all 16 complete configurations, run standalone programs and reject an 11 ms task on a 10 ms clock |
 | make check | Node 22+ | Tests, independent checks, patch application, packet analysis and native/WebAssembly agreement |
 | make find | None | Recompute the seven incident sets under out/incidents |
 | make report | None | Tables from archived raw files |
 | make study | Z3 4.15.5 | Full matched discovery, blind qualification, and replication comparison |
+| make minima | None | Recompile each distinct reduced failure, check its patch and test every one-step reduction |
+| make transfer | None | Recheck the originally selected witnesses under the alternate plant law |
+| make edges | None | Recheck 432 receipt pauses and compare the full result with the archive |
 | make studio | WASI SDK 35 clang and Node 22+ | Rebuild generated programs and the single-file operator studio |
 | make offline | Node, linkedom 0.18.15 and @napi-rs/canvas | DOM and actual canvas checks, including all embedded content hashes |
 | node checks/ui.cjs | Playwright with its browser, or CHROME pointing to a local executable | Optional full browser layout and interaction checks |
 | make models | C++17 | Rebuild the mechanical and robot models and parse the sampled trajectory |
 | node checks/cad.cjs | OCCT_JS pointing to occt-import-js | Reopen the STEP export and compare each solid, volume and boundary |
 | make electrical | ngspice 47 or NGSPICE set to the executable | Compare a transient solution to closed-form values |
+| make recording | Python standard library only | Reconcile counts, transforms and receiving trays from the ROS 2 recording and robot models |
 | make bag | mcap 1.7.0 and mcap-ros2-support 0.7.0 | Encode and read back the ROS 2 observation file |
 | make paper | pdfLaTeX, amsmath, amssymb, geometry, booktabs, xcolor, hyperref, pdftoppm | Recheck numbers, package the two TeX files, extract, compile three times without shell escape, render all pages |
 
 ## Operator build
 
-The single file under output contains eight distinct compiled function blocks, including the common repair, the native plant compiled for WebAssembly, the parametric scene and the downloadable record set. The browser never compiles uploaded source. It can import plain scenario JSON or its own export. Use the CLI on trusted local ST for changes.
+The single file under output contains ten distinct compiled function blocks, including two different repairs, the native plant compiled for WebAssembly, the parametric scene and the downloadable record set. The browser never compiles uploaded source. It can import plain scenario JSON or its own export. Use the CLI on trusted local ST for changes.
 
-Set WASI_CC to the SDK's clang. The builder takes the common generated data layout and unmodified function bodies from native builds. It renames each function for dispatch. The freestanding ABI implements just the Boolean, signed integer and minimum operations required by these blocks. It has no imported functions. A new IEC type or function requires a deliberate port and new parity checks. The generated bundle can be run without the SDK.
+Set WASI_CC to the SDK's clang. The builder retains each generated data layout and function body. Each program has its own type, initializer and scan wrapper. The eight examples use one 14-input, 9-output interface. The freestanding ABI implements just the Boolean, signed integer and minimum operations required by these blocks. It has no imported functions. A new IEC type or function requires a deliberate port and new parity checks. The generated bundle can be run without the SDK. The parity check compares every row and event on 16 archived runs and 940 additional native and WebAssembly runs.
 
 The optional DOM test uses linkedom's worker module. Set DOM_MODULE to an absolute worker.js path for a local source checkout. It exercises the packaged scripts, controls and canvases without launching a browser. It cannot establish CSS layout or compatibility in a particular browser. The separate browser test was not validated on the build host.
 

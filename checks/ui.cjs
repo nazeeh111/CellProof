@@ -48,7 +48,7 @@ const assert = require("node:assert/strict");
     const label = await page.locator("#ledger tr").last().allTextContents();
     assert(label.join("").includes("121"), JSON.stringify(label));
     const button = (id) => page.locator("#" + id);
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < 8; i++) {
       await page.locator("#incidentList button").nth(i).click();
       assert((await button("finding").innerText()).includes(" at "));
       await button("after").click();

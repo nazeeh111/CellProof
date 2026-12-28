@@ -9,6 +9,14 @@ This optional package consumes a completed simulation trace. It publishes observ
 - Install mcap 1.7.0 and mcap-ros2-support 0.7.0 for `make bag`. The [exporter](../bag.py) reopens the file, checks CRCs, every topic, sample, timestamp, sequence, count and transform, and independently decodes JointState and Int32 payloads. Compare with the [record](../../evidence/ros2/recorded.json).
 - `make models` compiles the trajectory parser with a plain C++17 compiler. `python3 -m checks.clearance` uses the URDF to compare swept axis-aligned tool envelopes with the base between consecutive recorded poses. It also tests an inserted obstruction. Adjacent joint geometry is excluded. This geometric check does not test contact dynamics or certify clearances.
 
+## Reconstruct the incident from the recording
+
+Run `make recording` with Python 3.10 or later. The [independent reader](../../checks/recording.py) uses only the Python standard library. It consumes the uncompressed MCAP data section, the URDF, SRDF and SDF. It does not load the controller, the exporter, the trajectory CSV or the incident JSON. It checks each message time and sequence, signed link displacement, joint limits, finite differences of joint positions and the workpiece position over each receiving tray at the first sample showing the deposit. The negative controls reverse an axis, swap the tray, shift a timestamp, alter a count and corrupt the chunk.
+
+The [result](../../evidence/ros2/reconciliation.json) shows that at 1,070 ms the original count changes to two good pieces with receipt 1 still displayed and one good piece deposited. The corrected count remains one. The first observations of the three deposits occur at 560, 1,290 and 1,960 ms. These times are on the 10 ms sampling grid. The underlying events at 554, 1,287 and 1,954 ms come from the separate simulation trace. The recording by itself cannot identify a hidden controller assignment or certify the operating sequence.
+
+This reader targets just the three message types and the uncompressed data layout in this fixture. Use `make bag` with the MCAP libraries to regenerate the file and read its indexed contents. Both checks use recorded observations.
+
 ## ROS 2 Jazzy, MoveIt 2 and Gazebo Harmonic
 
 The following is an integration recipe. The ROS graph, planning scene and Gazebo service were **not run** on the build host. The C++ node first tests an out-of-range configuration, then asks MoveIt to check every sampled configuration against its bounds and planning scene. Only then does it replay recorded states. The SRDF excludes adjacent link pairs. Gazebo receives poses of static display models through its world service. An acknowledgement confirms the service call only. Playback does not feed the controller.

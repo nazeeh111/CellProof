@@ -10,6 +10,10 @@ Each integer millisecond processes the active disturbance mask, pending output d
 
 Time is in ms. Position is in micrometres. Velocity in micrometres/ms has the same numerical value as mm/s. The motion column is robot cycle progress in thousandths. A negative sample age means there is no received frame. A fault mask bit is the index of the kind in [the schema](../cellproof/cases.py). The first ten fields of each trace row are physical and timing data, followed by inputs and outputs with explicit names. Event rows contain time, kind, ID and a kind-specific value such as destination bin, speed or location. The discard event records the old and current sample times.
 
+## Configured task replay
+
+The [standalone configurations](../controllers/README.md) check a second execution path on the eight archived 10 ms jobs. The native program sets the simulated input image on the generated SortCell instance and calls the compiler's configuration entry point. The resource scheduler invokes the Commissioning program, which calls SortCell and increments a private scan counter. The fixture rejects a different compiled task interval and requires exactly one increment per tick. It compares all recorded scans and plant events with the direct function-block path. No external I/O mapping is present. The timing study uses the direct scan harness to vary the scan period without regenerating a configuration per trial.
+
 ## Isolated Modbus TCP
 
 lwIP runs entirely in process with its own IPv4 loop interface. The TCP client and server use 127.0.0.1 inside that stack. There is no host listener or attached network interface. Each scan uses unit 1 on port 502 and two transactions. Addresses below are zero-based. All fixture values fit one unsigned 16-bit register.

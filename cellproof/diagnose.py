@@ -3,11 +3,10 @@
 from pathlib import Path
 
 from .cases import TRAIN, Case, Fault
+from .library import PROJECTS as PROJECTS
 from .repair import alternatives, explanation, minimize, patch, propose
 from .runtime import compile_st, digest, project, save, simulate
 from .screen import screen
-
-PROJECTS = ("restart", "beam", "brake", "jam", "servo", "vision", "network")
 
 
 def discovery_cases():

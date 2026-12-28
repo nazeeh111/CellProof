@@ -1,0 +1,93 @@
+{
+  "by_project": {
+    "beam": {
+      "collapsed": {
+        "accepted": 86,
+        "retained": 79
+      },
+      "joint": {
+        "accepted": 87,
+        "retained": 81
+      }
+    },
+    "brake": {
+      "collapsed": {
+        "accepted": 60,
+        "retained": 46
+      },
+      "joint": {
+        "accepted": 70,
+        "retained": 62
+      }
+    },
+    "jam": {
+      "collapsed": {
+        "accepted": 95,
+        "retained": 95
+      },
+      "joint": {
+        "accepted": 90,
+        "retained": 90
+      }
+    },
+    "network": {
+      "collapsed": {
+        "accepted": 85,
+        "retained": 77
+      },
+      "joint": {
+        "accepted": 86,
+        "retained": 78
+      }
+    },
+    "restart": {
+      "collapsed": {
+        "accepted": 39,
+        "retained": 15
+      },
+      "joint": {
+        "accepted": 43,
+        "retained": 7
+      }
+    },
+    "servo": {
+      "collapsed": {
+        "accepted": 60,
+        "retained": 32
+      },
+      "joint": {
+        "accepted": 78,
+        "retained": 39
+      }
+    },
+    "vision": {
+      "collapsed": {
+        "accepted": 60,
+        "retained": 44
+      },
+      "joint": {
+        "accepted": 72,
+        "retained": 55
+      }
+    }
+  },
+  "collapsed": {
+    "accepted": 485,
+    "edited_failures": 0,
+    "jobs": 672,
+    "original_still_fails": 400,
+    "retained": 388
+  },
+  "common_successes": {
+    "collapsed": 374,
+    "jobs": 466,
+    "joint": 385
+  },
+  "joint": {
+    "accepted": 526,
+    "edited_failures": 0,
+    "jobs": 672,
+    "original_still_fails": 422,
+    "retained": 412
+  }
+}

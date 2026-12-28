@@ -11,6 +11,7 @@
     "Arm outage",
     "Inspection timeout",
     "Stale input image",
+    "Missed receipt",
   ];
   const titles = [
     "Duplicate count on resume",
@@ -20,6 +21,7 @@
     "Transfer stalls after power returns",
     "Transfer without inspection",
     "Drive runs on expired data",
+    "Receipt lost during a pause",
   ];
   const meaning = {
     overcount: "The controller credits a piece twice",
@@ -30,6 +32,7 @@
     stall: "The lot misses its return deadline",
     inhibit: "The scan requests motion without a valid input",
     tally: "The credited counts disagree with the lot",
+    missing: "A fresh receipt remains uncredited",
   };
   const eventNames = {
     load: "Load",
@@ -82,6 +85,7 @@
     servo: "M4 21h11M6 21v-4l5-6-2-5 3-3 7 6-3 4-4-2M18 11l2 3-2 2m2-2 2 1",
     vision: "M3 7h5l2-3h4l2 3h5v12H3zM9 13a3 3 0 1 0 6 0 3 3 0 1 0-6 0",
     network: "M5 4h5v5H5zM14 15h5v5h-5zM10 6h7v5M7 13v5h7M3 21 21 3",
+    edge: "M3 18h7V6h11M15 13l6 6m0-6-6 6",
     restart: "M4 10a8 8 0 1 1 2 8M4 4v6h6M10 9v6m4-6v6",
   };
   function icon(name) {
@@ -138,6 +142,10 @@
     for (const r of trace.rows) {
       if (r[29] > r[7] || r[30] > r[8]) {
         hazards.push({ ms: r[0], code: "overcount" });
+        break;
+      }
+      if (r[10] && r[11] && r[23] > r[31]) {
+        hazards.push({ ms: r[0], code: "missing" });
         break;
       }
       if ((!r[10] || !r[11]) && (r[24] || r[25] || r[26])) {
@@ -237,6 +245,7 @@
             stall: "Job incomplete",
             inhibit: "Inhibited command",
             tally: "Count mismatch",
+            missing: "Missing receipt credit",
           }[f.code] || "Failure",
         bad: true,
         tag: "",
@@ -532,7 +541,7 @@
     }
   }
   function review() {
-    const path = "../evidence/incidents/" + item.project + "/";
+    const path = "../" + item.folder + "/";
     const local = traces.map((t) => findProblem(t));
     const diff = item.patch
       .trimEnd()
@@ -587,7 +596,11 @@
       esc(item.operation) +
       '.</p><p class="note">Review only. This studio cannot deploy controller changes.</p><a class="button" href="' +
       path +
-      'proposed.st" download>Save proposed ST</a></div></section>' +
+      'proposed.st" download>Save proposed ST</a> <a class="button" href="../' +
+      item.source +
+      '" download="' +
+      (item.project === "edge" ? "controller.st" : item.source.split("/").pop()) +
+      '">Save original ST</a></div></section>' +
       '<section class="panel inner"><h2>Reduced replay</h2><p>Lot ' +
       witness.lot +
       " with " +
@@ -603,7 +616,12 @@
       const r = last(t);
       return r[29] + " good / " + r[30] + " reject";
     });
-    const auditURL = "../evidence/verification/" + item.project + ".json";
+    const auditURL = "../" + item.audit;
+    const replayCommand = "python3 -m cellproof replay --project " + item.project + " --wire";
+    const verifyCommand =
+      item.project === "edge"
+        ? "python3 -m checks.job examples/edge.st evidence/edge --seed 1797442087"
+        : "make verify";
     const results = local
       .map(
         (f, i) =>
@@ -622,7 +640,11 @@
       '<div class="reviewGrid"><div><section class="panel inner"><h2>Local comparison</h2>' +
       results +
       '<p class="note">The browser screens these two executions. Run the separate Python checker for acceptance.</p></section>' +
-      '<section class="panel inner"><h2>Independent replay</h2><p>The checker replays recorded inputs, recomputes deposits, order, timing and counts, and runs both plant laws.</p><pre>make replay\nmake verify</pre><p class="note">Use the exported JSON as the case argument to the command-line replay.</p></section></div>' +
+      '<section class="panel inner"><h2>Independent replay</h2><p>The checker replays recorded inputs, recomputes deposits, order, timing and counts, and runs both plant laws.</p><pre>make bootstrap tcp\n' +
+      replayCommand +
+      "\n" +
+      verifyCommand +
+      '</pre><p class="note">For a custom run, add --case and the exported JSON file to the replay command. The independent archive check uses the published inputs.</p></section></div>' +
       '<section class="panel inner"><h2>Archived repair evidence</h2><p>' +
       (custom
         ? "This result covers the library example only."
@@ -639,7 +661,8 @@
       auditURL +
       '" download="' +
       item.project +
-      '-audit.json">Download audit record</a>' +
+      '-audit.json">Download audit record</a> ' +
+      '<a class="button" href="../output/controller-projects.zip" download>IEC projects (.zip)</a>' +
       '<p class="note">The checker rejects incomplete work, duplicate credits, an incorrect bin, inhibited commands and missing transfer prerequisites. No certification is implied.</p></section></div>';
   }
   const inputs = [
@@ -727,9 +750,7 @@
     if (job.faults.length < 8)
       addFault({ kind: "pause", at: Math.min(cursor * job.scan, 1500 * job.lot.length + 385), span: 65 });
   };
-  $("search").onclick = () => {
-    stop();
-    let tries = 0;
+  function* probes(base) {
     for (const [at, span] of [
       [1000, 65],
       [100, 105],
@@ -738,15 +759,32 @@
       [710, 131],
       [1320, 160],
     ]) {
-      for (const kind of data.kinds.slice(0, 7)) {
-        const c = { ...job, faults: [{ kind, at, span }] };
-        tries++;
-        if (findProblem(CellSim.replay(item.variants[0], c))) {
-          run(c);
-          $("finding").textContent =
-            explain(failure) + " Found in " + tries + (tries === 1 ? " test." : " tests.");
-          return;
-        }
+      for (const kind of data.kinds.slice(0, 7)) yield { kind, at, span };
+    }
+    // Recompute transition times on this lot and these clocks, without
+    // looking at the saved diagnosis or at outputs of the proposed edit.
+    const rows = CellSim.replay(item.variants[0], { ...base, faults: [] }).rows;
+    const times = new Set();
+    for (let i = 1; i < rows.length; i++) {
+      if (rows[i].slice(10, 24).some((v, n) => v !== rows[i - 1][10 + n])) {
+        for (const d of [-1, 0, 1]) times.add(rows[i][0] + d * base.scan);
+      }
+    }
+    for (const at of times)
+      if (at >= 0 && at + base.scan <= 1500 * base.lot.length + 450)
+        yield { kind: "pause", at, span: base.scan };
+  }
+  $("search").onclick = () => {
+    stop();
+    let tries = 0;
+    for (const fault of probes(job)) {
+      const c = { ...job, faults: [fault] };
+      tries++;
+      if (findProblem(CellSim.replay(item.variants[0], c))) {
+        run(c);
+        $("finding").textContent =
+          explain(failure) + " Found in " + tries + (tries === 1 ? " test." : " tests.");
+        return;
       }
     }
     $("finding").textContent = "No failure found in " + tries + " tests. Other disturbances remain untested.";

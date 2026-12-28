@@ -59,8 +59,63 @@ The case index counts both successes and misses. Of the 672 paired jobs, 466 suc
 
 ## Reading one failure
 
-Use a trial's project name to select the source. Replace the reference profile's fault list with the chosen test's kind, at and span. Its original trace digest, reduced replay, source digest and per-stage costs are in the proposal object. The audit supplies both model and reference contract outcomes, closed-loop and tape checks and the reserved suite. The [seven canonical incidents](../evidence/incidents) store full traces and readable patches for each distinct specimen. All submitted edits in this study share a single corrected source. The mixed-controller example is a separate demonstration.
+Pick an accepted row in [campaigns.csv](../results/campaigns.csv). Use its profile, project, method and view in that order. These commands extract a restart failure on a faster line whose first piece is a reject.
+
+~~~sh
+make bootstrap tcp
+python3 -m checks.witnesses extract 1200 restart adaptive joint --wire
+python3 -m cellproof replay --case out/1200-restart-adaptive-joint/studio.json
+python3 -m cellproof replay --project restart --case out/1200-restart-adaptive-joint/restart/minimal.json
+~~~
+
+This selects proposal 7. At 756 ms, the original credits a second reject with only one release. Both programs finish at 2,255 ms. The extracted folder contains the selected input and traces, controller-only patch, proposed ST, one-factor interventions, reduced replay and independent verdict. With `--wire` it also includes both captures. Open studio.json using **Open scenario** in the offline studio. The replay uses that input. The library's static diagnosis remains attached to the canonical scenario. Read the extracted diagnosis.json for the selected campaign.
+
+The extractor reads the compressed trial and its linked audit, verifies the entry digest and proposal, and runs the original reserved suite. It leaves existing results intact. Use `--out` with a new directory to repeat the extraction. A miss has no accepted diagnosis. When the accepted index is zero the failure is already present during calibration.
+
+Run `make minima` to recheck all archived reductions. Across 2,469 accepted jobs there are [1,184 distinct controller, reduced scenario and signature combinations](../results/minima.json). Each reduced input reproduces a contract violation and the edited source passes. None of 2,409 valid elementary reductions retains its discovery signature. This check reuses the original monitor for the signature, implements the neighborhood separately and invokes the independent contract to judge the programs. It does not promise a globally shortest input.
 
 ## Threats to interpretation
 
 The joint view has exact knowledge of the nominal simulation. The mismatch law changes several dynamics together. The symbolic policy solves timing constraints on a nominal path. The coverage policy mutates inputs with novel observer states. The adaptive policy deliberately targets known operating phases before it learns from feedback. The suite cannot rank full industrial testing tools or establish plant failure prevalence. The [protocol](../experiments/protocol.md) records the calibration correction and pilot run.
+
+## Post hoc transfer check
+
+An accepted repair can keep working when the failure that motivated it no longer occurs. Run `make transfer` to test this distinction. The command reads only the two primary views, verifies the entry trace and accepted source, then replaces the nominal plant with the alternate law. It uses the original work order, nominal clock settings, fault kind, start, duration and candidate. It never searches again. The alternate law changes realized timing, including packet arrival.
+
+In the [record for every job](../results/transfer.csv), a retained witness requires all three conditions.
+
+1. The original violates at least one rule in the independent contract.
+2. The discovery monitor still reports the selected failure category.
+3. The edited program passes the contract.
+
+An unaccepted job has no selected edit to test. Its replay fields are blank and its retained value is zero. The [totals](../results/transfer.json) have two useful denominators.
+
+| Result under alternate dynamics | Joint | Collapsed |
+|---|---:|---:|
+| Jobs in the original comparison | 672 | 672 |
+| Accepted before the swap | 526 | 485 |
+| Original still fails the contract | 422 | 400 |
+| Same signature, failing original and passing edit | 412 | 388 |
+| Retained out of 466 accepted in both views | 385 | 374 |
+
+All tested edits passed. In 358 of the 466 common successes both witnesses survived, 27 survived only for joint, 16 only for collapsed and 65 for neither. The two views can select different disturbances. The restart subset illustrates the danger of transferring an exact time. Joint kept 7 of 43 witnesses while collapsed kept 15 of 39. These conditional counts do not estimate how well either policy would discover new failures on the alternate law.
+
+## A second receipt mechanism
+
+The [edge controller](../examples/edge.st) is a separate construction. It waits for two consecutive stopped observations and credits changes in the receipt register. It copies that register even when accounting is inhibited. A pause on the scan where a new ID arrives consumes the change before it can be booked. The [edit](../evidence/edge/combined.patch) advances this memory only on a permitted fresh scan.
+
+The standard commissioning command found no failure in 58 jobs. With `--transitions` it first observes input changes in an ordinary run. It places a one-scan pause at each change, one scan earlier and one scan later, removing duplicate placements. This added 49 jobs here. The [first failing run](../evidence/edge/step-01) had one physical release at 564 ms, a new receipt at 580 ms and the first missing credit at 590 ms. The discovery screen reports a final mismatch at 4,950 ms. The independent checker and the studio can localize the earlier missed update.
+
+Use fresh output directories for the two searches.
+
+~~~sh
+python3 -m cellproof.commission examples/edge.st --out out/ordinary
+python3 -m cellproof.commission examples/edge.st --transitions --out out/transitions
+python3 -m checks.job examples/edge.st out/transitions --seed 1797442087
+python3 -m checks.candidate out/transitions/proposed.st --project edge --seed 1412705261 --rounds 16
+make edges
+~~~
+
+The [184 jobs](../evidence/edge-verdict.json) cover 107 development cases, one reduced case and 76 reserved scenarios. The [fresh review](../evidence/edge-review.json) used the original, the reduction and 268 independently generated scenarios. Each checker runs separately after the edit is fixed.
+
+Finally, `make edges` observes the first receipt scan for each of three pieces on all 24 profiles under both laws. It pauses for 1 ms on that scan or one scan to either side. The [432 rows](../results/receipt-edges.csv) include 144 missed credits for the coincident pauses and none for the 288 neighbors. All 432 corrected runs preserve the commands, physical histories and sampled inputs. The second design, its extra edit rule and its targeted tests were developed after the main experiment. They have no effect on its budgets or statistics.

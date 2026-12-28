@@ -6,6 +6,8 @@ import json
 import re
 from pathlib import Path
 
+from cellproof.library import LIBRARY, example
+
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "studio"
 OUTPUT = ROOT / "output/CellProof.html"
@@ -30,14 +32,14 @@ def make_page():
     doc = re.sub(
         r'<link rel="stylesheet" href="studio.css"\s*/?>', lambda _: "<style>" + css + "</style>", doc
     )
-    files = [ROOT / "models/mechanical/sorter.step", ROOT / "checks/contract.json"]
-    for name in ("beam", "brake", "jam", "servo", "vision", "network", "restart"):
-        files.extend(
-            (
-                ROOT / "evidence/incidents" / name / "proposed.st",
-                ROOT / "evidence/verification" / (name + ".json"),
-            )
-        )
+    files = [
+        ROOT / "models/mechanical/sorter.step",
+        ROOT / "checks/contract.json",
+        ROOT / "output/controller-projects.zip",
+    ]
+    for name in LIBRARY:
+        entry = example(name)
+        files.extend((entry.source, entry.proposed, entry.audit))
     resources = {"../" + p.relative_to(ROOT).as_posix(): encode(p.read_bytes()) for p in files}
     scripts = ["globalThis.OfflineFiles=" + json.dumps(resources, separators=(",", ":")) + ";"]
 

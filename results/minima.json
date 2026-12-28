@@ -1,0 +1,43 @@
+{
+  "campaigns": 2469,
+  "distinct": 1184,
+  "neighbors": 2409,
+  "projects": {
+    "beam": {
+      "campaigns": 430,
+      "minima": 182,
+      "neighbors": 207
+    },
+    "brake": {
+      "campaigns": 326,
+      "minima": 147,
+      "neighbors": 451
+    },
+    "jam": {
+      "campaigns": 457,
+      "minima": 206,
+      "neighbors": 339
+    },
+    "network": {
+      "campaigns": 422,
+      "minima": 138,
+      "neighbors": 424
+    },
+    "restart": {
+      "campaigns": 203,
+      "minima": 128,
+      "neighbors": 201
+    },
+    "servo": {
+      "campaigns": 321,
+      "minima": 199,
+      "neighbors": 232
+    },
+    "vision": {
+      "campaigns": 310,
+      "minima": 184,
+      "neighbors": 555
+    }
+  },
+  "requirements": "2d5692fa33308e68ac0ad09dcdd1820d7d4597754ec50b10f8aa277b4eac705f"
+}

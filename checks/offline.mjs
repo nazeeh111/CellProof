@@ -62,7 +62,7 @@ for (const [, s] of files) {
 await document.fonts.ready;
 assert.equal($("ledger").textContent, "Good121Reject000Total121");
 assert.equal(document.querySelectorAll(".windows button").length, 14);
-assert.equal(Object.keys(OfflineFiles).length, 16);
+assert.equal(Object.keys(OfflineFiles).length, 27);
 for (const [k, value] of Object.entries(OfflineFiles))
   assert.deepEqual(Buffer.from(value, "base64"), fs.readFileSync("studio/" + k));
 document.querySelector('[data-tab="causes"]').click();
@@ -73,6 +73,11 @@ console.log($("title").textContent, $("finding").textContent, $("ledger").textCo
 assert($("waves").render().length > 1000);
 for (const b of document.querySelectorAll("#incidentList button")) {
   b.click();
+  if (b.textContent.includes("Missed receipt")) {
+    assert.equal($("timeNow").textContent, "590 ms");
+    assert($("finding").textContent.includes("uncredited"));
+  }
+  assert.equal(document.querySelectorAll("#causes a[download]").length, 2);
   console.log(b.textContent, $("timeNow").textContent, $("finding").textContent);
   $("after").click();
   document.querySelector('[data-tab="causes"]').click();
@@ -81,6 +86,7 @@ for (const b of document.querySelectorAll("#incidentList button")) {
   $("reset").click();
   document.querySelector('[data-tab="checks"]').click();
   if (!$("checks").textContent.includes("Original scans")) throw Error("No qualification");
+  assert.equal(document.querySelectorAll("#checks a[download]").length, 2);
   $("search").click();
   if (!$("finding").textContent.includes("Found in")) throw Error("No failure found");
 }

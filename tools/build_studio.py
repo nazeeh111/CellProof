@@ -7,38 +7,56 @@ from base64 import b64encode
 from pathlib import Path
 
 from cellproof.cases import KINDS, ROOT, Case
-from cellproof.diagnose import PROJECTS
-from cellproof.runtime import EVENTS, INPUTS, OUTPUTS, PHYSICAL, compile_st, digest, project
+from cellproof.library import LIBRARY, example
+from cellproof.runtime import EVENTS, INPUTS, OUTPUTS, PHYSICAL, compile_st, digest
 
 WEB = ROOT / "studio"
-BASE = ROOT / "evidence/incidents"
 
 
 def generate():
     sources = []
     records = []
-    for name in PROJECTS:
-        folder = BASE / name
-        verified = json.loads((ROOT / "evidence/verification" / (name + ".json")).read_text())
-        original = project(name)
-        proposed = (folder / "proposed.st").read_text()
-        record = json.loads((folder / "diagnosis.json").read_text())
+    for name in LIBRARY:
+        entry = example(name)
+        verified = json.loads(entry.audit.read_text())
+        original = entry.source.read_text()
+        proposed = entry.proposed.read_text()
+        record = entry.record()
+        if name == "edge":
+            (decision,) = verified["chain"]
+            if not (
+                verified["accepted"]
+                and decision["accepted"]
+                and verified["candidate"] == digest(proposed)
+                and verified["original"] == digest(original)
+            ):
+                raise ValueError("Different receipt evidence")
+            # Only the independently generated law pairs are reserved.
+            checks = [t for t in verified["tests"] if t["label"] not in ("development", "minimal")]
+            verified = dict(
+                after=decision["repaired"], before=decision["original"], passed=len(checks), tests=checks
+            )
+        record.update(
+            source=entry.source.relative_to(ROOT).as_posix(),
+            folder=entry.folder.relative_to(ROOT).as_posix(),
+            audit=entry.audit.relative_to(ROOT).as_posix(),
+        )
         if (digest(original), digest(proposed)) != (
             record["original_sha256"],
             record["proposed_sha256"],
         ):
             raise ValueError("Review evidence before rebuilding the browser bundle")
-        record["patch"] = (folder / "controller.patch").read_text()
+        record["patch"] = entry.patch.read_text()
         if (
             not verified["after"]["passed"]
             or verified["before"]["passed"]
+            or verified["passed"] != 76
             or verified["passed"] != len(verified["tests"])
             or not all(t["passed"] for t in verified["tests"])
         ):
             raise ValueError("Qualification evidence changed")
         record["qualified"] = verified["passed"]
         record["failedRules"] = verified["before"]["failures"]
-        record["firstChangedScan"] = verified["first_changed_scan"]
         record["variants"] = []
         for source in [original, proposed]:
             if source not in sources:
@@ -46,48 +64,37 @@ def generate():
             record["variants"].append(sources.index(source))
         records.append(record)
 
-    units = []
-    for i, s in enumerate(sources):
-        work = Path(compile_st(s)._name).parent
-        declarations = (work / "POUS.h").read_text().split("#endif", 1)[1].strip()
-        if i == 0:
-            layout = declarations
-        if declarations != layout:
-            raise ValueError("The generated data layouts differ")
-        # Keep the function bodies intact. Each gets a private name.
-        code = (work / "POUS.c").read_text().split("#endif", 1)[1]
-        units.append(
-            code.replace("SORTCELL_init__", f"start_{i}").replace("SORTCELL_body__", f"scan_{i}")
-        )
+    # A private generated type and scan wrapper for each program let the
+    # gallery use controllers with different internal variables. Only the
+    # 14 input and 9 output fields must agree.
     native = (ROOT / "native/scan.c").read_text()
     io = native[native.index("void cp_scan(") :]
-    dispatch = (
-        "switch(selected){" + "".join(f"case {i}: scan_{i}(p); break;" for i in range(len(units))) + "}"
-    )
-    if io.count("SORTCELL_body__(p);") != 1:
-        raise ValueError("Scan harness changed")
-    io = io.replace("SORTCELL_body__(p);", dispatch)
+    units = []
+    members, initializers, scans = [], [], []
+    for i, source in enumerate(sources):
+        work = Path(compile_st(source)._name).parent
+        declarations, code = [(work / f).read_text().split("#endif", 1)[1] for f in ("POUS.h", "POUS.c")]
+        unit = f"PROGRAM_{i}"
+        wrapper = io.replace("void cp_scan(", f"static void call_{i}(")
+        units.append((declarations + code + wrapper).replace("SORTCELL", unit))
+        members.append(f"{unit}_data__ p{i};")
+        initializers.append(f"case {i}: {unit}_init__(&cell.p{i},0); return &cell.p{i};")
+        scans.append(f"case {i}: call_{i}(state,x,y); return;")
     harness = (
-        """static SORTCELL_data__ cell;
-void *cp_create(void) {
-    memset(&cell,0,sizeof(cell));
-    switch(selected){"""
-        + "".join(f"case {i}: start_{i}(&cell,0); break;" for i in range(len(units)))
-        + """}
-    return &cell;
-}
-void cp_destroy(void *state) { (void)state; }
-"""
+        "static union {" + "".join(members) + "} cell;\n"
+        "void *cp_create(void) { memset(&cell,0,sizeof(cell)); switch(selected){"
+        + "".join(initializers)
+        + "} return NULL;}\n"
+        "void cp_destroy(void *state) { (void)state; }\n"
+        "void cp_scan(void *state,const int *x,int *y) { switch(selected){" + "".join(scans) + "} }\n"
     )
     plant = (ROOT / "native/twin.c").read_text()
     plant = "\n".join(row for row in plant.splitlines() if not row.startswith("#include"))
     top = "\n".join(
         [
             '#include "runtime.h"',
-            layout,
             *units,
             harness,
-            io,
             plant,
             f"#define N_PROGRAMS {len(units)}",
             '#include "wrapper.c"',

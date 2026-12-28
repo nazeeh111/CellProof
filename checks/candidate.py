@@ -6,6 +6,7 @@ import secrets
 from pathlib import Path
 
 from cellproof.cases import ROOT, Case
+from cellproof.library import LIBRARY, example
 from cellproof.runtime import compile_st, digest, save, simulate
 
 from .audit import EXPECTED, inspect
@@ -14,14 +15,11 @@ from .verify import original_tape, require
 
 
 def evaluate(name, code, seed, rounds=4):
-    require(
-        name in ("restart", "beam", "brake", "jam", "servo", "vision", "network"), "Unknown specimen"
-    )
+    entry = example(name)
     require(2 <= rounds <= 100, "Use 2 to 100 pairs per reserved family")
-    folder = ROOT / "evidence/incidents" / name
-    archived = json.loads((folder / "diagnosis.json").read_text())
-    source = ROOT / "controllers" / ("Cell.st" if name == "restart" else "specimens/" + name + ".st")
-    original = source.read_text()
+    folder = entry.folder
+    archived = entry.record()
+    original = entry.source.read_text()
     require(
         digest(original) == archived["original_sha256"], "Original program differs from archived source"
     )
@@ -44,7 +42,8 @@ def evaluate(name, code, seed, rounds=4):
     unchanged = bytes(closed.events) == bytes(baseline.events) and all(
         a.x[:] == b.x[:] for a, b in zip(closed.rows, baseline.rows, strict=True)
     )
-    ledger_ok = name != "restart" or (unchanged and replay == [r.y[:] for r in closed.rows])
+    accounting = name in ("restart", "edge")
+    ledger_ok = not accounting or (unchanged and replay == [r.y[:] for r in closed.rows])
     jobs = [
         ("original", incident),
         ("minimal", Case.load(folder / "minimal.json")),
@@ -64,7 +63,7 @@ def evaluate(name, code, seed, rounds=4):
         edited_trace=closed.fingerprint(),
         first_changed_ms=divergence[0] if divergence else None,
         changed_scans=len(divergence),
-        ledger_history_preserved=ledger_ok if name == "restart" else None,
+        ledger_history_preserved=ledger_ok if accounting else None,
         identical_plant_and_inputs=unchanged,
         tests=audits,
     )
@@ -73,7 +72,7 @@ def evaluate(name, code, seed, rounds=4):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("candidate", type=Path, help="Trusted local source, compiled to native code")
-    p.add_argument("--project", default="restart")
+    p.add_argument("--project", choices=LIBRARY, default="restart")
     p.add_argument("--seed", type=int)
     p.add_argument("--rounds", type=int, default=4)
     p.add_argument("--out", type=Path)

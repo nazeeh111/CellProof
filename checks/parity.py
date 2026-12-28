@@ -5,8 +5,8 @@ import subprocess
 from random import Random
 
 from cellproof.cases import KINDS, ROOT, Case, Fault
-from cellproof.diagnose import PROJECTS
-from cellproof.runtime import canonical, compile_st, digest, project, simulate
+from cellproof.library import LIBRARY, example
+from cellproof.runtime import canonical, compile_st, digest, simulate
 from checks.challenges import paired
 
 
@@ -34,8 +34,11 @@ def parity():
             )
         )
     cases.extend([Case(scan=4, lot="GRGGRR"), Case(scan=25, lot="R")])
-    modules = [compile_st(project(n)) for n in PROJECTS]
-    modules.append(compile_st((ROOT / "evidence/incidents/restart/proposed.st").read_text()))
+    # Same program order as the first occurrence of each source in the gallery.
+    programs = dict.fromkeys(
+        path.read_text() for name in LIBRARY for path in [example(name).source, example(name).proposed]
+    )
+    modules = [compile_st(s) for s in programs]
     expected = []
     for c in cases:
         for module in modules:
@@ -44,7 +47,7 @@ def parity():
     code = """
 const fs=require('node:fs'),crypto=require('node:crypto');
 require('./studio/programs.js');require('./studio/engine.js');
-const ids=CellData.incidents.map(d=>d.variants[0]).concat(CellData.incidents[0].variants[1]);
+const ids=new Set(CellData.incidents.flatMap(d=>d.variants));
 for(const c of JSON.parse(fs.readFileSync(0,'utf8'))) for(const id of ids) {
  const t=CellSim.replay(id,c);
  console.log(crypto.createHash('sha256').update(JSON.stringify([t.rows,t.events])).digest('hex'));

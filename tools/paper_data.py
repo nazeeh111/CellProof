@@ -72,6 +72,80 @@ def windows():
     return "\n".join(code)
 
 
+def posthoc(rows):
+    """Join the selected-case checks to the original campaign before typesetting."""
+    original = {
+        (str(r["profile"]), r["method"], r["project"], r["view"]): r
+        for r in rows
+        if r["view"] in ("joint", "collapsed")
+    }
+    summary = json.loads((RESULTS / "transfer.json").read_text())
+    counts = {}
+    with (RESULTS / "transfer.csv").open() as f:
+        for t in csv.DictReader(f):
+            key = t["profile"], t["policy"], t["project"], t["view"]
+            src = original.pop(key)
+            require(src["accepted"] == int(t["originally_accepted"]), "Changed selection")
+            if src["accepted"]:
+                require(int(t["index"]) == src["capped"], "Changed disturbance index")
+                require(t["edit_pass"] == "1" and not t["edit_failures"], "Shifted edit failed")
+            keep = src["accepted"] and t["signature"] == t["shifted"] and bool(t["original_failures"])
+            require(int(t["retained"]) == int(keep), "Incorrectly retained evidence")
+            cell = counts.setdefault((t["project"], t["view"]), [0, 0])
+            cell[0] += int(keep)
+            cell[1] += src["accepted"]
+    require(not original, "Incomplete stress test")
+    require(
+        counts["restart", "joint"] == [7, 43] and counts["restart", "collapsed"] == [15, 39],
+        "Check interpretation of the restart case",
+    )
+    rendered = []
+    for project, label in [
+        ("restart", "Receipt reset"),
+        ("beam", "Early eye"),
+        ("brake", "Brake timeout"),
+        ("jam", "Jam latch"),
+        ("servo", "Servo hold"),
+        ("vision", "Camera timeout"),
+        ("network", "Stale image"),
+    ]:
+        cells = [label]
+        for v in ("joint", "collapsed"):
+            a, b = counts[project, v]
+            require(
+                summary["by_project"][project][v] == {"accepted": b, "retained": a},
+                "Transfer cell changed",
+            )
+            cells.append(f"{a}/{b}")
+        rendered.append("&".join(cells) + r"\\")
+    for view, expected in [("joint", (412, 526)), ("collapsed", (388, 485))]:
+        require(
+            tuple(sum(c[i] for (p, v), c in counts.items() if v == view) for i in (0, 1)) == expected,
+            "Transfer totals changed",
+        )
+    with (RESULTS / "receipt-edges.csv").open() as f:
+        complete = {
+            (p, law, t, d)
+            for p in range(1200, 1224)
+            for law in (0, 1)
+            for t in range(1, 4)
+            for d in (-1, 0, 1)
+        }
+        for t in csv.DictReader(f):
+            d = int(t["offset_scans"])
+            complete.remove((int(t["profile"]), int(t["alternate"]), int(t["ticket"]), d))
+            require(
+                int(t["pause_ms"]) == int(t["sample_scan_ms"]) + d * int(t["scan_ms"]),
+                "Changed scan placement",
+            )
+            require(
+                (t["original_failures"], t["edited_failures"]) == ("A04,A05" if d == 0 else "", ""),
+                "New receipt result",
+            )
+    require(not complete, "Missing receipt placements")
+    return rendered
+
+
 def numeric_tables():
     _, rows, audits = load(RESULTS / "raw")
     summary = json.loads((RESULTS / "comparison.json").read_text())
@@ -186,6 +260,7 @@ def numeric_tables():
         scan.append(row(ms, label, a[23], f"{a[7]}/{a[8]}", initial, f"{b[29]}/{b[30]}"))
     text += wrap("ReplayRows", scan)
     text += wrap("WindowPlot", [windows()])
+    text += wrap("TransferRows", posthoc(rows))
     return "% Generated from raw trials and traces by tools/paper_data.py\n" + text
 
 

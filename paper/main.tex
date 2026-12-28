@@ -37,8 +37,8 @@ the calibrated model led to 526 accepted repairs, versus 485 with
 the collapsed model, which fixes motion at nominal settings, uses
 10\,ms scans and synchronizes I/O. The mean first accepted test index
 fell by 0.84, charging 15 for a miss. A profile bootstrap gave a 95\%
-interval of 0.49 to 1.20. Median compute time among successes did not
-fall. Most pairs tied. The adaptive policy found every calibrated case
+interval of 0.49 to 1.20. The ordering of median compute times among successes reversed in a
+clean repetition. Most pairs tied. The adaptive policy found every calibrated case
 before online reallocation could matter. These results concern a finite
 family of related programs, a shared simulator and a bounded edit grammar.
 They establish neither general repair ability nor hardware performance.
@@ -350,8 +350,8 @@ and pass reduced collapsed acceptance to 461 and left joint acceptance
 at 526. The index difference became 1.067 (0.701 to 1.443).
 Across all 3,360 campaigns, 73 successes depended on this extra chance.
 
-The joint median charged time among successes was 2.34\,s against
-2.26\,s for collapsed. The mean number of simulated runs charged through
+In the first run the median charged time among successes was
+\FirstJoint\,s for joint and \FirstCollapsed\,s for collapsed. The mean number of simulated runs charged through
 decision was 93.1 versus 88.8. Successful repairs incur substantially more
 checking work than misses. With a cap of 120 such runs, 464 versus 426
 jobs passed. At 140 the counts were 525 versus 484. A lower proposal
@@ -533,8 +533,18 @@ solver schedule and a shared qualification are each charged in full to
 their users. Timing uses a warm native build cache on an arm64 host,
 can include compilation of a new candidate and is sensitive to load.
 The accounting excludes retrospective checks of screen negatives. A
-useful next experiment would replace the common source and shared motion
-law with independently authored controllers and measured signal traces.
+useful next experiment would use independently authored controllers and
+measured signal traces.
+
+\phead{Clean repetition.}
+We repeated all 3,360 campaigns from a clean checkout on the same host.
+All 47,040 disturbance choices, simulated outcomes, trace digests,
+proposals and decisions matched after excluding host durations and the
+file digests that include them. The median charged time among successes
+was \RepeatJoint\,s for joint and \RepeatCollapsed\,s for collapsed.
+The ordering reversed. Host load was uncontrolled. The reduction in
+missed repairs reproduced, while the timing data do not support a
+consistent speed advantage.
 
 \newpage
 \section{Related work and reproducibility}
@@ -558,8 +568,8 @@ contains the Structured Text, compiler pins, physical event definitions,
 trace reader, timing profiles, SMT generator, raw decisions and calculation
 scripts. Run \texttt{make replay} for the interrupted trace,
 \texttt{make verify} for the independent checks and
-\texttt{python3 -m experiments.report} for the tables from the archived
-records. The source bundle of this article needs only pdf\LaTeX{}.
+\texttt{make report} for the archived tables. Run \texttt{make repeat}
+to compare both recorded experiments. The source bundle of this article needs only pdf\LaTeX{}.
 No external graphics, shell commands or bibliography program are required.
 
 \begingroup

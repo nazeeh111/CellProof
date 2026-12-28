@@ -8,6 +8,7 @@ From the repository root, `make replay` bootstraps the two native dependencies u
 | make check | Node 22+ | Tests, independent checks, patch application, packet analysis and native/WebAssembly agreement |
 | make find | None | Recompute the seven incident sets under out/incidents |
 | make report | None | Tables from archived raw files |
+| make repeat | Python standard library only | Compare both complete archives and reproduce every row of the second report |
 | make study | Z3 4.15.5 | Full matched discovery, blind qualification, and replication comparison |
 | make minima | None | Recompile each distinct reduced failure, check its patch and test every one-step reduction |
 | make transfer | None | Recheck the originally selected witnesses under the alternate plant law |

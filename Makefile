@@ -4,7 +4,7 @@ Z3 ?= z3
 STUDY_DIR ?= out/study
 export Z3
 
-.PHONY: all bootstrap tcp projects test verify replay find check studio offline parity paper models electrical bag recording study report compare windows transfer edges minima lint
+.PHONY: all bootstrap tcp projects test verify replay find check studio offline parity paper models electrical bag recording study report repeat compare windows transfer edges minima lint
 all: test verify replay
 
 bootstrap: build/matiec/iec2c
@@ -80,6 +80,16 @@ study: bootstrap
 
 report:
 	$(PYTHON) -m experiments.report
+
+repeat:
+	mkdir -p out/repeat
+	$(PYTHON) -m checks.replication results/repeat/raw > out/repeat/replication.json
+	cmp results/repeat/replication.json out/repeat/replication.json
+	$(PYTHON) -m experiments.report --source results/repeat/raw --out out/repeat > out/repeat/report.log
+	cmp results/repeat/comparison.json out/repeat/comparison.json
+	cmp results/repeat/summary.csv out/repeat/summary.csv
+	cmp results/repeat/campaigns.csv out/repeat/campaigns.csv
+	cat out/repeat/replication.json
 
 compare:
 	$(PYTHON) -m checks.replication "$(STUDY_DIR)"

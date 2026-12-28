@@ -5,6 +5,7 @@ import json
 from hashlib import sha256
 from pathlib import Path
 
+from checks.replication import compare
 from experiments.report import contrast, load, paired_laws, summarize
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -146,6 +147,30 @@ def posthoc(rows):
     return rendered
 
 
+def repeat_times(first):
+    """Check the repeated decisions and compute the four chronological medians."""
+    repeat = RESULTS / "repeat"
+    check = compare(repeat / "raw")
+    require(check == json.loads((repeat / "replication.json").read_text()), "Repetition mismatch")
+    require(
+        check["profiles"] == 24 and check["campaigns"] == 3360 and check["proposals"] == 47040,
+        "Incomplete clean repetition",
+    )
+    _, rows, _ = load(repeat / "raw")
+    with (repeat / "summary.csv").open() as f:
+        stored = {(r["view"], r["method"]): r for r in csv.DictReader(f)}
+    times = []
+    for v in ("joint", "collapsed"):
+        fresh = summarize([r for r in rows if r["view"] == v])
+        require(
+            all(str(val) == stored[v, "pooled"][k] for k, val in fresh.items()),
+            "Wrong median in repeated summary",
+        )
+        times.append((first[v, "pooled"]["accepted_median_ms"], fresh["accepted_median_ms"]))
+    require(times[0][0] > times[1][0] and times[0][1] < times[1][1], "Review time comparison")
+    return [f"{t / 1000:.2f}" for pair in zip(*times, strict=True) for t in pair]
+
+
 def numeric_tables():
     _, rows, audits = load(RESULTS / "raw")
     summary = json.loads((RESULTS / "comparison.json").read_text())
@@ -261,6 +286,9 @@ def numeric_tables():
     text += wrap("ReplayRows", scan)
     text += wrap("WindowPlot", [windows()])
     text += wrap("TransferRows", posthoc(rows))
+    names = ("FirstJoint", "FirstCollapsed", "RepeatJoint", "RepeatCollapsed")
+    for key, seconds in zip(names, repeat_times(values), strict=True):
+        text += wrap(key, [seconds])
     return "% Generated from raw trials and traces by tools/paper_data.py\n" + text
 
 

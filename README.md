@@ -97,7 +97,7 @@ python3 -m cellproof replay --case cellproof-edge.json
 
 ## What the experiment found
 
-In 672 matched jobs per view, joint timing reached a verified repair in **526** jobs and the collapsed model in **485**. With a miss charged as test 15, the mean score improved by 0.84. Among the 466 jobs both solved the difference was 0.27. Median charged compute time among successes was 2.34 s versus 2.26 s. The study supports fewer missed repairs under these assumptions. It supplies no evidence of faster execution.
+In 672 matched jobs per view, joint timing reached a verified repair in **526** jobs and the collapsed model in **485**. With a miss charged as test 15, the mean score improved by 0.84. Among the 466 jobs both solved the difference was 0.27. A [clean repetition](results/repeat) reproduced all 3,360 campaign decisions and 47,040 disturbance choices. Median charged compute time among successes changed from 2.34 s versus 2.26 s in the first run to 5.01 s versus 5.02 s in the repeat. Joint timing reduced missed repairs in this experiment. The timing data show no consistent speed advantage.
 
 The seven benchmark programs share one design and converge on one corrected source. All 168 adaptive-policy successes under joint timing came during calibration or the first seven proposals, before feedback-based reallocation. The results cannot be attributed to learning. See the [protocol](experiments/protocol.md), [raw trials](results/raw), [timing windows](results/windows), [negative controls](evidence/controls.json) and [reproduction guide](docs/experiments.md).
 

@@ -13,6 +13,19 @@ diff results/campaigns.csv out/report/campaigns.csv
 
 The [raw archive](../results/raw) contains one gzip-compressed discovery file and one independent audit per profile, the environment description and the unique submitted ST content. Each audit has a digest of its discovery input. The report rechecks those digests, case pairing and submitted source contents. Repeated qualification of a given source within one profile is charged to every user and stored once.
 
+## Clean repetition
+
+The [second archive](../results/repeat) was generated in a clean checkout of [the original study revision](https://github.com/nazeeh111/CellProof/commit/0ff4ef0b2a83e9c76ad39a5dcbd74b485affceb4). It includes the full raw inputs, proposals, audits and separate host costs. Run `make repeat` to compare both archives and rebuild the second report. This reads saved records. Run `make study` in a new output directory to perform a fresh experiment.
+
+The [comparison receipt](../results/repeat/replication.json) covers every campaign. The comparator validates each audit against its own discovery input and each proposed program against its content digest. It then excludes measured host durations in nanoseconds and the enclosing discovery digest. All simulated times, test choices, traces reported by digest, contract results, edits, work counts and outcomes match. A separate test compares every campaign column while allowing only the eleven named host-time fields to vary.
+
+| Median charged time among successes | Joint | Collapsed |
+|---|---:|---:|
+| First run | 2.34 s | 2.26 s |
+| Clean repetition | 5.01 s | 5.02 s |
+
+The machine also handled other work. The repeated run measures reproducibility on the same host and toolchain. It supplies neither an independent plant model nor another 24 profiles for inference. The order of the timing medians reversed. The missed-repair counts stayed fixed at 146 and 187.
+
 ## New runs
 
 Install the native build requirements in the main README and put Z3 4.15.5 on PATH or set the `Z3` environment variable to its executable. Solver model choices may depend on version. The first command below runs the entire experiment. The second is a separate exhaustive placement sweep.

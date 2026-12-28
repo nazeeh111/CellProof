@@ -1,0 +1,60 @@
+% Generated from raw trials and traces by tools/paper_data.py
+\newcommand{\ViewRows}{%
+Joint&526&146&6.57&0&91.0\%\\
+Synchronous I/O&483&189&7.47&86&89.9\%\\
+Fixed scan&503&169&7.01&122&91.0\%\\
+Nominal motion&472&200&7.57&149&91.4\%\\
+Collapsed&485&187&7.41&126&90.0\%\\%
+}
+\newcommand{\PolicyRows}{%
+Conventional&132&36&6.70&1.98&1.37&91.1\%\\
+Coverage-guided&82&86&10.30&1.99&1.36&87.9\%\\
+Symbolic&144&24&5.36&3.04&1.37&92.3\%\\
+Adaptive&168&0&3.93&2.04&1.33&92.7\%\\%
+}
+\newcommand{\PolicyBars}{%
+Conventional&\axisbar{ink}{11.6}&0.15&$[0.00,\ 0.36]$\\
+Coverage-guided&\axisbar{ink}{36.2}&0.48&$[-0.21,\ 1.15]$\\
+Symbolic&\axisbar{ink}{142.0}&1.89&$[1.17,\ 2.63]$\\
+Adaptive&\axisbar{ink}{62.5}&0.83&$[0.42,\ 1.33]$\\%
+}
+\newcommand{\ReplayRows}{%
+990&Carrying piece 2&1&1/0&1/0&1/0\\
+1000&Inhibited&1&1/0&1/0&1/0\\
+1070&Resumed&1&1/0&\textcolor{warm}{2/0}&1/0\\
+1400&After second release&2&1/1&\textcolor{warm}{2/1}&1/1\\
+2100&Idle&3&2/1&\textcolor{warm}{3/1}&2/1\\%
+}
+\newcommand{\WindowPlot}{%
+\setlength{\unitlength}{1pt}
+\begin{picture}(445,73)
+\put(0,57){\makebox(71,7)[l]{Joint}}
+\put(78,57){\color{papergray}\rule{320pt}{7pt}}
+\put(169.31,57){\color{ink}\rule{14.71pt}{7pt}}
+\put(232.16,57){\color{ink}\rule{40.14pt}{7pt}}
+\put(274.86,57){\color{ink}\rule{14.71pt}{7pt}}
+\put(337.71,57){\color{ink}\rule{40.14pt}{7pt}}
+\put(378.81,57){\color{ink}\rule{17.59pt}{7pt}}
+\put(408,57){\makebox(26,7)[r]{796}}
+\put(0,39){\makebox(71,7)[l]{Synchronous}}
+\put(78,39){\color{papergray}\rule{320pt}{7pt}}
+\put(164.52,39){\color{ink}\rule{15.83pt}{7pt}}
+\put(225.29,39){\color{ink}\rule{40.14pt}{7pt}}
+\put(266.87,39){\color{ink}\rule{15.83pt}{7pt}}
+\put(327.64,39){\color{ink}\rule{40.14pt}{7pt}}
+\put(369.21,39){\color{ink}\rule{15.83pt}{7pt}}
+\put(408,39){\makebox(26,7)[r]{799}}
+\put(0,21){\makebox(71,7)[l]{Alternate}}
+\put(78,21){\color{papergray}\rule{320pt}{7pt}}
+\put(180.51,21){\color{ink}\rule{17.59pt}{7pt}}
+\put(251.35,21){\color{ink}\rule{47.98pt}{7pt}}
+\put(302.05,21){\color{ink}\rule{19.19pt}{7pt}}
+\put(376.09,21){\color{ink}\rule{21.91pt}{7pt}}
+\put(408,21){\makebox(26,7)[r]{667}}
+\put(78,3){\makebox(0,9){0}}
+\put(158,3){\makebox(0,9){500}}
+\put(238,3){\makebox(0,9){1000}}
+\put(318,3){\makebox(0,9){1500}}
+\put(398,3){\makebox(0,9){2000}}
+\end{picture}%
+}

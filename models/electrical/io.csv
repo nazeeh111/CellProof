@@ -1,0 +1,24 @@
+register,name,direction,specimen,unit
+0,Permit,input,direct simulated run permit,bool
+1,FrameOK,input,input age at most 42 ms,bool
+2,Beam,input,beam node with optional 2 V rise and 1 V release thresholds,bool
+3,Seated,input,seated node with optional 2 V threshold,bool
+4,Moving,input,plant velocity nonzero,bool
+5,ImageOK,input,complete exposure latched,bool
+6,ImageReject,input,quality class while image valid,bool
+7,DriveOK,input,simulated drive available,bool
+8,Jammed,input,obstruction detector,bool
+9,ArmOK,input,simulated servo available,bool
+10,Busy,input,robot service active,bool
+11,ReceiptReject,input,bin of the last physical deposit,bool
+12,PartID,input,carrier present or zero,ID
+13,Receipt,input,last completed transfer or zero,ID
+100,Conveyor,output,drive command modeled by Vbelt,bool
+101,Servo,output,axis command modeled by Varm,bool
+102,Pick,output,request transfer,bool
+103,Divert,output,reject destination,bool
+104,Ticket,output,transfer identifier,ID
+105,Good,output,accepted count,pieces
+106,Scrap,output,reject count,pieces
+107,Booked,output,most recently credited identifier,ID
+108,Phase,output,functional step,enum

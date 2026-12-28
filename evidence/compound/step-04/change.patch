@@ -1,0 +1,11 @@
+--- a/controller.st
++++ b/controller.st
+@@ -57,7 +57,7 @@
+     Servo := ArmOK AND NOT HoldArm;
+     Located := Seated AND Beam;
+     Stopped := NOT Moving;
+-    Ready := ImageOK OR (WaitScans >= 10);
++    Ready := ImageOK;
+     IF Busy THEN
+         Phase := 4;
+     ELSIF PartID > 0 THEN

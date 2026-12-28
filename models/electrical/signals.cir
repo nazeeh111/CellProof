@@ -1,0 +1,31 @@
+Virtual sorter - four test channels, SI units, ideal sources
+* Infeed photoeye. A short optical glitch precedes the full pulse.
+Vbeam photo 0 PWL(0 0 5m 0 5.001m 5 5.201m 5 5.202m 0 20m 0 20.001m 5 60m 5 60.001m 0)
+Rbeam photo beam 2.2k
+Rbp beam 0 3.3k
+Cbeam beam 0 1u
+* Independent seat switch and input load.
+Vlimit contact 0 PULSE(0 5 21m 1u 1u 39m 100m)
+Rs contact seated 1k
+Rsp seated 0 2k
+Cs seated 0 1u
+* Two ideal voltage-commanded RL loads. Off-state sources impose zero volts.
+* No contactor, physical safety function, transistor or thermal model.
+Vbelt drive 0 PULSE(0 5 10m 1u 1u 50m 100m)
+Rb drive motor 24
+Lb motor 0 120m
+Varm enable 0 PULSE(0 5 24m 1u 1u 35m 100m)
+Ra enable arm 40
+La arm 0 80m
+.tran 10u 100m 0 5u
+.meas tran glitch_peak MAX v(beam) FROM=5m TO=10m
+.meas tran beam_rise WHEN v(beam)=2 RISE=1
+.meas tran beam_fall WHEN v(beam)=1 FALL=1
+.meas tran seat_rise WHEN v(seated)=2 RISE=1
+.meas tran belt_90 WHEN i(Lb)=0.1875 RISE=1
+.meas tran belt_10 WHEN i(Lb)=0.0208333333 FALL=1
+.meas tran arm_90 WHEN i(La)=0.1125 RISE=1
+.meas tran arm_10 WHEN i(La)=0.0125 FALL=1
+.meas tran drive_current FIND i(Lb) AT=55m
+.meas tran arm_current FIND i(La) AT=55m
+.end

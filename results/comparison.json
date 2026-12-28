@@ -1,0 +1,114 @@
+{
+  "all": {
+    "accepted": 2469,
+    "accepted_median_ms": 2329.7357,
+    "accepted_throughput": 1.35569,
+    "at120": 2162,
+    "at140": 2464,
+    "calls": 89.65923,
+    "capped": 7.20655,
+    "confirmed": 2469,
+    "coverage_pct": 90.65095,
+    "discovery_contract_negative_alerts": 175,
+    "false_assurance": 646,
+    "first_only": 7.34375,
+    "median_cost_ms": 1870.8463,
+    "median_planning_ms": 1.7085,
+    "median_reference_ms": 245.2747,
+    "median_search_ms": 663.1166,
+    "missed": 891,
+    "model_contract_fail": 6487,
+    "model_false_alarm": 1050,
+    "model_false_clear": 483,
+    "n": 3360,
+    "nominal": 24,
+    "nominal_screen": 12,
+    "reference_contract_negative_alerts": 575,
+    "reference_positive": 5745,
+    "reserved_positive": 3360,
+    "screen_positive": 6312,
+    "sim_ms": 427222.54464,
+    "strict": 2396,
+    "target_contract_fail": 6320,
+    "unaccepted": 0,
+    "useful_rate": 1.17421
+  },
+  "by_policy": {
+    "adaptive": {
+      "better": 25,
+      "estimate": 0.833333,
+      "high": 1.333333,
+      "low": 0.422619,
+      "pairs": 168,
+      "tied": 143,
+      "worse": 0
+    },
+    "conventional": {
+      "better": 3,
+      "estimate": 0.154762,
+      "high": 0.363095,
+      "low": 0.0,
+      "pairs": 168,
+      "tied": 165,
+      "worse": 0
+    },
+    "coverage": {
+      "better": 34,
+      "estimate": 0.482143,
+      "high": 1.14881,
+      "low": -0.208333,
+      "pairs": 168,
+      "tied": 112,
+      "worse": 22
+    },
+    "symbolic": {
+      "better": 29,
+      "estimate": 1.892857,
+      "high": 2.630952,
+      "low": 1.172619,
+      "pairs": 168,
+      "tied": 139,
+      "worse": 0
+    }
+  },
+  "first_only": {
+    "better": 97,
+    "estimate": 1.066964,
+    "high": 1.443452,
+    "low": 0.700893,
+    "pairs": 672,
+    "tied": 553,
+    "worse": 22
+  },
+  "independent_inputs": 66447,
+  "laws": {
+    "baseline": {
+      "alternate": 136,
+      "both": 714,
+      "neither": 5412,
+      "nominal": 122
+    },
+    "candidates": {
+      "neither": 912
+    }
+  },
+  "nominal_pairs": 5,
+  "primary": {
+    "better": 91,
+    "estimate": 0.840774,
+    "high": 1.202381,
+    "low": 0.486607,
+    "pairs": 672,
+    "tied": 559,
+    "worse": 22
+  },
+  "sensitivity": {
+    "better": 83,
+    "estimate": 0.773611,
+    "high": 1.120337,
+    "low": 0.43631,
+    "pairs": 652,
+    "tied": 547,
+    "worse": 22
+  }
+}

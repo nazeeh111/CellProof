@@ -1,0 +1,13 @@
+--- a/controller.st
++++ b/controller.st
+@@ -45,10 +45,6 @@
+     END_IF;
+ END_IF;
+ 
+-IF NOT Permit AND Busy THEN
+-    Booked := 0;
+-END_IF;
+-
+ IF Permit AND FrameOK THEN
+     IF Receipt > Booked THEN
+         IF ReceiptReject THEN

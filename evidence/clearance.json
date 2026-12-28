@@ -1,0 +1,9 @@
+{
+  "base": "positive_stop",
+  "inserted_obstruction_detected": true,
+  "interval_start_ms": 1070,
+  "intervals": 495,
+  "min_envelope_gap_mm": 6.421699,
+  "pairs_checked": 93555,
+  "tool": "pickup_pad"
+}

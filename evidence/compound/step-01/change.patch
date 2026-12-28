@@ -1,0 +1,11 @@
+--- a/controller.st
++++ b/controller.st
+@@ -73,7 +73,7 @@
+         ELSE
+             Phase := 3;
+             Ticket := PartID;
+-            Divert := NOT ImageReject;
++            Divert := ImageReject;
+             Pick := TRUE;
+         END_IF;
+     ELSE

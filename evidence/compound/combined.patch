@@ -1,0 +1,40 @@
+--- a/controller.st
++++ b/controller.st
+@@ -25,7 +25,7 @@
+ IF FrameOK THEN
+     IF Jammed THEN
+         JamTrip := TRUE;
+-    ELSIF DriveOK AND (PartID = 0) THEN
++    ELSIF DriveOK THEN
+         JamTrip := FALSE;
+     END_IF;
+     IF NOT ArmOK AND Busy THEN
+@@ -45,10 +45,6 @@
+     END_IF;
+ END_IF;
+ 
+-IF NOT Permit AND Busy THEN
+-    Booked := 0;
+-END_IF;
+-
+ IF Permit AND FrameOK THEN
+     IF Receipt > Booked THEN
+         IF ReceiptReject THEN
+@@ -61,7 +57,7 @@
+     Servo := ArmOK AND NOT HoldArm;
+     Located := Seated AND Beam;
+     Stopped := NOT Moving;
+-    Ready := ImageOK OR (WaitScans >= 10);
++    Ready := ImageOK;
+     IF Busy THEN
+         Phase := 4;
+     ELSIF PartID > 0 THEN
+@@ -73,7 +69,7 @@
+         ELSE
+             Phase := 3;
+             Ticket := PartID;
+-            Divert := NOT ImageReject;
++            Divert := ImageReject;
+             Pick := TRUE;
+         END_IF;
+     ELSE

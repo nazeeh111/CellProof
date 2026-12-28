@@ -1,0 +1,3 @@
+# Acceptance brief
+
+A functional commissioning result requires a reproducible failure under compiled Structured Text, a reduced trigger and a controller-only edit, plus an independent check of count integrity, useful production and recovery. A response that prevents all work must fail. Compare conventional, coverage-guided, symbolic and adaptive testing at an equal budget. Test the contribution of motion, scan and communication timing. Keep whole fault families outside search, use mismatched dynamics and distinguish simulation from hardware. Check the original trace from a clean checkout. Deliver source and raw observations so results, alternative causes and limitations can be challenged.

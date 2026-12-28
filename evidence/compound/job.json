@@ -1,0 +1,1315 @@
+{
+  "candidate": "5e043a19bbe4857fa8d74c99dbfe3a0bb074842032a2d30d65a016c61954deb2",
+  "development": [
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [],
+      "lot": "RGR",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1000,
+          "kind": "pause",
+          "span": 65
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1000,
+          "kind": "glint",
+          "span": 65
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1000,
+          "kind": "brake",
+          "span": 65
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1000,
+          "kind": "jam",
+          "span": 65
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1000,
+          "kind": "arm",
+          "span": 65
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1000,
+          "kind": "camera",
+          "span": 65
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1000,
+          "kind": "link",
+          "span": 65
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 100,
+          "kind": "pause",
+          "span": 105
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 100,
+          "kind": "glint",
+          "span": 105
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 100,
+          "kind": "brake",
+          "span": 105
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 100,
+          "kind": "jam",
+          "span": 105
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 100,
+          "kind": "arm",
+          "span": 105
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 100,
+          "kind": "camera",
+          "span": 105
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 100,
+          "kind": "link",
+          "span": 105
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 240,
+          "kind": "pause",
+          "span": 198
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 240,
+          "kind": "glint",
+          "span": 198
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 240,
+          "kind": "brake",
+          "span": 198
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 240,
+          "kind": "jam",
+          "span": 198
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 240,
+          "kind": "arm",
+          "span": 198
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 240,
+          "kind": "camera",
+          "span": 198
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 240,
+          "kind": "link",
+          "span": 198
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 365,
+          "kind": "pause",
+          "span": 90
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 365,
+          "kind": "glint",
+          "span": 90
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 365,
+          "kind": "brake",
+          "span": 90
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 365,
+          "kind": "jam",
+          "span": 90
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 365,
+          "kind": "arm",
+          "span": 90
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 365,
+          "kind": "camera",
+          "span": 90
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 365,
+          "kind": "link",
+          "span": 90
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 710,
+          "kind": "pause",
+          "span": 131
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 710,
+          "kind": "glint",
+          "span": 131
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 710,
+          "kind": "brake",
+          "span": 131
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 710,
+          "kind": "jam",
+          "span": 131
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 710,
+          "kind": "arm",
+          "span": 131
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 710,
+          "kind": "camera",
+          "span": 131
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 710,
+          "kind": "link",
+          "span": 131
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1320,
+          "kind": "pause",
+          "span": 160
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1320,
+          "kind": "glint",
+          "span": 160
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1320,
+          "kind": "brake",
+          "span": 160
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1320,
+          "kind": "jam",
+          "span": 160
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1320,
+          "kind": "arm",
+          "span": 160
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1320,
+          "kind": "camera",
+          "span": 160
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1320,
+          "kind": "link",
+          "span": 160
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 91,
+          "kind": "glint",
+          "span": 205
+        }
+      ],
+      "lot": "RGR",
+      "mismatch": 0,
+      "offset": 3,
+      "rx": 8,
+      "scan": 7,
+      "speed": 1000,
+      "tx": 5
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 208,
+          "kind": "brake",
+          "span": 205
+        }
+      ],
+      "lot": "RGR",
+      "mismatch": 0,
+      "offset": 3,
+      "rx": 8,
+      "scan": 7,
+      "speed": 1000,
+      "tx": 5
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 143,
+          "kind": "jam",
+          "span": 205
+        }
+      ],
+      "lot": "RGR",
+      "mismatch": 0,
+      "offset": 3,
+      "rx": 8,
+      "scan": 7,
+      "speed": 1000,
+      "tx": 5
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 430,
+          "kind": "arm",
+          "span": 205
+        }
+      ],
+      "lot": "RGR",
+      "mismatch": 0,
+      "offset": 3,
+      "rx": 8,
+      "scan": 7,
+      "speed": 1000,
+      "tx": 5
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 203,
+          "kind": "camera",
+          "span": 205
+        }
+      ],
+      "lot": "RGR",
+      "mismatch": 0,
+      "offset": 3,
+      "rx": 8,
+      "scan": 7,
+      "speed": 1000,
+      "tx": 5
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 80,
+          "kind": "link",
+          "span": 205
+        }
+      ],
+      "lot": "RGR",
+      "mismatch": 0,
+      "offset": 3,
+      "rx": 8,
+      "scan": 7,
+      "speed": 1000,
+      "tx": 5
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1145,
+          "kind": "pause",
+          "span": 205
+        }
+      ],
+      "lot": "RGR",
+      "mismatch": 0,
+      "offset": 3,
+      "rx": 8,
+      "scan": 7,
+      "speed": 1000,
+      "tx": 5
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 91,
+          "kind": "glint",
+          "span": 205
+        }
+      ],
+      "lot": "RGR",
+      "mismatch": 0,
+      "offset": 3,
+      "rx": 8,
+      "scan": 15,
+      "speed": 1000,
+      "tx": 5
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 208,
+          "kind": "brake",
+          "span": 205
+        }
+      ],
+      "lot": "RGR",
+      "mismatch": 0,
+      "offset": 3,
+      "rx": 8,
+      "scan": 15,
+      "speed": 1000,
+      "tx": 5
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 143,
+          "kind": "jam",
+          "span": 205
+        }
+      ],
+      "lot": "RGR",
+      "mismatch": 0,
+      "offset": 3,
+      "rx": 8,
+      "scan": 15,
+      "speed": 1000,
+      "tx": 5
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 430,
+          "kind": "arm",
+          "span": 205
+        }
+      ],
+      "lot": "RGR",
+      "mismatch": 0,
+      "offset": 3,
+      "rx": 8,
+      "scan": 15,
+      "speed": 1000,
+      "tx": 5
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 203,
+          "kind": "camera",
+          "span": 205
+        }
+      ],
+      "lot": "RGR",
+      "mismatch": 0,
+      "offset": 3,
+      "rx": 8,
+      "scan": 15,
+      "speed": 1000,
+      "tx": 5
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 80,
+          "kind": "link",
+          "span": 205
+        }
+      ],
+      "lot": "RGR",
+      "mismatch": 0,
+      "offset": 3,
+      "rx": 8,
+      "scan": 15,
+      "speed": 1000,
+      "tx": 5
+    },
+    {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1145,
+          "kind": "pause",
+          "span": 205
+        }
+      ],
+      "lot": "RGR",
+      "mismatch": 0,
+      "offset": 3,
+      "rx": 8,
+      "scan": 15,
+      "speed": 1000,
+      "tx": 5
+    }
+  ],
+  "original": "81d3ee5ec98c33f53171802a0072144db49b44ee9c42c12c0c76db6ff8c97c85",
+  "status": "proposed",
+  "steps": [
+    {
+      "after": "b1fbd83739dbc28c0cc92c7b0b08dff6a273402011edb24ef8c4b30553b080fd",
+      "attempts": [
+        {
+          "operation": "Route by the latched verdict",
+          "sha256": "b1fbd83739dbc28c0cc92c7b0b08dff6a273402011edb24ef8c4b30553b080fd",
+          "status": "selected"
+        }
+      ],
+      "before": "81d3ee5ec98c33f53171802a0072144db49b44ee9c42c12c0c76db6ff8c97c85",
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "directory": "step-01",
+      "edit": "Route by the latched verdict",
+      "explanation": "The gripper received the wrong destination for an inspected ticket. Test the verdict-to-bin mapping.",
+      "finding": {
+        "code": "route",
+        "detail": "Part 1, observed value 1",
+        "ms": 554
+      },
+      "reduction_calls": 2,
+      "trace": "99a406aaf5382412eb9296515f53fdc9ffc4a69b212293f45f22f4103bb5d529"
+    },
+    {
+      "after": "411cfc63760dc642e41164b9eeb09d0987ade53202e45e738804c5ffe2858cdd",
+      "attempts": [
+        {
+          "operation": "Retain the receipt cursor across a pause",
+          "sha256": "411cfc63760dc642e41164b9eeb09d0987ade53202e45e738804c5ffe2858cdd",
+          "status": "selected"
+        }
+      ],
+      "before": "b1fbd83739dbc28c0cc92c7b0b08dff6a273402011edb24ef8c4b30553b080fd",
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1000,
+            "kind": "pause",
+            "span": 65
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "directory": "step-02",
+      "edit": "Retain the receipt cursor across a pause",
+      "explanation": "The busy pause at 1060 ms cleared the booked ID to 0. At 1070 ms the PLC credited receipt 1 again. The plant had made 1 deposits. No second deposit explains that increment.",
+      "finding": {
+        "code": "overcount",
+        "detail": "PLC 2 good / 0 reject, deposited 1 good / 0 reject",
+        "ms": 1070
+      },
+      "reduction_calls": 7,
+      "trace": "bbc0cc93c8b7057e7ac231122b278f13321fe1beef3a7a2371d86a57c67998c2"
+    },
+    {
+      "after": "677e90033fa1d75319cf337b54e013902c7c171825ccb7cd92cdaea7625fc408",
+      "attempts": [
+        {
+          "operation": "Release JamTrip on DriveOK",
+          "sha256": "677e90033fa1d75319cf337b54e013902c7c171825ccb7cd92cdaea7625fc408",
+          "status": "selected"
+        }
+      ],
+      "before": "411cfc63760dc642e41164b9eeb09d0987ade53202e45e738804c5ffe2858cdd",
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1000,
+            "kind": "jam",
+            "span": 65
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "directory": "step-03",
+      "edit": "Release JamTrip on DriveOK",
+      "explanation": "The drive is available after the obstruction, but the release guard still inhibits the outstanding piece.",
+      "finding": {
+        "code": "stall",
+        "detail": "2/3 deposited, phase 1",
+        "ms": 4950
+      },
+      "reduction_calls": 4,
+      "trace": "dacf021b8dd693c059c779abaccd91c0870d4bb718840f0fb16682252817eec5"
+    },
+    {
+      "after": "5e043a19bbe4857fa8d74c99dbfe3a0bb074842032a2d30d65a016c61954deb2",
+      "attempts": [
+        {
+          "operation": "Remove a timer override of Ready",
+          "sha256": "5e043a19bbe4857fa8d74c99dbfe3a0bb074842032a2d30d65a016c61954deb2",
+          "status": "selected"
+        }
+      ],
+      "before": "677e90033fa1d75319cf337b54e013902c7c171825ccb7cd92cdaea7625fc408",
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 240,
+            "kind": "camera",
+            "span": 198
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "directory": "step-04",
+      "edit": "Remove a timer override of Ready",
+      "explanation": "The timer allowed a transfer without a camera verdict. A missing reject bit is not a good inspection.",
+      "finding": {
+        "code": "uninspected",
+        "detail": "Part 1, observed value 0",
+        "ms": 363
+      },
+      "reduction_calls": 25,
+      "trace": "4af409994238ba8f1d8c2bcac8c360f11694d45cdd53168642e0ac82a77624f8"
+    }
+  ]
+}

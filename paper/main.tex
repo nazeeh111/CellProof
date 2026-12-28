@@ -1,0 +1,543 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=14pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},pdftitle={Joint timing models for controller fault discovery}]{hyperref}
+\definecolor{ink}{HTML}{174D63}
+\definecolor{quiet}{HTML}{63747D}
+\definecolor{papergray}{HTML}{ECF0F1}
+\definecolor{warm}{HTML}{A34128}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{1.15em}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.12}
+\raggedbottom
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\phead}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\axisbar}[2]{\makebox[155pt][l]{\textcolor{#1}{\rule{#2pt}{6pt}}}}
+\input{tables.tex}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Joint timing models for controller fault discovery\par}
+\vspace{5pt}
+{\large A paired study of verified repairs in a simulated sorting cell\par}
+\vspace{11pt}
+Nazeeh Abdul-Hadi
+\end{center}
+
+\begin{abstract}
+A controller can restart a transfer correctly and still count the preceding
+workpiece twice. We study whether modeling motion, controller scans and
+sampled communication together helps find such failures and reach a
+checked edit. We run native code compiled from Structured Text for seven
+single-defect controllers. Four search policies receive fourteen disturbances
+each on 24 line profiles under five timing assumptions. A separate
+checker requires productive recovery, correct routing and per-scan
+agreement with physical deposits. Of 672 matched jobs per timing view,
+the calibrated model led to 526 accepted repairs, versus 485 with
+the collapsed model, which fixes motion at nominal settings, uses
+10\,ms scans and synchronizes I/O. The mean first accepted test index
+fell by 0.84, charging 15 for a miss. A profile bootstrap gave a 95\%
+interval of 0.49 to 1.20. Median compute time among successes did not
+fall. Most pairs tied. The adaptive policy found every calibrated case
+before online reallocation could matter. These results concern a finite
+family of related programs, a shared simulator and a bounded edit grammar.
+They establish neither general repair ability nor hardware performance.
+\end{abstract}
+
+\section{The restart problem}
+
+One good piece has reached a bin. A robot is carrying the next piece when
+the line pauses. A last-receipt register still reports the first deposit.
+Clearing the controller's credit history on pause makes that old receipt
+look new. The conveyor can empty, the robot can return home and every
+physical piece can be in the right bin while the production record is wrong.
+
+This failure requires a particular ordering. The first receipt must have
+been credited. The sampled robot state must still indicate a transfer.
+The pause must overlap a scan, and the old receipt must remain observable
+after resumption. A test that moves a disturbance by a single scan can
+exercise a different program branch. Conversely, a timing model can help
+produce a failure that vanishes when the same input reaches the intended
+plant model. Counting discoveries alone rewards such a discrepancy.
+
+We therefore ask a narrower question. Under a fixed number of disturbance
+proposals, how early does a search produce a reproducible witness from
+which a small controller edit passes independent checks? We separate the
+cost of finding a witness from the cost of rejecting a misleading one,
+and distinguish both from the time required by a human engineer.
+
+\begin{figure}[ht]
+\centering\small
+\begin{tabular}{@{}c@{\quad$\longrightarrow$\quad}c@{\quad$\longrightarrow$\quad}c@{}}
+\textbf{Plant} & \textbf{Input register} & \textbf{Controller memory}\\[-2pt]
+One release & Last receipt $=1$ & Credited ID $=1$\\
+No new release & Last receipt $=1$ & \textcolor{warm}{Pause clears ID to 0}\\
+No new release & Last receipt $=1$ & \textcolor{warm}{Resume credits ID 1 again}\\
+\end{tabular}
+\caption{Three observations of the same ticket. The receipt stays fixed as the
+controller resets its cursor and credits the same release again.}
+\end{figure}
+
+\newpage
+\section{Execution model and requirements}
+
+A serialized lot contains good and reject workpieces in a known order.
+Each has a positive consecutive ticket. One carrier travels 240\,mm to
+a locating stop. The rollers can coast after seating. The camera needs
+a finite exposure. A transfer consumes a ticket, releases the piece at
+70\% of its service cycle and returns the robot before the next carrier
+loads. A repeated request for a consumed ticket cannot cause a second
+physical transfer. The controller has no analogous guarantee for counts.
+
+\phead{Three clocks.}
+We use integer milliseconds. A plant state $x_t$ includes position,
+roller speed, seating, exposure, transfer progress, disturbances and
+the physical deposit history. The input sampler has period $B$ and phase
+$\phi$. A scan reads the latest delivered sample. Let $S$ be the scan
+period, $d_j$ the age added by delivery of sample $j$, and $s_j$ its
+sampling time. In the periodic plant,
+\begin{equation}
+ s_j=\phi+jB,\qquad
+ j(k)=\max\{j:s_j+d_j\leq kS,\ j\text{ delivered}\},\qquad
+ a_k=kS-s_{j(k)} .
+\end{equation}
+An empty set means no usable image. Discarding out-of-order arrivals
+prevents regression. The input is fresh if $0\leq a_k\leq42$\,ms.
+The run permit is read directly. A native scan applies the compiled
+function block $C$ to memory $m_k$ and input $u_k$,
+\begin{equation}
+ (m_{k+1},v_k)=C(m_k,u_k),\qquad
+ x_{t+1}=F(x_t,\bar v_t,w_t).
+\end{equation}
+Here $w_t$ denotes the injected disturbance and $\bar v_t$ the most
+recent output after the transmit delay. Within a tick the harness delivers
+pending commands, samples, delivers images, scans when due, then advances
+the robot and belt. A deposit logged at $t$ first appears in a sample
+strictly after $t$. The alternate plant changes acceleration, drag,
+load-dependent slip, service and exposure times, and packet timing.
+
+\phead{Acceptance.}
+Let $D(t)$ count releases strictly before $t$. Let $b_i$ equal one
+for a rejected piece and zero otherwise. At a permitted fresh scan the
+expected cursor is $q_k=D(s_{j(k)})$. At an inhibited scan it retains
+its previous value, initially zero. The two required counters are
+\begin{equation}
+ (G_k,R_k)=\left(q_k-\sum_{i=1}^{q_k}b_i,\ \sum_{i=1}^{q_k}b_i\right).
+\end{equation}
+This rule makes the source of the count explicit. A held receipt may
+appear on many scans, but the right-hand side cannot increase unless a
+new physical release is visible. Conversely, a missed publication can
+leave the register behind physical truth without licensing an invented
+credit. The checker reconstructs this pair from the work order and physical log.
+It checks every scan, including the idle tail. Correct final totals cannot
+excuse a late credit, transient duplication or a misrouted ticket.
+
+\newpage
+\section{From a witness to a checked change}
+
+\phead{Operational obligations.}
+For each ID the event sequence must be load, seat, inspect, grip, deposit
+and return. A grip requires both location channels, stopped rollers, an
+available arm, a valid verdict and the right ticket. Commands must be
+inhibited on stale data and during a pause. An empty pick, a pickup before
+inspection or at positive speed, or a wrong destination is a failure.
+The final job must be idle with every release reconciled. For $n$ pieces,
+let $U$ be the length of the union of the disturbance intervals in ms.
+The simulated horizon $H$ and latest admissible final return $L$ are
+\begin{equation}
+ H=1500n+450,\qquad L=\min\{H-1,\ 1200n+150+\min(U,900)\}.
+\end{equation}
+These fixture parameters make a permanently stopped line fail even with
+perfectly consistent zero counts. They are engineering choices for the
+experiment and have no status as machine limits.
+
+\phead{Diagnosis.}
+A fast monitor flags consequential behaviors, including stalled recovery,
+stale powered commands, invalid physical pickups, routing errors and count
+disagreement. A scenario contains the work order, clocks, dynamics and
+half-open disturbance intervals. The diagnostic routine removes individual
+disturbances and perturbs one timing parameter at a time. Persistence of a
+signature argues against necessity of that factor at the tested setting.
+A disappearing signature shows sensitivity. Neither identifies a unique
+physical cause.
+
+The reducer first takes large steps, then repeats elementary moves until
+none preserves the monitor signature. A move deletes an interval, trims
+one end by 1\,ms or removes the last piece. The result is one-minimal in
+that neighborhood. The procedure does not search all placements or all
+shorter lots. The signature can also conflate two causes.
+
+\phead{Repair and review.}
+A finite edit grammar recognizes receipt clears, timeout disjunctions,
+fault-release guards, stale-image exceptions and speculative pick branches.
+The monitor localizes a class of edits. The proposer compiles each
+candidate and screens the witness, an ordinary job and a changed lot.
+It can abstain. It has no operation for changing the plant, contract or
+checker. A separate process reconstructs requirements directly from scans
+and events, reruns both programs on the original and reduced disturbances
+and compares decisions on the frozen input tape. For the receipt edit it
+also requires identical full physical histories. When motion changes,
+only fresh closed-loop execution can decide recovery.
+
+\phead{A diagnostic distinction.}
+Consider a timeout that allows a pick after six scans of indicated roller
+motion. On a line with 5\,ms scans this count represents roughly 30\,ms.
+The command may arrive after the rollers stop. In that case the physical
+log contains no moving pickup even though the controller authorized one
+without a valid stopped image. The checker distinguishes what was known
+at issue time from what happened at actuation time. A guard that is
+accidentally rescued by transport delay remains a defect.
+
+\newpage
+\section{Paired experiment}
+
+We seeded seven defects in one function block. The affected decisions
+are the credit cursor at interruption, speculative grip on an early eye,
+a brake timeout, jam release, recovery of a busy servo, a vision timeout
+and an exception to the freshness guard. Each specimen contains one
+injection. The grammar knows the kinds of edits but receives only the
+individual source and development observations. All accepted edits in
+this corpus lead to one distinct corrected source. The number of
+campaigns is therefore not the number of independent repair algorithms
+or programs.
+
+\phead{Profiles and model views.}
+We drew 24 profiles using seeds 1200 through 1223. Each has three
+pieces with both dispositions. The ranges were 5--18\,ms per scan,
+3--17\,ms per sample, 0--14\,ms input delay, 0--12\,ms output delay,
+0--8\,ms sampler phase, 760--1320\,mm/s belt speed, 6--22\,ms coast
+parameter, 24--62\,ms exposure and 300--475\,ms robot service. The
+reference is a software simulation with the drawn parameters.
+The joint view has those exact parameters. The collapsed view fixes
+motion at 1000\,mm/s, 8\,ms coast, 32\,ms exposure and 360\,ms service,
+uses 10\,ms scans and acquires a fresh image at each scan with zero
+transport delay when communication is available. Three intermediate
+views independently replace the communication model, the scan period
+or the motion profile. All execute the native controller.
+
+\phead{Four policies.}
+Each scheduler receives a nominal trace followed by fourteen opportunities.
+It can perturb pause, eye, brake, jam, arm, camera or input delivery.
+All schedulers visit each family once in the same seeded order during the
+first seven proposals. They do not read the defect label.
+
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item The conventional schedule uses two fixed engineering time and
+duration pairs per family, regardless of the line profile.
+\item Coverage-guided mutation starts with random placements. It retains
+inputs that add a named observer state and mutates the family, start or
+width of a retained input. The observer tracks 39 phase, image-age,
+motion, sensor, receipt and fault features. This is behavioral coverage.
+\item Symbolic scheduling uses Z3 \cite{z3} to choose integer bus, scan
+and interval variables over nominal service windows. It constrains
+sample delivery and command arrival and concretely executes each solution.
+It does not symbolically execute the entire controller.
+\item The adaptive scheduler anchors disturbances to observed phases.
+After one pass, an upper-confidence rule \cite{auer} reallocates tests
+using state novelty and alert feedback.
+\end{enumerate}
+
+For example, a symbolic placement requires a sample $s$ in the chosen
+nominal phase, a scan $t$ with $s+d\le t<s+d+B$, and an interval
+$[a,a+w)$ containing both $s$ and $t$. Here $d$ is the nominal input
+delay. The scan output plus its delivery delay must lie before the
+phase boundary. An arm outage can invalidate the nominal path that
+supplied the boundary. This is why the solver's answer is tested in
+closed loop.
+
+\newpage
+\section{Evaluation and main result}
+
+The scheduler finishes before seeing reference results. Each disturbance
+is replayed on the designated reference, including negative tests. The
+first model and reference pair with the same consequential signature
+enters reduction and edit search. A campaign submits at most one candidate. We score an independently accepted edit by the index $J$ of
+that witness, with zero for a confirmed nominal failure and 15 for a miss.
+Thus $J$ combines discovery order and noncompletion. It is not a clock.
+Let $J_{ipmv}$ denote the score for profile $i$, policy $p$, mutant $m$
+and view $v$. Our primary paired contrast is
+\begin{equation}
+ \widehat{\Delta}=\frac{1}{24}\sum_{i=1}^{24}
+ \frac{1}{28}\sum_{p=1}^4\sum_{m=1}^7
+ (J_{ipm,\mathrm{collapsed}}-J_{ipm,\mathrm{joint}}).
+\end{equation}
+Positive values favor joint timing. Percentile intervals resample 24
+whole profiles with replacement 10,000 times. They describe variability
+under the profile generator conditional on this corpus and search design.
+
+\begin{table}[ht]
+\centering\small
+\caption{Transfer and acceptance by timing view. Each row covers 672 jobs.
+A false clear is a negative discovery screen on a disturbance that triggers
+a reference alert, out of 9,408 disturbances per row.}
+\medskip
+\begin{tabular}{lrrrrr}
+\toprule
+View & Accepted & Missed & Mean $J$ & False clears & Coverage \\
+\midrule
+\ViewRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+Of the 672 primary pairs, 91 improved, 22 worsened and 559 tied.
+The mean difference was 0.841 (95\% interval 0.487 to 1.202).
+Acceptance rose from 72.2\% to 78.3\%. Joint timing had no false
+clears by construction because its discovery model matches the nominal
+reference. The independent checker still found 106 contract violations
+on its screen-negative disturbed runs. For example, a request can violate
+the scan's stop prerequisite even if the rollers finish braking before
+the command arrives.
+
+\phead{Earlier discovery or fewer misses?}
+Both views solved 466 jobs, only joint solved 60, only collapsed solved
+19, and both missed 127. The 466 common successes account for 124 of
+the 565 total index points gained, or 0.27 proposals per common success.
+The remaining 441 points come from jobs solved by only one view.
+The headline difference is thus sensitive to the penalty for a miss.
+
+Six of the 840 nominal profile, specimen and view combinations diverged
+from the shared trajectory. This observation led us to retain per-specimen
+calibration and score nominal discoveries explicitly. Excluding every
+profile--specimen pair with a nominal contract violation in any view
+left 652 policy pairs. The profile-weighted contrast was 0.774
+(0.436 to 1.120).
+
+\newpage
+\section{Where the improvement comes from}
+
+\begin{table}[ht]
+\centering\small
+\caption{Joint timing by policy, 168 campaigns each. Time is median
+charged compute time among successes, in seconds. Rate is mean pieces per
+simulated second in the repaired witness. Coverage is the mean fraction
+of the named observer features reached.}
+\medskip
+\begin{tabular}{lrrrrrr}
+\toprule
+Policy & Accepted & Missed & Mean $J$ & Time & Rate & Coverage\\
+\midrule
+\PolicyRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l@{\hspace{8pt}}lrl}
+&\textcolor{quiet}{Lower mean index with joint timing}&Estimate&95\% interval\\
+\PolicyBars
+\end{tabular}
+\caption{Collapsed minus joint score within policy. Bars start at zero
+and show point estimates. Intervals are descriptive and unadjusted.}
+\end{figure}
+
+\noindent
+The adaptive policy's 168 successes warrant a closer look. Two came from
+calibration. The other 166 occurred in the first seven proposals.
+Reallocation starts on proposal eight. Consequently the observed score
+for joint timing would be unchanged if we removed learning after the first
+pass. The finding favors phase-aware placement on this corpus. It supplies
+no evidence for a benefit from online learning. Similarly, the symbolic
+policy's larger contrast concerns its dependence on accurate windows.
+It does not establish that a general symbolic executor is slower or faster.
+
+The witness selection rule lets a nontransferring alert give way to a
+later one. Requiring the first model-positive submission itself to transfer
+and pass reduced collapsed acceptance to 461 and left joint acceptance
+at 526. The index difference became 1.067 (0.701 to 1.443).
+Across all 3,360 campaigns, 73 successes depended on this extra chance.
+
+The joint median charged time among successes was 2.34\,s against
+2.26\,s for collapsed. The mean number of simulated runs charged through
+decision was 93.1 versus 88.8. Successful repairs incur substantially more
+checking work than misses. With a cap of 120 such runs, 464 versus 426
+jobs passed. At 140 the counts were 525 versus 484. A lower proposal
+index here does not imply less computation.
+
+\newpage
+\section{One replay and its alternatives}
+
+In the nominal three-piece example, the work order is good, reject,
+good. The second grip occurs at 963\,ms. Permission is absent during
+$[1000,1065)$\,ms. The interrupted controller clears its booked ID
+while the robot is busy. The independent ledger detects that reset
+immediately. The discovery monitor reports the first excess
+count on resumption.
+
+\begin{table}[ht]
+\centering\small
+\caption{Receipt failure trace. The last two columns give credited
+good/reject totals. Physical counts refer to releases completed before
+the selected scan.}
+\medskip
+\begin{tabular}{rllrrr}
+\toprule
+Scan (ms)&Condition&Receipt&Physical&Original&Edited\\
+\midrule
+\ReplayRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent
+The edit removes a reset of the booked ID during a busy pause. It leaves
+the tally, actuator and inspection logic intact. A retained receipt equal
+to the cursor cannot satisfy the strict increment guard. If the next
+receipt advances by exactly one ID and retains its bin, the guard credits
+that bin once and advances the cursor. Induction over permitted scans then
+gives the required prefix counts, provided receipts are not skipped,
+reordered or reused. This argument does not cover power loss, counter
+wraparound or an overwritten receipt.
+
+The two executions share every one of 496 input records. Both deposit
+at 554, 1287 and 1954\,ms and return home at 2062\,ms. A distinct
+deposit or delayed physical completion cannot explain the extra credit.
+Deletion and edge trimming reduce the failure to two pieces and a 1\,ms
+pause beginning at 1000\,ms. A different load law places the original
+pause before the second grip, so identical disturbance times need not
+recreate the same state.
+
+\begin{figure}[ht]
+\centering\small
+\WindowPlot
+\caption{Duplicate credits by start time (ms) of a 65\,ms pause.
+Colored segments are failing starts, with counts at right. The sweep
+uses 2,001 integer starts per row. All 6,003 edited replays passed.}
+\end{figure}
+
+\noindent
+The joint and synchronous models predict nearly equal totals but
+disagree at 313 individual starts. Changing the plant law changes 731
+classifications relative to joint. These exhaustive placements for the
+illustrative lot are a separate sensitivity analysis. They do not enter
+the matched discovery budgets.
+
+For an independent transport check the harness runs Modbus TCP over a
+private IPv4 loop interface inside a software TCP stack. Each scan writes
+14 input registers and reads nine output registers. The packet reader
+checks the handshake, IP and TCP checksums, stream continuity, transaction
+numbers and register values. Both 992-transaction runs agree with direct
+execution. These are synthetic transport times, separate from the modeled
+delay in the discovery campaign.
+
+\newpage
+\section{Generalization and limitations}
+
+The reserved generator withholds bouncing permits, pulsed reflections,
+changed inertia, position-dependent obstruction, power dips, resetting
+exposures, reordered packets and occlusion from the proposer. Six additional
+job or pause patterns and four draws per held family give 38 scenarios.
+Each is run twice with all inputs except the plant law fixed. In 6,384
+original-program pairs across profiles, 714 failed under both laws,
+122 only under the nominal law and 136 only under the alternative.
+The single distinct corrected program passed all 912 corresponding
+pairs. Identical candidate checks were reused within a profile. Counting
+them once per submitted proposal would exaggerate the independent evidence.
+
+Across the five views, 646 campaigns produced no local alert even though
+the original failed a reserved check. Another limitation is selection.
+All 2,469 submitted edits passed. That rate says little about how often a
+less constrained repair system would produce a misleading patch. We use
+negative controls to test the checker separately. A stopped line, an
+extra increment, a forced good route, a truncated scan series and a
+modified contract must be rejected. A count that reconciles one fresh
+scan late escapes the monitor and violates the acceptance rule.
+
+Two additional controller edits passed the original three-piece replay.
+One routed only ticket two to the reject bin. The other preserved the
+cursor only when interrupted during ticket two. The first failed 76 of
+76 reserved scenarios in the standalone suite, the second just two.
+These deliberately narrow edits test whether the suite can reject
+example-specific fixes even when the original trace looks correct.
+
+\phead{Validity.}
+The reference and checker share a compiler and simulator. Agreement cannot
+exclude a common error in either. Profiles span constructed ranges rather
+than measured industrial distributions. The exposure and robot are timing
+models, the motion is serialized, and the queue has one carrier at a time.
+All faults end. No test establishes a safety property, an absolute
+throughput guarantee or behavior under permanent loss of a component.
+The mechanical exchange model, circuit calculations and kinematic replay
+are supplementary engineering artifacts. No hardware or external robotics
+runtime contributes to the experimental outcomes.
+
+\phead{Computation.}
+Every campaign executes all fourteen disturbances in each of two models.
+The cost through decision charges both calibrations, the selected prefix
+of both sequences, reduction, proposal tests, paired closed-loop replays,
+input-tape work and the full reserved check for a submitted edit. A shared
+solver schedule and a shared qualification are each charged in full to
+their users. Timing uses a warm native build cache on an arm64 host,
+can include compilation of a new candidate and is sensitive to load.
+The accounting excludes retrospective checks of screen negatives. A
+useful next experiment would replace the common source and shared motion
+law with independently authored controllers and measured signal traces.
+
+\newpage
+\section{Related work and reproducibility}
+
+Lee and Park survey the relationship between a controller and a virtual
+plant \cite{lee}. Our controller is a software build running against
+simulation. R\"osch and Vogel-Heuser classify and inject faults in
+production systems \cite{rosch}. He et al.\ generate Structured Text tests
+through dynamic symbolic execution \cite{he}. Biallas et al.\ localize
+causes in PLC counterexamples \cite{biallas}. Here, the object of the
+comparison is the route from a timing-sensitive alert to a qualified
+source edit. We use behavioral novelty in the spirit of coverage-guided
+mutation \cite{bohme}, local reduction related to delta debugging
+\cite{zeller} and separate acceptance tests motivated by repair overfitting
+\cite{smith}. The small grammar and repeated use of one line are essential
+to interpreting the outcome.
+
+\phead{Artifacts.}
+The \href{https://github.com/nazeeh111/CellProof}{source and data repository}
+contains the Structured Text, compiler pins, physical event definitions,
+trace reader, timing profiles, SMT generator, raw decisions and calculation
+scripts. Run \texttt{make replay} for the interrupted trace,
+\texttt{make verify} for the independent checks and
+\texttt{python3 -m experiments.report} for the tables from the archived
+records. The source bundle of this article needs only pdf\LaTeX{}.
+No external graphics, shell commands or bibliography program are required.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{lee} C.~G. Lee and S.~C. Park.
+Survey on the virtual commissioning of manufacturing systems.
+\emph{J. Comput. Des. Eng.} 1(3), 213--222, 2014.
+\doi{10.7315/JCDE.2014.021}.
+\bibitem{rosch} S. R\"osch and B. Vogel-Heuser.
+A light-weight fault injection approach to test automated production
+system PLC software in industrial practice.
+\emph{Control Eng. Pract.} 58, 12--23, 2017.
+\doi{10.1016/j.conengprac.2016.09.012}.
+\bibitem{he} W. He, J. Shi, T. Su, Z. Lu, L. Hao and Y. Huang.
+Automated test generation for IEC 61131-3 ST programs via dynamic symbolic execution.
+\emph{Sci. Comput. Program.} 206, 102608, 2021.
+\doi{10.1016/j.scico.2021.102608}.
+\bibitem{biallas} S. Biallas, N. Friedrich, H. Simon and S. Kowalewski.
+Automatic error cause localization of faulty PLC programs.
+\emph{IFAC-PapersOnLine} 48(7), 79--84, 2015.
+\doi{10.1016/j.ifacol.2015.06.476}.
+\bibitem{bohme} M. B\"ohme, V.-T. Pham and A. Roychoudhury.
+Coverage-based greybox fuzzing as Markov chain.
+In \emph{CCS}, 1032--1043, 2016. \doi{10.1145/2976749.2978428}.
+\bibitem{z3} L. de Moura and N. Bj{\o}rner.
+Z3: An efficient SMT solver. In \emph{TACAS}, 337--340, 2008.
+\doi{10.1007/978-3-540-78800-3_24}.
+\bibitem{auer} P. Auer, N. Cesa-Bianchi and P. Fischer.
+Finite-time analysis of the multiarmed bandit problem.
+\emph{Mach. Learn.} 47, 235--256, 2002. \doi{10.1023/A:1013689704352}.
+\bibitem{zeller} A. Zeller and R. Hildebrandt.
+Simplifying and isolating failure-inducing input.
+\emph{IEEE Trans. Softw. Eng.} 28(2), 183--200, 2002. \doi{10.1109/32.988498}.
+\bibitem{smith} E.~K. Smith, E. Barr, C. Le Goues and Y. Brun.
+Is the cure worse than the disease? Overfitting in automated program repair.
+In \emph{ESEC/FSE}, 532--543, 2015. \doi{10.1145/2786805.2786825}.
+\end{thebibliography}
+\endgroup
+\end{document}

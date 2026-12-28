@@ -1,56 +1,70 @@
 """Generate self-contained incident folders. Verification is a separate command."""
+
 from pathlib import Path
-from .cases import Case, Fault, TRAIN
+
+from .cases import TRAIN, Case, Fault
 from .repair import alternatives, explanation, minimize, patch, propose
 from .runtime import compile_st, digest, project, save, simulate
 from .screen import screen
 
-PROJECTS=('restart','beam','brake','jam','servo','vision','network')
+PROJECTS = ("restart", "beam", "brake", "jam", "servo", "vision", "network")
 
 
 def discovery_cases():
     # Every project receives the same library of commissioning disturbances.
-    for at,span in ((1000,65),(100,105),(240,198),(365,90),(710,131),(1320,160)):
+    for at, span in ((1000, 65), (100, 105), (240, 198), (365, 90), (710, 131), (1320, 160)):
         for kind in TRAIN:
-            yield Case((Fault(kind,at,span),))
+            yield Case((Fault(kind, at, span),))
 
 
-def diagnose(name,folder,case=None):
+def diagnose(name, folder, case=None):
     if name not in PROJECTS:
-        raise ValueError('Unknown controller')
-    original=project(name)
-    module=compile_st(original)
-    if screen(simulate(module,Case())):
-        raise RuntimeError('Nominal production already fails')
-    for index,c in enumerate([case] if case else discovery_cases(),1):
-        trace=simulate(module,c)
-        finding=screen(trace)
+        raise ValueError("Unknown controller")
+    original = project(name)
+    module = compile_st(original)
+    if screen(simulate(module, Case())):
+        raise RuntimeError("Nominal production already fails")
+    for index, c in enumerate([case] if case else discovery_cases(), 1):
+        trace = simulate(module, c)
+        finding = screen(trace)
         if finding:
             break
     else:
-        raise ValueError('No fault found in the given budget')
-    small,calls=minimize(module,c,finding.code)
-    edit,trials=propose(original,c,trace)
+        raise ValueError("No fault found in the given budget")
+    small, calls = minimize(module, c, finding.code)
+    edit, trials = propose(original, c, trace)
     if edit is None:
-        raise ValueError('No passing proposal in this edit grammar')
-    candidate=compile_st(edit.source)
-    corrected=simulate(candidate,c)
-    if screen(corrected) or screen(simulate(candidate,small)):
-        raise RuntimeError('Candidate did not resolve both witnesses')
-    folder=Path(folder)
-    folder.mkdir(parents=True,exist_ok=True)
-    relative='controllers/Cell.st' if name=='restart' else f'controllers/specimens/{name}.st'
-    diff=patch(original,edit.source,relative)
-    (folder/'controller.patch').write_text(diff)
-    (folder/'proposed.st').write_text(edit.source)
-    save(folder/'minimal.json',small.to_dict())
-    save(folder/'original.json',trace.export(),compact=True)
-    save(folder/'repaired.json',corrected.export(),compact=True)
-    report=dict(project=name,source=relative,original_sha256=digest(original),
-                proposed_sha256=digest(edit.source),patch_sha256=digest(diff),
-                original_trace=trace.fingerprint(),repaired_trace=corrected.fingerprint(),
-                case=c.to_dict(),failure=finding.to_dict(),explanation=explanation(trace,finding),
-                minimized=small.to_dict(),minimization_runs=calls,discovery_runs=index,
-                hypotheses=alternatives(module,c,trace),trials=trials,operation=edit.operation)
-    save(folder/'diagnosis.json',report)
+        raise ValueError("No passing proposal in this edit grammar")
+    candidate = compile_st(edit.source)
+    corrected = simulate(candidate, c)
+    if screen(corrected) or screen(simulate(candidate, small)):
+        raise RuntimeError("Candidate did not resolve both witnesses")
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    relative = "controllers/Cell.st" if name == "restart" else f"controllers/specimens/{name}.st"
+    diff = patch(original, edit.source, relative)
+    (folder / "controller.patch").write_text(diff)
+    (folder / "proposed.st").write_text(edit.source)
+    save(folder / "minimal.json", small.to_dict())
+    save(folder / "original.json", trace.export(), compact=True)
+    save(folder / "repaired.json", corrected.export(), compact=True)
+    report = dict(
+        project=name,
+        source=relative,
+        original_sha256=digest(original),
+        proposed_sha256=digest(edit.source),
+        patch_sha256=digest(diff),
+        original_trace=trace.fingerprint(),
+        repaired_trace=corrected.fingerprint(),
+        case=c.to_dict(),
+        failure=finding.to_dict(),
+        explanation=explanation(trace, finding),
+        minimized=small.to_dict(),
+        minimization_runs=calls,
+        discovery_runs=index,
+        hypotheses=alternatives(module, c, trace),
+        trials=trials,
+        operation=edit.operation,
+    )
+    save(folder / "diagnosis.json", report)
     return report

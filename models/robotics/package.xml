@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>cellproof_replay</name>
+  <version>0.1.0</version>
+  <description>Local, recorded inspection-cell joint and collision replay</description>
+  <maintainer email="196516325+nazeeh111@users.noreply.github.com">CellProof contributors</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>ament_index_cpp</depend>
+  <depend>rclcpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>moveit_core</depend>
+  <depend>srdfdom</depend>
+  <depend>urdf</depend>
+  <depend>gz_transport_vendor</depend>
+  <depend>gz_msgs_vendor</depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

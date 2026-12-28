@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<robot name="sorter">
+  <group name="gantry">
+    <joint name="y_travel" />
+    <joint name="z_extension" />
+  </group>
+  <disable_collisions link1="base" link2="slide" reason="Adjacent" />
+  <disable_collisions link1="slide" link2="tool" reason="Adjacent" />
+</robot>

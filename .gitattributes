@@ -4,3 +4,14 @@
 *.pcap binary
 *.pdf binary
 *.zip binary
+*.mcap binary
+*.png binary
+*.woff2 binary
+*.json.gz binary
+output/CellProof.html -diff
+studio/assembly.js -diff
+studio/programs.js -diff
+models/mechanical/sorter.step -diff
+
+# Retain upstream license formatting.
+studio/fonts/LICENSE.txt whitespace=-blank-at-eol

@@ -1,0 +1,1056 @@
+<?xml version="1.0"?>
+<robot name="sorter">
+  <link name="base">
+    <visual name="near_side">
+      <origin xyz="0.12 -0.042 0.045" rpy="0 0 0" />
+      <geometry>
+        <box size="0.306 0.006 0.026" />
+      </geometry>
+      <material name="near_side_finish">
+        <color rgba="0.72941 0.81569 0.83529 1" />
+      </material>
+    </visual>
+    <collision name="near_side">
+      <origin xyz="0.12 -0.042 0.045" rpy="0 0 0" />
+      <geometry>
+        <box size="0.306 0.006 0.026" />
+      </geometry>
+    </collision>
+    <visual name="near_inlay">
+      <origin xyz="0.12 -0.0453 0.045" rpy="0 0 0" />
+      <geometry>
+        <box size="0.295 0.0006 0.005" />
+      </geometry>
+      <material name="near_inlay_finish">
+        <color rgba="0.32157 0.45098 0.49020 1" />
+      </material>
+    </visual>
+    <collision name="near_inlay">
+      <origin xyz="0.12 -0.0453 0.045" rpy="0 0 0" />
+      <geometry>
+        <box size="0.295 0.0006 0.005" />
+      </geometry>
+    </collision>
+    <visual name="near_foot_0">
+      <origin xyz="0 -0.042 0.002" rpy="0 0 0" />
+      <geometry>
+        <box size="0.028 0.015 0.004" />
+      </geometry>
+      <material name="near_foot_0_finish">
+        <color rgba="0.19216 0.27451 0.30196 1" />
+      </material>
+    </visual>
+    <collision name="near_foot_0">
+      <origin xyz="0 -0.042 0.002" rpy="0 0 0" />
+      <geometry>
+        <box size="0.028 0.015 0.004" />
+      </geometry>
+    </collision>
+    <visual name="near_leg_0">
+      <origin xyz="0 -0.042 0.018" rpy="0 0 0" />
+      <geometry>
+        <box size="0.018 0.01 0.028" />
+      </geometry>
+      <material name="near_leg_0_finish">
+        <color rgba="0.85882 0.90980 0.92549 1" />
+      </material>
+    </visual>
+    <collision name="near_leg_0">
+      <origin xyz="0 -0.042 0.018" rpy="0 0 0" />
+      <geometry>
+        <box size="0.018 0.01 0.028" />
+      </geometry>
+    </collision>
+    <visual name="near_foot_1">
+      <origin xyz="0.24 -0.042 0.002" rpy="0 0 0" />
+      <geometry>
+        <box size="0.028 0.015 0.004" />
+      </geometry>
+      <material name="near_foot_1_finish">
+        <color rgba="0.19216 0.27451 0.30196 1" />
+      </material>
+    </visual>
+    <collision name="near_foot_1">
+      <origin xyz="0.24 -0.042 0.002" rpy="0 0 0" />
+      <geometry>
+        <box size="0.028 0.015 0.004" />
+      </geometry>
+    </collision>
+    <visual name="near_leg_1">
+      <origin xyz="0.24 -0.042 0.018" rpy="0 0 0" />
+      <geometry>
+        <box size="0.018 0.01 0.028" />
+      </geometry>
+      <material name="near_leg_1_finish">
+        <color rgba="0.85882 0.90980 0.92549 1" />
+      </material>
+    </visual>
+    <collision name="near_leg_1">
+      <origin xyz="0.24 -0.042 0.018" rpy="0 0 0" />
+      <geometry>
+        <box size="0.018 0.01 0.028" />
+      </geometry>
+    </collision>
+    <visual name="far_side">
+      <origin xyz="0.12 0.042 0.045" rpy="0 0 0" />
+      <geometry>
+        <box size="0.306 0.006 0.026" />
+      </geometry>
+      <material name="far_side_finish">
+        <color rgba="0.72941 0.81569 0.83529 1" />
+      </material>
+    </visual>
+    <collision name="far_side">
+      <origin xyz="0.12 0.042 0.045" rpy="0 0 0" />
+      <geometry>
+        <box size="0.306 0.006 0.026" />
+      </geometry>
+    </collision>
+    <visual name="far_inlay">
+      <origin xyz="0.12 0.0453 0.045" rpy="0 0 0" />
+      <geometry>
+        <box size="0.295 0.0006 0.005" />
+      </geometry>
+      <material name="far_inlay_finish">
+        <color rgba="0.32157 0.45098 0.49020 1" />
+      </material>
+    </visual>
+    <collision name="far_inlay">
+      <origin xyz="0.12 0.0453 0.045" rpy="0 0 0" />
+      <geometry>
+        <box size="0.295 0.0006 0.005" />
+      </geometry>
+    </collision>
+    <visual name="far_foot_0">
+      <origin xyz="0 0.042 0.002" rpy="0 0 0" />
+      <geometry>
+        <box size="0.028 0.015 0.004" />
+      </geometry>
+      <material name="far_foot_0_finish">
+        <color rgba="0.19216 0.27451 0.30196 1" />
+      </material>
+    </visual>
+    <collision name="far_foot_0">
+      <origin xyz="0 0.042 0.002" rpy="0 0 0" />
+      <geometry>
+        <box size="0.028 0.015 0.004" />
+      </geometry>
+    </collision>
+    <visual name="far_leg_0">
+      <origin xyz="0 0.042 0.018" rpy="0 0 0" />
+      <geometry>
+        <box size="0.018 0.01 0.028" />
+      </geometry>
+      <material name="far_leg_0_finish">
+        <color rgba="0.85882 0.90980 0.92549 1" />
+      </material>
+    </visual>
+    <collision name="far_leg_0">
+      <origin xyz="0 0.042 0.018" rpy="0 0 0" />
+      <geometry>
+        <box size="0.018 0.01 0.028" />
+      </geometry>
+    </collision>
+    <visual name="far_foot_1">
+      <origin xyz="0.24 0.042 0.002" rpy="0 0 0" />
+      <geometry>
+        <box size="0.028 0.015 0.004" />
+      </geometry>
+      <material name="far_foot_1_finish">
+        <color rgba="0.19216 0.27451 0.30196 1" />
+      </material>
+    </visual>
+    <collision name="far_foot_1">
+      <origin xyz="0.24 0.042 0.002" rpy="0 0 0" />
+      <geometry>
+        <box size="0.028 0.015 0.004" />
+      </geometry>
+    </collision>
+    <visual name="far_leg_1">
+      <origin xyz="0.24 0.042 0.018" rpy="0 0 0" />
+      <geometry>
+        <box size="0.018 0.01 0.028" />
+      </geometry>
+      <material name="far_leg_1_finish">
+        <color rgba="0.85882 0.90980 0.92549 1" />
+      </material>
+    </visual>
+    <collision name="far_leg_1">
+      <origin xyz="0.24 0.042 0.018" rpy="0 0 0" />
+      <geometry>
+        <box size="0.018 0.01 0.028" />
+      </geometry>
+    </collision>
+    <visual name="tail_pulley">
+      <origin xyz="-0.016 0 0.045" rpy="1.570796327 0 0" />
+      <geometry>
+        <cylinder length="0.078" radius="0.012" />
+      </geometry>
+      <material name="tail_pulley_finish">
+        <color rgba="0.52941 0.64314 0.67843 1" />
+      </material>
+    </visual>
+    <collision name="tail_pulley">
+      <origin xyz="-0.016 0 0.045" rpy="1.570796327 0 0" />
+      <geometry>
+        <cylinder length="0.078" radius="0.012" />
+      </geometry>
+    </collision>
+    <visual name="tail_axle_-1">
+      <origin xyz="-0.016 -0.047 0.045" rpy="1.570796327 0 0" />
+      <geometry>
+        <cylinder length="0.004" radius="0.006" />
+      </geometry>
+      <material name="tail_axle_-1_finish">
+        <color rgba="0.32157 0.45098 0.49020 1" />
+      </material>
+    </visual>
+    <collision name="tail_axle_-1">
+      <origin xyz="-0.016 -0.047 0.045" rpy="1.570796327 0 0" />
+      <geometry>
+        <cylinder length="0.004" radius="0.006" />
+      </geometry>
+    </collision>
+    <visual name="tail_axle_1">
+      <origin xyz="-0.016 0.047 0.045" rpy="1.570796327 0 0" />
+      <geometry>
+        <cylinder length="0.004" radius="0.006" />
+      </geometry>
+      <material name="tail_axle_1_finish">
+        <color rgba="0.32157 0.45098 0.49020 1" />
+      </material>
+    </visual>
+    <collision name="tail_axle_1">
+      <origin xyz="-0.016 0.047 0.045" rpy="1.570796327 0 0" />
+      <geometry>
+        <cylinder length="0.004" radius="0.006" />
+      </geometry>
+    </collision>
+    <visual name="head_pulley">
+      <origin xyz="0.256 0 0.045" rpy="1.570796327 0 0" />
+      <geometry>
+        <cylinder length="0.078" radius="0.012" />
+      </geometry>
+      <material name="head_pulley_finish">
+        <color rgba="0.52941 0.64314 0.67843 1" />
+      </material>
+    </visual>
+    <collision name="head_pulley">
+      <origin xyz="0.256 0 0.045" rpy="1.570796327 0 0" />
+      <geometry>
+        <cylinder length="0.078" radius="0.012" />
+      </geometry>
+    </collision>
+    <visual name="head_axle_-1">
+      <origin xyz="0.256 -0.047 0.045" rpy="1.570796327 0 0" />
+      <geometry>
+        <cylinder length="0.004" radius="0.006" />
+      </geometry>
+      <material name="head_axle_-1_finish">
+        <color rgba="0.32157 0.45098 0.49020 1" />
+      </material>
+    </visual>
+    <collision name="head_axle_-1">
+      <origin xyz="0.256 -0.047 0.045" rpy="1.570796327 0 0" />
+      <geometry>
+        <cylinder length="0.004" radius="0.006" />
+      </geometry>
+    </collision>
+    <visual name="head_axle_1">
+      <origin xyz="0.256 0.047 0.045" rpy="1.570796327 0 0" />
+      <geometry>
+        <cylinder length="0.004" radius="0.006" />
+      </geometry>
+      <material name="head_axle_1_finish">
+        <color rgba="0.32157 0.45098 0.49020 1" />
+      </material>
+    </visual>
+    <collision name="head_axle_1">
+      <origin xyz="0.256 0.047 0.045" rpy="1.570796327 0 0" />
+      <geometry>
+        <cylinder length="0.004" radius="0.006" />
+      </geometry>
+    </collision>
+    <visual name="top_belt">
+      <origin xyz="0.12 0 0.0585" rpy="0 0 0" />
+      <geometry>
+        <box size="0.274 0.076 0.003" />
+      </geometry>
+      <material name="top_belt_finish">
+        <color rgba="0.26275 0.34510 0.39216 1" />
+      </material>
+    </visual>
+    <collision name="top_belt">
+      <origin xyz="0.12 0 0.0585" rpy="0 0 0" />
+      <geometry>
+        <box size="0.274 0.076 0.003" />
+      </geometry>
+    </collision>
+    <visual name="return_belt">
+      <origin xyz="0.12 0 0.0315" rpy="0 0 0" />
+      <geometry>
+        <box size="0.274 0.076 0.003" />
+      </geometry>
+      <material name="return_belt_finish">
+        <color rgba="0.26275 0.34510 0.39216 1" />
+      </material>
+    </visual>
+    <collision name="return_belt">
+      <origin xyz="0.12 0 0.0315" rpy="0 0 0" />
+      <geometry>
+        <box size="0.274 0.076 0.003" />
+      </geometry>
+    </collision>
+    <visual name="guide_-1">
+      <origin xyz="0.12 -0.032 0.063" rpy="0 0 0" />
+      <geometry>
+        <box size="0.28 0.003 0.006" />
+      </geometry>
+      <material name="guide_-1_finish">
+        <color rgba="0.85882 0.90980 0.92549 1" />
+      </material>
+    </visual>
+    <collision name="guide_-1">
+      <origin xyz="0.12 -0.032 0.063" rpy="0 0 0" />
+      <geometry>
+        <box size="0.28 0.003 0.006" />
+      </geometry>
+    </collision>
+    <visual name="guide_1">
+      <origin xyz="0.12 0.032 0.063" rpy="0 0 0" />
+      <geometry>
+        <box size="0.28 0.003 0.006" />
+      </geometry>
+      <material name="guide_1_finish">
+        <color rgba="0.85882 0.90980 0.92549 1" />
+      </material>
+    </visual>
+    <collision name="guide_1">
+      <origin xyz="0.12 0.032 0.063" rpy="0 0 0" />
+      <geometry>
+        <box size="0.28 0.003 0.006" />
+      </geometry>
+    </collision>
+    <visual name="drive_housing">
+      <origin xyz="-0.016 -0.068 0.045" rpy="0 0 0" />
+      <geometry>
+        <box size="0.034 0.038 0.036" />
+      </geometry>
+      <material name="drive_housing_finish">
+        <color rgba="0.09020 0.45098 0.52157 1" />
+      </material>
+    </visual>
+    <collision name="drive_housing">
+      <origin xyz="-0.016 -0.068 0.045" rpy="0 0 0" />
+      <geometry>
+        <box size="0.034 0.038 0.036" />
+      </geometry>
+    </collision>
+    <visual name="drive_end">
+      <origin xyz="-0.016 -0.089 0.045" rpy="0 0 0" />
+      <geometry>
+        <box size="0.029 0.004 0.031" />
+      </geometry>
+      <material name="drive_end_finish">
+        <color rgba="0.13725 0.24706 0.29412 1" />
+      </material>
+    </visual>
+    <collision name="drive_end">
+      <origin xyz="-0.016 -0.089 0.045" rpy="0 0 0" />
+      <geometry>
+        <box size="0.029 0.004 0.031" />
+      </geometry>
+    </collision>
+    <visual name="cooling_rib_0">
+      <origin xyz="-0.016 -0.054 0.064" rpy="0 0 0" />
+      <geometry>
+        <box size="0.026 0.002 0.002" />
+      </geometry>
+      <material name="cooling_rib_0_finish">
+        <color rgba="0.72941 0.81569 0.83529 1" />
+      </material>
+    </visual>
+    <collision name="cooling_rib_0">
+      <origin xyz="-0.016 -0.054 0.064" rpy="0 0 0" />
+      <geometry>
+        <box size="0.026 0.002 0.002" />
+      </geometry>
+    </collision>
+    <visual name="cooling_rib_1">
+      <origin xyz="-0.016 -0.06 0.064" rpy="0 0 0" />
+      <geometry>
+        <box size="0.026 0.002 0.002" />
+      </geometry>
+      <material name="cooling_rib_1_finish">
+        <color rgba="0.72941 0.81569 0.83529 1" />
+      </material>
+    </visual>
+    <collision name="cooling_rib_1">
+      <origin xyz="-0.016 -0.06 0.064" rpy="0 0 0" />
+      <geometry>
+        <box size="0.026 0.002 0.002" />
+      </geometry>
+    </collision>
+    <visual name="cooling_rib_2">
+      <origin xyz="-0.016 -0.066 0.064" rpy="0 0 0" />
+      <geometry>
+        <box size="0.026 0.002 0.002" />
+      </geometry>
+      <material name="cooling_rib_2_finish">
+        <color rgba="0.72941 0.81569 0.83529 1" />
+      </material>
+    </visual>
+    <collision name="cooling_rib_2">
+      <origin xyz="-0.016 -0.066 0.064" rpy="0 0 0" />
+      <geometry>
+        <box size="0.026 0.002 0.002" />
+      </geometry>
+    </collision>
+    <visual name="cooling_rib_3">
+      <origin xyz="-0.016 -0.072 0.064" rpy="0 0 0" />
+      <geometry>
+        <box size="0.026 0.002 0.002" />
+      </geometry>
+      <material name="cooling_rib_3_finish">
+        <color rgba="0.72941 0.81569 0.83529 1" />
+      </material>
+    </visual>
+    <collision name="cooling_rib_3">
+      <origin xyz="-0.016 -0.072 0.064" rpy="0 0 0" />
+      <geometry>
+        <box size="0.026 0.002 0.002" />
+      </geometry>
+    </collision>
+    <visual name="cooling_rib_4">
+      <origin xyz="-0.016 -0.078 0.064" rpy="0 0 0" />
+      <geometry>
+        <box size="0.026 0.002 0.002" />
+      </geometry>
+      <material name="cooling_rib_4_finish">
+        <color rgba="0.72941 0.81569 0.83529 1" />
+      </material>
+    </visual>
+    <collision name="cooling_rib_4">
+      <origin xyz="-0.016 -0.078 0.064" rpy="0 0 0" />
+      <geometry>
+        <box size="0.026 0.002 0.002" />
+      </geometry>
+    </collision>
+    <visual name="positive_stop">
+      <origin xyz="0.257 0 0.065" rpy="0 0 0" />
+      <geometry>
+        <box size="0.004 0.042 0.01" />
+      </geometry>
+      <material name="positive_stop_finish">
+        <color rgba="0.90196 0.67451 0.31765 1" />
+      </material>
+    </visual>
+    <collision name="positive_stop">
+      <origin xyz="0.257 0 0.065" rpy="0 0 0" />
+      <geometry>
+        <box size="0.004 0.042 0.01" />
+      </geometry>
+    </collision>
+    <visual name="eye_-1">
+      <origin xyz="0.236 -0.042 0.067" rpy="0 0 0" />
+      <geometry>
+        <box size="0.013 0.008 0.018" />
+      </geometry>
+      <material name="eye_-1_finish">
+        <color rgba="0.13725 0.24706 0.29412 1" />
+      </material>
+    </visual>
+    <collision name="eye_-1">
+      <origin xyz="0.236 -0.042 0.067" rpy="0 0 0" />
+      <geometry>
+        <box size="0.013 0.008 0.018" />
+      </geometry>
+    </collision>
+    <visual name="eye_lens_-1">
+      <origin xyz="0.236 -0.037 0.068" rpy="0 0 0" />
+      <geometry>
+        <box size="0.007 0.002 0.007" />
+      </geometry>
+      <material name="eye_lens_-1_finish">
+        <color rgba="0.90196 0.67451 0.31765 1" />
+      </material>
+    </visual>
+    <collision name="eye_lens_-1">
+      <origin xyz="0.236 -0.037 0.068" rpy="0 0 0" />
+      <geometry>
+        <box size="0.007 0.002 0.007" />
+      </geometry>
+    </collision>
+    <visual name="eye_1">
+      <origin xyz="0.236 0.042 0.067" rpy="0 0 0" />
+      <geometry>
+        <box size="0.013 0.008 0.018" />
+      </geometry>
+      <material name="eye_1_finish">
+        <color rgba="0.13725 0.24706 0.29412 1" />
+      </material>
+    </visual>
+    <collision name="eye_1">
+      <origin xyz="0.236 0.042 0.067" rpy="0 0 0" />
+      <geometry>
+        <box size="0.013 0.008 0.018" />
+      </geometry>
+    </collision>
+    <visual name="eye_lens_1">
+      <origin xyz="0.236 0.037 0.068" rpy="0 0 0" />
+      <geometry>
+        <box size="0.007 0.002 0.007" />
+      </geometry>
+      <material name="eye_lens_1_finish">
+        <color rgba="0.90196 0.67451 0.31765 1" />
+      </material>
+    </visual>
+    <collision name="eye_lens_1">
+      <origin xyz="0.236 0.037 0.068" rpy="0 0 0" />
+      <geometry>
+        <box size="0.007 0.002 0.007" />
+      </geometry>
+    </collision>
+    <visual name="nest_switch">
+      <origin xyz="0.263 0 0.063" rpy="0 0 0" />
+      <geometry>
+        <box size="0.008 0.014 0.01" />
+      </geometry>
+      <material name="nest_switch_finish">
+        <color rgba="0.09020 0.45098 0.52157 1" />
+      </material>
+    </visual>
+    <collision name="nest_switch">
+      <origin xyz="0.263 0 0.063" rpy="0 0 0" />
+      <geometry>
+        <box size="0.008 0.014 0.01" />
+      </geometry>
+    </collision>
+    <visual name="camera_mast">
+      <origin xyz="0.184 0.042 0.087" rpy="0 0 0" />
+      <geometry>
+        <box size="0.01 0.008 0.058" />
+      </geometry>
+      <material name="camera_mast_finish">
+        <color rgba="0.32157 0.45098 0.49020 1" />
+      </material>
+    </visual>
+    <collision name="camera_mast">
+      <origin xyz="0.184 0.042 0.087" rpy="0 0 0" />
+      <geometry>
+        <box size="0.01 0.008 0.058" />
+      </geometry>
+    </collision>
+    <visual name="camera_bar">
+      <origin xyz="0.184 0.022 0.119" rpy="0 0 0" />
+      <geometry>
+        <box size="0.01 0.048 0.006" />
+      </geometry>
+      <material name="camera_bar_finish">
+        <color rgba="0.85882 0.90980 0.92549 1" />
+      </material>
+    </visual>
+    <collision name="camera_bar">
+      <origin xyz="0.184 0.022 0.119" rpy="0 0 0" />
+      <geometry>
+        <box size="0.01 0.048 0.006" />
+      </geometry>
+    </collision>
+    <visual name="vision_body">
+      <origin xyz="0.192 0.004 0.105" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.018 0.022" />
+      </geometry>
+      <material name="vision_body_finish">
+        <color rgba="0.09020 0.45098 0.52157 1" />
+      </material>
+    </visual>
+    <collision name="vision_body">
+      <origin xyz="0.192 0.004 0.105" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.018 0.022" />
+      </geometry>
+    </collision>
+    <visual name="vision_optic">
+      <origin xyz="0.207 0.004 0.1" rpy="0 0 0" />
+      <geometry>
+        <box size="0.006 0.012 0.012" />
+      </geometry>
+      <material name="vision_optic_finish">
+        <color rgba="0.12549 0.33333 0.39608 1" />
+      </material>
+    </visual>
+    <collision name="vision_optic">
+      <origin xyz="0.207 0.004 0.1" rpy="0 0 0" />
+      <geometry>
+        <box size="0.006 0.012 0.012" />
+      </geometry>
+    </collision>
+    <visual name="good_plinth">
+      <origin xyz="0.24 0.108 0.026" rpy="0 0 0" />
+      <geometry>
+        <box size="0.061 0.062 0.052" />
+      </geometry>
+      <material name="good_plinth_finish">
+        <color rgba="0.72941 0.81569 0.83529 1" />
+      </material>
+    </visual>
+    <collision name="good_plinth">
+      <origin xyz="0.24 0.108 0.026" rpy="0 0 0" />
+      <geometry>
+        <box size="0.061 0.062 0.052" />
+      </geometry>
+    </collision>
+    <visual name="good_floor">
+      <origin xyz="0.24 0.108 0.056" rpy="0 0 0" />
+      <geometry>
+        <box size="0.074 0.074 0.008" />
+      </geometry>
+      <material name="good_floor_finish">
+        <color rgba="0.85882 0.90980 0.92549 1" />
+      </material>
+    </visual>
+    <collision name="good_floor">
+      <origin xyz="0.24 0.108 0.056" rpy="0 0 0" />
+      <geometry>
+        <box size="0.074 0.074 0.008" />
+      </geometry>
+    </collision>
+    <visual name="good_side_-1">
+      <origin xyz="0.205 0.108 0.069" rpy="0 0 0" />
+      <geometry>
+        <box size="0.004 0.074 0.018" />
+      </geometry>
+      <material name="good_side_-1_finish">
+        <color rgba="0.32157 0.45098 0.49020 1" />
+      </material>
+    </visual>
+    <collision name="good_side_-1">
+      <origin xyz="0.205 0.108 0.069" rpy="0 0 0" />
+      <geometry>
+        <box size="0.004 0.074 0.018" />
+      </geometry>
+    </collision>
+    <visual name="good_rim_-1">
+      <origin xyz="0.24 0.073 0.069" rpy="0 0 0" />
+      <geometry>
+        <box size="0.066 0.004 0.018" />
+      </geometry>
+      <material name="good_rim_-1_finish">
+        <color rgba="0.08235 0.47451 0.42353 1" />
+      </material>
+    </visual>
+    <collision name="good_rim_-1">
+      <origin xyz="0.24 0.073 0.069" rpy="0 0 0" />
+      <geometry>
+        <box size="0.066 0.004 0.018" />
+      </geometry>
+    </collision>
+    <visual name="good_side_1">
+      <origin xyz="0.275 0.108 0.069" rpy="0 0 0" />
+      <geometry>
+        <box size="0.004 0.074 0.018" />
+      </geometry>
+      <material name="good_side_1_finish">
+        <color rgba="0.32157 0.45098 0.49020 1" />
+      </material>
+    </visual>
+    <collision name="good_side_1">
+      <origin xyz="0.275 0.108 0.069" rpy="0 0 0" />
+      <geometry>
+        <box size="0.004 0.074 0.018" />
+      </geometry>
+    </collision>
+    <visual name="good_rim_1">
+      <origin xyz="0.24 0.143 0.069" rpy="0 0 0" />
+      <geometry>
+        <box size="0.066 0.004 0.018" />
+      </geometry>
+      <material name="good_rim_1_finish">
+        <color rgba="0.08235 0.47451 0.42353 1" />
+      </material>
+    </visual>
+    <collision name="good_rim_1">
+      <origin xyz="0.24 0.143 0.069" rpy="0 0 0" />
+      <geometry>
+        <box size="0.066 0.004 0.018" />
+      </geometry>
+    </collision>
+    <visual name="good_tag">
+      <origin xyz="0.209 0.108 0.037" rpy="0 0 0" />
+      <geometry>
+        <box size="0.001 0.046 0.011" />
+      </geometry>
+      <material name="good_tag_finish">
+        <color rgba="0.08235 0.47451 0.42353 1" />
+      </material>
+    </visual>
+    <collision name="good_tag">
+      <origin xyz="0.209 0.108 0.037" rpy="0 0 0" />
+      <geometry>
+        <box size="0.001 0.046 0.011" />
+      </geometry>
+    </collision>
+    <visual name="reject_plinth">
+      <origin xyz="0.24 -0.108 0.026" rpy="0 0 0" />
+      <geometry>
+        <box size="0.061 0.062 0.052" />
+      </geometry>
+      <material name="reject_plinth_finish">
+        <color rgba="0.72941 0.81569 0.83529 1" />
+      </material>
+    </visual>
+    <collision name="reject_plinth">
+      <origin xyz="0.24 -0.108 0.026" rpy="0 0 0" />
+      <geometry>
+        <box size="0.061 0.062 0.052" />
+      </geometry>
+    </collision>
+    <visual name="reject_floor">
+      <origin xyz="0.24 -0.108 0.056" rpy="0 0 0" />
+      <geometry>
+        <box size="0.074 0.074 0.008" />
+      </geometry>
+      <material name="reject_floor_finish">
+        <color rgba="0.85882 0.90980 0.92549 1" />
+      </material>
+    </visual>
+    <collision name="reject_floor">
+      <origin xyz="0.24 -0.108 0.056" rpy="0 0 0" />
+      <geometry>
+        <box size="0.074 0.074 0.008" />
+      </geometry>
+    </collision>
+    <visual name="reject_side_-1">
+      <origin xyz="0.205 -0.108 0.069" rpy="0 0 0" />
+      <geometry>
+        <box size="0.004 0.074 0.018" />
+      </geometry>
+      <material name="reject_side_-1_finish">
+        <color rgba="0.32157 0.45098 0.49020 1" />
+      </material>
+    </visual>
+    <collision name="reject_side_-1">
+      <origin xyz="0.205 -0.108 0.069" rpy="0 0 0" />
+      <geometry>
+        <box size="0.004 0.074 0.018" />
+      </geometry>
+    </collision>
+    <visual name="reject_rim_-1">
+      <origin xyz="0.24 -0.143 0.069" rpy="0 0 0" />
+      <geometry>
+        <box size="0.066 0.004 0.018" />
+      </geometry>
+      <material name="reject_rim_-1_finish">
+        <color rgba="0.74902 0.38824 0.24314 1" />
+      </material>
+    </visual>
+    <collision name="reject_rim_-1">
+      <origin xyz="0.24 -0.143 0.069" rpy="0 0 0" />
+      <geometry>
+        <box size="0.066 0.004 0.018" />
+      </geometry>
+    </collision>
+    <visual name="reject_side_1">
+      <origin xyz="0.275 -0.108 0.069" rpy="0 0 0" />
+      <geometry>
+        <box size="0.004 0.074 0.018" />
+      </geometry>
+      <material name="reject_side_1_finish">
+        <color rgba="0.32157 0.45098 0.49020 1" />
+      </material>
+    </visual>
+    <collision name="reject_side_1">
+      <origin xyz="0.275 -0.108 0.069" rpy="0 0 0" />
+      <geometry>
+        <box size="0.004 0.074 0.018" />
+      </geometry>
+    </collision>
+    <visual name="reject_rim_1">
+      <origin xyz="0.24 -0.073 0.069" rpy="0 0 0" />
+      <geometry>
+        <box size="0.066 0.004 0.018" />
+      </geometry>
+      <material name="reject_rim_1_finish">
+        <color rgba="0.74902 0.38824 0.24314 1" />
+      </material>
+    </visual>
+    <collision name="reject_rim_1">
+      <origin xyz="0.24 -0.073 0.069" rpy="0 0 0" />
+      <geometry>
+        <box size="0.066 0.004 0.018" />
+      </geometry>
+    </collision>
+    <visual name="reject_tag">
+      <origin xyz="0.209 -0.108 0.037" rpy="0 0 0" />
+      <geometry>
+        <box size="0.001 0.046 0.011" />
+      </geometry>
+      <material name="reject_tag_finish">
+        <color rgba="0.74902 0.38824 0.24314 1" />
+      </material>
+    </visual>
+    <collision name="reject_tag">
+      <origin xyz="0.209 -0.108 0.037" rpy="0 0 0" />
+      <geometry>
+        <box size="0.001 0.046 0.011" />
+      </geometry>
+    </collision>
+    <visual name="bridge_pad_-1">
+      <origin xyz="0.278 -0.165 0.004" rpy="0 0 0" />
+      <geometry>
+        <box size="0.044 0.033 0.008" />
+      </geometry>
+      <material name="bridge_pad_-1_finish">
+        <color rgba="0.32157 0.45098 0.49020 1" />
+      </material>
+    </visual>
+    <collision name="bridge_pad_-1">
+      <origin xyz="0.278 -0.165 0.004" rpy="0 0 0" />
+      <geometry>
+        <box size="0.044 0.033 0.008" />
+      </geometry>
+    </collision>
+    <visual name="bridge_post_-1">
+      <origin xyz="0.278 -0.165 0.08" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.02 0.144" />
+      </geometry>
+      <material name="bridge_post_-1_finish">
+        <color rgba="0.85882 0.90980 0.92549 1" />
+      </material>
+    </visual>
+    <collision name="bridge_post_-1">
+      <origin xyz="0.278 -0.165 0.08" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.02 0.144" />
+      </geometry>
+    </collision>
+    <visual name="post_track_-1">
+      <origin xyz="0.2675 -0.165 0.079" rpy="0 0 0" />
+      <geometry>
+        <box size="0.001 0.007 0.141" />
+      </geometry>
+      <material name="post_track_-1_finish">
+        <color rgba="0.32157 0.45098 0.49020 1" />
+      </material>
+    </visual>
+    <collision name="post_track_-1">
+      <origin xyz="0.2675 -0.165 0.079" rpy="0 0 0" />
+      <geometry>
+        <box size="0.001 0.007 0.141" />
+      </geometry>
+    </collision>
+    <visual name="bridge_pad_1">
+      <origin xyz="0.278 0.165 0.004" rpy="0 0 0" />
+      <geometry>
+        <box size="0.044 0.033 0.008" />
+      </geometry>
+      <material name="bridge_pad_1_finish">
+        <color rgba="0.32157 0.45098 0.49020 1" />
+      </material>
+    </visual>
+    <collision name="bridge_pad_1">
+      <origin xyz="0.278 0.165 0.004" rpy="0 0 0" />
+      <geometry>
+        <box size="0.044 0.033 0.008" />
+      </geometry>
+    </collision>
+    <visual name="bridge_post_1">
+      <origin xyz="0.278 0.165 0.08" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.02 0.144" />
+      </geometry>
+      <material name="bridge_post_1_finish">
+        <color rgba="0.85882 0.90980 0.92549 1" />
+      </material>
+    </visual>
+    <collision name="bridge_post_1">
+      <origin xyz="0.278 0.165 0.08" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.02 0.144" />
+      </geometry>
+    </collision>
+    <visual name="post_track_1">
+      <origin xyz="0.2675 0.165 0.079" rpy="0 0 0" />
+      <geometry>
+        <box size="0.001 0.007 0.141" />
+      </geometry>
+      <material name="post_track_1_finish">
+        <color rgba="0.32157 0.45098 0.49020 1" />
+      </material>
+    </visual>
+    <collision name="post_track_1">
+      <origin xyz="0.2675 0.165 0.079" rpy="0 0 0" />
+      <geometry>
+        <box size="0.001 0.007 0.141" />
+      </geometry>
+    </collision>
+    <visual name="bridge">
+      <origin xyz="0.278 0 0.166" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.366 0.028" />
+      </geometry>
+      <material name="bridge_finish">
+        <color rgba="0.72941 0.81569 0.83529 1" />
+      </material>
+    </visual>
+    <collision name="bridge">
+      <origin xyz="0.278 0 0.166" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.366 0.028" />
+      </geometry>
+    </collision>
+    <visual name="cross_rail_159">
+      <origin xyz="0.263 0 0.159" rpy="0 0 0" />
+      <geometry>
+        <box size="0.005 0.356 0.005" />
+      </geometry>
+      <material name="cross_rail_159_finish">
+        <color rgba="0.32157 0.45098 0.49020 1" />
+      </material>
+    </visual>
+    <collision name="cross_rail_159">
+      <origin xyz="0.263 0 0.159" rpy="0 0 0" />
+      <geometry>
+        <box size="0.005 0.356 0.005" />
+      </geometry>
+    </collision>
+    <visual name="cross_rail_173">
+      <origin xyz="0.263 0 0.173" rpy="0 0 0" />
+      <geometry>
+        <box size="0.005 0.356 0.005" />
+      </geometry>
+      <material name="cross_rail_173_finish">
+        <color rgba="0.32157 0.45098 0.49020 1" />
+      </material>
+    </visual>
+    <collision name="cross_rail_173">
+      <origin xyz="0.263 0 0.173" rpy="0 0 0" />
+      <geometry>
+        <box size="0.005 0.356 0.005" />
+      </geometry>
+    </collision>
+    <visual name="cross_drive">
+      <origin xyz="0.278 0.191 0.166" rpy="0 0 0" />
+      <geometry>
+        <box size="0.029 0.016 0.032" />
+      </geometry>
+      <material name="cross_drive_finish">
+        <color rgba="0.09020 0.45098 0.52157 1" />
+      </material>
+    </visual>
+    <collision name="cross_drive">
+      <origin xyz="0.278 0.191 0.166" rpy="0 0 0" />
+      <geometry>
+        <box size="0.029 0.016 0.032" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="slide">
+    <visual name="y_saddle">
+      <origin xyz="0.256 0 0.166" rpy="0 0 0" />
+      <geometry>
+        <box size="0.009 0.046 0.034" />
+      </geometry>
+      <material name="y_saddle_finish">
+        <color rgba="0.09020 0.45098 0.52157 1" />
+      </material>
+    </visual>
+    <collision name="y_saddle">
+      <origin xyz="0.256 0 0.166" rpy="0 0 0" />
+      <geometry>
+        <box size="0.009 0.046 0.034" />
+      </geometry>
+    </collision>
+    <visual name="lift_body">
+      <origin xyz="0.24 0 0.166" rpy="0 0 0" />
+      <geometry>
+        <box size="0.022 0.028 0.046" />
+      </geometry>
+      <material name="lift_body_finish">
+        <color rgba="0.13725 0.24706 0.29412 1" />
+      </material>
+    </visual>
+    <collision name="lift_body">
+      <origin xyz="0.24 0 0.166" rpy="0 0 0" />
+      <geometry>
+        <box size="0.022 0.028 0.046" />
+      </geometry>
+    </collision>
+    <visual name="lift_cap">
+      <origin xyz="0.24 0 0.192" rpy="0 0 0" />
+      <geometry>
+        <box size="0.022 0.028 0.006" />
+      </geometry>
+      <material name="lift_cap_finish">
+        <color rgba="0.09020 0.45098 0.52157 1" />
+      </material>
+    </visual>
+    <collision name="lift_cap">
+      <origin xyz="0.24 0 0.192" rpy="0 0 0" />
+      <geometry>
+        <box size="0.022 0.028 0.006" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="tool">
+    <visual name="z_spindle">
+      <origin xyz="0.24 0 0.155" rpy="0 0 0" />
+      <geometry>
+        <box size="0.01 0.012 0.064" />
+      </geometry>
+      <material name="z_spindle_finish">
+        <color rgba="0.52941 0.64314 0.67843 1" />
+      </material>
+    </visual>
+    <collision name="z_spindle">
+      <origin xyz="0.24 0 0.155" rpy="0 0 0" />
+      <geometry>
+        <box size="0.01 0.012 0.064" />
+      </geometry>
+    </collision>
+    <visual name="wrist">
+      <origin xyz="0.24 0 0.118" rpy="0 0 0" />
+      <geometry>
+        <box size="0.028 0.026 0.01" />
+      </geometry>
+      <material name="wrist_finish">
+        <color rgba="0.09020 0.45098 0.52157 1" />
+      </material>
+    </visual>
+    <collision name="wrist">
+      <origin xyz="0.24 0 0.118" rpy="0 0 0" />
+      <geometry>
+        <box size="0.028 0.026 0.01" />
+      </geometry>
+    </collision>
+    <visual name="pickup_pad">
+      <origin xyz="0.24 0 0.1115" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.02 0.003" />
+      </geometry>
+      <material name="pickup_pad_finish">
+        <color rgba="0.19216 0.27451 0.30196 1" />
+      </material>
+    </visual>
+    <collision name="pickup_pad">
+      <origin xyz="0.24 0 0.1115" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.02 0.003" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="y_travel" type="prismatic">
+    <parent link="base" />
+    <child link="slide" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.108" upper="0.108" effort="5" velocity="3" />
+  </joint>
+  <joint name="z_extension" type="prismatic">
+    <parent link="slide" />
+    <child link="tool" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0" upper="0.036" effort="5" velocity="3" />
+  </joint>
+</robot>

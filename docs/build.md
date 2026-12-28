@@ -1,0 +1,34 @@
+# Build and evidence guide
+
+From the repository root, `make replay` bootstraps the two native dependencies using immutable Git revisions. A clean build requires network access to the upstream Git repositories once. The replay itself uses only the private simulated loop interface. The test suite uses Python's standard library. The optional paths below have additional requirements.
+
+| Command | Extra requirement | Observation |
+|---|---|---|
+| make check | Node 22+ | Tests, independent checks, patch application, packet analysis and native/WebAssembly agreement |
+| make find | None | Recompute the seven incident sets under out/incidents |
+| make report | None | Tables from archived raw files |
+| make study | Z3 4.15.5 | Full matched discovery, blind qualification, and replication comparison |
+| make studio | WASI SDK 35 clang and Node 22+ | Rebuild generated programs and the single-file operator studio |
+| make offline | Node, linkedom 0.18.15 and @napi-rs/canvas | DOM and actual canvas checks, including all embedded content hashes |
+| node checks/ui.cjs | Playwright with its browser, or CHROME pointing to a local executable | Optional full browser layout and interaction checks |
+| make models | C++17 | Rebuild the mechanical and robot models and parse the sampled trajectory |
+| node checks/cad.cjs | OCCT_JS pointing to occt-import-js | Reopen the STEP export and compare each solid, volume and boundary |
+| make electrical | ngspice 47 or NGSPICE set to the executable | Compare a transient solution to closed-form values |
+| make bag | mcap 1.7.0 and mcap-ros2-support 0.7.0 | Encode and read back the ROS 2 observation file |
+| make paper | pdfLaTeX, amsmath, amssymb, geometry, booktabs, xcolor, hyperref, pdftoppm | Recheck numbers, package the two TeX files, extract, compile three times without shell escape, render all pages |
+
+## Operator build
+
+The single file under output contains eight distinct compiled function blocks, including the common repair, the native plant compiled for WebAssembly, the parametric scene and the downloadable record set. The browser never compiles uploaded source. It can import plain scenario JSON or its own export. Use the CLI on trusted local ST for changes.
+
+Set WASI_CC to the SDK's clang. The builder takes the common generated data layout and unmodified function bodies from native builds. It renames each function for dispatch. The freestanding ABI implements just the Boolean, signed integer and minimum operations required by these blocks. It has no imported functions. A new IEC type or function requires a deliberate port and new parity checks. The generated bundle can be run without the SDK.
+
+The optional DOM test uses linkedom's worker module. Set DOM_MODULE to an absolute worker.js path for a local source checkout. It exercises the packaged scripts, controls and canvases without launching a browser. It cannot establish CSS layout or compatibility in a particular browser. The separate browser test was not validated on the build host.
+
+## Reproducibility and trust
+
+- The project does not sign releases. Integrity checks detect drift relative to trusted code. Run only native source and scripts you trust. No controller is connected to production equipment.
+- The native compiler build handles the location declaration in Apple's Bison 2.3 by moving it to the generated parser header. Newer generators use the original grammar. Upstream checkouts and generated binaries stay outside Git.
+- A job can report no discovery or exhaust its edit grammar. Neither state is an acceptance decision. The command in checks.job runs separately on the original source and the generated evidence. Every diff is checked against the intended ST file. For an archived case, checks.candidate verifies a new hand edit without accepting any replacement for the requirements.
+- Withhold the seed until the edit is frozen if you want a fresh test. The stored controls include a ticket-specific workaround that passed the original and failed only two of 76 reserved jobs. This is why replay alone is insufficient.
+- Timings, editable geometry, ideal circuit simulations, and bag contents are distinct from physical measurements. There is no hardware-in-the-loop record.

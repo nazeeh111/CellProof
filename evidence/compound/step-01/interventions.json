@@ -1,0 +1,117 @@
+[
+  {
+    "case": {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 4,
+      "speed": 1000,
+      "tx": 3
+    },
+    "intervention": "shorter scan",
+    "result": {
+      "code": "route",
+      "detail": "Part 1, observed value 1",
+      "ms": 546
+    },
+    "same_signature": true
+  },
+  {
+    "case": {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 0,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 0
+    },
+    "intervention": "no propagation delay",
+    "result": {
+      "code": "route",
+      "detail": "Part 1, observed value 1",
+      "ms": 531
+    },
+    "same_signature": true
+  },
+  {
+    "case": {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 800,
+      "tx": 3
+    },
+    "intervention": "change belt speed",
+    "result": {
+      "code": "route",
+      "detail": "Part 1, observed value 1",
+      "ms": 614
+    },
+    "same_signature": true
+  },
+  {
+    "case": {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 490,
+      "dwell": 32,
+      "faults": [],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    "intervention": "change robot cycle",
+    "result": {
+      "code": "route",
+      "detail": "Part 1, observed value 1",
+      "ms": 645
+    },
+    "same_signature": true
+  },
+  {
+    "case": {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 65,
+      "faults": [],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    "intervention": "change inspection dwell",
+    "result": {
+      "code": "route",
+      "detail": "Part 1, observed value 1",
+      "ms": 584
+    },
+    "same_signature": true
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "solids": 69,
+  "triangles": 1500,
+  "lower": [
+    -33,
+    -183,
+    0
+  ],
+  "upper": [
+    300,
+    199,
+    195
+  ],
+  "sum_of_solid_volumes_mm3": 1420118.0963
+}

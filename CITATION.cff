@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite the software revision and the accompanying study when using these results."
+title: "CellProof"
+type: software
+version: 0.1.0
+authors:
+  - family-names: "Abdul-Hadi"
+    given-names: "Nazeeh"
+license: MIT
+repository-code: "https://github.com/nazeeh111/CellProof"
+abstract: "Offline simulation, counterexample reduction and independent controller repair checks for an inspection and sorting cell."

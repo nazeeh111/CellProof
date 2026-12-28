@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 590" width="1020" height="590" role="img" aria-labelledby="title">
+<title id="title">Simulation testbench for two sensed inputs and two outputs</title>
+<defs>
+ <g id="source"><circle cx="0" cy="70" r="24" fill="white"/><path d="M0 0V46M0 94V146H350M-11 73h7v-9h9v9h6M0 146v7m-12 0h24m-20 5h16m-12 5h8"/></g>
+ <path id="resistor" d="M0 0h54l6 -8 12 16 12 -16 12 16 12 -16 12 16 6 -8h49"/>
+ <g id="sensor"><use href="#source"/><use href="#resistor"/><path d="M175 0h175v68m-15 0h30m-30 9h30m-15 0v69M175 0v38l-8 6 16 12 -16 12 16 12 -16 12 16 12 -8 6v36"/><circle cx="175" cy="0" r="3"/><circle cx="350" cy="0" r="3"/></g>
+ <g id="output"><use href="#source"/><use href="#resistor"/><path d="M175 0h175v36q-33 12 0 24q-33 12 0 24q-33 12 0 24v38"/><circle cx="175" cy="0" r="3"/></g>
+</defs>
+<rect width="1020" height="590" fill="#fff"/>
+<g fill="none" stroke="#273e49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<use href="#sensor" x="72" y="134"/><use href="#sensor" x="568" y="134"/>
+<use href="#output" x="72" y="394"/><use href="#output" x="568" y="394"/>
+<path d="M28 70H986M28 327H986" stroke="#dbe6e9"/>
+</g>
+<g font-family="sans-serif" fill="#172a33" font-size="15">
+<text x="28" y="40" font-size="23" font-weight="bold">Sorting cell · Electrical testbench</text>
+<text x="982" y="40" text-anchor="end" fill="#54707b">Ideal sources  /  5 V pulses  /  common reference</text>
+<g fill="#18697b" font-weight="bold" font-size="18">
+<text x="28" y="100">02   Photoeye</text><text x="524" y="100">03   Nest switch</text>
+<text x="28" y="358">100   Belt command</text><text x="524" y="358">101   Axis enable</text>
+</g>
+<text x="136" y="113">2.2 kΩ</text><text x="261" y="126" fill="#16677a">beam</text><text x="30" y="245">Vbeam</text><text x="266" y="210">3.3 kΩ</text><text x="444" y="210">1 µF</text>
+<text x="640" y="114">1 kΩ</text><text x="756" y="126" fill="#16677a">seated</text><text x="526" y="245">Vlimit</text><text x="762" y="210">2 kΩ</text><text x="940" y="210">1 µF</text>
+<text x="136" y="379">24 Ω</text><text x="267" y="383" fill="#16677a">motor</text><text x="34" y="510">Vbelt</text><text x="327" y="473">120 mH</text>
+<text x="630" y="379">40 Ω</text><text x="768" y="383" fill="#16677a">arm</text><text x="529" y="510">Varm</text><text x="835" y="473">80 mH</text>
+<text x="982" y="568" text-anchor="end" fill="#54707b">Simulation only · No wiring or safeguarding specification</text>
+</g></svg>

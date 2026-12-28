@@ -1,0 +1,33 @@
+{
+  "audit": {
+    "deposits": [
+      554,
+      1287,
+      1954
+    ],
+    "failures": {},
+    "home_ms": 2062,
+    "limit_ms": 3815,
+    "passed": true
+  },
+  "scenario": {
+    "brake": 12,
+    "bus": 7,
+    "cycle": 360,
+    "dwell": 32,
+    "faults": [
+      {
+        "at": 1000,
+        "kind": "pause",
+        "span": 65
+      }
+    ],
+    "lot": "GRG",
+    "mismatch": 0,
+    "offset": 0,
+    "rx": 4,
+    "scan": 10,
+    "speed": 1000,
+    "tx": 3
+  }
+}

@@ -1,43 +1,85 @@
 # CellProof
 
-An offline commissioning studio for a ticketed conveyor, inspection nest and sorting robot. Follow a workpiece through sampled I/O, compiled Structured Text and physical deposits. Recover a small counterexample, inspect a controller-only patch, then rerun the original job and independent challenges.
+**A virtual commissioning studio for finding and replaying controller failures.** Run a simulated work order, change the scan or communication timing, and compare a proposed Structured Text edit with the original controller at the same instant.
 
-**An interrupted cycle counts one good piece twice.** Pause the robot at 1,000 ms while it carries piece 2. The controller clears its receipt cursor. At 1,070 ms the same receipt credits piece 1 again. The proposed edit preserves the cursor. The two runs have identical plant events and input tapes.
+[Download the self-contained studio](https://raw.githubusercontent.com/nazeeh111/CellProof/main/output/CellProof.html) · [Paper](output/pdf/timing-repair.pdf) · [LaTeX source](output/timing-repair-arxiv.zip) · [Results](results/summary.csv) · [Editable models](models)
 
-| Run | Physical good / reject | PLC good / reject | Final return |
-| --- | ---: | ---: | ---: |
-| Original | 2 / 1 | 3 / 1 | 2,062 ms |
-| [Patch](evidence/incidents/restart/controller.patch) | 2 / 1 | 2 / 1 | 2,062 ms |
+Save the HTML file and open it locally in a modern WebAssembly-capable browser. GitHub may display its source. The downloaded file includes all controllers, geometry, fonts, patches and audit records. It uses no server, account or device connection.
 
-## Reproduce
+![The simulated conveyor, photoeye, camera, two-axis gantry and two receiving bins during the interrupted transfer](docs/cell.png)
 
-Use macOS or Linux with Python 3.10+, Git, Make, C and C++17 compilers, Bison and Flex. The initial build fetches pinned upstream source into the ignored `.work` directory. No Python packages, PLC, fieldbus hardware or ROS installation are required for this path.
+## Start at the duplicate count
 
-```sh
+At 1,000 ms the robot is carrying ticket 2. A 65 ms pause clears the controller's credit history. At 1,070 ms it sees the same receipt and counts ticket 1 again. Both programs release the same three pieces and finish at 2,062 ms. Only one records the right result.
+
+| End of job | Physical good / reject | Reported good / reject |
+|---|---:|---:|
+| [Original](controllers/Cell.st) | 2 / 1 | **3 / 1** |
+| [Proposed edit](evidence/incidents/restart/controller.patch) | 2 / 1 | **2 / 1** |
+
+In **Replay**, step back one scan and compare the receipt with the booked ID. Open **Diagnosis & patch** to select a timing window or replay the two-piece, 1 ms witness. In **Scenario**, switch to alternate dynamics. The original pause then occurs before the second grip. **Verification** distinguishes the current local comparison from the independently checked archive.
+
+## Reproduce from source
+
+Use Python 3.10+, Git, Make, C and C++17 compilers, Bison and Flex. The first build fetches pinned [MATIEC](https://github.com/beremiz/matiec/tree/dd35fae5004b5c678a8e31d0afe96fd504f7166b) and [lwIP](https://github.com/lwip-tcpip/lwip/tree/77dcd25a72509eb83f72b033d219b1d40cd8eb95) sources. The core replay uses only the Python standard library. Tests were developed on macOS arm64.
+
+~~~sh
 git clone https://github.com/nazeeh111/CellProof.git
 cd CellProof
 make replay
 make test
 make verify
-```
+~~~
 
-A successful replay prints an expected original failure and a repair pass. Both run through an isolated TCP stack. Verification checks the entire recorded input tape, the exact diff, a smaller failing scenario and a separate suite. Reproduction outputs go to `out/`. The archived evidence is never overwritten by these commands.
+A successful replay prints an expected failure followed by a pass. Each version runs directly and through a private Modbus TCP stack. The packet audit checks 992 transactions per version. The separate checker recompiles the ST, matches all 496 archived input records, reruns each closed loop and applies the original requirements to paired unseen scenarios. Work files stay in the ignored build and output directories.
 
-```sh
+~~~sh
 make find
 python3 -m checks.verify --incidents out/incidents --wire
 python3 -m cellproof replay --project vision
-python3 -m cellproof run controllers/Cell.st examples/interruption.json
-```
+python3 -m checks.candidate evidence/incidents/restart/proposed.st --rounds 16
+~~~
 
-The last command runs only the faulty project and intentionally exits with status 1. Use the same command with `evidence/incidents/restart/proposed.st` to run the proposed repair. Only run trusted local source. Native compilation is not a sandbox.
+The candidate checker freezes the supplied edit and draws a new scenario seed. It records that seed and per-case results. Reproduce the [270-case review](evidence/fresh-review.json) with the additional flag `--seed 1584041126`.
 
-- [Seven seeded controller incidents](evidence/incidents) include full traces, interventions, reduced inputs, standalone ST and unified diffs.
-- [Independent checks](checks) reconstruct the deposit order, scan permissions, counts, throughput and transfer preconditions. [Raw decisions](evidence/verification) include failed requirements on the original.
-- [The model and protocol](docs/model.md) explain the assumptions and evidence boundaries.
+## Diagnose a local controller
 
-## Boundaries
+Use a trusted function block implementing the [SortCell interface](docs/model.md). The tools compile native code, so do not run untrusted programs. The following example combines four faults. Search never receives the corrected controller. Each accepted development step must fix its witness and keep earlier successful runs working.
 
-This is simulated functional testing. There is no physical output path, learned operational controller, hardware-in-the-loop evidence or safety certification. The system proposes edits for human review. It does not deploy them. The finite edit grammar targets the supplied family of function blocks. A passing replay establishes behavior only for the checked model and inputs.
+~~~sh
+python3 -m cellproof.commission examples/compound.st --out out/my-review
+python3 -m checks.job examples/compound.st out/my-review --seed 759984838
+~~~
 
-Original code and models use the [MIT license](LICENSE). The build retrieves [MATIEC](https://github.com/beremiz/matiec) and [lwIP](https://github.com/lwip-tcpip/lwip) separately. Their upstream compiler, runtime and stack licenses apply. No third-party compiler or runtime binary is distributed here.
+Use a fresh output directory. The [four-step record](evidence/compound) contains original and edited traces, reduced triggers, interventions and unified diffs. The [separate verdict](evidence/compound-verdict.json) covers 138 jobs. The editor can abstain if the observed fault lies outside its small grammar. It never writes back to the source project or a controller.
+
+## Evidence by failure
+
+| Seeded decision | Consequence | Replay and edit |
+|---|---|---|
+| Receipt reset | Duplicate count on resume | [Restart](evidence/incidents/restart) |
+| Early photoeye | Empty grip | [Beam](evidence/incidents/beam) |
+| Brake timer | Pick during coast | [Brake](evidence/incidents/brake) |
+| Jam latch | Belt stays stopped after release | [Jam](evidence/incidents/jam) |
+| Servo hold | Interrupted transfer cannot finish | [Servo](evidence/incidents/servo) |
+| Inspection timeout | Piece moves before a verdict | [Vision](evidence/incidents/vision) |
+| Stale-frame exception | Powered request after expiry | [Network](evidence/incidents/network) |
+
+[Compare competing explanations](docs/diagnoses.md) and the observations that distinguish them.
+
+## What the experiment found
+
+In 672 matched jobs per view, joint timing reached a verified repair in **526** jobs and the collapsed model in **485**. With a miss charged as test 15, the mean score improved by 0.84. Among the 466 jobs both solved the difference was 0.27. Median charged compute time among successes was 2.34 s versus 2.26 s. The study supports fewer missed repairs under these assumptions. It supplies no evidence of faster execution.
+
+All seven programs share one design and converge on one corrected source. All 168 adaptive-policy successes under joint timing came during calibration or the first seven proposals, before feedback-based reallocation. The results cannot be attributed to learning. See the [protocol](experiments/protocol.md), [raw trials](results/raw), [timing windows](results/windows), [negative controls](evidence/controls.json) and [reproduction guide](docs/experiments.md).
+
+## Engineering handoff
+
+- [Model and protocol](docs/model.md) covers the scan ABI, workpiece ledger and isolated TCP capture.
+- [Mechanical and electrical handoff](models/README.md) includes OpenSCAD, STEP, the bill of parts, ngspice models, signal mapping and analytical checks.
+- [Recorded robotics](models/robotics/README.md) includes a ROS 2 MCAP recording, URDF, SRDF, SDF and a MoveIt 2 / Gazebo replay package. The file and trajectory checks ran locally. The ROS graph, MoveIt collision run and Gazebo playback remain unverified.
+- [Build and evidence guide](docs/build.md) separates the optional dependencies, direct verification commands and remaining limits.
+
+**Simulation only.** The controller runs in software. No hardware-in-the-loop experiment, machinery connection, functional-safety assessment or safety certification is represented. The system cannot authorize operation, change safeguards or deploy a repair. There is no AI in the execution path.
+
+Original software, models and accompanying materials are [MIT licensed](LICENSE). The separately built toolchains and IBM Plex have their own [notices](NOTICE.md).

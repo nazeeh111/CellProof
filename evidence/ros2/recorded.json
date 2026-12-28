@@ -1,0 +1,19 @@
+{
+  "encoding": "cdr",
+  "final_ns": 5950000000,
+  "messages": 4464,
+  "origin_ns": 1000000000,
+  "per_topic": {
+    "edited_good": 496,
+    "edited_reject": 496,
+    "original_good": 496,
+    "original_reject": 496,
+    "physical_good": 496,
+    "physical_reject": 496,
+    "receipt": 496,
+    "recorded_joint_states": 496,
+    "recorded_transforms": 496
+  },
+  "profile": "ros2",
+  "sha256": "dd5bba31148783b41ae98e20f76dbabb37f6e87d1d657581b06d19eb6c913c1b"
+}

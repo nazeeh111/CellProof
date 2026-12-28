@@ -1,0 +1,124 @@
+{
+  "alternate": {
+    "base": {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [],
+      "lot": "GRG",
+      "mismatch": 1,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    "checked": 2001,
+    "count": 667,
+    "cursor_errors": 684,
+    "ranges": [
+      [
+        641,
+        751
+      ],
+      [
+        1084,
+        1384
+      ],
+      [
+        1401,
+        1521
+      ],
+      [
+        1864,
+        2001
+      ]
+    ],
+    "width": 65
+  },
+  "joint": {
+    "base": {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    "checked": 2001,
+    "count": 796,
+    "cursor_errors": 818,
+    "ranges": [
+      [
+        571,
+        663
+      ],
+      [
+        964,
+        1215
+      ],
+      [
+        1231,
+        1323
+      ],
+      [
+        1624,
+        1875
+      ],
+      [
+        1881,
+        1991
+      ]
+    ],
+    "width": 65
+  },
+  "synchronous": {
+    "base": {
+      "brake": 8,
+      "bus": 10,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 0,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 0
+    },
+    "checked": 2001,
+    "count": 799,
+    "cursor_errors": 817,
+    "ranges": [
+      [
+        541,
+        640
+      ],
+      [
+        921,
+        1172
+      ],
+      [
+        1181,
+        1280
+      ],
+      [
+        1561,
+        1812
+      ],
+      [
+        1821,
+        1920
+      ]
+    ],
+    "width": 65
+  }
+}

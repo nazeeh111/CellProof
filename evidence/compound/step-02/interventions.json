@@ -1,0 +1,154 @@
+[
+  {
+    "case": {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    "intervention": "remove pause",
+    "result": null,
+    "same_signature": false
+  },
+  {
+    "case": {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1000,
+          "kind": "pause",
+          "span": 65
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 4,
+      "speed": 1000,
+      "tx": 3
+    },
+    "intervention": "shorter scan",
+    "result": {
+      "code": "overcount",
+      "detail": "PLC 2 good / 0 reject, deposited 1 good / 0 reject",
+      "ms": 1068
+    },
+    "same_signature": true
+  },
+  {
+    "case": {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1000,
+          "kind": "pause",
+          "span": 65
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 0,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 0
+    },
+    "intervention": "no propagation delay",
+    "result": {
+      "code": "overcount",
+      "detail": "PLC 2 good / 0 reject, deposited 1 good / 0 reject",
+      "ms": 1070
+    },
+    "same_signature": true
+  },
+  {
+    "case": {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1000,
+          "kind": "pause",
+          "span": 65
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 800,
+      "tx": 3
+    },
+    "intervention": "change belt speed",
+    "result": null,
+    "same_signature": false
+  },
+  {
+    "case": {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 490,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 1000,
+          "kind": "pause",
+          "span": 65
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    "intervention": "change robot cycle",
+    "result": null,
+    "same_signature": false
+  },
+  {
+    "case": {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 65,
+      "faults": [
+        {
+          "at": 1000,
+          "kind": "pause",
+          "span": 65
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    "intervention": "change inspection dwell",
+    "result": null,
+    "same_signature": false
+  }
+]

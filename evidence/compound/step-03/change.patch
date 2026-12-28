@@ -1,0 +1,11 @@
+--- a/controller.st
++++ b/controller.st
+@@ -25,7 +25,7 @@
+ IF FrameOK THEN
+     IF Jammed THEN
+         JamTrip := TRUE;
+-    ELSIF DriveOK AND (PartID = 0) THEN
++    ELSIF DriveOK THEN
+         JamTrip := FALSE;
+     END_IF;
+     IF NOT ArmOK AND Busy THEN

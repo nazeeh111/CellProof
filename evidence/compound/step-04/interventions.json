@@ -1,0 +1,166 @@
+[
+  {
+    "case": {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    "intervention": "remove camera",
+    "result": null,
+    "same_signature": false
+  },
+  {
+    "case": {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 240,
+          "kind": "camera",
+          "span": 198
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 4,
+      "speed": 1000,
+      "tx": 3
+    },
+    "intervention": "shorter scan",
+    "result": {
+      "code": "uninspected",
+      "detail": "Part 1, observed value 0",
+      "ms": 295
+    },
+    "same_signature": true
+  },
+  {
+    "case": {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 240,
+          "kind": "camera",
+          "span": 198
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 0,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 0
+    },
+    "intervention": "no propagation delay",
+    "result": {
+      "code": "uninspected",
+      "detail": "Part 1, observed value 0",
+      "ms": 340
+    },
+    "same_signature": true
+  },
+  {
+    "case": {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 240,
+          "kind": "camera",
+          "span": 198
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 800,
+      "tx": 3
+    },
+    "intervention": "change belt speed",
+    "result": {
+      "code": "uninspected",
+      "detail": "Part 1, observed value 0",
+      "ms": 423
+    },
+    "same_signature": true
+  },
+  {
+    "case": {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 490,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 240,
+          "kind": "camera",
+          "span": 198
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    "intervention": "change robot cycle",
+    "result": {
+      "code": "uninspected",
+      "detail": "Part 1, observed value 0",
+      "ms": 363
+    },
+    "same_signature": true
+  },
+  {
+    "case": {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 65,
+      "faults": [
+        {
+          "at": 240,
+          "kind": "camera",
+          "span": 198
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 3
+    },
+    "intervention": "change inspection dwell",
+    "result": {
+      "code": "uninspected",
+      "detail": "Part 1, observed value 0",
+      "ms": 363
+    },
+    "same_signature": true
+  }
+]

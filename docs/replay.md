@@ -18,6 +18,8 @@ All times are in milliseconds. The last rule waits for the first fresh input rep
 
 Return to **Timing lab**. Change a scan period or startup pause, then select **Run comparison**. Each of the 117 squares tests a belt speed and robot service time. A square compares fixed time with the milestone rule. Select one to see all three rules, including the ticket control. An exclamation mark means the unmodified program already fails without the selected fault. The **Source case** menu groups the archived retuned jobs by their recorded outcome for the current controller. The live result can change when you change the line. The separate missed-receipt controller is outside the 840-case study.
 
+Hatching marks a service time that exceeds the slide speed in the [kinematic model](motion.md). Select a hatched cell to see the peak and rerun the two controller versions at the shortest nominal setting consistent with the modeled axis limits. The service time is the only field changed by that button. The application leaves the original replay and published timing estimates intact.
+
 Select **Save comparison**. The JSON stores the two line configurations, rule definitions and observations. A clean checkout can check the [included example](../examples/cellproof-restart-timing.json) as follows.
 
 ~~~sh
@@ -74,7 +76,7 @@ The [enumerator](../experiments/pulses.py) reconstructs the pulse bit for every 
 | [Photoeye](../results/pulses/photoeye.csv.gz) | 0–2,000 | 1–20 | 40,020 | 343 | 10,209 | 0 |
 | [Input link](../results/pulses/communication.csv.gz) | 0–249 | 60–100 | 10,250 | 83 | 8,897 | 0 |
 
-The two grids were chosen after observing losses. All integer settings in these ranges are present. The reduced pass needed 852 program executions. The full comparison deliberately ran all 100,540 and [matched](../results/pulses/verified.json) 46,808,740 scan records and 1,820,448 events. This measures execution counts. Elapsed time, other grids, physical transients and other simulators require separate evaluation.
+The two grids were chosen after observing losses. All integer settings in these ranges are present. The reduced pass needed 852 program executions. The full comparison deliberately ran all 100,540 and [matched](../results/pulses/verified.json) 46,808,740 scan records and 1,820,448 events. The checker also reruns the 852 representatives to construct its own expected traces and executes two direct-permit controls. That brings the checker to 101,394 calls and the combined experiment to 102,246. The [execution ledger](../evidence/pulse-cost.json) counts each completed call to the compiled plant. Elapsed time, other grids, physical transients and other simulators require separate evaluation.
 
 ## Reproduce the evidence
 

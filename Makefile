@@ -5,9 +5,14 @@ STUDY_DIR ?= out/study
 REPLAY_DIR ?= out/retime
 PULSE_DIR ?= out/pulses
 INSPECTION_DIR ?= out/inspection
+MOTION_DIR ?= out/motion
 export Z3
 
-.PHONY: all bootstrap tcp projects test verify replay find check studio offline parity paper models electrical bag recording study report repeat compare windows transfer edges minima lint retime retime-report pulse-audit pulses optical lab lab-parity replay-paper inspection-demo inspection camera-minima camera-parity camera-bound inspection-paper
+.PHONY: all bootstrap tcp projects test verify replay find check studio offline parity lint
+.PHONY: paper replay-paper inspection-paper models electrical bag recording motion motion-parity
+.PHONY: study report repeat compare windows transfer edges minima retime retime-report
+.PHONY: pulse-audit pulses optical lab lab-parity inspection-demo inspection
+.PHONY: camera-minima camera-parity camera-bound camera-ledger
 all: test verify replay
 
 bootstrap: build/matiec/iec2c
@@ -53,6 +58,7 @@ offline:
 parity: bootstrap
 	$(NODE) tests/browser.mjs
 	$(NODE) tests/camera.mjs
+	$(NODE) tests/motion.mjs
 	$(PYTHON) -m checks.parity
 
 paper: replay-paper inspection-paper
@@ -91,9 +97,9 @@ pulses: bootstrap
 	$(PYTHON) -m experiments.pulses --out "$(PULSE_DIR)"
 	$(PYTHON) -m checks.archive pulses "$(PULSE_DIR)"
 
-pulse-audit: pulses
-	$(PYTHON) -m checks.pulses --source "$(PULSE_DIR)" --out "$(PULSE_DIR)/verified.json"
-	$(PYTHON) -m checks.archive pulses "$(PULSE_DIR)" --exhaustive
+pulse-audit: bootstrap
+	$(PYTHON) -m checks.pulse_cost --out "$(PULSE_DIR)"
+	cmp evidence/pulse-cost.json "$(PULSE_DIR)/cost.json"
 
 optical: bootstrap tcp
 	$(PYTHON) -m cellproof find --project beam --case examples/coasting-eye.json --out out/optical
@@ -115,6 +121,10 @@ camera-minima: bootstrap
 	$(PYTHON) -m checks.camera_minima --archive out/camera-minima.json.gz
 	cmp evidence/camera-minima.json out/camera-minima.json
 
+camera-ledger: bootstrap
+	$(PYTHON) -m checks.camera_ledger
+	cmp evidence/camera-ledger.json out/camera-ledger.json
+
 camera-bound: bootstrap
 	$(PYTHON) -m checks.camera_bound
 	cmp evidence/camera-bounds.json out/camera-bounds.json
@@ -129,6 +139,15 @@ inspection: bootstrap
 	$(PYTHON) -m checks.inspection_demo --source "$(INSPECTION_DIR)" --out "$(INSPECTION_DIR)/demo/verification.json" --package out/inspection-projects.zip
 	cmp output/inspection-projects.zip out/inspection-projects.zip
 	$(PYTHON) -m checks.archive inspection "$(INSPECTION_DIR)"
+
+motion: bootstrap
+	$(PYTHON) -m checks.motion --out "$(MOTION_DIR)"
+	$(PYTHON) -m checks.archive motion "$(MOTION_DIR)"
+	$(PYTHON) -m checks.motion_samples
+	cmp evidence/motion-sampling.json out/motion-sampling.json
+
+motion-parity:
+	$(NODE) tests/motion.mjs --full
 
 models:
 	$(PYTHON) -m models.design

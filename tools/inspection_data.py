@@ -170,6 +170,33 @@ def numeric_tables():
         sum(int(r["scans"]) for r in rows) == 1572800 and sum(int(r["events"]) for r in rows) == 71115,
         "Review panel execution",
     )
+    ledger = read(ROOT / "evidence/camera-ledger.json")
+    routes = [r for r in rows if r["wrong"] == "1"]
+    require(
+        len(routes) == 715
+        and all(
+            r["failed"] == "A02,A04,A05,A07"
+            and r["physical_good"] == r["booked_good"]
+            and r["physical_reject"] == r["booked_reject"]
+            for r in routes
+        ),
+        "Incorrect route attribution",
+    )
+    require(
+        ledger["requirements"] == EXPECTED
+        and ledger["wrong_route_jobs"]
+        == dict(
+            jobs=715,
+            scans=sum(int(r["scans"]) for r in routes),
+            deposits=3 * 715,
+            ledger_discrepancies=0,
+            A02=715,
+            A04=715,
+            A05=715,
+            A07=715,
+        ),
+        "Actual deposit ledger",
+    )
     limits, raw = certified("bounds")
     counts = Counter()
     for d in raw:

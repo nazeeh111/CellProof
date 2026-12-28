@@ -104,7 +104,7 @@ def deadlines(record, limit):
     return ",".join(sorted(failed))
 
 
-def sweep(base, name, kind, last, low, high):
+def sweep(base, name, kind, last, low, high, *, execute=simulate):
     if kind not in ("glint", "link") or base.faults:
         raise ValueError("Only one sampled glint or link interruption is supported")
     require(
@@ -125,7 +125,7 @@ def sweep(base, name, kind, last, low, high):
             if (t, span) in assigned:
                 continue
             case = replace(base, faults=(Fault(kind, t, span),))
-            original, edited = [simulate(p, case) for p in programs]
+            original, edited = [execute(p, case) for p in programs]
             old = list(clock(original))
             new = list(clock(edited))
             slots = sorted(set(old) | set(new))
@@ -179,11 +179,11 @@ def sweep(base, name, kind, last, low, high):
     return out, classes
 
 
-def run(out):
+def run(out, *, execute=simulate):
     results = {}
     for tag, (seed, name, kind, last, low, high) in GRIDS.items():
         base = settings(seed)
-        rows, classes = sweep(base, name, kind, last, low, high)
+        rows, classes = sweep(base, name, kind, last, low, high, execute=execute)
         buf = io.StringIO()
         writer = csv.DictWriter(buf, fieldnames=rows[0], lineterminator="\n")
         writer.writeheader()

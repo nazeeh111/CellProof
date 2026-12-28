@@ -1,0 +1,10 @@
+{
+  "calls": {
+    "checker_setup": 852,
+    "control": 2,
+    "enumeration": 852,
+    "grid": 100540
+  },
+  "checker": 101394,
+  "total": 102246
+}

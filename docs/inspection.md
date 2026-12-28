@@ -73,6 +73,8 @@ Each row below uses 176 matched settings. Every job has a 61 ms interruption. Ev
 
 The fixed wait routed correctly and missed 38 deadlines. On the pause-only controls the timed edit added a median 144 ms per three-piece job. The original and timed versions processed 528 pieces each in 450,638 and 475,591 simulated milliseconds. That gives 70.30 and 66.61 pieces per simulated minute respectively. These targeted trials cannot estimate the incidence of wrong reports in a real cell.
 
+A misroute also triggers A04, A05 and A07 because the contract compares the tally, final state and receipt history with the work order. A [separate ledger](../checks/receipts.py) reconstructs each physical tray from deposit events, then checks what the receiver could report and when the PLC must credit it. The [result](../evidence/camera-ledger.json) shows zero discrepancies on 365,438 scans of the 715 misrouted jobs. The extra flags are consequences of the wrong route. The original contract still rejects all 715. Tests against the original duplicate and lost receipt programs check that this ledger detects real accounting errors.
+
 All 715 wrong-route and 38 late-return runs map to [359 distinct reduced comparisons](../results/camera-minima.json.gz). The [verifier](../checks/camera_minima.py) checked all 710 admissible single reductions, 63,305 recorded inputs and 909 changed output scans. One-step minimality allows one interval deletion, one millisecond trimmed at either end or deletion of the last workpiece. The clocks and motion law stay fixed.
 
 ## How to check the evidence
@@ -81,6 +83,7 @@ All 715 wrong-route and 38 late-return runs map to [359 distinct reduced compari
 make inspection-demo
 make inspection
 make camera-bound
+make camera-ledger
 make camera-minima
 make camera-parity
 make inspection-paper

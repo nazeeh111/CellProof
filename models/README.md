@@ -14,6 +14,10 @@ Regenerate with `make models`. The common geometry generator overwrites generate
 
 `node checks/cad.cjs` reopens the STEP file using [occt-import-js](https://github.com/kovacsv/occt-import-js/tree/41e470890ae0f9dc69ac50ffd5fc73e03576f4eb). Point OCCT_JS at its dist/occt-import-js.js. The check compares solid bounds, positive signed mesh volume, edge multiplicity and analytical volume against the source list. The [import record](../evidence/step-import.json) reports 69 solids and 1,500 triangles. Summed solid volume is not a union volume or a mass estimate.
 
+## Between scans
+
+The [motion study](../docs/motion.md) compares the cubic transfer path with the axis speeds in the URDF. A slow sequence of scans can hide a peak beyond the speed limit. Run `make motion` for the 5,148 matched comparisons and `make motion-parity` to check the renderer. The speed check is distinct from the PLC acceptance contract and the collision check.
+
 ## Electrical
 
 ![Signal testbench](electrical/signals.svg)

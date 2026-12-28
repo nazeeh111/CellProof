@@ -250,6 +250,15 @@ def numeric_tables():
             )
             text += macro("PulsePlot", pulse_plot(series))
     require((scans, events, experiments) == (46808740, 1820448, 100540), "Exhaustive totals")
+    cost = read(ROOT / "evidence", "pulse-cost.json")
+    count = sum(summary[k]["representatives"] * 2 for k in ("photoeye", "communication"))
+    require(
+        cost["calls"] == dict(enumeration=count, checker_setup=count, grid=experiments, control=2)
+        and count == 852
+        and cost["checker"] == 101394
+        and cost["total"] == 102246,
+        "Check the pulse cost accounting",
+    )
     require(verified["direct_permit_control"]["passed"] == [True, False], "Pause control changed")
     text += macro("GridRows", rows)
     incident = ROOT / "evidence/optical"

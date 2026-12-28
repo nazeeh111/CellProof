@@ -262,7 +262,10 @@
         visible.booked.join(" / ") +
         " · Violated requirements " +
         (visible.failures || "none") +
-        ".";
+        "." +
+        (visible.wrong && visible.physical.every((v, i) => visible.booked[i] === v)
+          ? " The counters match the actual trays. The work order called for a different route."
+          : "");
     }
     function run() {
       result = compare({

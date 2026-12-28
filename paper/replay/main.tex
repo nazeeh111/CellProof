@@ -384,12 +384,12 @@ Pulse & Settings & Classes & Failures & Scans checked & Events checked\\
 \end{table}
 
 \noindent
-The reduced enumeration used 852 program executions. The independent
-audit used 100,540. We did not measure elapsed time. A negative control
-compares two runs on the introductory line. Each has a single 1\,ms pause,
-at 999 or 1,000\,ms. Neither interval contains a bus read. Only the latter
-clears the cursor. Direct permit changes invalidate the proof. The
-implementation refuses them.
+The reduced sweep used 852 executions. The checker ran 100,540 grid
+comparisons, rebuilt 852 representative executions and ran two controls.
+This gives 101,394 checker executions and 102,246 across both stages.
+We did not measure elapsed time. The two controls pause for 1\,ms
+at 999 or 1,000\,ms. Neither interval contains a bus read. Only the
+latter clears the cursor. The reduction excludes direct permit changes.
 
 \begin{figure}[ht]
 \centering\scriptsize

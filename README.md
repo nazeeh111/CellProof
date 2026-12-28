@@ -137,6 +137,7 @@ The three studies ask different questions. Their counts and budgets should be in
 
 - [Model and protocol](docs/model.md) covers the scan ABI, workpiece ledger and isolated TCP capture.
 - [Mechanical and electrical handoff](models/README.md) includes OpenSCAD, STEP, the bill of parts, ngspice models, signal mapping and analytical checks.
+- [Between-scan motion](docs/motion.md) compares the kinematic trajectory with URDF velocity limits and flags fast returns in the studio.
 - [Recorded robotics](models/robotics/README.md) includes a ROS 2 MCAP recording, URDF, SRDF, SDF and a MoveIt 2 / Gazebo replay package. Run `make recording` to reconstruct the extra credit from [recorded observations](evidence/ros2/reconciliation.json) without running the simulator. The file and trajectory checks ran locally. The ROS graph, MoveIt collision run and Gazebo playback remain unverified.
 - [Build and evidence guide](docs/build.md) separates the optional dependencies, direct verification commands and remaining limits.
 

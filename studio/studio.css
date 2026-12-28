@@ -1669,3 +1669,44 @@ button.point[aria-pressed="true"] {
     margin: 0;
   }
 }
+/* Robot path checks are independent of the functional replay status. */
+#motionWarning,
+.pathCheck {
+  padding: 10px 12px;
+  border-radius: 5px;
+  font-size: 13px;
+  color: var(--dim);
+  background: var(--wash);
+}
+#motionWarning {
+  margin-bottom: 14px;
+}
+#motionWarning,
+.pathCheck.over {
+  border-left: 3px solid #b56615;
+  color: #704418;
+  background: #fff5e8;
+}
+.pathCheck {
+  margin: 12px 0;
+}
+.pathCheck b {
+  display: block;
+  font-weight: 600;
+}
+.pathCheck button {
+  margin-top: 8px;
+  color: var(--ink);
+  white-space: normal;
+}
+.point.over {
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 4px,
+    currentColor 4px 5px,
+    transparent 5px 9px
+  );
+}
+.point.over:not(i) {
+  background-image: repeating-linear-gradient(135deg, transparent 0 4px, #1116 4px 5px, transparent 5px 9px);
+}

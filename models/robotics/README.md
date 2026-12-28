@@ -9,6 +9,8 @@ This optional package consumes a completed simulation trace. It publishes observ
 - Install mcap 1.7.0 and mcap-ros2-support 0.7.0 for `make bag`. The [exporter](../bag.py) reopens the file, checks CRCs, every topic, sample, timestamp, sequence, count and transform, and independently decodes JointState and Int32 payloads. Compare with the [record](../../evidence/ros2/recorded.json).
 - `make models` compiles the trajectory parser with a plain C++17 compiler. `python3 -m checks.clearance` uses the URDF to compare swept axis-aligned tool envelopes with the base between consecutive recorded poses. It also tests an inserted obstruction. Adjacent joint geometry is excluded. This geometric check does not test contact dynamics or certify clearances.
 
+The [continuous speed check](../../docs/motion.md) uses the full programmed stroke law and URDF limits. It can detect a velocity peak hidden by sampling. The service profile is a kinematic approximation. Command latency, pause timing and rounded scan positions can affect the finite differences in a recording.
+
 ## Reconstruct the incident from the recording
 
 Run `make recording` with Python 3.10 or later. The [independent reader](../../checks/recording.py) uses only the Python standard library. It consumes the uncompressed MCAP data section, the URDF, SRDF and SDF. It does not load the controller, the exporter, the trajectory CSV or the incident JSON. It checks each message time and sequence, signed link displacement, joint limits, finite differences of joint positions and the workpiece position over each receiving tray at the first sample showing the deposit. The negative controls reverse an axis, swap the tray, shift a timestamp, alter a count and corrupt the chunk.

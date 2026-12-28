@@ -206,6 +206,17 @@
     $("finding").textContent = hint || explain(failure);
     $("reset").hidden = !custom;
     $("pauseHere").disabled = job.faults.length >= 8;
+    const limits = CellSim.pathLimits(job);
+    $("motionWarning").hidden = !limits.over;
+    $("motionWarning").textContent = limits.over
+      ? "Robot path · Peak return speed " +
+        limits.y.toFixed(3) +
+        " m/s exceeds the " +
+        data.axes.y_travel.limit_m_s +
+        " m/s slide limit. Use at least " +
+        limits.minimum +
+        " ms of nominal robot service for this order. The controller checks below are separate."
+      : "";
     $("runLabel").textContent = custom && !isOptical() ? "Local comparison" : "Archived scenario";
     $("jump").disabled = !failure;
     $("timeEnd").textContent = ms(visible * c.scan);

@@ -35,11 +35,11 @@ def samples(t):
             part = returns[ms] + 1 if returns[ms] < len(t.case.lot) else 0
 
 
-def control():
+def control(execute=simulate):
     # A pause reaches the permit directly. Two pulses with no input-bus
     # sample can have opposite effects, so the same pruning would be unsound.
     m = compile_st(example("restart").source.read_text())
-    runs = [simulate(m, Case(faults=(Fault("pause", ms, 1),))) for ms in (999, 1000)]
+    runs = [execute(m, Case(faults=(Fault("pause", ms, 1),))) for ms in (999, 1000)]
     for run in runs:
         require(run.case.faults[0].at not in set(samples(run)), "Unexpected bus hit")
     result = [inspect(t)["passed"] for t in runs]
@@ -47,7 +47,7 @@ def control():
     return {"starts_ms": [999, 1000], "sampled": [False, False], "passed": result}
 
 
-def fixtures(doc, modules, job):
+def fixtures(doc, modules, job, execute=simulate):
     traces = []
     for group in doc["classes"]:
         at, width = group["representative"]
@@ -55,7 +55,7 @@ def fixtures(doc, modules, job):
         pair = []
         times = set()
         for program, label in zip(modules, ("original", "edited"), strict=True):
-            run = simulate(program, case)
+            run = execute(program, case)
             ref = group[label]
             result = inspect(run)
             issue = screen(run)
@@ -99,7 +99,7 @@ def fixtures(doc, modules, job):
     return traces
 
 
-def verify_grid(source, tag, domain):
+def verify_grid(source, tag, domain, *, build=simulate, execute=simulate):
     seed, name, kind, last, low, high = domain
     doc = json.loads((source / f"{tag}.json").read_text())
     raw = gzip.decompress((source / f"{tag}.csv.gz").read_bytes())
@@ -114,7 +114,7 @@ def verify_grid(source, tag, domain):
     job = Case.from_dict(doc["base"])
     item = example(name)
     modules = [compile_st(p.read_text()) for p in (item.source, item.proposed)]
-    prior = fixtures(doc, modules, job)
+    prior = fixtures(doc, modules, job, build)
     cfg = contract()
     counts = Counter()
     scanned = events = ok = 0
@@ -142,7 +142,7 @@ def verify_grid(source, tag, domain):
         for program, (flat, history, status), key in zip(
             modules, prior[g], ("violations", "edited_violations"), strict=True
         ):
-            actual = simulate(program, case)
+            actual = execute(program, case)
             # Recreate only the marker, never a sensor, decision or physical word.
             expected = flat.copy()
             ints = memoryview(expected).cast("i")
@@ -178,13 +178,13 @@ def verify_grid(source, tag, domain):
     )
 
 
-def verify(source):
-    result = {"direct_permit_control": control()}
+def verify(source, *, build=simulate, execute=simulate, negative=simulate):
+    result = {"direct_permit_control": control(negative)}
     for tag, domain in [
         ("photoeye", (1215, "beam", "glint", 2000, 1, 20)),
         ("communication", (1212, "network", "link", 249, 60, 100)),
     ]:
-        result[tag] = verify_grid(source, tag, domain)
+        result[tag] = verify_grid(source, tag, domain, build=build, execute=execute)
         print(tag, result[tag], flush=True)
     return result
 

@@ -2,6 +2,14 @@
   "design": "restart",
   "programs": {
     "immediate": {
+      "actual_receipts": {
+        "deposits": 1,
+        "first_mismatch": {},
+        "misrouted": [
+          1
+        ],
+        "scans": 391
+      },
       "contract": {
         "deposits": [
           532
@@ -33,6 +41,12 @@
       "trace": "04da778b8ed6f8c67264c2e5eef0542e38ad9aebc241b6015badb5be684c9252"
     },
     "timed": {
+      "actual_receipts": {
+        "deposits": 1,
+        "first_mismatch": {},
+        "misrouted": [],
+        "scans": 391
+      },
       "contract": {
         "deposits": [
           602
@@ -47,6 +61,14 @@
       "trace": "dfbf2b1aa569e67f2c2ef64b7e3a07bf1e79eac312ad2719db0d4ccc2336876a"
     },
     "two": {
+      "actual_receipts": {
+        "deposits": 1,
+        "first_mismatch": {},
+        "misrouted": [
+          1
+        ],
+        "scans": 391
+      },
       "contract": {
         "deposits": [
           537
@@ -78,6 +100,12 @@
       "trace": "ddc57be9ef6bff38ea960e4cb5eeaa10e6dc9ff3a7778e60b774b914ab58507c"
     },
     "uniform": {
+      "actual_receipts": {
+        "deposits": 1,
+        "first_mismatch": {},
+        "misrouted": [],
+        "scans": 391
+      },
       "contract": {
         "deposits": [
           617

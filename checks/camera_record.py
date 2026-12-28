@@ -9,6 +9,7 @@ from cellproof.cases import ROOT, Case, Fault
 from cellproof.runtime import canonical, digest, save, simulate
 from checks.audit import EXPECTED, contract, inspect
 from checks.inspection import DESIGNS, first, programs, replay, required, settings
+from checks.receipts import reconcile
 from checks.verify import require
 
 BASE = ROOT / "results/inspection"
@@ -87,6 +88,7 @@ def verify(doc):
         result["programs"][name] = dict(
             scans=len(tr.rows),
             contract=check,
+            actual_receipts=reconcile(tr),
             trace=tr.fingerprint(),
             source=digest((BASE / f"programs/{design}/wait-{wait:02d}.st").read_bytes()),
         )

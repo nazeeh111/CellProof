@@ -264,7 +264,25 @@
     reviews.set(result.trace, result.audit);
     return result;
   }
+  // This is a planned trajectory check for all requested tickets. It is kept
+  // outside the seven original functional requirements and the search score.
+  function pathLimits(job) {
+    const durations = Array.from(
+      job.lot,
+      (_, i) => job.cycle + (job.mismatch ? 23 * (1 + ((i + 1) % 3)) : 0),
+    );
+    const quickest = Math.min(...durations);
+    const minimum = Math.max(...Object.values(data.axes).map((axis) => axis.min_ms));
+    return {
+      minimum: minimum - quickest + job.cycle,
+      over: quickest < minimum,
+      tickets: durations.flatMap((d, i) => (d < minimum ? [i + 1] : [])),
+      y: data.axes.y_travel.peak_mm / quickest,
+      z: data.axes.z_extension.peak_mm / quickest,
+    };
+  }
   globalThis.CellSim = {
+    pathLimits,
     replay: (program, c) => execute(program, c, null, true).trace,
     observe: (program, c, rule) => execute(program, c, rule, true),
     probe: (program, c, rule = null, ledger = false) => execute(program, c, rule, false, ledger),

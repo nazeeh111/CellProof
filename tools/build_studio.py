@@ -11,6 +11,7 @@ from cellproof.library import LIBRARY, example
 from cellproof.runtime import EVENTS, INPUTS, OUTPUTS, PHYSICAL, compile_st, digest
 from cellproof.triggers import MILESTONES
 from checks.audit import contract
+from models.motion import specification
 from tools.inspection_web import cases as camera_cases
 from tools.timing_examples import catalog, photoeye
 
@@ -146,6 +147,7 @@ def generate():
     blob = dict(
         incidents=records,
         gallerySize=gallery_size,
+        axes=specification(),
         camera=camera,
         defaults=Case().to_dict(),
         windows=json.loads((ROOT / "results/windows/windows.json").read_text()),

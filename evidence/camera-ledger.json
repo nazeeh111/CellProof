@@ -1,0 +1,19 @@
+{
+  "all_jobs": {
+    "deposits": 10560,
+    "jobs": 3520,
+    "ledger_discrepancies": 0,
+    "scans": 1572800
+  },
+  "requirements": "2d5692fa33308e68ac0ad09dcdd1820d7d4597754ec50b10f8aa277b4eac705f",
+  "wrong_route_jobs": {
+    "A02": 715,
+    "A04": 715,
+    "A05": 715,
+    "A07": 715,
+    "deposits": 2145,
+    "jobs": 715,
+    "ledger_discrepancies": 0,
+    "scans": 365438
+  }
+}

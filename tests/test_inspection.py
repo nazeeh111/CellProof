@@ -14,6 +14,7 @@ from checks.camera_minima import check_links, smaller
 from checks.camera_record import verify
 from checks.inspection import replay, required
 from checks.inspection_demo import interface
+from checks.receipts import reconcile
 
 
 class Inspection(unittest.TestCase):
@@ -110,6 +111,31 @@ class Inspection(unittest.TestCase):
         self.assertEqual(slow.rows[-1].y[5:7], [1, 1])
         self.assertEqual(inspect(corrected)["home_ms"], 2010)
         self.assertTrue(inspect(corrected)["passed"])
+
+    def test_actual_vs_required_disposition(self):
+        bad = observe("restart", self.job, 280, 1, "immediate")
+        self.assertFalse(inspect(bad)["passed"])
+        self.assertEqual(reconcile(bad), dict(scans=391, deposits=1, misrouted=[1], first_mismatch={}))
+        delivered = next(r for r in bad.rows if r.x[13])
+        delivered.x[11] ^= 1
+        self.assertEqual(reconcile(bad)["first_mismatch"], {"receipt": delivered.ms})
+        delivered.x[11] ^= 1
+        bad.rows[-1].y[5] += 1
+        self.assertEqual(reconcile(bad)["first_mismatch"], {"credit": bad.rows[-1].ms})
+        bad.rows[-1].good += 1
+        self.assertIn("physical", reconcile(bad)["first_mismatch"])
+
+    def test_actual_ledger_detects_original_counter_defects(self):
+        from cellproof.library import example
+
+        for design in DESIGNS:
+            item = example(design)
+            case = Case.from_dict(item.record()["case"])
+            log = reconcile(simulate(compile_st(item.source.read_text()), case))
+            self.assertIn("credit", log["first_mismatch"])
+            self.assertEqual(log["misrouted"], [])
+            good = reconcile(simulate(compile_st(item.proposed.read_text()), case))
+            self.assertEqual(good["first_mismatch"], {})
 
     def test_every_reduction_is_linked(self):
         data = json.loads(gzip.decompress((ROOT / "results/camera-minima.json.gz").read_bytes()))

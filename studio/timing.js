@@ -232,6 +232,7 @@
       '<div class="cueLegend" id="cueLegend"></div></div>' +
       '<div class="readout"><h3>Selected line</h3><p id="lineSettings"></p><p id="lineResult" aria-live="polite"></p>' +
       '<p class="note">Repeated means the original failed the local requirements with the same alert and the edit passed at the same onset. Save the comparison for independent verification.</p>' +
+      '<div class="pathCheck" id="pathCheck"><b id="pathStatus"></b><span id="pathPeak"></span><button id="matchSpeed" hidden></button></div>' +
       '<button id="saveLab">Save comparison</button><p class="note">Verify the download from the repository with</p>' +
       '<code id="cueCommand"></code></div></div></section>';
     const err = (text = "") => {
@@ -295,6 +296,25 @@
       }
       $("lineSettings").textContent =
         target.speed + " mm/s belt · " + milli(target.cycle) + " service · " + milli(target.scan) + " scans";
+      const path = CellSim.pathLimits(target);
+      $("pathCheck").classList.toggle("over", path.over);
+      $("pathStatus").textContent = path.over
+        ? "Planned motion exceeds the slide limit"
+        : "Planned motion within speed limits";
+      $("pathPeak").textContent =
+        "Peak return " +
+        path.y.toFixed(3) +
+        " m/s · Slide limit " +
+        CellData.axes.y_travel.limit_m_s +
+        " m/s. The controller verdict is separate.";
+      $("matchSpeed").hidden = !path.over;
+      $("matchSpeed").textContent = "Try " + path.minimum + " ms service";
+      $("matchSpeed").onclick = () => {
+        target = { ...target, cycle: path.minimum };
+        sync();
+        err();
+        refresh();
+      };
       const best = current.runs.milestone;
       const result = category(current);
       const note = {
@@ -336,9 +356,16 @@
           const b = document.createElement("button");
           b.dataset.gridSpeed = speed;
           b.dataset.gridCycle = cycle;
-          b.className = "point " + kind;
+          const exceeds = CellSim.pathLimits(c).over;
+          b.className = "point " + kind + (exceeds ? " over" : "");
           b.textContent = symbols[kind];
-          b.title = speed + " mm/s · " + cycle + " ms · " + namesShort[kind];
+          b.title =
+            speed +
+            " mm/s · " +
+            cycle +
+            " ms · " +
+            namesShort[kind] +
+            (exceeds ? " · Above slide limit" : "");
           b.setAttribute("aria-label", b.title);
           b.onclick = () => {
             target = c;
@@ -359,21 +386,25 @@
           el.append(axis);
         }
         $("gridStatus").textContent = cycles.length * speeds.length + " lines tested";
-        $("cueLegend").innerHTML = Object.entries(tally)
-          .filter(([k, v]) => k !== "control" || v)
-          .map(
-            ([k, v]) =>
-              '<span><i class="point ' +
-              k +
-              '">' +
-              symbols[k] +
-              "</i>" +
-              namesShort[k] +
-              " <b>" +
-              v +
-              "</b></span>",
-          )
-          .join("");
+        $("cueLegend").innerHTML =
+          Object.entries(tally)
+            .filter(([k, v]) => k !== "control" || v)
+            .map(
+              ([k, v]) =>
+                '<span><i class="point ' +
+                k +
+                '">' +
+                symbols[k] +
+                "</i>" +
+                namesShort[k] +
+                " <b>" +
+                v +
+                "</b></span>",
+            )
+            .join("") +
+          (pane.querySelector("button.point.over")
+            ? '<span><i class="point over"></i>Above slide limit</span>'
+            : "");
         highlight();
       }
       row();

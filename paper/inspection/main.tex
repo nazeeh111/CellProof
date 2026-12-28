@@ -265,12 +265,15 @@ late. The timed rule has at least 524\,ms remaining throughout this panel.}
 \end{figure}
 
 \noindent
-The fixed rule waits for 13 periods at every setting. At 25\,ms this
-amounts to 325\,ms for each confirmation. With an 800\,mm/s belt and
-alternate motion the pause-only job returns at 3,889\,ms. Both designs
-miss the 3,811\,ms deadline with correct counts. Under the timed rule
-two periods suffice at this setting. The retained-receipt controller
-returns at 3,064\,ms and the edge detector at 3,114\,ms.
+All 715 misroutes also violated the count, completion and history
+checks. These compare with the work order. A second ledger showed that
+the counters correctly credited the actual deposits. The extra flags
+follow from the wrong tray.
+
+At 25\,ms the fixed wait lasts 325\,ms. With an 800\,mm/s belt and
+alternate motion, both pause-only jobs return at 3,889\,ms against a
+3,811\,ms limit. Waiting two periods instead gives 3,064\,ms for the
+retained-receipt design and 3,114\,ms for the edge detector.
 
 \newpage
 \section{Time cost and reproducibility}

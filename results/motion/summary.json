@@ -1,0 +1,100 @@
+{
+  "axes": {
+    "y_travel": {
+      "limit_m_s": 3.0,
+      "min_ms": 300,
+      "peak_mm": 900.0
+    },
+    "z_extension": {
+      "limit_m_s": 3.0,
+      "min_ms": 150,
+      "peak_mm": 450.0
+    }
+  },
+  "control": {
+    "alternate": 0,
+    "case": {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 300,
+      "dwell": 32,
+      "faults": [],
+      "lot": "G",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 25,
+      "speed": 1000,
+      "tx": 3
+    },
+    "cycle": 300,
+    "events_sha256": "136b26d9151f916a105305cee6dbf8ca09dd6994889667da0fe61d017c08619d",
+    "over_tickets": "",
+    "plc_pass": 1,
+    "profile_over": 0,
+    "rows_sha256": "389c210106c4130d497b195dae0f4eed3f7c25930c51764558740066216f2eee",
+    "sampled_over": 0,
+    "scan": 25,
+    "speed": 1000,
+    "y_peak": 3.0,
+    "y_sampled": 2.26538668,
+    "z_peak": 1.5,
+    "z_sampled": 1.12896
+  },
+  "controller": "5e043a19bbe4857fa8d74c99dbfe3a0bb074842032a2d30d65a016c61954deb2",
+  "grid_sha256": "0a3f2adbba34648bcf91a57defa6cad41dd9df8338a3f1622e6521ed9549a136",
+  "phase_samples": {
+    "good": 1001,
+    "reject": 1001
+  },
+  "summaries": {
+    "alternate": {
+      "jobs": 2574,
+      "missed": 171,
+      "passes_over": 396,
+      "plc_pass": 2574,
+      "profile_over": 396,
+      "sample_only": 0,
+      "sampled_over": 225
+    },
+    "nominal": {
+      "jobs": 2574,
+      "missed": 72,
+      "passes_over": 396,
+      "plc_pass": 2574,
+      "profile_over": 396,
+      "sample_only": 27,
+      "sampled_over": 351
+    }
+  },
+  "witness": {
+    "alternate": 0,
+    "case": {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 240,
+      "dwell": 32,
+      "faults": [],
+      "lot": "G",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 25,
+      "speed": 1000,
+      "tx": 3
+    },
+    "cycle": 240,
+    "events_sha256": "e52af480c06ca9bb5eb54912320bb5e0654a229a948a6f8d3b7040a9014394d5",
+    "over_tickets": "1",
+    "plc_pass": 1,
+    "profile_over": 1,
+    "rows_sha256": "2bbc23c08da4c60b2fa2b9c10794b613252b25bdfa96cdaa374978895d26e26a",
+    "sampled_over": 0,
+    "scan": 25,
+    "speed": 1000,
+    "y_peak": 3.75,
+    "y_sampled": 2.695,
+    "z_peak": 1.875,
+    "z_sampled": 1.37002668
+  }
+}

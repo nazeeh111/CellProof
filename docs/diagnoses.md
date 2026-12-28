@@ -12,6 +12,8 @@ The incident folders contain the complete input and output tape, the reduced job
 | [Vision](../evidence/incidents/vision) | A good inspection or a missing verdict interpreted as good | The original grip precedes a completed exposure. The absence of a reject bit is ambiguous. Removing the timer bypass requires a completed image. |
 | [Network](../evidence/incidents/network) | An up-to-date moving image or continued motion from an expired image | At 150 ms the last sample is 52 ms old against a 42 ms expiry. The motion exception still allows output. A single link-loss interval suffices. |
 
+See also the [reset hidden by correct totals](recovery.md). The two-piece witness changes just one booked ID on one scan.
+
 ## A different controller can lose a count
 
 In the [missed-receipt trace](../evidence/edge/step-01), an absent drop and an unobserved receipt are both plausible at first. The independent log shows that ticket 1 reached its bin at 564 ms. The input register shows the new ID at 580 ms during a pause. At 590 ms it is still there, yet the controller leaves the booked ID at zero. Its change detector consumed the receipt while accounting was disabled. Waiting to update this memory fixes the ledger without changing the physical sequence. Compare the [single-factor interventions](../evidence/edge/step-01/interventions.json) with the [guard change](../evidence/edge/step-01/change.patch).

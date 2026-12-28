@@ -281,7 +281,31 @@
       z: data.axes.z_extension.peak_mm / quickest,
     };
   }
+  // Offline test placement. Re-run the original before choosing the next
+  // interruption. The editor and verifier both receive the fixed schedule.
+  function interrupted(program, window, mismatch) {
+    if (!["carry", "receipt"].includes(window)) throw new RangeError("Unknown pause window");
+    let job = {
+      ...data.defaults,
+      lot: "GRGRGR",
+      mismatch,
+      faults: [
+        { kind: "wedge", at: 100, span: 85 },
+        { kind: "reorder", at: 350, span: 105 },
+      ],
+    };
+    for (let id = 1; id <= job.lot.length; id++) {
+      const trace = execute(program, job, null, true).trace;
+      const scan = trace.rows.find(
+        (r) => r[11] && (window === "receipt" ? r[23] === id : r[20] && r[22] === id && r[23] === id - 1),
+      );
+      if (!scan) throw new Error("The next workpiece was not reached");
+      job = { ...job, faults: [...job.faults, { kind: "pause", at: scan[0], span: 1 }] };
+    }
+    return job;
+  }
   globalThis.CellSim = {
+    interrupted,
     pathLimits,
     replay: (program, c) => execute(program, c, null, true).trace,
     observe: (program, c, rule) => execute(program, c, rule, true),

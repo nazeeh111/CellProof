@@ -66,6 +66,30 @@ assert.equal(Object.keys(OfflineFiles).length, 29);
 for (const [k, value] of Object.entries(OfflineFiles))
   assert.deepEqual(Buffer.from(value, "base64"), fs.readFileSync("studio/" + k));
 document.querySelector('[data-tab="causes"]').click();
+$("openReset").click();
+assert($("finding").textContent.includes("fell from 1 to 0"));
+assert.equal($("timeNow").textContent, "1,230 ms");
+assert($("telemetry").textContent.endsWith("2 / 0"));
+assert($("log").textContent.includes("Booked ID reset"));
+$("after").click();
+assert($("telemetry").textContent.endsWith("2 / 1"));
+$("next").click();
+assert($("telemetry").textContent.endsWith("2 / 2"));
+document.querySelector('[data-tab="causes"]').click();
+$("zeroDelay").click();
+assert($("finding").textContent.includes("credits a piece twice"));
+assert.equal($("timeNow").textContent, "1,240 ms");
+document.querySelector('[data-tab="causes"]').click();
+$("pauseCarry").click();
+assert($("finding").textContent.includes("credits a piece twice"));
+assert($("settings").textContent.includes("GRGRGR"));
+assert($("pauseHere").disabled);
+document.querySelector('[data-tab="causes"]').click();
+$("pauseReceipt").click();
+assert($("finding").textContent.includes("fell from 1 to 0"));
+assert.equal($("timeNow").textContent, "1,410 ms");
+$("reset").click();
+document.querySelector('[data-tab="causes"]').click();
 document.querySelector(".windows button").click();
 assert($("finding").textContent.includes("credits a piece twice"));
 $("reset").click();
@@ -76,6 +100,14 @@ for (const b of document.querySelectorAll("#incidentList button")) {
   if (b.textContent.includes("Missed receipt")) {
     assert.equal($("timeNow").textContent, "590 ms");
     assert($("finding").textContent.includes("uncredited"));
+    document.querySelector('[data-tab="causes"]').click();
+    $("pauseCarry").click();
+    assert($("finding").textContent.includes("no failure"));
+    document.querySelector('[data-tab="causes"]').click();
+    $("pauseReceipt").click();
+    assert.equal($("timeNow").textContent, "750 ms");
+    assert($("finding").textContent.includes("uncredited"));
+    $("reset").click();
   }
   assert.equal(document.querySelectorAll("#causes a[download]").length, 2);
   console.log(b.textContent, $("timeNow").textContent, $("finding").textContent);

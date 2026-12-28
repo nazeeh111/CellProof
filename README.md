@@ -19,6 +19,12 @@ At 1,000 ms the robot is carrying ticket 2. A 65 ms pause clears the controller'
 
 In **Replay**, step back one scan and compare the receipt with the booked ID. Open **Diagnosis & patch** to select a timing window or replay the two-piece, 1 ms witness. In **Scenario**, switch to alternate dynamics. The original pause then occurs before the second grip. **Verification** distinguishes the current local comparison from the independently checked archive.
 
+## When the totals hide a reset
+
+In **Interrupted cycle → Diagnosis & patch**, choose **Replay ID reset**. The booked ticket falls from 1 to 0 for one scan. Both final counts are correct. Choose **Remove I/O delay** and the same pause now causes an extra reject credit. Try **Pause on receipt** on the six-piece order to see how the two controller designs recover differently.
+
+The [repeated interruption check](docs/recovery.md) covers all 126 supported good/reject orders under both plant laws. The original controllers failed 748 of 1,512 comparisons, including 248 with correct final totals. Both edits passed every assigned job and preserved the motion commands and physical events. Run `make recovery-demo` for the [one-scan failure and patch](evidence/credit-reset).
+
 ## Test the same failure on a changed line
 
 Open **Timing lab** on the duplicate count example. The original pause at 1,000 ms now misses the transfer. The sensor rule waits until ticket 2 is in transfer, preserves the original 30 ms delay and pauses at **1,130 ms**. Select that time to see the extra credit at 1,200 ms. Explore 117 operating points or choose one of the 840 archived cases across the seven benchmark programs. Save the comparison for [independent replay](docs/replay.md).

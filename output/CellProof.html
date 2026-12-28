@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; font-src data:; img-src data: blob:; script-src 'sha256-hxhJGI9wzvD18oYmfCr0rFBKhZrInpm3crC6PxH0/Ao=' 'sha256-v3Fhsp29A+vEzUYlcY2WoSX+URt+KUiB7aGkxIZ0ZUU=' 'sha256-i2z2fbiUywolm1+slK5Gij6fbaWaYNcsqakGKOiC4og=' 'sha256-odkbY5IKaCPstS6wkFG6bGJx2Yi7uvlIujCqC7WYppM=' 'sha256-RLXan2nh74BjT4iOyQ81Mj576IN5Bo7I+u9MWsBjZGs=' 'sha256-lKna48KFMtlrRDG9MSxuTj7vkndaufFlE/RfeqGX5Fc=' 'sha256-EmTJIVOtGbev8Z07PqWXAE3TLtOIAam1k1oBYFk5StY=' 'sha256-VcIgWU1BAWmBHnvzEr6qPHTxP0pmEm+pU0wKrK+zlIw=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"
+      content="default-src 'none'; font-src data:; img-src data: blob:; script-src 'sha256-hxhJGI9wzvD18oYmfCr0rFBKhZrInpm3crC6PxH0/Ao=' 'sha256-v3Fhsp29A+vEzUYlcY2WoSX+URt+KUiB7aGkxIZ0ZUU=' 'sha256-i2z2fbiUywolm1+slK5Gij6fbaWaYNcsqakGKOiC4og=' 'sha256-WmW/3Jp/6vPRZ5nO2DYwT54GOe3kDOk2WI8tQD+7V9U=' 'sha256-RLXan2nh74BjT4iOyQ81Mj576IN5Bo7I+u9MWsBjZGs=' 'sha256-lKna48KFMtlrRDG9MSxuTj7vkndaufFlE/RfeqGX5Fc=' 'sha256-EmTJIVOtGbev8Z07PqWXAE3TLtOIAam1k1oBYFk5StY=' 'sha256-clb5s4dzcAjLFWh1WD/5TU2aMY4W+Hdti2z2yYCMyNw=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"
     />
     <title>CellProof · Commissioning studio</title>
     <style>@font-face {
@@ -2289,7 +2289,31 @@ globalThis.Assembly={"parts":[{"name":"near_side","center":[120.0,-42,45],"size"
       z: data.axes.z_extension.peak_mm / quickest,
     };
   }
+  // Offline test placement. Re-run the original before choosing the next
+  // interruption. The editor and verifier both receive the fixed schedule.
+  function interrupted(program, window, mismatch) {
+    if (!["carry", "receipt"].includes(window)) throw new RangeError("Unknown pause window");
+    let job = {
+      ...data.defaults,
+      lot: "GRGRGR",
+      mismatch,
+      faults: [
+        { kind: "wedge", at: 100, span: 85 },
+        { kind: "reorder", at: 350, span: 105 },
+      ],
+    };
+    for (let id = 1; id <= job.lot.length; id++) {
+      const trace = execute(program, job, null, true).trace;
+      const scan = trace.rows.find(
+        (r) => r[11] && (window === "receipt" ? r[23] === id : r[20] && r[22] === id && r[23] === id - 1),
+      );
+      if (!scan) throw new Error("The next workpiece was not reached");
+      job = { ...job, faults: [...job.faults, { kind: "pause", at: scan[0], span: 1 }] };
+    }
+    return job;
+  }
   globalThis.CellSim = {
+    interrupted,
     pathLimits,
     replay: (program, c) => execute(program, c, null, true).trace,
     observe: (program, c, rule) => execute(program, c, rule, true),
@@ -3575,9 +3599,26 @@ globalThis.Assembly={"parts":[{"name":"near_side","center":[120.0,-42,45],"size"
     const r = last(trace);
     if (r[2] || r[6] !== trace.case.lot.length) return { ms: r[0], code: "stall" };
     if (r[29] !== r[7] || r[30] !== r[8]) return { ms: r[0], code: "tally" };
-    return CellSim.review(trace)?.first || null;
+    const first = CellSim.review(trace)?.first;
+    if (first?.code === "A04") {
+      const i = first.ms / trace.case.scan;
+      const before = trace.rows[i - 1]?.[31],
+        after = trace.rows[i][31];
+      if (after < before) return { ms: first.ms, code: "rollback", before, after };
+    }
+    return first || null;
   }
   function explain(f) {
+    if (f?.code === "rollback")
+      return (
+        "The booked ID fell from " +
+        f.before +
+        " to " +
+        f.after +
+        " at " +
+        ms(f.ms) +
+        ". Step forward to see the next credit."
+      );
     return f ? meaning[f.code] + " at " + ms(f.ms) + "." : "The local monitor found no failure in this run.";
   }
   function download(name, text, type = "application/json") {
@@ -3682,6 +3723,7 @@ globalThis.Assembly={"parts":[{"name":"near_side","center":[120.0,-42,45],"size"
             inhibit: "Inhibited command",
             tally: "Count mismatch",
             missing: "Missing receipt credit",
+            rollback: "Booked ID reset",
           }[f.code] || "Failure",
         bad: true,
         tag: "",
@@ -3766,7 +3808,7 @@ globalThis.Assembly={"parts":[{"name":"near_side","center":[120.0,-42,45],"size"
       ["Position", r[2] ? (r[3] / 1000).toFixed(1) + " mm" : "–"],
       ["Belt", r[4] + " mm/s"],
       ["Input age", r[1] < 0 ? "–" : ms(r[1])],
-      ["Receipt", r[23] ? pid(r[23]) : "–"],
+      ["Receipt / booked", r[23] + " / " + r[31]],
     ]
       .map(([k, v]) => "<div><label>" + k + "</label><b>" + v + "</b></div>")
       .join("");
@@ -4092,6 +4134,33 @@ globalThis.Assembly={"parts":[{"name":"near_side","center":[120.0,-42,45],"size"
     pick(init.at, init.span);
   }
 
+  function addRecovery() {
+    const pane = document.createElement("section");
+    pane.className = "panel inner phaseMap";
+    pane.innerHTML =
+      "<h2>Interrupt every transfer</h2>" +
+      '<p class="note">Six alternating pieces, a temporary jam and delayed packets. Pause for 1 ms at the first carrying scan or the first receipt of each piece. The comparison uses the example clocks and ' +
+      (job.mismatch ? "alternate" : "nominal") +
+      " dynamics. Compare the receipt with the booked ID below the twin.</p>" +
+      '<div class="eyeExamples"><button id="pauseCarry">Pause while carrying</button><button id="pauseReceipt">Pause on receipt</button></div>';
+    if (item.project === "restart") {
+      pane.innerHTML +=
+        "<h3>When the final totals look right</h3>" +
+        '<p class="note">Pause a two-piece order for 1 ms at 1,230 ms. The booked ID drops for one scan. Keep the same pause and remove I/O delay to see a duplicate credit. Both use nominal dynamics.</p>' +
+        '<div class="eyeExamples"><button id="openReset">Replay ID reset</button><button id="zeroDelay">Remove I/O delay</button></div>';
+    }
+    $("causes").append(pane);
+    for (const [id, window] of [
+      ["pauseCarry", "carry"],
+      ["pauseReceipt", "receipt"],
+    ])
+      $(id).onclick = () => run(CellSim.interrupted(item.variants[0], window, job.mismatch));
+    if (item.project === "restart") {
+      const base = { ...data.defaults, lot: "GR", faults: [{ kind: "pause", at: 1230, span: 1 }] };
+      $("openReset").onclick = () => run(structuredClone(base));
+      $("zeroDelay").onclick = () => run({ ...base, rx: 0, tx: 0 });
+    }
+  }
   function isOptical() {
     return item.project === "beam" && same(job, data.photoeye.incident.case);
   }
@@ -4165,6 +4234,7 @@ globalThis.Assembly={"parts":[{"name":"near_side","center":[120.0,-42,45],"size"
       " with " +
       detail +
       '.</p><p class="note">No single edge trim, interval deletion or final-piece deletion keeps this failure signature.</p><button id="mini">Run reduced case</button></section></div></div>';
+    if (["restart", "edge"].includes(record.project)) addRecovery();
     if (record.project === "restart") addMap();
     if (record.project === "beam") addOpticalMap();
     $("patch").onclick = () => download(record.project + ".patch", record.patch, "text/plain");

@@ -1,0 +1,20 @@
+{
+  "brake": 8,
+  "bus": 7,
+  "cycle": 360,
+  "dwell": 32,
+  "faults": [
+    {
+      "at": 1230,
+      "kind": "pause",
+      "span": 1
+    }
+  ],
+  "lot": "GR",
+  "mismatch": 0,
+  "offset": 0,
+  "rx": 4,
+  "scan": 10,
+  "speed": 1000,
+  "tx": 3
+}

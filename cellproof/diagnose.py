@@ -3,6 +3,7 @@
 from pathlib import Path
 
 from .cases import TRAIN, Case, Fault
+from .credit import investigate, probe
 from .dispatch import decision, describe, propose_location
 from .library import PROJECTS as PROJECTS
 from .repair import alternatives, explanation, minimize, patch, propose
@@ -24,24 +25,29 @@ def diagnose(name, folder, case=None):
     module = compile_st(original)
     if screen(simulate(module, Case())):
         raise RuntimeError("Nominal production already fails")
+    monitor = probe if case is not None else screen
     for index, c in enumerate([case] if case else discovery_cases(), 1):
         trace = simulate(module, c)
-        finding = screen(trace)
+        finding = monitor(trace)
         if finding:
             break
     else:
         raise ValueError("No fault found in the given budget")
-    small, calls = minimize(module, c, finding.code)
     dispatch = decision(trace, finding)
-    edit, trials = propose_location(original, trace, finding, small) if dispatch else (None, [])
-    if edit is None:
-        edit, previous = propose(original, c, trace)
-        trials.extend(previous)
-    if edit is None:
-        raise ValueError("No passing proposal in this edit grammar")
+    if finding.code == "rollback":
+        small, calls, edit, trials, hypotheses = investigate(original, module, trace, finding)
+    else:
+        small, calls = minimize(module, c, finding.code)
+        edit, trials = propose_location(original, trace, finding, small) if dispatch else (None, [])
+        if edit is None:
+            edit, previous = propose(original, c, trace)
+            trials.extend(previous)
+        if edit is None:
+            raise ValueError("No passing proposal in this edit grammar")
+        hypotheses = alternatives(module, c, trace)
     candidate = compile_st(edit.source)
     corrected = simulate(candidate, c)
-    if screen(corrected) or screen(simulate(candidate, small)):
+    if monitor(corrected) or monitor(simulate(candidate, small)):
         raise RuntimeError("Candidate did not resolve both witnesses")
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
@@ -66,7 +72,7 @@ def diagnose(name, folder, case=None):
         minimized=small.to_dict(),
         minimization_runs=calls,
         discovery_runs=index,
-        hypotheses=alternatives(module, c, trace),
+        hypotheses=hypotheses,
         trials=trials,
         operation=edit.operation,
     )

@@ -166,9 +166,26 @@
     const r = last(trace);
     if (r[2] || r[6] !== trace.case.lot.length) return { ms: r[0], code: "stall" };
     if (r[29] !== r[7] || r[30] !== r[8]) return { ms: r[0], code: "tally" };
-    return CellSim.review(trace)?.first || null;
+    const first = CellSim.review(trace)?.first;
+    if (first?.code === "A04") {
+      const i = first.ms / trace.case.scan;
+      const before = trace.rows[i - 1]?.[31],
+        after = trace.rows[i][31];
+      if (after < before) return { ms: first.ms, code: "rollback", before, after };
+    }
+    return first || null;
   }
   function explain(f) {
+    if (f?.code === "rollback")
+      return (
+        "The booked ID fell from " +
+        f.before +
+        " to " +
+        f.after +
+        " at " +
+        ms(f.ms) +
+        ". Step forward to see the next credit."
+      );
     return f ? meaning[f.code] + " at " + ms(f.ms) + "." : "The local monitor found no failure in this run.";
   }
   function download(name, text, type = "application/json") {
@@ -273,6 +290,7 @@
             inhibit: "Inhibited command",
             tally: "Count mismatch",
             missing: "Missing receipt credit",
+            rollback: "Booked ID reset",
           }[f.code] || "Failure",
         bad: true,
         tag: "",
@@ -357,7 +375,7 @@
       ["Position", r[2] ? (r[3] / 1000).toFixed(1) + " mm" : "–"],
       ["Belt", r[4] + " mm/s"],
       ["Input age", r[1] < 0 ? "–" : ms(r[1])],
-      ["Receipt", r[23] ? pid(r[23]) : "–"],
+      ["Receipt / booked", r[23] + " / " + r[31]],
     ]
       .map(([k, v]) => "<div><label>" + k + "</label><b>" + v + "</b></div>")
       .join("");
@@ -683,6 +701,33 @@
     pick(init.at, init.span);
   }
 
+  function addRecovery() {
+    const pane = document.createElement("section");
+    pane.className = "panel inner phaseMap";
+    pane.innerHTML =
+      "<h2>Interrupt every transfer</h2>" +
+      '<p class="note">Six alternating pieces, a temporary jam and delayed packets. Pause for 1 ms at the first carrying scan or the first receipt of each piece. The comparison uses the example clocks and ' +
+      (job.mismatch ? "alternate" : "nominal") +
+      " dynamics. Compare the receipt with the booked ID below the twin.</p>" +
+      '<div class="eyeExamples"><button id="pauseCarry">Pause while carrying</button><button id="pauseReceipt">Pause on receipt</button></div>';
+    if (item.project === "restart") {
+      pane.innerHTML +=
+        "<h3>When the final totals look right</h3>" +
+        '<p class="note">Pause a two-piece order for 1 ms at 1,230 ms. The booked ID drops for one scan. Keep the same pause and remove I/O delay to see a duplicate credit. Both use nominal dynamics.</p>' +
+        '<div class="eyeExamples"><button id="openReset">Replay ID reset</button><button id="zeroDelay">Remove I/O delay</button></div>';
+    }
+    $("causes").append(pane);
+    for (const [id, window] of [
+      ["pauseCarry", "carry"],
+      ["pauseReceipt", "receipt"],
+    ])
+      $(id).onclick = () => run(CellSim.interrupted(item.variants[0], window, job.mismatch));
+    if (item.project === "restart") {
+      const base = { ...data.defaults, lot: "GR", faults: [{ kind: "pause", at: 1230, span: 1 }] };
+      $("openReset").onclick = () => run(structuredClone(base));
+      $("zeroDelay").onclick = () => run({ ...base, rx: 0, tx: 0 });
+    }
+  }
   function isOptical() {
     return item.project === "beam" && same(job, data.photoeye.incident.case);
   }
@@ -756,6 +801,7 @@
       " with " +
       detail +
       '.</p><p class="note">No single edge trim, interval deletion or final-piece deletion keeps this failure signature.</p><button id="mini">Run reduced case</button></section></div></div>';
+    if (["restart", "edge"].includes(record.project)) addRecovery();
     if (record.project === "restart") addMap();
     if (record.project === "beam") addOpticalMap();
     $("patch").onclick = () => download(record.project + ".patch", record.patch, "text/plain");

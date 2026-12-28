@@ -12,6 +12,7 @@ export Z3
 .PHONY: paper replay-paper inspection-paper models electrical bag recording motion motion-parity
 .PHONY: study report repeat compare windows transfer edges minima retime retime-report
 .PHONY: pulse-audit pulses optical lab lab-parity inspection-demo inspection
+.PHONY: recovery-demo recovery recovery-parity
 .PHONY: camera-minima camera-parity camera-bound camera-ledger
 all: test verify replay
 
@@ -199,6 +200,20 @@ transfer: bootstrap
 minima: bootstrap
 	$(PYTHON) -m checks.witnesses audit
 	cmp results/minima.json out/minima.json
+
+recovery-demo: bootstrap tcp
+	$(PYTHON) -m cellproof find --project restart --case examples/receipt-reset.json --out out/credit-reset
+	$(PYTHON) -m checks.verify --incidents out/credit-reset --project restart --rounds 16 --seed 902717 --wire --out out/credit-reset/verification
+	cmp out/credit-reset/restart/controller.patch evidence/incidents/restart/controller.patch
+	diff -r evidence/credit-reset out/credit-reset
+
+recovery: recovery-demo
+	$(PYTHON) -m checks.recovery
+	cmp results/recovery/jobs.csv out/recovery/jobs.csv
+	cmp results/recovery/summary.json out/recovery/summary.json
+
+recovery-parity:
+	$(NODE) tests/recovery.mjs
 
 edges: bootstrap
 	$(PYTHON) -m checks.receipt_edges

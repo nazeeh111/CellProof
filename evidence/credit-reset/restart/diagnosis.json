@@ -1,0 +1,143 @@
+{
+  "case": {
+    "brake": 8,
+    "bus": 7,
+    "cycle": 360,
+    "dwell": 32,
+    "faults": [
+      {
+        "at": 1230,
+        "kind": "pause",
+        "span": 1
+      }
+    ],
+    "lot": "GR",
+    "mismatch": 0,
+    "offset": 0,
+    "rx": 4,
+    "scan": 10,
+    "speed": 1000,
+    "tx": 3
+  },
+  "discovery_runs": 1,
+  "explanation": "Booked fell from 1 to 0 while the receipt was 2. The permit was 0 and the busy input was 1. Check the assignment that resets the booked ID.",
+  "failure": {
+    "code": "rollback",
+    "detail": "Booked fell from 1 to 0 while the receipt was 2. The permit was 0 and the busy input was 1. Check the assignment that resets the booked ID.",
+    "ms": 1230
+  },
+  "hypotheses": [
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [],
+        "lot": "GR",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "intervention": "remove pause at 1230 ms",
+      "result": null,
+      "same_signature": false
+    },
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1230,
+            "kind": "pause",
+            "span": 1
+          }
+        ],
+        "lot": "GR",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 0,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 0
+      },
+      "intervention": "remove propagation delay",
+      "result": {
+        "code": "overcount",
+        "detail": "PLC 1 good / 2 reject, deposited 1 good / 1 reject",
+        "ms": 1240
+      },
+      "same_signature": false
+    },
+    {
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1230,
+            "kind": "pause",
+            "span": 1
+          }
+        ],
+        "lot": "RG",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "intervention": "exchange good and reject grades",
+      "result": {
+        "code": "rollback",
+        "detail": "Booked fell from 1 to 0 while the receipt was 2. The permit was 0 and the busy input was 1. Check the assignment that resets the booked ID.",
+        "ms": 1230
+      },
+      "same_signature": true
+    }
+  ],
+  "minimization_runs": 2,
+  "minimized": {
+    "brake": 8,
+    "bus": 7,
+    "cycle": 360,
+    "dwell": 32,
+    "faults": [
+      {
+        "at": 1230,
+        "kind": "pause",
+        "span": 1
+      }
+    ],
+    "lot": "GR",
+    "mismatch": 0,
+    "offset": 0,
+    "rx": 4,
+    "scan": 10,
+    "speed": 1000,
+    "tx": 3
+  },
+  "operation": "Retain the receipt cursor across a pause",
+  "original_sha256": "9cd693a25dfb0ca535b438ace83bf301f21202dbd77d697dc0e3d502c95d2a9e",
+  "original_trace": "c0ea317245806b2cfd416a03e7f0ee93017b46ad3b6d986c2822d96ef52c4dfb",
+  "patch_sha256": "4bb0a797658c231ed6025efea636948f5edf5cb0bd04f96d51d9a03a8959325a",
+  "project": "restart",
+  "proposed_sha256": "5e043a19bbe4857fa8d74c99dbfe3a0bb074842032a2d30d65a016c61954deb2",
+  "repaired_trace": "0fe0c78ad6c4e1206eab2d9bdb3463a34226def327c9d4dfd75778bd3faf4e3f",
+  "source": "controllers/Cell.st",
+  "trials": [
+    [
+      "Retain the receipt cursor across a pause",
+      "proposed"
+    ]
+  ]
+}

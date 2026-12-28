@@ -5,10 +5,10 @@ import json
 from pathlib import Path
 
 from .cases import ROOT, Case
+from .credit import probe
 from .diagnose import PROJECTS, diagnose
 from .library import INCIDENTS, LIBRARY, example
 from .runtime import canonical, compile_st, digest, save, simulate
-from .screen import screen
 
 
 def scenario(path):
@@ -93,13 +93,16 @@ def main():
             verdict = inspect(trace)
             verdicts.append(verdict["passed"])
             r = trace.rows[-1]
-            finding = screen(trace)
+            finding = probe(trace)
             print(
                 f"{stage:9s}  {'PASS' if verdict['passed'] else 'FAIL'}  physical G{r.good} R{r.scrap}"
                 f"  PLC G{r.y[5]} R{r.y[6]}  home {verdict['home_ms']} ms"
             )
             if finding:
                 print(f"  {finding.code} at {finding.ms} ms. {finding.detail}")
+            if not verdict["passed"] and (not finding or finding.code == "rollback"):
+                rule, why = min(verdict["failures"].items(), key=lambda item: item[1]["ms"])
+                print(f"  {rule} at {why['ms']} ms. {why['reason']}")
         if compare_export:
             print("Both exported traces match native execution")
         if not verdicts[1] or (not args.case and verdicts[0]):

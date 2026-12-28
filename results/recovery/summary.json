@@ -1,0 +1,752 @@
+{
+  "contract": "2d5692fa33308e68ac0ad09dcdd1820d7d4597754ec50b10f8aa277b4eac705f",
+  "edited_pass": 1512,
+  "jobs_sha256": "df2a1828d4f9bf01512a832b8191c502b90e3e6876b184a4c6710179bddb12da",
+  "pairs": 1512,
+  "pauses_each_side": 5136,
+  "pilot_jobs": 48,
+  "programs": {
+    "edge": {
+      "original": "fb0eaf0f22560f63fe7858039726fc607a970b3cf2bed60c899fca804a6a4202",
+      "proposed": "86737dd3108804c8a96e280f9398aca5397836b42d8d1a4633982c5c8ed13630"
+    },
+    "restart": {
+      "original": "9cd693a25dfb0ca535b438ace83bf301f21202dbd77d697dc0e3d502c95d2a9e",
+      "proposed": "5e043a19bbe4857fa8d74c99dbfe3a0bb074842032a2d30d65a016c61954deb2"
+    }
+  },
+  "scans_each_side": 1225152,
+  "schedules": {
+    "edge/0/carry": {
+      "edited_alerts": 0,
+      "edited_pass": 126,
+      "failures_with_matching_totals": 0,
+      "jobs": 126,
+      "probe": {
+        "silent": 126
+      },
+      "rules": {
+        "pass": 126
+      },
+      "screen": {
+        "silent": 126
+      },
+      "template": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 100,
+            "kind": "wedge",
+            "span": 85
+          },
+          {
+            "at": 350,
+            "kind": "reorder",
+            "span": 105
+          },
+          {
+            "at": 480,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 1160,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 1840,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 2510,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 3190,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 3870,
+            "kind": "pause",
+            "span": 1
+          }
+        ],
+        "lot": "GRGRGR",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    "edge/0/control": {
+      "edited_alerts": 0,
+      "edited_pass": 126,
+      "failures_with_matching_totals": 0,
+      "jobs": 126,
+      "probe": {
+        "silent": 126
+      },
+      "rules": {
+        "pass": 126
+      },
+      "screen": {
+        "silent": 126
+      },
+      "template": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 100,
+            "kind": "wedge",
+            "span": 85
+          },
+          {
+            "at": 350,
+            "kind": "reorder",
+            "span": 105
+          }
+        ],
+        "lot": "GRGRGR",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    "edge/0/receipt": {
+      "edited_alerts": 0,
+      "edited_pass": 126,
+      "failures_with_matching_totals": 0,
+      "jobs": 126,
+      "probe": {
+        "tally": 126
+      },
+      "rules": {
+        "A04 A05": 126
+      },
+      "screen": {
+        "tally": 126
+      },
+      "template": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 100,
+            "kind": "wedge",
+            "span": 85
+          },
+          {
+            "at": 350,
+            "kind": "reorder",
+            "span": 105
+          },
+          {
+            "at": 740,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 1420,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 2090,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 2770,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 3450,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 4120,
+            "kind": "pause",
+            "span": 1
+          }
+        ],
+        "lot": "GRGRGR",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    "edge/1/carry": {
+      "edited_alerts": 0,
+      "edited_pass": 126,
+      "failures_with_matching_totals": 0,
+      "jobs": 126,
+      "probe": {
+        "silent": 126
+      },
+      "rules": {
+        "pass": 126
+      },
+      "screen": {
+        "silent": 126
+      },
+      "template": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 100,
+            "kind": "wedge",
+            "span": 85
+          },
+          {
+            "at": 350,
+            "kind": "reorder",
+            "span": 105
+          },
+          {
+            "at": 500,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 1260,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 2050,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 2800,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 3590,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 4370,
+            "kind": "pause",
+            "span": 1
+          }
+        ],
+        "lot": "GRGRGR",
+        "mismatch": 1,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    "edge/1/control": {
+      "edited_alerts": 0,
+      "edited_pass": 126,
+      "failures_with_matching_totals": 0,
+      "jobs": 126,
+      "probe": {
+        "silent": 126
+      },
+      "rules": {
+        "pass": 126
+      },
+      "screen": {
+        "silent": 126
+      },
+      "template": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 100,
+            "kind": "wedge",
+            "span": 85
+          },
+          {
+            "at": 350,
+            "kind": "reorder",
+            "span": 105
+          }
+        ],
+        "lot": "GRGRGR",
+        "mismatch": 1,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    "edge/1/receipt": {
+      "edited_alerts": 0,
+      "edited_pass": 126,
+      "failures_with_matching_totals": 0,
+      "jobs": 126,
+      "probe": {
+        "tally": 126
+      },
+      "rules": {
+        "A04 A05": 126
+      },
+      "screen": {
+        "tally": 126
+      },
+      "template": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 100,
+            "kind": "wedge",
+            "span": 85
+          },
+          {
+            "at": 350,
+            "kind": "reorder",
+            "span": 105
+          },
+          {
+            "at": 780,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 1560,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 2320,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 3090,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 3890,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 4630,
+            "kind": "pause",
+            "span": 1
+          }
+        ],
+        "lot": "GRGRGR",
+        "mismatch": 1,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    "restart/0/carry": {
+      "edited_alerts": 0,
+      "edited_pass": 126,
+      "failures_with_matching_totals": 0,
+      "jobs": 126,
+      "probe": {
+        "overcount": 124,
+        "silent": 2
+      },
+      "rules": {
+        "A04 A05": 124,
+        "pass": 2
+      },
+      "screen": {
+        "overcount": 124,
+        "silent": 2
+      },
+      "template": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 100,
+            "kind": "wedge",
+            "span": 85
+          },
+          {
+            "at": 350,
+            "kind": "reorder",
+            "span": 105
+          },
+          {
+            "at": 480,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 1160,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 1840,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 2510,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 3190,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 3870,
+            "kind": "pause",
+            "span": 1
+          }
+        ],
+        "lot": "GRGRGR",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    "restart/0/control": {
+      "edited_alerts": 0,
+      "edited_pass": 126,
+      "failures_with_matching_totals": 0,
+      "jobs": 126,
+      "probe": {
+        "silent": 126
+      },
+      "rules": {
+        "pass": 126
+      },
+      "screen": {
+        "silent": 126
+      },
+      "template": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 100,
+            "kind": "wedge",
+            "span": 85
+          },
+          {
+            "at": 350,
+            "kind": "reorder",
+            "span": 105
+          }
+        ],
+        "lot": "GRGRGR",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    "restart/0/receipt": {
+      "edited_alerts": 0,
+      "edited_pass": 126,
+      "failures_with_matching_totals": 124,
+      "jobs": 126,
+      "probe": {
+        "rollback": 124,
+        "silent": 2
+      },
+      "rules": {
+        "A04": 124,
+        "pass": 2
+      },
+      "screen": {
+        "silent": 126
+      },
+      "template": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 100,
+            "kind": "wedge",
+            "span": 85
+          },
+          {
+            "at": 350,
+            "kind": "reorder",
+            "span": 105
+          },
+          {
+            "at": 730,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 1410,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 2090,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 2770,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 3450,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 4120,
+            "kind": "pause",
+            "span": 1
+          }
+        ],
+        "lot": "GRGRGR",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    "restart/1/carry": {
+      "edited_alerts": 0,
+      "edited_pass": 126,
+      "failures_with_matching_totals": 0,
+      "jobs": 126,
+      "probe": {
+        "overcount": 124,
+        "silent": 2
+      },
+      "rules": {
+        "A04 A05": 124,
+        "pass": 2
+      },
+      "screen": {
+        "overcount": 124,
+        "silent": 2
+      },
+      "template": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 100,
+            "kind": "wedge",
+            "span": 85
+          },
+          {
+            "at": 350,
+            "kind": "reorder",
+            "span": 105
+          },
+          {
+            "at": 490,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 1240,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 2020,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 2770,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 3540,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 4330,
+            "kind": "pause",
+            "span": 1
+          }
+        ],
+        "lot": "GRGRGR",
+        "mismatch": 1,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    "restart/1/control": {
+      "edited_alerts": 0,
+      "edited_pass": 126,
+      "failures_with_matching_totals": 0,
+      "jobs": 126,
+      "probe": {
+        "silent": 126
+      },
+      "rules": {
+        "pass": 126
+      },
+      "screen": {
+        "silent": 126
+      },
+      "template": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 100,
+            "kind": "wedge",
+            "span": 85
+          },
+          {
+            "at": 350,
+            "kind": "reorder",
+            "span": 105
+          }
+        ],
+        "lot": "GRGRGR",
+        "mismatch": 1,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    },
+    "restart/1/receipt": {
+      "edited_alerts": 0,
+      "edited_pass": 126,
+      "failures_with_matching_totals": 124,
+      "jobs": 126,
+      "probe": {
+        "rollback": 124,
+        "silent": 2
+      },
+      "rules": {
+        "A04": 124,
+        "pass": 2
+      },
+      "screen": {
+        "silent": 126
+      },
+      "template": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 100,
+            "kind": "wedge",
+            "span": 85
+          },
+          {
+            "at": 350,
+            "kind": "reorder",
+            "span": 105
+          },
+          {
+            "at": 770,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 1540,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 2290,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 3050,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 3840,
+            "kind": "pause",
+            "span": 1
+          },
+          {
+            "at": 4610,
+            "kind": "pause",
+            "span": 1
+          }
+        ],
+        "lot": "GRGRGR",
+        "mismatch": 1,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      }
+    }
+  },
+  "tickets_each_side": 7704
+}

@@ -9,6 +9,7 @@ from cellproof.cases import ROOT, Case
 from cellproof.runtime import compile_st, digest, project, simulate
 from checks.packets import audit_pcap
 from tools.controller_projects import BUNDLE, verified
+from tools.inspection_data import numeric_tables as inspection_tables
 from tools.pack_studio import make_page
 from tools.paper_data import numeric_tables
 from tools.replay_data import numeric_tables as replay_tables
@@ -86,6 +87,7 @@ def verify():
     for location, name_root, derive in (
         ("paper", "timing-repair", numeric_tables),
         ("paper/replay", "sensor-replay", replay_tables),
+        ("paper/inspection", "camera-reports", inspection_tables),
     ):
         folder = ROOT / location
         need((folder / "tables.tex").read_text() == derive(), f"Stale tables in {location}")
@@ -120,6 +122,29 @@ def verify():
             "original.st",
             "task-" + key,
         )
+    camera = ROOT / "results/inspection"
+    proof = json.loads((camera / "demo/verification.json").read_text())
+    bundle = ROOT / "output/inspection-projects.zip"
+    need(proof["bundle"] == digest(bundle.read_bytes()), "Changed inspection package")
+    with ZipFile(bundle) as z:
+        for project_name in ("restart", "edge"):
+            directory = ROOT / "build/camera-patch" / project_name
+            directory.mkdir(parents=True, exist_ok=True)
+            for tag in ("original.st", "change.patch", "repaired.st"):
+                (directory / tag).write_bytes(z.read(project_name + "/" + tag))
+            applied(
+                directory / "original.st",
+                directory / "change.patch",
+                directory / "repaired.st",
+                "original.st",
+                "camera-config-" + project_name,
+            )
+            for key in ("original", "two-scans", "repaired"):
+                name = project_name + "/" + key
+                need(
+                    proof["tasks"][name]["task"] == digest(z.read(name + ".st")),
+                    "Changed camera project",
+                )
     mcap = ROOT / "evidence/ros2"
     need(
         digest((mcap / "recorded.mcap").read_bytes())
@@ -127,7 +152,7 @@ def verify():
         "MCAP drift",
     )
     print(
-        "Verified seven benchmark edits, the optical diagnosis, two example chains, configured IEC projects, four captures, both papers and bundles, offline studio and MCAP digest."
+        "Verified seven benchmark edits, the optical diagnosis, two example chains, configured IEC projects, four captures, three papers and source bundles, offline studio and MCAP digest."
     )
 
 

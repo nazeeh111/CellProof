@@ -2,7 +2,7 @@
 
 **A virtual commissioning studio for finding and replaying controller failures.** Run a simulated work order, change the scan or communication timing, and compare a proposed Structured Text edit with the original controller at the same instant.
 
-[Download the self-contained studio](https://raw.githubusercontent.com/nazeeh111/CellProof/main/output/CellProof.html) · [IEC projects](output/controller-projects.zip) · [Discovery paper](paper/README.md) · [Replay paper](paper/replay/README.md) · [Results](results/summary.csv) · [Editable models](models)
+[Download the self-contained studio](https://raw.githubusercontent.com/nazeeh111/CellProof/main/output/CellProof.html) · [IEC projects](output/controller-projects.zip) · [Three studies](#research-and-replication) · [Results](results/summary.csv) · [Editable models](models)
 
 Save the HTML file and open it locally in a modern WebAssembly-capable browser. GitHub may display its source. The downloaded file includes all eight library examples, their controller sources, geometry, fonts, patches and audit records. It uses no server, account or device connection.
 
@@ -27,6 +27,12 @@ On 840 previously selected cases, the sensor rule retained **704** failures with
 
 For a harder diagnosis, choose **False photoeye → Diagnosis & patch → Open the 1 ms failure**. All three pieces finish, but one reject reaches the good tray. [Trace the grip to its issuing scan](docs/diagnoses.md#when-a-photoeye-fault-looks-like-braking) and compare the proposed edit with a brake timer correction.
 
+## Can two scans share one wrong camera report?
+
+Choose **Camera lab → Two scans**. A reject appears good on two successive scans. Both used the same image. Its entire 391-scan history matches a healthy good piece. Choose **Timed check** to see the new observation at 300 ms that changes the decision. Choose **Persistent wrong verdict** to see where the controller cannot infer the true grade.
+
+In a separate panel the two-scan rule misrouted 284 of 880 jobs. A fixed 13-period wait restored routing and missed 38 production deadlines. A period-specific wait passed all 880, with a median cost of 144 ms on the pause-only controls. The [inspection guide](docs/inspection.md) explains the bounded error assumption, six [5 ms IEC projects](output/inspection-projects.zip), and how to export a reduced replay and controller patch for each of the 753 failed runs.
+
 ## Reproduce from source
 
 Use Python 3.10+, Git, Make, C and C++17 compilers, Bison and Flex. The first build fetches pinned [MATIEC](https://github.com/beremiz/matiec/tree/dd35fae5004b5c678a8e31d0afe96fd504f7166b) and [lwIP](https://github.com/lwip-tcpip/lwip/tree/77dcd25a72509eb83f72b033d219b1d40cd8eb95) sources. The core replay uses only the Python standard library. Tests were developed on macOS arm64.
@@ -37,6 +43,7 @@ cd CellProof
 make replay
 make test
 make verify
+make inspection-demo
 python3 -m checks.lab examples/cellproof-restart-timing.json --wire --require milestone
 ~~~
 
@@ -115,6 +122,16 @@ The seven benchmark programs share one design and converge on one corrected sour
 Two [follow-up tests](docs/experiments.md#post-hoc-transfer-check) show why the exact instant matters. Switching the plant law while preserving the selected disturbances retained 412 joint and 388 collapsed diagnoses. In the second controller, all 144 pauses coinciding with the first receipt scan lost a count. All 288 neighboring placements passed. The [edit](evidence/edge/combined.patch) passed all 432 placements with the same physical actions. These tests are separate from the matched comparison.
 
 For any accepted row, [extract its replay and patch](docs/experiments.md#reading-one-failure). The [reduction audit](results/minima.json) covers 1,184 distinct reduced failures across 2,469 accepted jobs.
+
+## Research and replication
+
+| Question | Manuscript | LaTeX | Protocol, data and reproduction |
+|---|---|---|---|
+| Which testing policies find a verified repair under matched budgets? | [Discovery](output/pdf/timing-repair.pdf) | [Source](output/timing-repair-arxiv.zip) | [Campaigns](docs/experiments.md) |
+| Which failures recur after motion and clocks change? | [Sensor replay](output/pdf/sensor-replay.pdf) | [Source](output/sensor-replay-arxiv.zip) | [Matched replays and pulse grids](docs/replay.md) |
+| When do repeated camera readings support a correct decision? | [Inspection](output/pdf/camera-reports.pdf) | [Source](output/camera-reports-arxiv.zip) | [Observation and throughput tests](docs/inspection.md) |
+
+The three studies ask different questions. Their counts and budgets should be interpreted separately. Each source package builds independently. Reference records for [discovery](paper/README.md), [replay](paper/replay/README.md) and [inspection](paper/inspection/README.md) accompany the articles.
 
 ## Engineering handoff
 

@@ -1,0 +1,16 @@
+{
+  "changed_outputs": 909,
+  "data": "d2e4f2f3049e7ccf4a8ea4d973eedb82ef7610c8ee0fa8a336c84d966af61bc4",
+  "distinct": {
+    "late": 10,
+    "route": 349
+  },
+  "linked": {
+    "late": 38,
+    "route": 715
+  },
+  "moves": 710,
+  "pairs": 359,
+  "recorded_inputs": 63305,
+  "requirements": "2d5692fa33308e68ac0ad09dcdd1820d7d4597754ec50b10f8aa277b4eac705f"
+}

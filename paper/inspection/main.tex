@@ -1,0 +1,346 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},pdftitle={When two scans share one wrong inspection}]{hyperref}
+\definecolor{ink}{HTML}{16536A}
+\definecolor{warm}{HTML}{BA5221}
+\definecolor{grid}{HTML}{DCE4E9}
+\definecolor{grayline}{HTML}{576A74}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{1.25em}
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.1}
+\raggedbottom
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\swatch}[2]{\textcolor{#1}{\rule{11pt}{6pt}}\,#2}
+\input{tables.tex}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries When two scans share one wrong inspection\par}
+\vspace{6pt}
+{\large Observation timing and productive recovery in a simulated sorting cell\par}
+\vspace{10pt}
+Nazeeh Abdul-Hadi
+\end{center}
+\begin{abstract}
+A camera can report a wrong grade for one sample. A sorting controller
+can read it twice, commit the transfer and remove the piece before a
+corrected observation arrives. In a compiled simulation the entire
+controller history then matches a healthy job with the opposite grade.
+We give a sufficient separation between two agreeing observations for a
+single bounded error and construct a failure at every shorter whole-scan
+wait in a specified guard family. In 880 matched jobs per rule, a
+two-scan check misroutes 284 jobs. A uniform wait eliminates misroutes
+but misses 38 production deadlines. A wait computed from the configured
+task period passes all 880 and adds a median 144\,ms to the three-piece
+controls with only a pause. Persistent inversion defeats all four rules.
+The separation result concerns label correctness under explicit timing
+assumptions. Timely completion is an empirical result.
+\end{abstract}
+
+\section{The reading that disappeared}
+
+Consider a reject piece. The camera finishes its exposure at 276\,ms.
+A 1\,ms error marks the 280\,ms sample good. The controller runs every
+5\,ms and the next bus sample is due at 300\,ms. The original program
+requests a grip at once. A second program reads good once more at
+285\,ms and makes the same decision. Both pickups remove the piece
+before the next sample. A receipt reports where it went.
+
+\begin{table}[ht]
+\centering\small
+\caption{One wrong sample on the retained-receipt controller. Times in
+milliseconds are measured from the start of the job. The required tray
+is reject.}
+\medskip
+\begin{tabular}{lrrrl}
+\toprule
+Program & First request & Pickup & Home & Actual tray\\
+\midrule
+\ExampleRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent
+For both early decisions, every one of the 391 input and output records
+also fits a healthy good piece. Delaying pickup leaves time for the
+300\,ms observation to distinguish these jobs. The same intervention
+has a cost. We ask how much separation suffices and how much useful
+production the additional wait consumes.
+
+\newpage
+\section{What a scan can reveal}
+
+\lead{Observed data.}
+A serialized carrier travels to a stop 240\,mm from entry. A photoeye
+and a nest switch locate it. The camera reports completion and a binary
+grade. Once the robot accepts a transfer it clears the inspection,
+places the piece in the commanded tray and returns home. The controller
+receives the latest deposit number and actual tray. The work order is
+available to the simulator and the checker only.
+
+At scan time $t$, the controller receives the latest delivered image.
+The receiver discards older arrivals and reports whether the age is
+at most $A=42$\,ms. It passes the grade and a validity bit to the program.
+The program has no timestamp or frame counter. The test fixture
+records the sampling time $s(t)$ independently. The run permit is local.
+
+For a completed inspection of ticket $i$, let $q_i=1$ indicate a reject.
+A single erroneous interval $[a,a+w)$ changes the reported value to
+\begin{equation}
+ b(t)=q_i\mathbin{\oplus}{\bf 1}\{a\leq s(t)<a+w\}.
+\end{equation}
+Here $\oplus$ flips the bit when the indicator is one. Reusing a sample
+reuses its error. This models a wrong report of a completed inspection.
+The underlying grade, exposure and deposit channels are unchanged.
+All clock values are integer milliseconds.
+
+\lead{Ambiguity with persistent inversion.}
+Compare a healthy one-piece good order with a reject whose every completed
+report is inverted. Give both runs identical motion, timing, non-camera
+disturbances and initial controller state. In this simulator grade enters
+the controller-visible dynamics only through the reported bit. The
+physical receipt is a function of the commanded tray.
+
+Suppose a deterministic controller has received the same history so far.
+It issues the same commands. Motion and sampling therefore advance
+identically. Each completed report is good in both runs, and all other
+inputs, including any receipt, agree. By induction the same commands
+continue through the horizon. The correct trays differ, so completing
+both orders correctly is impossible. Declining to transfer violates
+productive completion. The independent inspection log distinguishes
+these worlds because it includes the hidden grade.
+
+\lead{Why the transient is different.}
+With the 1\,ms interval in Section~1 the equality of histories depends
+on when the controller commits. If it keeps the carrier at the camera,
+a later report can disagree with the first. We test this difference in
+closed loop. Feeding a proposed edit the original recorded inputs can
+show a changed request. It cannot reveal a future observation that the
+original pickup prevented.
+
+\newpage
+\section{How far apart must the observations be?}
+
+An observation is eligible when the run is permitted, the image is
+fresh, the current ticket is positive, both position channels agree on
+presence, the inspection is complete and no transfer is active. The edit
+retains the first eligible ticket and grade. A different eligible pair
+restarts its wait. It counts elapsed task periods, including periods with
+unavailable evidence. It can act only on a current eligible match that
+also satisfies all existing pickup conditions.
+
+\lead{Sufficient separation.}
+Assume a constant task period $P$, unique tickets with fixed true grades,
+truthful validity and eligibility signals, and one wrong interval of
+width at most $W=8$\,ms. If two eligible reports of the same ticket
+are both wrong, their sample times differ by at most $W-1$. Each
+accepted image has age in $[0,A]$. For the later and earlier reads,
+\begin{equation}
+ t_2-t_1=(s_2-s_1)+\big[(t_2-s_2)-(t_1-s_1)\big]\le W-1+A=49.
+\end{equation}
+Consequently two agreeing reports at least 50\,ms apart have the correct
+grade. The programmed wait, in elapsed task periods, is
+\begin{equation}
+ K(P)=\left\lceil \frac{W+A}{P}\right\rceil .
+\end{equation}
+This implication allows intervening invalid images. It gives no
+guarantee that two eligible observations arrive by a deadline.
+
+\lead{The inclusive endpoint.}
+With 7\,ms scans and samples, invert the reports at 280 and 287\,ms.
+Lose samples on $[288,349)$. At 329\,ms the second report is exactly
+42\,ms old. A wait of seven periods permits a wrong request there.
+Eight periods block it. After the correction arrives at 350\,ms the
+controller waits again and requests the right tray at 406\,ms.
+
+\lead{A construction for each supported period.}
+After the main panel we extended this example to every integer $P$ from
+4 to 25. Set $s=P\lceil360/P\rceil$. Use a 7\,ms bus with phase
+$s\bmod 7$, zero transport delay and nominal motion. The first drive
+scan $f$ is the first scan at or after that phase. Seating occurs at
+$f+244$. Set the exposure to $s-f-244$ so that it completes at $s-1$.
+Invert samples on $[s,s+8)$ and suppress delivery on $[s+8,s+69)$.
+
+The readings at $s$ and $s+7$ are wrong. Each shorter wait $j<K(P)$
+requests the wrong tray at $s+jP$, while one of those readings is valid.
+We checked both compiled designs. All 220 shorter settings failed,
+all 44 threshold settings passed, and all 264 corresponding controls
+without inversion passed. This establishes sharpness for this family
+of waiting rules on the admitted jobs. Other information or decision
+rules could change the bound.
+
+\newpage
+\section{A matched test with interruptions}
+
+\lead{Programs.}
+We start with two Structured Text function blocks whose earlier
+receipt errors have been corrected \cite{archive}. One credits increasing
+deposit IDs. The other detects a changed receipt and also requires two
+stopped observations before pickup. Within each design compare the
+unchanged program, agreement after at least one period (two scans),
+agreement after 13 periods (fixed wait), and agreement after $K(P)$
+periods (timed wait). Thirteen covers 50\,ms at the shortest period.
+The timed constant is set from the scheduled period before execution.
+
+\lead{Settings.}
+The \href{https://github.com/nazeeh111/CellProof/blob/26d8c75a833933abedbfa1ce5821516b26e474ed/experiments/inspection-protocol.md}{internal analysis plan}
+was recorded in version control before collecting the panel. Cross
+22 periods, two speed and service pairs, two motion laws and two
+designs. The 176 settings each have five conditions. The work order
+alternates good and reject over three pieces. Its first grade alternates
+with the period and load indices. Every job includes a 61\,ms interruption
+starting at 1,123\,ms. A pause preserves controller memory.
+
+The speed and service pairs are $(1050,370)$ and $(800,465)$ in mm/s
+and ms. For each period and load, draw one bus period from 3--20,
+input and output delays from 0--14 and 0--12, phase from 0--8, coast
+parameter from 10--30 and exposure from 30--61, all in ms. The alternate
+law changes acceleration, drag, slip, transfer time and exposure, and
+adds deterministic variation to sampling and delivery. Settings are
+shared across laws and designs.
+
+\lead{Targeted disturbances.}
+For each setting let $s$ be the timestamp of the first eligible stationary
+image of ticket 1 at the unmodified controller. Retain that timestamp
+for all four programs. Verify the same input prefix through its scan
+apart from the intended grade change. Use the pause alone, a 1 or 8\,ms
+error starting at $s$, an outage on $[s+8,s+69)$ alone, or the 8\,ms
+error and that outage. The selected image must reach the program in
+each error condition. This targets a consequential input. It does not
+estimate the occurrence rate of errors.
+
+\lead{Acceptance.}
+The original contract requires the ordered physical sequence, correct
+trays, pickup prerequisites, motion inhibition on pause or invalid data
+and exact counters on the first permitted fresh receipt scan. The job
+must complete and return home by $3750+\min(U,900)$\,ms, with $U$
+the union duration of pause and link outages. Grade errors add no time
+credit. Checking continues through 4,950\,ms. A stopped program fails.
+
+\lead{Two directions of replay.}
+We compile each block with MATIEC. A separate checker feeds recorded
+commands to the unchanged plant. It reconstructs the grade substitution
+from actual sampling times and feeds the resulting inputs to a newly
+initialized compiled block. The reproduced commands must close the loop.
+Across 3,520 runs, 1,572,800 scan records and 71,115 events matched.
+The six configured 5\,ms tasks also matched their complete example traces.
+The timed rule passed 268 reserved jobs per design under the original
+sensor assumptions, including interrupted jobs and changed motion laws.
+These 536 checks address regressions outside the new error panel.
+
+\newpage
+\section{Correct grades and missed deadlines}
+
+\begin{table}[ht]
+\centering\small
+\caption{Jobs meeting all requirements, out of 176 per condition. All
+rows include the interruption. The original and two-scan failures were
+wrong routes. All fixed-wait failures were late returns.}
+\medskip
+\begin{tabular}{lrrrr}
+\toprule
+Condition & Original & Two scans & Fixed wait & Timed wait\\
+\midrule
+\PanelRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent
+A 1\,ms error defeats the two-scan check in 54 jobs. All 54 use one
+wrong image on multiple scans. With the longer error and the outage,
+174 of 176 two-scan jobs misroute. The outage alone leaves that rule
+successful in all 176. A long uniform wait prevents misroutes and
+causes 38 late returns, including eight on the pause-only control.
+
+\begin{figure}[ht]
+\centering\scriptsize
+\MarginPlot\par
+\swatch{ink}{Timed wait}\qquad\swatch{warm}{Fixed wait}
+\caption{Smallest remaining time to the production deadline in ms
+at each task period in ms. Each bar summarizes 40 jobs. Negative values are
+late. The timed rule has at least 524\,ms remaining throughout this panel.}
+\end{figure}
+
+\noindent
+The fixed rule waits for 13 periods at every setting. At 25\,ms this
+amounts to 325\,ms for each confirmation. With an 800\,mm/s belt and
+alternate motion the pause-only job returns at 3,889\,ms. Both designs
+miss the 3,811\,ms deadline with correct counts. Under the timed rule
+two periods suffice at this setting. The retained-receipt controller
+returns at 3,064\,ms and the edge detector at 3,114\,ms.
+
+\newpage
+\section{Time cost and reproducibility}
+
+\begin{table}[ht]
+\centering\small
+\caption{Median paired change in return time relative to the original,
+in ms. Every robot returned. A return can follow a wrong transfer.}
+\medskip
+\begin{tabular}{lrrr}
+\toprule
+Condition & Two scans & Fixed wait & Timed wait\\
+\midrule
+\DelayRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent
+On the pause-only jobs, the original and timed programs both satisfy
+the contract. Across their 528 pieces the completion rates are 70.30 and
+66.61 pieces per simulated minute respectively, using total time to
+return. The median paired increase is 144\,ms. It would be misleading
+to compare throughput alone on jobs with wrong routes.
+
+
+\lead{Reducing the failures.}
+We reduced the 715 misroutes and 38 late returns to 359 distinct
+comparisons. We checked 710 one-step reductions, allowing deletion of a
+disturbance, a one-millisecond trim at either end, or removal of the
+last piece. None retained the respective symptom. Timing and dynamics
+are held fixed. This is a local minimality criterion.
+
+\lead{Context.}
+PLC documentation describes tasks reading a buffered image
+\cite{codesys} and asynchronous task and fieldbus updates \cite{beckhoff}.
+The separation argument is related to temporal redundancy in circuits
+\cite{ecss}. Here it must also account for the age of the last delivered
+sample. Active diagnosis considers how control affects the observations
+available for diagnosis \cite{active}. Work on uncertain observations
+studies ambiguity between executions \cite{uncertainty}. Our examples
+use a known simulated observation map, so we can compare complete
+controller histories under different physical grades.
+
+\lead{Limits and replication.}
+Both designs share a compiler, process interface and synthetic plant.
+There is one clock draw per load and period, with repeated conditions.
+The panel is descriptive. Neither the 8\,ms bound nor the schedules are
+physical measurements. Repeated error bursts, incorrect tags, clock
+drift or a faulty freshness indication can defeat the argument. No
+hardware or safety qualification follows. In the
+\href{https://github.com/nazeeh111/CellProof}{source archive}, run
+\texttt{make inspection}, \texttt{make camera-bound} and
+\texttt{make camera-minima} for the panel, aligned tests and reductions.
+
+\begingroup\small
+\begin{thebibliography}{6}
+\setlength{\itemsep}{1pt}
+\bibitem{archive} N.~Abdul-Hadi.
+\href{https://github.com/nazeeh111/CellProof/tree/f44d6f3b08610945cf84d7344fd9fd64c1a684e8/evidence}{Archived controller repairs and replay evidence}, revision f44d6f3b.
+\bibitem{codesys} CODESYS. \href{https://content.helpme-codesys.com/en/CODESYS\%20EtherCAT/_ecat_buscycle_task.html}{Bus Cycle Task -- EtherCAT}. Online documentation.
+\bibitem{beckhoff} Beckhoff. \href{https://infosys.beckhoff.com/content/1033/ethercatsystem/2469110539.html}{The mapping concept}. EtherCAT system documentation.
+\bibitem{ecss} ECSS Secretariat. \href{https://ecss.nl/wp-content/uploads/2016/09/ECSS-Q-HB-60-02A1September2016.pdf\#page=115}{Techniques for radiation effects mitigation in ASICs and FPGAs}.
+ECSS-Q-HB-60-02A, Sec.~11.2.2, p.~115, 2016.
+\bibitem{active} M.~Sampath, S.~Lafortune and D.~Teneketzis.
+\href{https://web.eecs.umich.edu/~teneket/pubs/ActiveDiagnosisOfDES-1998.pdf}{Active diagnosis of discrete-event systems}.
+\emph{IEEE Trans. Autom. Control} 43(7), 908--929, 1998.
+\bibitem{uncertainty} X.~Su, M.~Zanella and A.~Grastien.
+\href{https://ijcai.org/proceedings/2016/183}{Diagnosability of discrete-event systems with uncertain observations}.
+\emph{IJCAI}, 1265--1270, 2016.
+\end{thebibliography}
+\endgroup
+\end{document}

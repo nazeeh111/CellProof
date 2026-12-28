@@ -14,10 +14,16 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--render", action="store_true")
-    parser.add_argument("--replay", action="store_true", help="Build the sensor replay companion")
+    which = parser.add_mutually_exclusive_group()
+    which.add_argument("--replay", action="store_true", help="Build the sensor replay companion")
+    which.add_argument("--inspection", action="store_true", help="Build the camera report study")
     args = parser.parse_args()
-    folder = ROOT / ("paper/replay" if args.replay else "paper")
-    name_root = "sensor-replay" if args.replay else "timing-repair"
+    folder = ROOT / "paper"
+    name_root = "timing-repair"
+    if args.replay:
+        folder, name_root = folder / "replay", "sensor-replay"
+    if args.inspection:
+        folder, name_root = folder / "inspection", "camera-reports"
     out = ROOT / "output"
     (out / "pdf").mkdir(parents=True, exist_ok=True)
     archive = out / (name_root + "-arxiv.zip")

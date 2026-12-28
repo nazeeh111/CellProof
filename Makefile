@@ -4,9 +4,10 @@ Z3 ?= z3
 STUDY_DIR ?= out/study
 REPLAY_DIR ?= out/retime
 PULSE_DIR ?= out/pulses
+INSPECTION_DIR ?= out/inspection
 export Z3
 
-.PHONY: all bootstrap tcp projects test verify replay find check studio offline parity paper models electrical bag recording study report repeat compare windows transfer edges minima lint retime retime-report pulse-audit pulses optical lab lab-parity replay-paper
+.PHONY: all bootstrap tcp projects test verify replay find check studio offline parity paper models electrical bag recording study report repeat compare windows transfer edges minima lint retime retime-report pulse-audit pulses optical lab lab-parity replay-paper inspection-demo inspection camera-minima camera-parity camera-bound inspection-paper
 all: test verify replay
 
 bootstrap: build/matiec/iec2c
@@ -51,11 +52,16 @@ offline:
 
 parity: bootstrap
 	$(NODE) tests/browser.mjs
+	$(NODE) tests/camera.mjs
 	$(PYTHON) -m checks.parity
 
-paper: replay-paper
+paper: replay-paper inspection-paper
 	$(PYTHON) -m tools.paper_data
 	$(PYTHON) -m tools.paper --render
+
+inspection-paper:
+	$(PYTHON) -m tools.inspection_data
+	$(PYTHON) -m tools.paper --inspection --render
 
 replay-paper:
 	$(PYTHON) -m tools.replay_data
@@ -96,6 +102,33 @@ optical: bootstrap tcp
 	cmp evidence/optical/dispatch.json out/dispatch.json
 	diff -r evidence/optical/beam out/optical/beam
 	cmp evidence/optical/verification/beam.json out/optical/verification/beam.json
+
+inspection-demo: bootstrap
+	$(PYTHON) -m cellproof.inspection_demo --out "$(INSPECTION_DIR)/demo"
+	$(PYTHON) -m checks.inspection_demo --source results/inspection --out "$(INSPECTION_DIR)/demo/verification.json"
+	diff -r results/inspection/demo "$(INSPECTION_DIR)/demo"
+	$(PYTHON) -m checks.camera_record examples/cellproof-camera.json --require timed --out out/camera-record.json
+	cmp evidence/camera-record.json out/camera-record.json
+
+camera-minima: bootstrap
+	$(PYTHON) -m experiments.inspection_minima
+	$(PYTHON) -m checks.camera_minima --archive out/camera-minima.json.gz
+	cmp evidence/camera-minima.json out/camera-minima.json
+
+camera-bound: bootstrap
+	$(PYTHON) -m checks.camera_bound
+	cmp evidence/camera-bounds.json out/camera-bounds.json
+
+camera-parity:
+	$(NODE) tests/camera.mjs --full
+
+inspection: bootstrap
+	$(PYTHON) -m experiments.inspection --out "$(INSPECTION_DIR)"
+	$(PYTHON) -m checks.inspection --source "$(INSPECTION_DIR)" --out "$(INSPECTION_DIR)"
+	$(PYTHON) -m cellproof.inspection_demo --out "$(INSPECTION_DIR)/demo"
+	$(PYTHON) -m checks.inspection_demo --source "$(INSPECTION_DIR)" --out "$(INSPECTION_DIR)/demo/verification.json" --package out/inspection-projects.zip
+	cmp output/inspection-projects.zip out/inspection-projects.zip
+	$(PYTHON) -m checks.archive inspection "$(INSPECTION_DIR)"
 
 models:
 	$(PYTHON) -m models.design

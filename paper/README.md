@@ -23,3 +23,5 @@ The topic, authors, venue and citation identifiers were checked against primary 
 The policy comparison is specific to the four implementations shipped here. None of these references is evidence for the numerical results.
 
 The [companion article](replay/README.md) tests whether an accepted failure can be replayed after the line changes. Its trigger comparison and exhaustive pulse maps use separate data files and a separate LaTeX bundle.
+
+The [inspection study](inspection/README.md) examines wrong but completed camera reports on two previously corrected receipt designs. Its six configured tasks and paired panel are separate from the discovery benchmark.

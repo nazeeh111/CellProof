@@ -50,3 +50,10 @@ int react(int program, int count, int key, int id, int delay, int kind, int widt
     slot[2]=width;
     return cp_observe(arguments,arguments+13,count,samples,changes,&n_changes,rule);
 }
+
+int camera(int program, int count, int start, int width) {
+    int err = select_program(program, count);
+    if (err) return err;
+    return cp_inspection(arguments, arguments+13, count, samples, changes,
+                         &n_changes, start, width);
+}

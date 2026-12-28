@@ -1,0 +1,19 @@
+{
+  "case": {
+    "brake": 8,
+    "bus": 20,
+    "cycle": 360,
+    "dwell": 32,
+    "faults": [],
+    "lot": "R",
+    "mismatch": 0,
+    "offset": 0,
+    "rx": 0,
+    "scan": 5,
+    "speed": 1000,
+    "tx": 1
+  },
+  "design": "restart",
+  "sample_start": 280,
+  "width": 1
+}

@@ -1,0 +1,114 @@
+{
+  "design": "restart",
+  "programs": {
+    "immediate": {
+      "contract": {
+        "deposits": [
+          532
+        ],
+        "failures": {
+          "A02": {
+            "ms": 281,
+            "reason": "Disposition differs from work order"
+          },
+          "A04": {
+            "ms": 540,
+            "reason": "Expected credit through 1, got G=1 R=0 ID=1"
+          },
+          "A05": {
+            "ms": 1950,
+            "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+          },
+          "A07": {
+            "ms": 535,
+            "reason": "Receipt history inconsistent with physical deposits"
+          }
+        },
+        "home_ms": 640,
+        "limit_ms": 1350,
+        "passed": false
+      },
+      "scans": 391,
+      "source": "5e043a19bbe4857fa8d74c99dbfe3a0bb074842032a2d30d65a016c61954deb2",
+      "trace": "04da778b8ed6f8c67264c2e5eef0542e38ad9aebc241b6015badb5be684c9252"
+    },
+    "timed": {
+      "contract": {
+        "deposits": [
+          602
+        ],
+        "failures": {},
+        "home_ms": 710,
+        "limit_ms": 1350,
+        "passed": true
+      },
+      "scans": 391,
+      "source": "efeffb3e234c9736ce03d1bbc9888f613c061440668d7783c8dd25f921a7de7c",
+      "trace": "dfbf2b1aa569e67f2c2ef64b7e3a07bf1e79eac312ad2719db0d4ccc2336876a"
+    },
+    "two": {
+      "contract": {
+        "deposits": [
+          537
+        ],
+        "failures": {
+          "A02": {
+            "ms": 286,
+            "reason": "Disposition differs from work order"
+          },
+          "A04": {
+            "ms": 540,
+            "reason": "Expected credit through 1, got G=1 R=0 ID=1"
+          },
+          "A05": {
+            "ms": 1950,
+            "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+          },
+          "A07": {
+            "ms": 540,
+            "reason": "Receipt history inconsistent with physical deposits"
+          }
+        },
+        "home_ms": 645,
+        "limit_ms": 1350,
+        "passed": false
+      },
+      "scans": 391,
+      "source": "abca1f3fd12d8a8b89b8c111e5c8c02cd8cb360d2144671771bacbebbe7fde77",
+      "trace": "ddc57be9ef6bff38ea960e4cb5eeaa10e6dc9ff3a7778e60b774b914ab58507c"
+    },
+    "uniform": {
+      "contract": {
+        "deposits": [
+          617
+        ],
+        "failures": {},
+        "home_ms": 725,
+        "limit_ms": 1350,
+        "passed": true
+      },
+      "scans": 391,
+      "source": "a0199949bc2d734052b99e5235840a9b06873c66dd84cb0e65609f29168c875b",
+      "trace": "acc5906f46609d4c80c34065ee69d1cf9c53625fd87c849ddf34f9c715c8e194"
+    }
+  },
+  "requirements": "2d5692fa33308e68ac0ad09dcdd1820d7d4597754ec50b10f8aa277b4eac705f",
+  "sample_start": 280,
+  "scenario": {
+    "brake": 8,
+    "bus": 20,
+    "cycle": 360,
+    "dwell": 32,
+    "faults": [],
+    "lot": "R",
+    "mismatch": 0,
+    "offset": 0,
+    "rx": 0,
+    "scan": 5,
+    "speed": 1000,
+    "tx": 1
+  },
+  "source": "c1cd5244f5f7eeedca828f2e5deeb13a5daf2f6039049df7d5365bc58ddd2449",
+  "timed_passed": true,
+  "width": 1
+}

@@ -36,6 +36,7 @@ def make_page():
         ROOT / "models/mechanical/sorter.step",
         ROOT / "checks/contract.json",
         ROOT / "output/controller-projects.zip",
+        ROOT / "output/inspection-projects.zip",
         ROOT / "evidence/optical/verification/beam.json",
     ]
     for name in LIBRARY:
@@ -49,7 +50,7 @@ def make_page():
         return ""
 
     doc, n = re.subn(r'<script src="([a-z]+\.js)"></script>', collect, doc)
-    if n != 6 or any("</script" in s.lower() for s in scripts):
+    if n != 7 or any("</script" in s.lower() for s in scripts):
         raise ValueError("Unexpected script or end tag")
     hashes = " ".join("'sha256-" + encode(hashlib.sha256(s.encode()).digest()) + "'" for s in scripts)
     doc = doc.replace(

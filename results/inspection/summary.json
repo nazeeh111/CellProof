@@ -1,0 +1,779 @@
+{
+  "audit_sha256": "47c343b92689bd315fc2573283aa49c43b19d2f1c501caec49d04d05c6be2cbc",
+  "by_condition": {
+    "burst": {
+      "immediate": {
+        "by_design": {
+          "edge": {
+            "incomplete": 0,
+            "late": 0,
+            "n": 88,
+            "passed": 48,
+            "violations": {
+              "A02": 40,
+              "A04": 40,
+              "A05": 40,
+              "A07": 40
+            },
+            "wrong_routes": 40
+          },
+          "restart": {
+            "incomplete": 0,
+            "late": 0,
+            "n": 88,
+            "passed": 0,
+            "violations": {
+              "A02": 88,
+              "A04": 88,
+              "A05": 88,
+              "A07": 88
+            },
+            "wrong_routes": 88
+          }
+        },
+        "control": "clean",
+        "delta_home_ms": 0.0,
+        "delta_pass_ms": 0.0,
+        "incomplete": 0,
+        "late": 0,
+        "n": 176,
+        "paired_passes": 48,
+        "paired_returns": 176,
+        "passed": 48,
+        "violations": {
+          "A02": 128,
+          "A04": 128,
+          "A05": 128,
+          "A07": 128
+        },
+        "wrong_routes": 128
+      },
+      "timed": {
+        "by_design": {
+          "edge": {
+            "incomplete": 0,
+            "late": 0,
+            "n": 88,
+            "passed": 88,
+            "violations": {},
+            "wrong_routes": 0
+          },
+          "restart": {
+            "incomplete": 0,
+            "late": 0,
+            "n": 88,
+            "passed": 88,
+            "violations": {},
+            "wrong_routes": 0
+          }
+        },
+        "control": "clean",
+        "delta_home_ms": 168.0,
+        "delta_pass_ms": 151.0,
+        "incomplete": 0,
+        "late": 0,
+        "n": 176,
+        "paired_passes": 48,
+        "paired_returns": 176,
+        "passed": 176,
+        "violations": {},
+        "wrong_routes": 0
+      },
+      "two": {
+        "by_design": {
+          "edge": {
+            "incomplete": 0,
+            "late": 0,
+            "n": 88,
+            "passed": 60,
+            "violations": {
+              "A02": 28,
+              "A04": 28,
+              "A05": 28,
+              "A07": 28
+            },
+            "wrong_routes": 28
+          },
+          "restart": {
+            "incomplete": 0,
+            "late": 0,
+            "n": 88,
+            "passed": 60,
+            "violations": {
+              "A02": 28,
+              "A04": 28,
+              "A05": 28,
+              "A07": 28
+            },
+            "wrong_routes": 28
+          }
+        },
+        "control": "clean",
+        "delta_home_ms": 32.0,
+        "delta_pass_ms": 27.5,
+        "incomplete": 0,
+        "late": 0,
+        "n": 176,
+        "paired_passes": 48,
+        "paired_returns": 176,
+        "passed": 120,
+        "violations": {
+          "A02": 56,
+          "A04": 56,
+          "A05": 56,
+          "A07": 56
+        },
+        "wrong_routes": 56
+      },
+      "uniform": {
+        "by_design": {
+          "edge": {
+            "incomplete": 0,
+            "late": 4,
+            "n": 88,
+            "passed": 84,
+            "violations": {
+              "A05": 4
+            },
+            "wrong_routes": 0
+          },
+          "restart": {
+            "incomplete": 0,
+            "late": 4,
+            "n": 88,
+            "passed": 84,
+            "violations": {
+              "A05": 4
+            },
+            "wrong_routes": 0
+          }
+        },
+        "control": "clean",
+        "delta_home_ms": 561.5,
+        "delta_pass_ms": 675.0,
+        "incomplete": 0,
+        "late": 8,
+        "n": 176,
+        "paired_passes": 44,
+        "paired_returns": 176,
+        "passed": 168,
+        "violations": {
+          "A05": 8
+        },
+        "wrong_routes": 0
+      }
+    },
+    "clean": {
+      "immediate": {
+        "by_design": {
+          "edge": {
+            "incomplete": 0,
+            "late": 0,
+            "n": 88,
+            "passed": 88,
+            "violations": {},
+            "wrong_routes": 0
+          },
+          "restart": {
+            "incomplete": 0,
+            "late": 0,
+            "n": 88,
+            "passed": 88,
+            "violations": {},
+            "wrong_routes": 0
+          }
+        },
+        "control": "clean",
+        "delta_home_ms": 0.0,
+        "delta_pass_ms": 0.0,
+        "incomplete": 0,
+        "late": 0,
+        "n": 176,
+        "paired_passes": 176,
+        "paired_returns": 176,
+        "passed": 176,
+        "violations": {},
+        "wrong_routes": 0
+      },
+      "timed": {
+        "by_design": {
+          "edge": {
+            "incomplete": 0,
+            "late": 0,
+            "n": 88,
+            "passed": 88,
+            "violations": {},
+            "wrong_routes": 0
+          },
+          "restart": {
+            "incomplete": 0,
+            "late": 0,
+            "n": 88,
+            "passed": 88,
+            "violations": {},
+            "wrong_routes": 0
+          }
+        },
+        "control": "clean",
+        "delta_home_ms": 144.0,
+        "delta_pass_ms": 144.0,
+        "incomplete": 0,
+        "late": 0,
+        "n": 176,
+        "paired_passes": 176,
+        "paired_returns": 176,
+        "passed": 176,
+        "violations": {},
+        "wrong_routes": 0
+      },
+      "two": {
+        "by_design": {
+          "edge": {
+            "incomplete": 0,
+            "late": 0,
+            "n": 88,
+            "passed": 88,
+            "violations": {},
+            "wrong_routes": 0
+          },
+          "restart": {
+            "incomplete": 0,
+            "late": 0,
+            "n": 88,
+            "passed": 88,
+            "violations": {},
+            "wrong_routes": 0
+          }
+        },
+        "control": "clean",
+        "delta_home_ms": 16.0,
+        "delta_pass_ms": 16.0,
+        "incomplete": 0,
+        "late": 0,
+        "n": 176,
+        "paired_passes": 176,
+        "paired_returns": 176,
+        "passed": 176,
+        "violations": {},
+        "wrong_routes": 0
+      },
+      "uniform": {
+        "by_design": {
+          "edge": {
+            "incomplete": 0,
+            "late": 4,
+            "n": 88,
+            "passed": 84,
+            "violations": {
+              "A05": 4
+            },
+            "wrong_routes": 0
+          },
+          "restart": {
+            "incomplete": 0,
+            "late": 4,
+            "n": 88,
+            "passed": 84,
+            "violations": {
+              "A05": 4
+            },
+            "wrong_routes": 0
+          }
+        },
+        "control": "clean",
+        "delta_home_ms": 543.0,
+        "delta_pass_ms": 525.0,
+        "incomplete": 0,
+        "late": 8,
+        "n": 176,
+        "paired_passes": 168,
+        "paired_returns": 176,
+        "passed": 168,
+        "violations": {
+          "A05": 8
+        },
+        "wrong_routes": 0
+      }
+    },
+    "drop": {
+      "immediate": {
+        "by_design": {
+          "edge": {
+            "incomplete": 0,
+            "late": 0,
+            "n": 88,
+            "passed": 88,
+            "violations": {},
+            "wrong_routes": 0
+          },
+          "restart": {
+            "incomplete": 0,
+            "late": 0,
+            "n": 88,
+            "passed": 88,
+            "violations": {},
+            "wrong_routes": 0
+          }
+        },
+        "control": "clean",
+        "delta_home_ms": 0.0,
+        "delta_pass_ms": 0.0,
+        "incomplete": 0,
+        "late": 0,
+        "n": 176,
+        "paired_passes": 176,
+        "paired_returns": 176,
+        "passed": 176,
+        "violations": {},
+        "wrong_routes": 0
+      },
+      "timed": {
+        "by_design": {
+          "edge": {
+            "incomplete": 0,
+            "late": 0,
+            "n": 88,
+            "passed": 88,
+            "violations": {},
+            "wrong_routes": 0
+          },
+          "restart": {
+            "incomplete": 0,
+            "late": 0,
+            "n": 88,
+            "passed": 88,
+            "violations": {},
+            "wrong_routes": 0
+          }
+        },
+        "control": "clean",
+        "delta_home_ms": 140.0,
+        "delta_pass_ms": 140.0,
+        "incomplete": 0,
+        "late": 0,
+        "n": 176,
+        "paired_passes": 176,
+        "paired_returns": 176,
+        "passed": 176,
+        "violations": {},
+        "wrong_routes": 0
+      },
+      "two": {
+        "by_design": {
+          "edge": {
+            "incomplete": 0,
+            "late": 0,
+            "n": 88,
+            "passed": 88,
+            "violations": {},
+            "wrong_routes": 0
+          },
+          "restart": {
+            "incomplete": 0,
+            "late": 0,
+            "n": 88,
+            "passed": 88,
+            "violations": {},
+            "wrong_routes": 0
+          }
+        },
+        "control": "clean",
+        "delta_home_ms": 15.5,
+        "delta_pass_ms": 15.5,
+        "incomplete": 0,
+        "late": 0,
+        "n": 176,
+        "paired_passes": 176,
+        "paired_returns": 176,
+        "passed": 176,
+        "violations": {},
+        "wrong_routes": 0
+      },
+      "uniform": {
+        "by_design": {
+          "edge": {
+            "incomplete": 0,
+            "late": 3,
+            "n": 88,
+            "passed": 85,
+            "violations": {
+              "A05": 3
+            },
+            "wrong_routes": 0
+          },
+          "restart": {
+            "incomplete": 0,
+            "late": 3,
+            "n": 88,
+            "passed": 85,
+            "violations": {
+              "A05": 3
+            },
+            "wrong_routes": 0
+          }
+        },
+        "control": "clean",
+        "delta_home_ms": 499.5,
+        "delta_pass_ms": 494.5,
+        "incomplete": 0,
+        "late": 6,
+        "n": 176,
+        "paired_passes": 170,
+        "paired_returns": 176,
+        "passed": 170,
+        "violations": {
+          "A05": 6
+        },
+        "wrong_routes": 0
+      }
+    },
+    "held": {
+      "immediate": {
+        "by_design": {
+          "edge": {
+            "incomplete": 0,
+            "late": 0,
+            "n": 88,
+            "passed": 1,
+            "violations": {
+              "A02": 87,
+              "A04": 87,
+              "A05": 87,
+              "A07": 87
+            },
+            "wrong_routes": 87
+          },
+          "restart": {
+            "incomplete": 0,
+            "late": 0,
+            "n": 88,
+            "passed": 0,
+            "violations": {
+              "A02": 88,
+              "A04": 88,
+              "A05": 88,
+              "A07": 88
+            },
+            "wrong_routes": 88
+          }
+        },
+        "control": "drop",
+        "delta_home_ms": 0.0,
+        "delta_pass_ms": 0,
+        "incomplete": 0,
+        "late": 0,
+        "n": 176,
+        "paired_passes": 1,
+        "paired_returns": 176,
+        "passed": 1,
+        "violations": {
+          "A02": 175,
+          "A04": 175,
+          "A05": 175,
+          "A07": 175
+        },
+        "wrong_routes": 175
+      },
+      "timed": {
+        "by_design": {
+          "edge": {
+            "incomplete": 0,
+            "late": 0,
+            "n": 88,
+            "passed": 88,
+            "violations": {},
+            "wrong_routes": 0
+          },
+          "restart": {
+            "incomplete": 0,
+            "late": 0,
+            "n": 88,
+            "passed": 88,
+            "violations": {},
+            "wrong_routes": 0
+          }
+        },
+        "control": "drop",
+        "delta_home_ms": 189.5,
+        "delta_pass_ms": 184,
+        "incomplete": 0,
+        "late": 0,
+        "n": 176,
+        "paired_passes": 1,
+        "paired_returns": 176,
+        "passed": 176,
+        "violations": {},
+        "wrong_routes": 0
+      },
+      "two": {
+        "by_design": {
+          "edge": {
+            "incomplete": 0,
+            "late": 0,
+            "n": 88,
+            "passed": 1,
+            "violations": {
+              "A02": 87,
+              "A04": 87,
+              "A05": 87,
+              "A07": 87
+            },
+            "wrong_routes": 87
+          },
+          "restart": {
+            "incomplete": 0,
+            "late": 0,
+            "n": 88,
+            "passed": 1,
+            "violations": {
+              "A02": 87,
+              "A04": 87,
+              "A05": 87,
+              "A07": 87
+            },
+            "wrong_routes": 87
+          }
+        },
+        "control": "drop",
+        "delta_home_ms": 18.5,
+        "delta_pass_ms": 0,
+        "incomplete": 0,
+        "late": 0,
+        "n": 176,
+        "paired_passes": 1,
+        "paired_returns": 176,
+        "passed": 2,
+        "violations": {
+          "A02": 174,
+          "A04": 174,
+          "A05": 174,
+          "A07": 174
+        },
+        "wrong_routes": 174
+      },
+      "uniform": {
+        "by_design": {
+          "edge": {
+            "incomplete": 0,
+            "late": 4,
+            "n": 88,
+            "passed": 84,
+            "violations": {
+              "A05": 4
+            },
+            "wrong_routes": 0
+          },
+          "restart": {
+            "incomplete": 0,
+            "late": 4,
+            "n": 88,
+            "passed": 84,
+            "violations": {
+              "A05": 4
+            },
+            "wrong_routes": 0
+          }
+        },
+        "control": "drop",
+        "delta_home_ms": 586.5,
+        "delta_pass_ms": null,
+        "incomplete": 0,
+        "late": 8,
+        "n": 176,
+        "paired_passes": 0,
+        "paired_returns": 176,
+        "passed": 168,
+        "violations": {
+          "A05": 8
+        },
+        "wrong_routes": 0
+      }
+    },
+    "pulse": {
+      "immediate": {
+        "by_design": {
+          "edge": {
+            "incomplete": 0,
+            "late": 0,
+            "n": 88,
+            "passed": 48,
+            "violations": {
+              "A02": 40,
+              "A04": 40,
+              "A05": 40,
+              "A07": 40
+            },
+            "wrong_routes": 40
+          },
+          "restart": {
+            "incomplete": 0,
+            "late": 0,
+            "n": 88,
+            "passed": 0,
+            "violations": {
+              "A02": 88,
+              "A04": 88,
+              "A05": 88,
+              "A07": 88
+            },
+            "wrong_routes": 88
+          }
+        },
+        "control": "clean",
+        "delta_home_ms": 0.0,
+        "delta_pass_ms": 0.0,
+        "incomplete": 0,
+        "late": 0,
+        "n": 176,
+        "paired_passes": 48,
+        "paired_returns": 176,
+        "passed": 48,
+        "violations": {
+          "A02": 128,
+          "A04": 128,
+          "A05": 128,
+          "A07": 128
+        },
+        "wrong_routes": 128
+      },
+      "timed": {
+        "by_design": {
+          "edge": {
+            "incomplete": 0,
+            "late": 0,
+            "n": 88,
+            "passed": 88,
+            "violations": {},
+            "wrong_routes": 0
+          },
+          "restart": {
+            "incomplete": 0,
+            "late": 0,
+            "n": 88,
+            "passed": 88,
+            "violations": {},
+            "wrong_routes": 0
+          }
+        },
+        "control": "clean",
+        "delta_home_ms": 168.0,
+        "delta_pass_ms": 151.0,
+        "incomplete": 0,
+        "late": 0,
+        "n": 176,
+        "paired_passes": 48,
+        "paired_returns": 176,
+        "passed": 176,
+        "violations": {},
+        "wrong_routes": 0
+      },
+      "two": {
+        "by_design": {
+          "edge": {
+            "incomplete": 0,
+            "late": 0,
+            "n": 88,
+            "passed": 61,
+            "violations": {
+              "A02": 27,
+              "A04": 27,
+              "A05": 27,
+              "A07": 27
+            },
+            "wrong_routes": 27
+          },
+          "restart": {
+            "incomplete": 0,
+            "late": 0,
+            "n": 88,
+            "passed": 61,
+            "violations": {
+              "A02": 27,
+              "A04": 27,
+              "A05": 27,
+              "A07": 27
+            },
+            "wrong_routes": 27
+          }
+        },
+        "control": "clean",
+        "delta_home_ms": 32.0,
+        "delta_pass_ms": 27.5,
+        "incomplete": 0,
+        "late": 0,
+        "n": 176,
+        "paired_passes": 48,
+        "paired_returns": 176,
+        "passed": 122,
+        "violations": {
+          "A02": 54,
+          "A04": 54,
+          "A05": 54,
+          "A07": 54
+        },
+        "wrong_routes": 54
+      },
+      "uniform": {
+        "by_design": {
+          "edge": {
+            "incomplete": 0,
+            "late": 4,
+            "n": 88,
+            "passed": 84,
+            "violations": {
+              "A05": 4
+            },
+            "wrong_routes": 0
+          },
+          "restart": {
+            "incomplete": 0,
+            "late": 4,
+            "n": 88,
+            "passed": 84,
+            "violations": {
+              "A05": 4
+            },
+            "wrong_routes": 0
+          }
+        },
+        "control": "clean",
+        "delta_home_ms": 561.5,
+        "delta_pass_ms": 675.0,
+        "incomplete": 0,
+        "late": 8,
+        "n": 176,
+        "paired_passes": 44,
+        "paired_returns": 176,
+        "passed": 168,
+        "violations": {
+          "A05": 8
+        },
+        "wrong_routes": 0
+      }
+    }
+  },
+  "closed_loops": 3520,
+  "events": 71115,
+  "plan": "26d8c75a833933abedbfa1ce5821516b26e474ed",
+  "requirements": "2d5692fa33308e68ac0ad09dcdd1820d7d4597754ec50b10f8aa277b4eac705f",
+  "reserved": {
+    "edge": {
+      "incomplete": 0,
+      "late": 0,
+      "n": 268,
+      "passed": 268,
+      "violations": {},
+      "wrong_routes": 0
+    },
+    "restart": {
+      "incomplete": 0,
+      "late": 0,
+      "n": 268,
+      "passed": 268,
+      "violations": {},
+      "wrong_routes": 0
+    }
+  },
+  "reserved_sha256": "9b1a275c7a21a8b812a3a14c33635ebb23a9a4fd0538cc2f78377321016ee950",
+  "scans": 1572800
+}

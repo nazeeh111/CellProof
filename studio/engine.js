@@ -203,11 +203,12 @@
     return { failures: failures.join(","), first, home: drops.length === n ? home : null, limit: cutoff };
   }
 
-  function execute(program, c, rule, full, ledger = false) {
+  function execute(program, c, rule, full, ledger = false, camera = null) {
     if (
       !Number.isInteger(program) ||
       program < 0 ||
       program > 65535 ||
+      (!camera && program >= data.gallerySize) ||
       typeof c.lot !== "string" ||
       !/^[GR]{1,6}$/.test(c.lot) ||
       !Array.isArray(c.faults) ||
@@ -224,12 +225,15 @@
           rule.span,
         ]
       : [];
+    if (camera) fields.push(camera.at, camera.width);
     if ([...words, ...fields].some((v) => !Number.isInteger(v) || v < 0 || v > 10000))
       throw new RangeError("Invalid job or trigger parameters");
     new Int32Array(native.memory.buffer, native.args(), 37).set(words);
-    const count = rule
-      ? native.react(program, c.faults.length, ...fields)
-      : native.replay(program, c.faults.length);
+    const count = camera
+      ? native.camera(program, c.faults.length, ...fields)
+      : rule
+        ? native.react(program, c.faults.length, ...fields)
+        : native.replay(program, c.faults.length);
     if (count < 1) throw new RangeError("Scenario outside the simulation limits (" + count + ")");
     const rows = new Int32Array(native.memory.buffer, native.rows(), count * 33);
     const events = new Int32Array(native.memory.buffer, native.events(), native.event_count() * 4);
@@ -264,6 +268,7 @@
     replay: (program, c) => execute(program, c, null, true).trace,
     observe: (program, c, rule) => execute(program, c, rule, true),
     probe: (program, c, rule = null, ledger = false) => execute(program, c, rule, false, ledger),
+    camera: (program, c, at, width) => execute(program, c, null, true, false, { at, width }).trace,
     review: (trace) => reviews.get(trace),
     learn,
   };

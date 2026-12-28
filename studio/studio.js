@@ -120,7 +120,8 @@
     );
   const last = (t) => t.rows.at(-1);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  let lab = null;
+  let lab = null,
+    camera = null;
   let frameHandle = 0,
     index = 0,
     item,
@@ -230,6 +231,7 @@
   function choose(i) {
     lab?.dispose();
     lab = null;
+    camera = null;
     index = i;
     item = cases[i];
     $("incidentMobile").value = i;
@@ -486,8 +488,13 @@
       button.setAttribute("aria-pressed", active);
       $(button.dataset.tab).hidden = !active;
     }
-    document.querySelector(".heading").hidden = name === "timingLab";
-    if (name === "timingLab") {
+    document.querySelector(".heading").hidden = name === "timingLab" || name === "cameraLab";
+    if (name === "cameraLab") {
+      camera ??= CellCamera.mount(item.project === "edge" ? "edge" : "restart", download);
+      wireDownloads();
+      $("runLabel").textContent = "Camera comparison";
+      $("export").setAttribute("aria-label", "Export camera comparison");
+    } else if (name === "timingLab") {
       lab ??= CellLab.mount(item, run, download, () => job);
       $("runLabel").textContent = labels[index] + " · Local comparison";
       $("export").setAttribute("aria-label", "Export timing comparison");
@@ -933,12 +940,19 @@
     $("finding").textContent = "No failure found in " + tries + " tests. Other disturbances remain untested.";
   };
   $("export").onclick = () =>
-    tab === "timingLab"
-      ? lab.save()
-      : download(
-          "cellproof-" + item.project + ".json",
-          JSON.stringify({ project: item.project, scenario: job, original: traces[0], proposed: traces[1] }),
-        );
+    tab === "cameraLab"
+      ? camera.save()
+      : tab === "timingLab"
+        ? lab.save()
+        : download(
+            "cellproof-" + item.project + ".json",
+            JSON.stringify({
+              project: item.project,
+              scenario: job,
+              original: traces[0],
+              proposed: traces[1],
+            }),
+          );
   $("importJob").onclick = () => {
     stop();
     $("file").click();
@@ -951,6 +965,13 @@
       const doc = JSON.parse(await file.text()),
         src = doc.scenario || doc.case || doc;
       const n = cases.findIndex((c) => c.project === doc.project);
+      if (doc.format === "cellproof.camera.v1") {
+        const verified = CellCamera.restore(doc);
+        choose(cases.findIndex((entry) => entry.project === verified.design));
+        setTab("cameraLab");
+        camera.select(verified);
+        return;
+      }
       if (doc.format === "cellproof.replay.v1") {
         if (n < 0) throw new Error("Unknown controller");
         const next = CellLab.restore(cases[n], doc);

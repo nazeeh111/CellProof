@@ -1,0 +1,32 @@
+--- a/evidence/incidents/restart/proposed.st
++++ b/evidence/incidents/restart/proposed.st
+@@ -13,7 +13,20 @@
+ VAR
+     JamTrip, HoldArm, Ready, Located, Stopped : BOOL;
+     WaitScans, BrakeScans : DINT;
++    OpinionID, ElapsedScans : DINT;
++    OpinionReject, Eligible, Confirmed : BOOL;
+ END_VAR
++
++(* Wait 1 elapsed task periods. Repeated scans can share one image. *)
++Eligible := Permit AND FrameOK AND ImageOK AND Seated AND Beam
++            AND NOT Busy AND (PartID > 0);
++ElapsedScans := MIN(1000, ElapsedScans + 1);
++IF Eligible AND ((OpinionID <> PartID) OR (OpinionReject <> ImageReject)) THEN
++    OpinionID := PartID;
++    OpinionReject := ImageReject;
++    ElapsedScans := 0;
++END_IF;
++Confirmed := Eligible AND (ElapsedScans >= 1);
+ 
+ Conveyor := FALSE;
+ Servo := FALSE;
+@@ -57,7 +70,7 @@
+     Servo := ArmOK AND NOT HoldArm;
+     Located := Seated AND Beam;
+     Stopped := NOT Moving;
+-    Ready := ImageOK;
++    Ready := ImageOK AND Confirmed;
+     IF Busy THEN
+         Phase := 4;
+     ELSIF PartID > 0 THEN

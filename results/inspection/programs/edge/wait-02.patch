@@ -1,0 +1,32 @@
+--- a/evidence/edge/step-01/proposed.st
++++ b/evidence/edge/step-01/proposed.st
+@@ -14,7 +14,20 @@
+ VAR
+     Enabled, AtRest, LastRest, NewReceipt : BOOL;
+     PreviousInput : DINT;
++    OpinionID, ElapsedScans : DINT;
++    OpinionReject, Eligible, Confirmed : BOOL;
+ END_VAR
++
++(* Wait 2 elapsed task periods. Repeated scans can share one image. *)
++Eligible := Permit AND FrameOK AND ImageOK AND Seated AND Beam
++            AND NOT Busy AND (PartID > 0);
++ElapsedScans := MIN(1000, ElapsedScans + 1);
++IF Eligible AND ((OpinionID <> PartID) OR (OpinionReject <> ImageReject)) THEN
++    OpinionID := PartID;
++    OpinionReject := ImageReject;
++    ElapsedScans := 0;
++END_IF;
++Confirmed := Eligible AND (ElapsedScans >= 2);
+ 
+ Enabled := FrameOK AND Permit;
+ AtRest := Enabled AND Seated AND Beam AND NOT Moving AND NOT Busy;
+@@ -41,7 +54,7 @@
+         Phase := 5;
+     ELSIF NOT Seated THEN
+         Phase := 1;
+-    ELSIF AtRest AND LastRest AND ImageOK AND Servo THEN
++    ELSIF AtRest AND LastRest AND ImageOK AND Confirmed AND Servo THEN
+         Phase := 3;
+     ELSE
+         Phase := 2;

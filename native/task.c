@@ -7,6 +7,9 @@
 #include "accessor.h"
 #include "POUS.h"
 #include "fixture.h"
+#ifdef CAMERA_SAMPLE_MS
+#include "inspection.h"
+#endif
 
 extern void config_init__(void);
 extern void config_run__(unsigned long);
@@ -71,7 +74,12 @@ int main(int argc, char **argv) {
         fputs("Task interval differs from simulated scan period\n", stderr);
         return 3;
     }
+#ifdef CAMERA_SAMPLE_MS
+    int nr = cp_inspection(timing, disturbances, disturbance_count, rows, events, &ne,
+                           CAMERA_SAMPLE_MS, CAMERA_WIDTH_MS);
+#else
     int nr = cp_run(timing, disturbances, disturbance_count, rows, events, NULL, &ne);
+#endif
     if (nr < 1 || ticks != (unsigned long)nr || invalid_cycle) {
         fputs("Task did not execute exactly once per simulated scan\n", stderr);
         return 4;

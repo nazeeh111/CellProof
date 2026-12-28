@@ -27,12 +27,20 @@ def fixture(job):
     )
 
 
-def build(source, case, name, version):
+def build(source, case, name, version, *, camera=None):
     lib = ROOT / ".work/matiec/lib"
     work = BUILD / name / version
     work.mkdir(parents=True, exist_ok=True)
     (work / "project.st").write_bytes(source)
-    (work / "fixture.h").write_text(fixture(case))
+    setup = fixture(case)
+    if camera is not None:
+        ms, width = camera
+        require(
+            type(ms) is int and type(width) is int and ms >= 0 and 1 <= width <= case.deadline - ms,
+            "Invalid simulated camera interval",
+        )
+        setup += f"#define CAMERA_SAMPLE_MS {ms}\n#define CAMERA_WIDTH_MS {width}\n"
+    (work / "fixture.h").write_text(setup)
     subprocess.run(
         [ROOT / "build/matiec/iec2c", "-I", lib, "-T", ".", "project.st"],
         check=True,

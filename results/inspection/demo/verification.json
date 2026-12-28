@@ -1,0 +1,1326 @@
+{
+  "bundle": "3e1ed9ff4c5944cec5d6cd4e9a34b64bdd82de608cd89359412523fbe1d472e3",
+  "programs": {
+    "edge": {
+      "changed_outputs": 3,
+      "first_new_input_ms": 300,
+      "scans": 391,
+      "trials": {
+        "edge-7-burst": {
+          "contract": {
+            "deposits": [
+              594
+            ],
+            "failures": {
+              "A02": {
+                "ms": 329,
+                "reason": "Disposition differs from work order"
+              },
+              "A04": {
+                "ms": 595,
+                "reason": "Expected credit through 1, got G=1 R=0 ID=1"
+              },
+              "A05": {
+                "ms": 1950,
+                "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+              },
+              "A07": {
+                "ms": 595,
+                "reason": "Receipt history inconsistent with physical deposits"
+              }
+            },
+            "home_ms": 702,
+            "limit_ms": 1411,
+            "passed": false
+          },
+          "first_pick_ms": 329,
+          "grip_ms": 329,
+          "observation": "3c6468bd110bab20ca125bf4e5b4c006dcdadee24548a89f2f77c94cbfec2647",
+          "physical": [
+            1,
+            0
+          ],
+          "plc": [
+            1,
+            0
+          ],
+          "sample_ms": 287
+        },
+        "edge-7-control": {
+          "contract": {
+            "deposits": [
+              594
+            ],
+            "failures": {},
+            "home_ms": 702,
+            "limit_ms": 1411,
+            "passed": true
+          },
+          "first_pick_ms": 329,
+          "grip_ms": 329,
+          "observation": "84c5d0d698ff426ec626a2bfd89a48a9937ebe565de3470292e1e871e454b6c4",
+          "physical": [
+            0,
+            1
+          ],
+          "plc": [
+            0,
+            1
+          ],
+          "sample_ms": 287
+        },
+        "edge-8-burst": {
+          "contract": {
+            "deposits": [
+              657
+            ],
+            "failures": {},
+            "home_ms": 765,
+            "limit_ms": 1411,
+            "passed": true
+          },
+          "first_pick_ms": 406,
+          "grip_ms": 406,
+          "observation": "a88efbb1b50a70d1a112062ef325de48d48bd52d6d294d08bf2fe51ebd9a8b4e",
+          "physical": [
+            0,
+            1
+          ],
+          "plc": [
+            0,
+            1
+          ],
+          "sample_ms": 406
+        },
+        "edge-8-control": {
+          "contract": {
+            "deposits": [
+              608
+            ],
+            "failures": {},
+            "home_ms": 716,
+            "limit_ms": 1411,
+            "passed": true
+          },
+          "first_pick_ms": 357,
+          "grip_ms": 357,
+          "observation": "bfe368eff2fe16b65c3867fa8609f57c584c53657cd43f512753b5a9cc694e06",
+          "physical": [
+            0,
+            1
+          ],
+          "plc": [
+            0,
+            1
+          ],
+          "sample_ms": 357
+        },
+        "immediate-clean": {
+          "contract": {
+            "deposits": [
+              537
+            ],
+            "failures": {},
+            "home_ms": 645,
+            "limit_ms": 1350,
+            "passed": true
+          },
+          "first_pick_ms": 285,
+          "grip_ms": 286,
+          "observation": "43f7a335922e17e02db6c5b9ff09c229938096a5984275ec575983871ec08e12",
+          "physical": [
+            0,
+            1
+          ],
+          "plc": [
+            0,
+            1
+          ],
+          "sample_ms": 280
+        },
+        "immediate-other": {
+          "contract": {
+            "deposits": [
+              537
+            ],
+            "failures": {},
+            "home_ms": 645,
+            "limit_ms": 1350,
+            "passed": true
+          },
+          "first_pick_ms": 285,
+          "grip_ms": 286,
+          "observation": "866880a68a74f6d790a53e2bcf5448d411dd97f16f1dda2a9849283e263c3d1d",
+          "physical": [
+            1,
+            0
+          ],
+          "plc": [
+            1,
+            0
+          ],
+          "sample_ms": 280
+        },
+        "immediate-persistent": {
+          "contract": {
+            "deposits": [
+              537
+            ],
+            "failures": {
+              "A02": {
+                "ms": 286,
+                "reason": "Disposition differs from work order"
+              },
+              "A04": {
+                "ms": 540,
+                "reason": "Expected credit through 1, got G=1 R=0 ID=1"
+              },
+              "A05": {
+                "ms": 1950,
+                "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+              },
+              "A07": {
+                "ms": 540,
+                "reason": "Receipt history inconsistent with physical deposits"
+              }
+            },
+            "home_ms": 645,
+            "limit_ms": 1350,
+            "passed": false
+          },
+          "first_pick_ms": 285,
+          "grip_ms": 286,
+          "observation": "866880a68a74f6d790a53e2bcf5448d411dd97f16f1dda2a9849283e263c3d1d",
+          "physical": [
+            1,
+            0
+          ],
+          "plc": [
+            1,
+            0
+          ],
+          "sample_ms": 280
+        },
+        "immediate-pulse": {
+          "contract": {
+            "deposits": [
+              537
+            ],
+            "failures": {
+              "A02": {
+                "ms": 286,
+                "reason": "Disposition differs from work order"
+              },
+              "A04": {
+                "ms": 540,
+                "reason": "Expected credit through 1, got G=1 R=0 ID=1"
+              },
+              "A05": {
+                "ms": 1950,
+                "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+              },
+              "A07": {
+                "ms": 540,
+                "reason": "Receipt history inconsistent with physical deposits"
+              }
+            },
+            "home_ms": 645,
+            "limit_ms": 1350,
+            "passed": false
+          },
+          "first_pick_ms": 285,
+          "grip_ms": 286,
+          "observation": "866880a68a74f6d790a53e2bcf5448d411dd97f16f1dda2a9849283e263c3d1d",
+          "physical": [
+            1,
+            0
+          ],
+          "plc": [
+            1,
+            0
+          ],
+          "sample_ms": 280
+        },
+        "timed-clean": {
+          "contract": {
+            "deposits": [
+              582
+            ],
+            "failures": {},
+            "home_ms": 690,
+            "limit_ms": 1350,
+            "passed": true
+          },
+          "first_pick_ms": 330,
+          "grip_ms": 331,
+          "observation": "afa59ccf25bfcb65702b951e29f319b681d5390909b83b0526be69ee626ccfe8",
+          "physical": [
+            0,
+            1
+          ],
+          "plc": [
+            0,
+            1
+          ],
+          "sample_ms": 320
+        },
+        "timed-other": {
+          "contract": {
+            "deposits": [
+              582
+            ],
+            "failures": {},
+            "home_ms": 690,
+            "limit_ms": 1350,
+            "passed": true
+          },
+          "first_pick_ms": 330,
+          "grip_ms": 331,
+          "observation": "ff36b80021dda5fd501182850c3c3cbecfda8dc78a89459931ea43ec62c2fb7c",
+          "physical": [
+            1,
+            0
+          ],
+          "plc": [
+            1,
+            0
+          ],
+          "sample_ms": 320
+        },
+        "timed-persistent": {
+          "contract": {
+            "deposits": [
+              582
+            ],
+            "failures": {
+              "A02": {
+                "ms": 331,
+                "reason": "Disposition differs from work order"
+              },
+              "A04": {
+                "ms": 600,
+                "reason": "Expected credit through 1, got G=1 R=0 ID=1"
+              },
+              "A05": {
+                "ms": 1950,
+                "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+              },
+              "A07": {
+                "ms": 585,
+                "reason": "Receipt history inconsistent with physical deposits"
+              }
+            },
+            "home_ms": 690,
+            "limit_ms": 1350,
+            "passed": false
+          },
+          "first_pick_ms": 330,
+          "grip_ms": 331,
+          "observation": "ff36b80021dda5fd501182850c3c3cbecfda8dc78a89459931ea43ec62c2fb7c",
+          "physical": [
+            1,
+            0
+          ],
+          "plc": [
+            1,
+            0
+          ],
+          "sample_ms": 320
+        },
+        "timed-pulse": {
+          "contract": {
+            "deposits": [
+              602
+            ],
+            "failures": {},
+            "home_ms": 710,
+            "limit_ms": 1350,
+            "passed": true
+          },
+          "first_pick_ms": 350,
+          "grip_ms": 351,
+          "observation": "95a8bb39157457fe3baf37436de469b0776b4203d631e9fa023b3b5b1384c9a3",
+          "physical": [
+            0,
+            1
+          ],
+          "plc": [
+            0,
+            1
+          ],
+          "sample_ms": 340
+        },
+        "two-clean": {
+          "contract": {
+            "deposits": [
+              537
+            ],
+            "failures": {},
+            "home_ms": 645,
+            "limit_ms": 1350,
+            "passed": true
+          },
+          "first_pick_ms": 285,
+          "grip_ms": 286,
+          "observation": "43f7a335922e17e02db6c5b9ff09c229938096a5984275ec575983871ec08e12",
+          "physical": [
+            0,
+            1
+          ],
+          "plc": [
+            0,
+            1
+          ],
+          "sample_ms": 280
+        },
+        "two-other": {
+          "contract": {
+            "deposits": [
+              537
+            ],
+            "failures": {},
+            "home_ms": 645,
+            "limit_ms": 1350,
+            "passed": true
+          },
+          "first_pick_ms": 285,
+          "grip_ms": 286,
+          "observation": "866880a68a74f6d790a53e2bcf5448d411dd97f16f1dda2a9849283e263c3d1d",
+          "physical": [
+            1,
+            0
+          ],
+          "plc": [
+            1,
+            0
+          ],
+          "sample_ms": 280
+        },
+        "two-persistent": {
+          "contract": {
+            "deposits": [
+              537
+            ],
+            "failures": {
+              "A02": {
+                "ms": 286,
+                "reason": "Disposition differs from work order"
+              },
+              "A04": {
+                "ms": 540,
+                "reason": "Expected credit through 1, got G=1 R=0 ID=1"
+              },
+              "A05": {
+                "ms": 1950,
+                "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+              },
+              "A07": {
+                "ms": 540,
+                "reason": "Receipt history inconsistent with physical deposits"
+              }
+            },
+            "home_ms": 645,
+            "limit_ms": 1350,
+            "passed": false
+          },
+          "first_pick_ms": 285,
+          "grip_ms": 286,
+          "observation": "866880a68a74f6d790a53e2bcf5448d411dd97f16f1dda2a9849283e263c3d1d",
+          "physical": [
+            1,
+            0
+          ],
+          "plc": [
+            1,
+            0
+          ],
+          "sample_ms": 280
+        },
+        "two-pulse": {
+          "contract": {
+            "deposits": [
+              537
+            ],
+            "failures": {
+              "A02": {
+                "ms": 286,
+                "reason": "Disposition differs from work order"
+              },
+              "A04": {
+                "ms": 540,
+                "reason": "Expected credit through 1, got G=1 R=0 ID=1"
+              },
+              "A05": {
+                "ms": 1950,
+                "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+              },
+              "A07": {
+                "ms": 540,
+                "reason": "Receipt history inconsistent with physical deposits"
+              }
+            },
+            "home_ms": 645,
+            "limit_ms": 1350,
+            "passed": false
+          },
+          "first_pick_ms": 285,
+          "grip_ms": 286,
+          "observation": "866880a68a74f6d790a53e2bcf5448d411dd97f16f1dda2a9849283e263c3d1d",
+          "physical": [
+            1,
+            0
+          ],
+          "plc": [
+            1,
+            0
+          ],
+          "sample_ms": 280
+        },
+        "uniform-clean": {
+          "contract": {
+            "deposits": [
+              597
+            ],
+            "failures": {},
+            "home_ms": 705,
+            "limit_ms": 1350,
+            "passed": true
+          },
+          "first_pick_ms": 345,
+          "grip_ms": 346,
+          "observation": "5f08ea1e118bc9ee4fa49f3b2d99d14ebd6571bdeffb5febef0167b0f54d7366",
+          "physical": [
+            0,
+            1
+          ],
+          "plc": [
+            0,
+            1
+          ],
+          "sample_ms": 340
+        },
+        "uniform-other": {
+          "contract": {
+            "deposits": [
+              597
+            ],
+            "failures": {},
+            "home_ms": 705,
+            "limit_ms": 1350,
+            "passed": true
+          },
+          "first_pick_ms": 345,
+          "grip_ms": 346,
+          "observation": "dff01b62c94c31c1320b3c5ae2e302218b9782928312f652d7634c7d31c0a785",
+          "physical": [
+            1,
+            0
+          ],
+          "plc": [
+            1,
+            0
+          ],
+          "sample_ms": 340
+        },
+        "uniform-persistent": {
+          "contract": {
+            "deposits": [
+              597
+            ],
+            "failures": {
+              "A02": {
+                "ms": 346,
+                "reason": "Disposition differs from work order"
+              },
+              "A04": {
+                "ms": 600,
+                "reason": "Expected credit through 1, got G=1 R=0 ID=1"
+              },
+              "A05": {
+                "ms": 1950,
+                "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+              },
+              "A07": {
+                "ms": 600,
+                "reason": "Receipt history inconsistent with physical deposits"
+              }
+            },
+            "home_ms": 705,
+            "limit_ms": 1350,
+            "passed": false
+          },
+          "first_pick_ms": 345,
+          "grip_ms": 346,
+          "observation": "dff01b62c94c31c1320b3c5ae2e302218b9782928312f652d7634c7d31c0a785",
+          "physical": [
+            1,
+            0
+          ],
+          "plc": [
+            1,
+            0
+          ],
+          "sample_ms": 340
+        },
+        "uniform-pulse": {
+          "contract": {
+            "deposits": [
+              617
+            ],
+            "failures": {},
+            "home_ms": 725,
+            "limit_ms": 1350,
+            "passed": true
+          },
+          "first_pick_ms": 365,
+          "grip_ms": 366,
+          "observation": "a35d015ed7c74f36cd61d288ead4d08582ece68559bb2edb507b764c5174e9a5",
+          "physical": [
+            0,
+            1
+          ],
+          "plc": [
+            0,
+            1
+          ],
+          "sample_ms": 360
+        }
+      }
+    },
+    "restart": {
+      "changed_outputs": 4,
+      "first_new_input_ms": 300,
+      "scans": 391,
+      "trials": {
+        "edge-7-burst": {
+          "contract": {
+            "deposits": [
+              594
+            ],
+            "failures": {
+              "A02": {
+                "ms": 329,
+                "reason": "Disposition differs from work order"
+              },
+              "A04": {
+                "ms": 595,
+                "reason": "Expected credit through 1, got G=1 R=0 ID=1"
+              },
+              "A05": {
+                "ms": 1950,
+                "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+              },
+              "A07": {
+                "ms": 595,
+                "reason": "Receipt history inconsistent with physical deposits"
+              }
+            },
+            "home_ms": 702,
+            "limit_ms": 1411,
+            "passed": false
+          },
+          "first_pick_ms": 329,
+          "grip_ms": 329,
+          "observation": "3c6468bd110bab20ca125bf4e5b4c006dcdadee24548a89f2f77c94cbfec2647",
+          "physical": [
+            1,
+            0
+          ],
+          "plc": [
+            1,
+            0
+          ],
+          "sample_ms": 287
+        },
+        "edge-7-control": {
+          "contract": {
+            "deposits": [
+              594
+            ],
+            "failures": {},
+            "home_ms": 702,
+            "limit_ms": 1411,
+            "passed": true
+          },
+          "first_pick_ms": 329,
+          "grip_ms": 329,
+          "observation": "84c5d0d698ff426ec626a2bfd89a48a9937ebe565de3470292e1e871e454b6c4",
+          "physical": [
+            0,
+            1
+          ],
+          "plc": [
+            0,
+            1
+          ],
+          "sample_ms": 287
+        },
+        "edge-8-burst": {
+          "contract": {
+            "deposits": [
+              657
+            ],
+            "failures": {},
+            "home_ms": 765,
+            "limit_ms": 1411,
+            "passed": true
+          },
+          "first_pick_ms": 406,
+          "grip_ms": 406,
+          "observation": "a88efbb1b50a70d1a112062ef325de48d48bd52d6d294d08bf2fe51ebd9a8b4e",
+          "physical": [
+            0,
+            1
+          ],
+          "plc": [
+            0,
+            1
+          ],
+          "sample_ms": 406
+        },
+        "edge-8-control": {
+          "contract": {
+            "deposits": [
+              601
+            ],
+            "failures": {},
+            "home_ms": 709,
+            "limit_ms": 1411,
+            "passed": true
+          },
+          "first_pick_ms": 350,
+          "grip_ms": 350,
+          "observation": "e59875c5f62f28719e86bf6b289a4ff26c246533e5f5553759bba792cb3ded14",
+          "physical": [
+            0,
+            1
+          ],
+          "plc": [
+            0,
+            1
+          ],
+          "sample_ms": 350
+        },
+        "immediate-clean": {
+          "contract": {
+            "deposits": [
+              532
+            ],
+            "failures": {},
+            "home_ms": 640,
+            "limit_ms": 1350,
+            "passed": true
+          },
+          "first_pick_ms": 280,
+          "grip_ms": 281,
+          "observation": "1fe3aaf575785996c6aff83eb57ad60cef2d247352599deccbc6065c3f267716",
+          "physical": [
+            0,
+            1
+          ],
+          "plc": [
+            0,
+            1
+          ],
+          "sample_ms": 280
+        },
+        "immediate-other": {
+          "contract": {
+            "deposits": [
+              532
+            ],
+            "failures": {},
+            "home_ms": 640,
+            "limit_ms": 1350,
+            "passed": true
+          },
+          "first_pick_ms": 280,
+          "grip_ms": 281,
+          "observation": "f2062cacd0fd8c70590da6ce62debc72e4b4d81877deef844e854912e01e598d",
+          "physical": [
+            1,
+            0
+          ],
+          "plc": [
+            1,
+            0
+          ],
+          "sample_ms": 280
+        },
+        "immediate-persistent": {
+          "contract": {
+            "deposits": [
+              532
+            ],
+            "failures": {
+              "A02": {
+                "ms": 281,
+                "reason": "Disposition differs from work order"
+              },
+              "A04": {
+                "ms": 540,
+                "reason": "Expected credit through 1, got G=1 R=0 ID=1"
+              },
+              "A05": {
+                "ms": 1950,
+                "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+              },
+              "A07": {
+                "ms": 535,
+                "reason": "Receipt history inconsistent with physical deposits"
+              }
+            },
+            "home_ms": 640,
+            "limit_ms": 1350,
+            "passed": false
+          },
+          "first_pick_ms": 280,
+          "grip_ms": 281,
+          "observation": "f2062cacd0fd8c70590da6ce62debc72e4b4d81877deef844e854912e01e598d",
+          "physical": [
+            1,
+            0
+          ],
+          "plc": [
+            1,
+            0
+          ],
+          "sample_ms": 280
+        },
+        "immediate-pulse": {
+          "contract": {
+            "deposits": [
+              532
+            ],
+            "failures": {
+              "A02": {
+                "ms": 281,
+                "reason": "Disposition differs from work order"
+              },
+              "A04": {
+                "ms": 540,
+                "reason": "Expected credit through 1, got G=1 R=0 ID=1"
+              },
+              "A05": {
+                "ms": 1950,
+                "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+              },
+              "A07": {
+                "ms": 535,
+                "reason": "Receipt history inconsistent with physical deposits"
+              }
+            },
+            "home_ms": 640,
+            "limit_ms": 1350,
+            "passed": false
+          },
+          "first_pick_ms": 280,
+          "grip_ms": 281,
+          "observation": "f2062cacd0fd8c70590da6ce62debc72e4b4d81877deef844e854912e01e598d",
+          "physical": [
+            1,
+            0
+          ],
+          "plc": [
+            1,
+            0
+          ],
+          "sample_ms": 280
+        },
+        "timed-clean": {
+          "contract": {
+            "deposits": [
+              582
+            ],
+            "failures": {},
+            "home_ms": 690,
+            "limit_ms": 1350,
+            "passed": true
+          },
+          "first_pick_ms": 330,
+          "grip_ms": 331,
+          "observation": "afa59ccf25bfcb65702b951e29f319b681d5390909b83b0526be69ee626ccfe8",
+          "physical": [
+            0,
+            1
+          ],
+          "plc": [
+            0,
+            1
+          ],
+          "sample_ms": 320
+        },
+        "timed-other": {
+          "contract": {
+            "deposits": [
+              582
+            ],
+            "failures": {},
+            "home_ms": 690,
+            "limit_ms": 1350,
+            "passed": true
+          },
+          "first_pick_ms": 330,
+          "grip_ms": 331,
+          "observation": "ff36b80021dda5fd501182850c3c3cbecfda8dc78a89459931ea43ec62c2fb7c",
+          "physical": [
+            1,
+            0
+          ],
+          "plc": [
+            1,
+            0
+          ],
+          "sample_ms": 320
+        },
+        "timed-persistent": {
+          "contract": {
+            "deposits": [
+              582
+            ],
+            "failures": {
+              "A02": {
+                "ms": 331,
+                "reason": "Disposition differs from work order"
+              },
+              "A04": {
+                "ms": 600,
+                "reason": "Expected credit through 1, got G=1 R=0 ID=1"
+              },
+              "A05": {
+                "ms": 1950,
+                "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+              },
+              "A07": {
+                "ms": 585,
+                "reason": "Receipt history inconsistent with physical deposits"
+              }
+            },
+            "home_ms": 690,
+            "limit_ms": 1350,
+            "passed": false
+          },
+          "first_pick_ms": 330,
+          "grip_ms": 331,
+          "observation": "ff36b80021dda5fd501182850c3c3cbecfda8dc78a89459931ea43ec62c2fb7c",
+          "physical": [
+            1,
+            0
+          ],
+          "plc": [
+            1,
+            0
+          ],
+          "sample_ms": 320
+        },
+        "timed-pulse": {
+          "contract": {
+            "deposits": [
+              602
+            ],
+            "failures": {},
+            "home_ms": 710,
+            "limit_ms": 1350,
+            "passed": true
+          },
+          "first_pick_ms": 350,
+          "grip_ms": 351,
+          "observation": "95a8bb39157457fe3baf37436de469b0776b4203d631e9fa023b3b5b1384c9a3",
+          "physical": [
+            0,
+            1
+          ],
+          "plc": [
+            0,
+            1
+          ],
+          "sample_ms": 340
+        },
+        "two-clean": {
+          "contract": {
+            "deposits": [
+              537
+            ],
+            "failures": {},
+            "home_ms": 645,
+            "limit_ms": 1350,
+            "passed": true
+          },
+          "first_pick_ms": 285,
+          "grip_ms": 286,
+          "observation": "43f7a335922e17e02db6c5b9ff09c229938096a5984275ec575983871ec08e12",
+          "physical": [
+            0,
+            1
+          ],
+          "plc": [
+            0,
+            1
+          ],
+          "sample_ms": 280
+        },
+        "two-other": {
+          "contract": {
+            "deposits": [
+              537
+            ],
+            "failures": {},
+            "home_ms": 645,
+            "limit_ms": 1350,
+            "passed": true
+          },
+          "first_pick_ms": 285,
+          "grip_ms": 286,
+          "observation": "866880a68a74f6d790a53e2bcf5448d411dd97f16f1dda2a9849283e263c3d1d",
+          "physical": [
+            1,
+            0
+          ],
+          "plc": [
+            1,
+            0
+          ],
+          "sample_ms": 280
+        },
+        "two-persistent": {
+          "contract": {
+            "deposits": [
+              537
+            ],
+            "failures": {
+              "A02": {
+                "ms": 286,
+                "reason": "Disposition differs from work order"
+              },
+              "A04": {
+                "ms": 540,
+                "reason": "Expected credit through 1, got G=1 R=0 ID=1"
+              },
+              "A05": {
+                "ms": 1950,
+                "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+              },
+              "A07": {
+                "ms": 540,
+                "reason": "Receipt history inconsistent with physical deposits"
+              }
+            },
+            "home_ms": 645,
+            "limit_ms": 1350,
+            "passed": false
+          },
+          "first_pick_ms": 285,
+          "grip_ms": 286,
+          "observation": "866880a68a74f6d790a53e2bcf5448d411dd97f16f1dda2a9849283e263c3d1d",
+          "physical": [
+            1,
+            0
+          ],
+          "plc": [
+            1,
+            0
+          ],
+          "sample_ms": 280
+        },
+        "two-pulse": {
+          "contract": {
+            "deposits": [
+              537
+            ],
+            "failures": {
+              "A02": {
+                "ms": 286,
+                "reason": "Disposition differs from work order"
+              },
+              "A04": {
+                "ms": 540,
+                "reason": "Expected credit through 1, got G=1 R=0 ID=1"
+              },
+              "A05": {
+                "ms": 1950,
+                "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+              },
+              "A07": {
+                "ms": 540,
+                "reason": "Receipt history inconsistent with physical deposits"
+              }
+            },
+            "home_ms": 645,
+            "limit_ms": 1350,
+            "passed": false
+          },
+          "first_pick_ms": 285,
+          "grip_ms": 286,
+          "observation": "866880a68a74f6d790a53e2bcf5448d411dd97f16f1dda2a9849283e263c3d1d",
+          "physical": [
+            1,
+            0
+          ],
+          "plc": [
+            1,
+            0
+          ],
+          "sample_ms": 280
+        },
+        "uniform-clean": {
+          "contract": {
+            "deposits": [
+              597
+            ],
+            "failures": {},
+            "home_ms": 705,
+            "limit_ms": 1350,
+            "passed": true
+          },
+          "first_pick_ms": 345,
+          "grip_ms": 346,
+          "observation": "5f08ea1e118bc9ee4fa49f3b2d99d14ebd6571bdeffb5febef0167b0f54d7366",
+          "physical": [
+            0,
+            1
+          ],
+          "plc": [
+            0,
+            1
+          ],
+          "sample_ms": 340
+        },
+        "uniform-other": {
+          "contract": {
+            "deposits": [
+              597
+            ],
+            "failures": {},
+            "home_ms": 705,
+            "limit_ms": 1350,
+            "passed": true
+          },
+          "first_pick_ms": 345,
+          "grip_ms": 346,
+          "observation": "dff01b62c94c31c1320b3c5ae2e302218b9782928312f652d7634c7d31c0a785",
+          "physical": [
+            1,
+            0
+          ],
+          "plc": [
+            1,
+            0
+          ],
+          "sample_ms": 340
+        },
+        "uniform-persistent": {
+          "contract": {
+            "deposits": [
+              597
+            ],
+            "failures": {
+              "A02": {
+                "ms": 346,
+                "reason": "Disposition differs from work order"
+              },
+              "A04": {
+                "ms": 600,
+                "reason": "Expected credit through 1, got G=1 R=0 ID=1"
+              },
+              "A05": {
+                "ms": 1950,
+                "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+              },
+              "A07": {
+                "ms": 600,
+                "reason": "Receipt history inconsistent with physical deposits"
+              }
+            },
+            "home_ms": 705,
+            "limit_ms": 1350,
+            "passed": false
+          },
+          "first_pick_ms": 345,
+          "grip_ms": 346,
+          "observation": "dff01b62c94c31c1320b3c5ae2e302218b9782928312f652d7634c7d31c0a785",
+          "physical": [
+            1,
+            0
+          ],
+          "plc": [
+            1,
+            0
+          ],
+          "sample_ms": 340
+        },
+        "uniform-pulse": {
+          "contract": {
+            "deposits": [
+              617
+            ],
+            "failures": {},
+            "home_ms": 725,
+            "limit_ms": 1350,
+            "passed": true
+          },
+          "first_pick_ms": 365,
+          "grip_ms": 366,
+          "observation": "a35d015ed7c74f36cd61d288ead4d08582ece68559bb2edb507b764c5174e9a5",
+          "physical": [
+            0,
+            1
+          ],
+          "plc": [
+            0,
+            1
+          ],
+          "sample_ms": 360
+        }
+      }
+    }
+  },
+  "requirements": "2d5692fa33308e68ac0ad09dcdd1820d7d4597754ec50b10f8aa277b4eac705f",
+  "tasks": {
+    "edge/original": {
+      "status": {
+        "deposits": [
+          537
+        ],
+        "failures": {
+          "A02": {
+            "ms": 286,
+            "reason": "Disposition differs from work order"
+          },
+          "A04": {
+            "ms": 540,
+            "reason": "Expected credit through 1, got G=1 R=0 ID=1"
+          },
+          "A05": {
+            "ms": 1950,
+            "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+          },
+          "A07": {
+            "ms": 540,
+            "reason": "Receipt history inconsistent with physical deposits"
+          }
+        },
+        "home_ms": 645,
+        "limit_ms": 1350,
+        "passed": false
+      },
+      "task": "d0678afdac7cdf10060278158360c79449ca4582a350e677739b33b9d2ba8545",
+      "trace": "ddc57be9ef6bff38ea960e4cb5eeaa10e6dc9ff3a7778e60b774b914ab58507c"
+    },
+    "edge/repaired": {
+      "status": {
+        "deposits": [
+          602
+        ],
+        "failures": {},
+        "home_ms": 710,
+        "limit_ms": 1350,
+        "passed": true
+      },
+      "task": "7c9b37102f03923545342742428f52c954384c79f162f4cdb0f2e5b8c67a708d",
+      "trace": "dfbf2b1aa569e67f2c2ef64b7e3a07bf1e79eac312ad2719db0d4ccc2336876a"
+    },
+    "edge/two-scans": {
+      "status": {
+        "deposits": [
+          537
+        ],
+        "failures": {
+          "A02": {
+            "ms": 286,
+            "reason": "Disposition differs from work order"
+          },
+          "A04": {
+            "ms": 540,
+            "reason": "Expected credit through 1, got G=1 R=0 ID=1"
+          },
+          "A05": {
+            "ms": 1950,
+            "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+          },
+          "A07": {
+            "ms": 540,
+            "reason": "Receipt history inconsistent with physical deposits"
+          }
+        },
+        "home_ms": 645,
+        "limit_ms": 1350,
+        "passed": false
+      },
+      "task": "981182ab25297aedd7288c9158a9fb9d11e58dfeedceff49f7f87793512b0fa2",
+      "trace": "ddc57be9ef6bff38ea960e4cb5eeaa10e6dc9ff3a7778e60b774b914ab58507c"
+    },
+    "restart/original": {
+      "status": {
+        "deposits": [
+          532
+        ],
+        "failures": {
+          "A02": {
+            "ms": 281,
+            "reason": "Disposition differs from work order"
+          },
+          "A04": {
+            "ms": 540,
+            "reason": "Expected credit through 1, got G=1 R=0 ID=1"
+          },
+          "A05": {
+            "ms": 1950,
+            "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+          },
+          "A07": {
+            "ms": 535,
+            "reason": "Receipt history inconsistent with physical deposits"
+          }
+        },
+        "home_ms": 640,
+        "limit_ms": 1350,
+        "passed": false
+      },
+      "task": "f8c99dd986ba9b086590b0da669b182346f91c72357d730fbc18dbb041ee652c",
+      "trace": "04da778b8ed6f8c67264c2e5eef0542e38ad9aebc241b6015badb5be684c9252"
+    },
+    "restart/repaired": {
+      "status": {
+        "deposits": [
+          602
+        ],
+        "failures": {},
+        "home_ms": 710,
+        "limit_ms": 1350,
+        "passed": true
+      },
+      "task": "5be53d9305ce4eb6ddf34d2383b14b666a8e23d9d8b0ddc95dda758729bdc0ce",
+      "trace": "dfbf2b1aa569e67f2c2ef64b7e3a07bf1e79eac312ad2719db0d4ccc2336876a"
+    },
+    "restart/two-scans": {
+      "status": {
+        "deposits": [
+          537
+        ],
+        "failures": {
+          "A02": {
+            "ms": 286,
+            "reason": "Disposition differs from work order"
+          },
+          "A04": {
+            "ms": 540,
+            "reason": "Expected credit through 1, got G=1 R=0 ID=1"
+          },
+          "A05": {
+            "ms": 1950,
+            "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+          },
+          "A07": {
+            "ms": 540,
+            "reason": "Receipt history inconsistent with physical deposits"
+          }
+        },
+        "home_ms": 645,
+        "limit_ms": 1350,
+        "passed": false
+      },
+      "task": "7b4c69886ce371b384b986fc8eea385d582e52768e2717b0b38a8454235e17a3",
+      "trace": "ddc57be9ef6bff38ea960e4cb5eeaa10e6dc9ff3a7778e60b774b914ab58507c"
+    }
+  }
+}

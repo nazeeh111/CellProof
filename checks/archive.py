@@ -29,7 +29,7 @@ def compare(name, base, exhaustive=False):
 
 if __name__ == "__main__":
     cmd = argparse.ArgumentParser(description=__doc__)
-    cmd.add_argument("study", choices=["retime", "pulses"])
+    cmd.add_argument("study", choices=["retime", "pulses", "inspection"])
     cmd.add_argument("base", type=Path)
     cmd.add_argument("--exhaustive", action="store_true")
     args = cmd.parse_args()

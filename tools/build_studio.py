@@ -11,6 +11,7 @@ from cellproof.library import LIBRARY, example
 from cellproof.runtime import EVENTS, INPUTS, OUTPUTS, PHYSICAL, compile_st, digest
 from cellproof.triggers import MILESTONES
 from checks.audit import contract
+from tools.inspection_web import cases as camera_cases
 from tools.timing_examples import catalog, photoeye
 
 WEB = ROOT / "studio"
@@ -67,6 +68,8 @@ def generate():
             record["variants"].append(sources.index(source))
         records.append(record)
 
+    gallery_size = len(sources)
+    camera = camera_cases(sources)
     # A private generated type and scan wrapper for each program let the
     # gallery use controllers with different internal variables. Only the
     # 14 input and 9 output fields must agree.
@@ -100,6 +103,7 @@ def generate():
             harness,
             plant,
             (ROOT / "native/trigger.h").read_text(),
+            (ROOT / "native/inspection.h").read_text(),
             f"#define N_PROGRAMS {len(units)}",
             '#include "wrapper.c"',
         ]
@@ -108,7 +112,17 @@ def generate():
     (build / "studio.c").write_text(top)
     wasm = build / "programs.wasm"
     cc = os.getenv("WASI_CC", str(ROOT / ".work/wasi/bin/clang"))
-    exports = ["args", "replay", "event_count", "events", "rows", "react", "hit_time", "fire_time"]
+    exports = [
+        "args",
+        "replay",
+        "event_count",
+        "events",
+        "rows",
+        "react",
+        "hit_time",
+        "fire_time",
+        "camera",
+    ]
     subprocess.run(
         [
             cc,
@@ -131,6 +145,8 @@ def generate():
     )
     blob = dict(
         incidents=records,
+        gallerySize=gallery_size,
+        camera=camera,
         defaults=Case().to_dict(),
         windows=json.loads((ROOT / "results/windows/windows.json").read_text()),
         kinds=KINDS,

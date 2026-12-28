@@ -20,6 +20,11 @@ From the repository root, `make replay` bootstraps the two native dependencies u
 | make pulses | None | Enumerate two integer pulse grids using representative pairs and check the expanded records |
 | make pulse-audit | None | Also run both programs directly for all 50,270 pulse settings |
 | make optical | None | Rediscover and verify the 1 ms photoeye case, six affected pulse groups and a brake control |
+| make inspection-demo | None | Search for a single-sample misroute and verify all six configured 5 ms tasks and the camera export |
+| make inspection | None | Regenerate the 3,520 camera trials, replay both directions, check 536 reserved jobs and compare the full archive |
+| make camera-parity | Node 22+ | Compare all camera scan and event hashes in WebAssembly with independent native checks |
+| make camera-bound | None | Test every shorter wait in the specified family at every supported task period |
+| make camera-minima | None | Rebuild and check the 359 distinct reduced inspection comparisons |
 | make studio | WASI SDK 35 clang and Node 22+ | Rebuild generated programs and the single-file operator studio |
 | make offline | Node, linkedom 0.18.15 and @napi-rs/canvas | DOM and actual canvas checks, including all embedded content hashes |
 | node checks/ui.cjs | Playwright with its browser, or CHROME pointing to a local executable | Optional full browser layout and interaction checks |
@@ -28,12 +33,13 @@ From the repository root, `make replay` bootstraps the two native dependencies u
 | make electrical | ngspice 47 or NGSPICE set to the executable | Compare a transient solution to closed-form values |
 | make recording | Python standard library only | Reconcile counts, transforms and receiving trays from the ROS 2 recording and robot models |
 | make bag | mcap 1.7.0 and mcap-ros2-support 0.7.0 | Encode and read back the ROS 2 observation file |
-| make paper | pdfLaTeX, amsmath, amssymb, geometry, booktabs, xcolor, hyperref, pdftoppm | Recheck both papers, package two TeX files per article, extract, compile three times without shell escape and render all pages |
+| make paper | pdfLaTeX, amsmath, amssymb, geometry, booktabs, xcolor, hyperref, pdftoppm | Recheck all three papers, package two TeX files per article, extract, compile three times without shell escape and render all pages |
+| make inspection-paper | Same as make paper | Build only the article on repeated camera readings |
 | make replay-paper | Same as make paper | Build only the article on sensor-triggered replay |
 
 ## Operator build
 
-The single file under output contains ten distinct compiled function blocks, including two different repairs, the native plant compiled for WebAssembly, the parametric scene and the downloadable record set. The browser never compiles uploaded source. It can import plain scenario JSON or its own export. A [Timing lab download](replay.md) includes both line configurations and a complete set of rule outcomes. Use the CLI on trusted local ST for changes.
+The single file under output contains 32 distinct compiled function blocks including the camera variants, the native plant compiled for WebAssembly, the parametric scene and the downloadable record set. The browser never compiles uploaded source. It can import plain scenario JSON or its own export. A [Timing lab download](replay.md) includes both line configurations and a complete set of rule outcomes. A [Camera lab download](inspection.md) includes every output change. Its independent checker reconstructs the image and motion from those changes. Use the CLI on trusted local ST for changes.
 
 Set WASI_CC to the SDK's clang. The builder retains each generated data layout and function body. Each program has its own type, initializer and scan wrapper. The eight examples use one 14-input, 9-output interface. The freestanding ABI implements just the Boolean, signed integer and minimum operations required by these blocks. It has no imported functions. A new IEC type or function requires a deliberate port and new parity checks. The generated bundle can be run without the SDK. The parity check compares every row and event on 16 archived runs and 940 additional native and WebAssembly runs.
 

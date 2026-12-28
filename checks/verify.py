@@ -114,15 +114,22 @@ def main():
     cli.add_argument("--incidents", type=Path, default=ROOT / "evidence/incidents")
     cli.add_argument("--out", type=Path, default=ROOT / "out/verification")
     cli.add_argument(
-        "--wire", action="store_true", help="also run the original and fixed restart cases over TCP"
+        "--wire", action="store_true", help="also replay the selected case over TCP (default is restart)"
     )
+    names = ("restart", "beam", "brake", "jam", "servo", "vision", "network")
+    cli.add_argument("--project", choices=names, help="Check just one selected incident")
     cli.add_argument("--rounds", type=int, default=4)
     cli.add_argument("--seed", type=int, default=517901)
     args = cli.parse_args()
     require(args.rounds >= 2, "Include at least one mismatch per held family")
     suite = list(paired(args.seed, args.rounds))
-    for name in ("restart", "beam", "brake", "jam", "servo", "vision", "network"):
-        audit = validate(args.incidents / name, suite, args.wire and name == "restart", args.out)
+    for name in [args.project] if args.project else names:
+        audit = validate(
+            args.incidents / name,
+            suite,
+            args.wire and (args.project is not None or name == "restart"),
+            args.out,
+        )
         save(args.out / (name + ".json"), audit)
         print(
             f"{name}  original failed  repair passed  {audit['passed']} reserved runs  "

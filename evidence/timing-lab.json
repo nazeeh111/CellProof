@@ -1,0 +1,262 @@
+{
+  "baseline": {
+    "deposits": [
+      627,
+      1383,
+      2131
+    ],
+    "failures": {},
+    "home_ms": 2245,
+    "limit_ms": 3750,
+    "passed": true
+  },
+  "comparisons": {
+    "clock": {
+      "applied_ms": 1000,
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1000,
+            "kind": "pause",
+            "span": 65
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 1,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "changed_scans": 0,
+      "edited": {
+        "deposits": [
+          627,
+          1473,
+          2221
+        ],
+        "failures": {},
+        "home_ms": 2335,
+        "limit_ms": 3815,
+        "passed": true
+      },
+      "edited_applied_ms": 1000,
+      "edited_sha256": "0c5e13e55894b34a2b3eac40f2baefaeb3f5948677cb0fd1d3f588f3f1c6ae79",
+      "input_history_and_events_equal": true,
+      "modbus": {
+        "edited": {
+          "packets": 2080,
+          "request_bytes": 26288,
+          "response_bytes": 19344,
+          "scans": 496,
+          "transactions": 992
+        },
+        "original": {
+          "packets": 2079,
+          "request_bytes": 26288,
+          "response_bytes": 19344,
+          "scans": 496,
+          "transactions": 992
+        }
+      },
+      "observed_ms": 0,
+      "original": {
+        "deposits": [
+          627,
+          1473,
+          2221
+        ],
+        "failures": {},
+        "home_ms": 2335,
+        "limit_ms": 3815,
+        "passed": true
+      },
+      "original_sha256": "0c5e13e55894b34a2b3eac40f2baefaeb3f5948677cb0fd1d3f588f3f1c6ae79",
+      "trigger": {
+        "delay": 1000,
+        "kind": "pause",
+        "milestone": "clock",
+        "span": 65,
+        "ticket": 0
+      },
+      "verdict": "no_violation"
+    },
+    "milestone": {
+      "applied_ms": 1130,
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1130,
+            "kind": "pause",
+            "span": 65
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 1,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "changed_scans": 383,
+      "edited": {
+        "deposits": [
+          627,
+          1456,
+          2201
+        ],
+        "failures": {},
+        "home_ms": 2315,
+        "limit_ms": 3815,
+        "passed": true
+      },
+      "edited_applied_ms": 1130,
+      "edited_sha256": "8b2a21fbb0b38f6832d9c05cbfaea12deefc847c07b8874ca2c133d81d7603a8",
+      "input_history_and_events_equal": true,
+      "modbus": {
+        "edited": {
+          "packets": 2079,
+          "request_bytes": 26288,
+          "response_bytes": 19344,
+          "scans": 496,
+          "transactions": 992
+        },
+        "original": {
+          "packets": 2080,
+          "request_bytes": 26288,
+          "response_bytes": 19344,
+          "scans": 496,
+          "transactions": 992
+        }
+      },
+      "observed_ms": 1100,
+      "original": {
+        "deposits": [
+          627,
+          1456,
+          2201
+        ],
+        "failures": {
+          "A04": {
+            "ms": 1130,
+            "reason": "Expected credit through 1, got G=1 R=0 ID=0"
+          },
+          "A05": {
+            "ms": 4950,
+            "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+          }
+        },
+        "home_ms": 2315,
+        "limit_ms": 3815,
+        "passed": false
+      },
+      "original_sha256": "9125ce637edb1961e3d91888a5d5d509a4e0eb16a4ecefb512ca78ae9935b36f",
+      "trigger": {
+        "delay": 30,
+        "kind": "pause",
+        "milestone": "busy",
+        "span": 65,
+        "ticket": 2
+      },
+      "verdict": "supported"
+    },
+    "ticket": {
+      "applied_ms": 1090,
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 1090,
+            "kind": "pause",
+            "span": 65
+          }
+        ],
+        "lot": "GRG",
+        "mismatch": 1,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "changed_scans": 386,
+      "edited": {
+        "deposits": [
+          627,
+          1456,
+          2201
+        ],
+        "failures": {},
+        "home_ms": 2315,
+        "limit_ms": 3815,
+        "passed": true
+      },
+      "edited_applied_ms": 1090,
+      "edited_sha256": "2acda0f66077c948dd834b5acca22cb4db07c203e28ce0ca7ce4aadde17f0108",
+      "input_history_and_events_equal": true,
+      "modbus": {
+        "edited": {
+          "packets": 2080,
+          "request_bytes": 26288,
+          "response_bytes": 19344,
+          "scans": 496,
+          "transactions": 992
+        },
+        "original": {
+          "packets": 2079,
+          "request_bytes": 26288,
+          "response_bytes": 19344,
+          "scans": 496,
+          "transactions": 992
+        }
+      },
+      "observed_ms": 760,
+      "original": {
+        "deposits": [
+          627,
+          1456,
+          2201
+        ],
+        "failures": {
+          "A04": {
+            "ms": 1100,
+            "reason": "Expected credit through 1, got G=1 R=0 ID=0"
+          },
+          "A05": {
+            "ms": 4950,
+            "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+          }
+        },
+        "home_ms": 2315,
+        "limit_ms": 3815,
+        "passed": false
+      },
+      "original_sha256": "5278b7b6f7a1a18155f4eab5ab5d1e7e1760074258f6234544a46c4548db2bf6",
+      "trigger": {
+        "delay": 330,
+        "kind": "pause",
+        "milestone": "ticket",
+        "span": 65,
+        "ticket": 2
+      },
+      "verdict": "supported"
+    }
+  },
+  "project": "restart",
+  "requirements": "2d5692fa33308e68ac0ad09dcdd1820d7d4597754ec50b10f8aa277b4eac705f",
+  "source": "546d526fafe25733353b9062863f9dcf53d3fe81f9dffacd954138cb18505489",
+  "source_trace": "bbc0cc93c8b7057e7ac231122b278f13321fe1beef3a7a2371d86a57c67998c2"
+}

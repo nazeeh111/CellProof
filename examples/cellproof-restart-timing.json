@@ -1,0 +1,94 @@
+{
+  "format": "cellproof.replay.v1",
+  "project": "restart",
+  "source": {
+    "brake": 8,
+    "bus": 7,
+    "cycle": 360,
+    "dwell": 32,
+    "faults": [
+      {
+        "at": 1000,
+        "kind": "pause",
+        "span": 65
+      }
+    ],
+    "lot": "GRG",
+    "mismatch": 0,
+    "offset": 0,
+    "rx": 4,
+    "scan": 10,
+    "speed": 1000,
+    "tx": 3
+  },
+  "target": {
+    "brake": 8,
+    "bus": 7,
+    "cycle": 360,
+    "dwell": 32,
+    "faults": [],
+    "lot": "GRG",
+    "mismatch": 1,
+    "offset": 0,
+    "rx": 4,
+    "scan": 10,
+    "speed": 1000,
+    "tx": 3
+  },
+  "signature": "overcount",
+  "control": null,
+  "control_failures": "",
+  "runs": {
+    "clock": {
+      "rule": {
+        "kind": "pause",
+        "span": 65,
+        "milestone": "clock",
+        "ticket": 0,
+        "delay": 1000
+      },
+      "observed": 0,
+      "onset": 1000,
+      "edited_onset": 1000,
+      "original": null,
+      "original_failures": "",
+      "edited_failures": "",
+      "ledger_history": true,
+      "edited": null
+    },
+    "ticket": {
+      "rule": {
+        "kind": "pause",
+        "span": 65,
+        "milestone": "ticket",
+        "ticket": 2,
+        "delay": 330
+      },
+      "observed": 760,
+      "onset": 1090,
+      "edited_onset": 1090,
+      "original": "overcount",
+      "original_failures": "A04,A05",
+      "edited_failures": "",
+      "ledger_history": true,
+      "edited": null
+    },
+    "milestone": {
+      "rule": {
+        "kind": "pause",
+        "span": 65,
+        "milestone": "busy",
+        "ticket": 2,
+        "delay": 30
+      },
+      "observed": 1100,
+      "onset": 1130,
+      "edited_onset": 1130,
+      "original": "overcount",
+      "original_failures": "A04,A05",
+      "edited_failures": "",
+      "ledger_history": true,
+      "edited": null
+    }
+  }
+}

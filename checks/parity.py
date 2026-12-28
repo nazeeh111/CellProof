@@ -7,6 +7,7 @@ from random import Random
 from cellproof.cases import KINDS, ROOT, Case, Fault
 from cellproof.library import LIBRARY, example
 from cellproof.runtime import canonical, compile_st, digest, simulate
+from checks.audit import inspect
 from checks.challenges import paired
 
 
@@ -42,15 +43,30 @@ def parity():
     expected = []
     for c in cases:
         for module in modules:
-            t = simulate(module, c).export()
-            expected.append(digest(canonical([t["rows"], t["events"]])))
+            native = simulate(module, c)
+            verdict = inspect(native)
+            t = native.export()
+            expected.append(
+                digest(
+                    canonical(
+                        [
+                            t["rows"],
+                            t["events"],
+                            ",".join(sorted(verdict["failures"])),
+                            verdict["home_ms"],
+                            verdict["limit_ms"],
+                        ]
+                    )
+                )
+            )
     code = """
 const fs=require('node:fs'),crypto=require('node:crypto');
 require('./studio/programs.js');require('./studio/engine.js');
 const ids=new Set(CellData.incidents.flatMap(d=>d.variants));
 for(const c of JSON.parse(fs.readFileSync(0,'utf8'))) for(const id of ids) {
  const t=CellSim.replay(id,c);
- console.log(crypto.createHash('sha256').update(JSON.stringify([t.rows,t.events])).digest('hex'));
+ const v=CellSim.review(t);
+ console.log(crypto.createHash('sha256').update(JSON.stringify([t.rows,t.events,v.failures,v.home,v.limit])).digest('hex'));
 }
 """
     raw = json.dumps([c.to_dict() for c in cases])
@@ -59,7 +75,7 @@ for(const c of JSON.parse(fs.readFileSync(0,'utf8'))) for(const id of ids) {
     )
     if got.stdout.splitlines() != expected:
         raise ValueError("Native and WebAssembly traces differ")
-    print(len(expected), "complete native and WebAssembly comparisons passed")
+    print(len(expected), "complete native and WebAssembly comparisons passed including requirements")
 
 
 if __name__ == "__main__":

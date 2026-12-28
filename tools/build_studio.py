@@ -9,6 +9,9 @@ from pathlib import Path
 from cellproof.cases import KINDS, ROOT, Case
 from cellproof.library import LIBRARY, example
 from cellproof.runtime import EVENTS, INPUTS, OUTPUTS, PHYSICAL, compile_st, digest
+from cellproof.triggers import MILESTONES
+from checks.audit import contract
+from tools.timing_examples import catalog, photoeye
 
 WEB = ROOT / "studio"
 
@@ -96,6 +99,7 @@ def generate():
             *units,
             harness,
             plant,
+            (ROOT / "native/trigger.h").read_text(),
             f"#define N_PROGRAMS {len(units)}",
             '#include "wrapper.c"',
         ]
@@ -104,7 +108,7 @@ def generate():
     (build / "studio.c").write_text(top)
     wasm = build / "programs.wasm"
     cc = os.getenv("WASI_CC", str(ROOT / ".work/wasi/bin/clang"))
-    exports = ["args", "replay", "event_count", "events", "rows"]
+    exports = ["args", "replay", "event_count", "events", "rows", "react", "hit_time", "fire_time"]
     subprocess.run(
         [
             cc,
@@ -130,6 +134,10 @@ def generate():
         defaults=Case().to_dict(),
         windows=json.loads((ROOT / "results/windows/windows.json").read_text()),
         kinds=KINDS,
+        milestones=MILESTONES,
+        contract=contract(),
+        comparisons=catalog(),
+        photoeye=photoeye(),
         events=EVENTS,
         fields=PHYSICAL + ["in." + x for x in INPUTS] + ["out." + x for x in OUTPUTS],
         image=b64encode(wasm.read_bytes()).decode("ascii"),

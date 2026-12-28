@@ -14,11 +14,14 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--render", action="store_true")
+    parser.add_argument("--replay", action="store_true", help="Build the sensor replay companion")
     args = parser.parse_args()
+    folder = ROOT / ("paper/replay" if args.replay else "paper")
+    name_root = "sensor-replay" if args.replay else "timing-repair"
     out = ROOT / "output"
     (out / "pdf").mkdir(parents=True, exist_ok=True)
-    archive = out / "timing-repair-arxiv.zip"
-    assets = {name: (ROOT / "paper" / name).read_bytes() for name in ("main.tex", "tables.tex")}
+    archive = out / (name_root + "-arxiv.zip")
+    assets = {name: (folder / name).read_bytes() for name in ("main.tex", "tables.tex")}
     source = b"".join(assets.values())
     with ZipFile(archive, "w") as z:
         for name, b in assets.items():
@@ -49,13 +52,13 @@ def main():
     warnings = [
         line
         for line in (work / "main.log").read_text(errors="replace").splitlines()
-        if "Warning" in line or "full " in line or line.startswith("!")
+        if "Warning" in line or "Missing character" in line or "full " in line or line.startswith("!")
     ]
     print("Built", work, flush=True)
     print(*warnings, sep="\n")
-    if any("undefined" in e.lower() or "Overfull" in e for e in warnings):
+    if any("undefined" in e.lower() or "Overfull" in e or "Missing character" in e for e in warnings):
         raise ValueError("Resolve typesetting warnings")
-    pdf = out / "pdf/timing-repair.pdf"
+    pdf = out / "pdf" / (name_root + ".pdf")
     shutil.copyfile(work / "main.pdf", pdf)
     print(pdf.name, pdf.stat().st_size, hashlib.sha256(pdf.read_bytes()).hexdigest(), flush=True)
     if args.render:

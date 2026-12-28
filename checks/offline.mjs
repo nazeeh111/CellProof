@@ -53,7 +53,7 @@ const vm = require("node:vm");
 const crypto = require("node:crypto");
 const assert = require("node:assert/strict");
 const files = [...html.matchAll(/<script>([^]*?)<\/script>/g)];
-assert.equal(files.length, 6);
+assert.equal(files.length, 7);
 for (const [, s] of files) {
   const hash = crypto.createHash("sha256").update(s).digest("base64");
   assert(html.includes("'sha256-" + hash + "'"));
@@ -62,7 +62,7 @@ for (const [, s] of files) {
 await document.fonts.ready;
 assert.equal($("ledger").textContent, "Good121Reject000Total121");
 assert.equal(document.querySelectorAll(".windows button").length, 14);
-assert.equal(Object.keys(OfflineFiles).length, 27);
+assert.equal(Object.keys(OfflineFiles).length, 28);
 for (const [k, value] of Object.entries(OfflineFiles))
   assert.deepEqual(Buffer.from(value, "base64"), fs.readFileSync("studio/" + k));
 document.querySelector('[data-tab="causes"]').click();
@@ -106,4 +106,76 @@ $("next").click();
 $("turn").click();
 $("viewAll").click();
 assert($("eventList").children.length > 6);
+$("events").close();
+document.querySelector("#incidentList button").click();
+const lab = () => document.querySelector('[data-tab="timingLab"]').click();
+const gridReady = async () => {
+  for (let i = 0; i < 100; i++) {
+    if ($("gridStatus").textContent === "117 lines tested") return;
+    await new Promise((resolve) => setTimeout(resolve, 10));
+  }
+  throw Error("Grid did not complete");
+};
+lab();
+await gridReady();
+assert.equal(document.querySelectorAll("[data-grid-speed]").length, 117);
+assert($("cueBars").textContent.includes("1,130 ms"));
+assert($("lineResult").textContent.includes("Fixed time misses"));
+assert.equal($("studyCase").querySelectorAll("option").length, 72);
+$("cueScan").value = "0";
+$("updateLab").click();
+assert(!$("labError").hidden);
+$("cueScan").value = "9";
+$("cueStartup").value = "140";
+$("updateLab").click();
+await gridReady();
+assert($("labError").hidden);
+document.querySelector('[data-grid-speed="1200"][data-grid-cycle="450"]').click();
+assert($("lineSettings").textContent.includes("1200 mm/s"));
+$("studyCase").value = "0";
+$("studyCase").onchange();
+await gridReady();
+assert.equal($("studyStatus").textContent, "Retuned study line");
+$("studyCase").value = "-1";
+$("studyCase").onchange();
+document.querySelector('[data-run-rule="milestone"]').click();
+assert.equal($("timeNow").textContent, "1,200 ms");
+const saved = JSON.parse(fs.readFileSync("examples/cellproof-restart-timing.json", "utf8"));
+const openTiming = async (v) =>
+  $("file").onchange({
+    target: { value: "file", files: [{ size: 2000, text: async () => JSON.stringify(v) }] },
+  });
+await openTiming(saved);
+await gridReady();
+assert.equal($("timingLab").hidden, false);
+assert.equal($("error").hidden, true);
+saved.runs.milestone.onset++;
+await openTiming(saved);
+assert.equal($("error").hidden, false);
+const buttons = Array.from(document.querySelectorAll("#incidentList button"));
+buttons[1].click();
+lab();
+await gridReady();
+const loss = CellData.comparisons.cases.beam.findIndex((d) => d[0] === 1215 && d[2] === 120 && d[3] === 15);
+assert(loss >= 0);
+$("studyCase").value = String(loss);
+$("studyCase").onchange();
+await gridReady();
+assert($("lineResult").textContent.includes("Only fixed time"));
+console.log("Timing lab passed including 117 settings, imported records and a known landmark loss");
+document.querySelector('[data-tab="causes"]').click();
+$("openGlint").click();
+assert.equal($("timeNow").textContent, "300 ms");
+assert($("causes").textContent.includes("268 ms image"));
+assert($("checks").textContent.includes("268 / 268"));
+document.querySelector('[data-tab="causes"]').click();
+document.querySelector('[data-eye="114"]').click();
+assert($("eyeNote").textContent.includes("no scan"));
+$("openPulse").click();
+assert($("finding").textContent.includes("no failure"));
+document.querySelector('[data-tab="causes"]').click();
+document.querySelector('[data-eye="120"]').click();
+$("openPulse").click();
+assert($("finding").textContent.includes("139 ms"));
+console.log("Optical pulse map reproduced the missed input and both grip failures");
 console.log("All single-file comparison checks passed");

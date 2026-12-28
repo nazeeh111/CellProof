@@ -1,0 +1,490 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},pdftitle={Replaying controller failures after a line change}]{hyperref}
+\definecolor{ink}{HTML}{16536A}
+\definecolor{quiet}{HTML}{576A74}
+\definecolor{papergray}{HTML}{E6ECF0}
+\definecolor{slate}{HTML}{A4BBC5}
+\definecolor{mint}{HTML}{60BAA4}
+\definecolor{warm}{HTML}{BA5221}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{1.25em}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.12}
+\raggedbottom
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\swatch}[2]{\textcolor{#1}{\rule{10pt}{6pt}}\,#2}
+\input{tables.tex}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Replaying controller failures after a line change\par}
+\vspace{6pt}
+{\large Sensor triggers and exact reuse of sampled disturbances\par}
+\vspace{10pt}
+Nazeeh Abdul-Hadi
+\end{center}
+\begin{abstract}
+A fault injected at the right millisecond on one production line can
+miss the relevant operation after a change of speed or scan period.
+We test a way to turn an existing failure trace into a conditional
+replay. The rule waits for an earlier observable input on the same
+ticket and preserves the delay to the disturbance. We freeze 840 distinct
+tests from seven related Structured Text controllers and change the simulated
+line, including its motion law and communication clocks. A fixed timestamp
+reproduces 586 failures for which the edit still passes. A rule based on
+ticket arrival reproduces 626. Using the latest observed milestone
+reproduces 704, a gain of \Gain{} percentage points over fixed time
+(95\% profile bootstrap interval \Lower{} to \Upper{}). Thirteen fixed-time
+successes are lost. In a separate analysis of these losses, we group
+rectangular pulses by the bus reads they affect on both programs. On two
+finite grids 426 representative pairs suffice for 50,270 pulse settings.
+An exhaustive audit matches all 100,540 original and edited executions.
+These are conditional results for an instrumented, deterministic simulator.
+\end{abstract}
+
+\section{A failure that moves}
+
+A robot is carrying the second workpiece. Its input register still holds
+the receipt for the first deposit. A pause clears the controller's record
+of which receipts it has already credited. When operation resumes, it
+counts the first piece twice. A change to the conveyor and service model
+moves the second pickup past the recorded pause. With the original
+timestamp the controller appears to have recovered, although its source
+has not changed.
+
+\begin{table}[ht]
+\centering\small
+\caption{One 65\,ms interruption, replayed three ways. The relative
+delays come from the source trace. Times are milliseconds.}
+\medskip
+\begin{tabular}{lrrrrl}
+\toprule
+Rule & Source cue & Delay & New cue & New onset & Original program\\
+\midrule
+Clock & 0 & 1,000 & 0 & 1,000 & No violation\\
+Ticket visible & 670 & 330 & 760 & 1,090 & Extra credit\\
+Robot busy & 970 & 30 & 1,100 & 1,130 & Extra credit\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent
+An engineer needs to distinguish a successful repair from a test that
+no longer reaches its intended state. We require the old program to
+fail again and the edit to pass on the same realized disturbance. We
+also check that the edit cannot obtain credit by evading the trigger.
+
+\newpage
+\section{Compiling a test from an input prefix}
+
+\lead{What the test can see.}
+The simulated cell transports one workpiece at a time to a hard stop,
+inspects it, and transfers it to a good or reject tray. A work order
+specifies three serialized tickets and their dispositions. A native function
+block compiled by MATIEC consumes 14 inputs at each scan. A sample arrives
+after a communication delay. Out-of-order arrivals are discarded and
+an image older than 42\,ms is invalid. The run permit is direct.
+Commands reach the actuators after a separate delay.
+
+For a fresh, permitted scan at time $t$, let $M_t$ be the ordered list of
+observed pairs $(i,m)$, where $i>0$ is the reported ticket and $m$ is
+one of the following milestones in increasing tie priority.
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+Milestone & Required observation in the delivered image\\
+\midrule
+Ticket & Current part ID $i$\\
+Moving & Current ID $i$ and rollers moving\\
+Seated & Current ID $i$ and nest occupied\\
+Stopped & Seated with rollers stopped\\
+Inspected & Seated with a valid verdict\\
+Busy & Current ID $i$ and transfer in progress\\
+Receipt & Last reported deposit ID $i$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+Stopped and inspected use the current ID. An inhibited scan contributes
+no pairs. An observation on several scans contributes only its first time.
+Neither a physical position nor the controller's internal state is available
+to this rule. The simulator can use those values for subsequent evaluation.
+
+\lead{Retiming.}
+Write the source disturbance as a kind $k$, an integer onset $a$ and
+a width $w$, active on $[a,a+w)$. For each pair $z$ seen strictly before
+$a$ define its first time $\tau(z)$. The milestone rule chooses
+\begin{equation}
+ z^*=\mathop{\rm arg\,max}_{z\in \cup_{t<a} M_t}
+       \bigl(\tau(z),\operatorname{priority}(z)\bigr),
+ \qquad \delta=a-\tau(z^*)>0 .
+\end{equation}
+The ticket rule restricts this set to the first row of the table.
+The clock rule always starts at $a$. An empty candidate set on the
+source uses the clock. This happened in 33 cases for each relative rule.
+
+At the target, a callback tests the delivered image once per scan. When
+$z^*$ is first observed it schedules $k$ at $a'=\tau'(z^*)+\delta$
+with the original width. A missing cue or a pulse beyond the horizon is a
+miss. There is no second attempt. On an unchanged line, determinism and
+the positive delay imply the same prefix, hence the same first observation,
+onset and entire execution. We checked this identity for every source rule.
+
+\newpage
+\section{A paired test of replayability}
+
+\lead{Selection.}
+An earlier study \cite{previous} varied the timing information available
+to four discovery policies. It tested seven single-defect versions of
+one controller on 24 sets of line settings. We use the two primary views.
+One models the reference motion, scan and communication jointly. The
+other fixes nominal motion, a 10\,ms scan and synchronous communication.
+Their 526 and 485 accepted submissions include eight nominal failures
+without a selected disturbance. The remaining 1,003 selections reduce
+to 840 distinct combinations of profile, controller, kind, onset and width.
+We keep each once. All seven edits converge to one corrected program.
+
+\lead{Targets.}
+We recorded the \href{https://github.com/nazeeh111/CellProof/blob/1f60fdcc51b92bc00228f4acef0b4f4739601315/experiments/replay-protocol.md}{analysis plan}
+in version control before comparing the new rules. Fixed-time outcomes
+on the alternate law alone were already known. Each source profile has
+one new retuned line, shared by all its tests. The work order stays fixed.
+
+\begin{center}\small
+\begin{tabular}{ll@{\qquad}ll}
+\toprule
+Retuned parameter & Range & Retuned parameter & Range\\
+\midrule
+Scan period & 5--18\,ms & Sampling period & 3--17\,ms\\
+Input latency & 0--14\,ms & Output latency & 0--12\,ms\\
+Sampling phase & 0--8\,ms & Exposure & 25--64\,ms\\
+Belt speed & 800--1,280\,mm/s & Coast parameter & 10--30\,ms\\
+Robot service & 315--494\,ms & Motion law & Alternate\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+The retuned line uses independent discrete uniform draws over these
+ranges. Its alternate law changes acceleration, drag, load-dependent slip,
+exposure and service time, and adds deterministic sampling and delivery
+jitter. One control applies the alternate law with the old settings.
+A second keeps the old law and adds an initial pause of 80--260\,ms.
+
+\lead{What earns credit.}
+Each policy runs the original and the previously frozen edit once.
+An independent checker reconstructs the first matching input using
+an undisturbed execution and replays both fixed schedules. The control
+includes the startup pause where applicable. Its observations never
+reach the trigger selector. A match requires a passing original control,
+the same consequential alert category and a contract violation on the
+disturbed original, identical realized onset on the edit, and a passing
+edit under that disturbance. Missing triggers earn zero. A counting
+repair must also leave physical events and all delivered inputs unchanged.
+
+The contract requires an ordered load, seat, inspection, pickup, deposit
+and return for each ticket, the specified routing, prerequisites at command
+issue, inhibition on stale images and exact counts on the first permitted
+fresh scan showing each receipt. The three-piece job must return to idle
+by $3750+\min(U,900)$\,ms, where $U$ is the union duration of outages.
+The checker continues to 4,950\,ms. A stopped controller fails.
+
+\newpage
+\section{More reproductions, with reversals}
+
+Let $Y_{ijm}$ indicate a successful reproduction for case $j$ on source
+profile $i$ under rule $m$. The primary estimate weights each distinct
+case once. With $n_i$ cases on profile $i$ it is
+\begin{equation}
+ \widehat \Delta =
+ \frac{\sum_{i=1}^{24}\sum_{j=1}^{n_i}
+ (Y_{ij,\mathrm{milestone}}-Y_{ij,\mathrm{clock}})}
+ {\sum_{i=1}^{24}n_i}.
+\end{equation}
+We resample 24 complete profiles with replacement 10,000 times, keeping
+the pairings and recomputing the ratio for each draw. This preserves
+dependence within a line. The interval describes variation under this
+profile generator and selection procedure.
+
+\begin{table}[ht]
+\centering\small
+\caption{Reproductions out of 840 on each target. Gains and losses
+compare milestone with clock. The last column counts unperturbed
+originals that already failed, included as misses for every rule.}
+\medskip
+\begin{tabular}{lrrrrrr}
+\toprule
+Target & Clock & Ticket & Milestone & Gains & Losses & Baseline fails\\
+\midrule
+\TargetRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent
+On the retuned lines the proportions are 69.8\%, 74.5\% and 83.8\%.
+Both clock and milestone succeeded in 573 cases and neither succeeded in
+123. The net difference was \Gain{} percentage points (95\% interval
+\Lower{} to \Upper{}). Weighting profiles equally gives \Balanced{}
+points. The difference is positive in 18 profiles, zero in four and
+negative in two.
+
+\begin{figure}[ht]
+\centering\scriptsize
+\ProfilePlot
+\caption{Milestone minus clock in percentage points for each source
+profile, shown by the last two digits of IDs 1200--1223. Color and sign
+distinguish improvements from reversals.}
+\end{figure}
+
+\noindent
+The startup control rewards even a simple ticket trigger. The background
+pause overlapped 371 of the original clock intervals but only 33 under
+each relative rule. Both near-ties and overlap matter when interpreting
+the 519 gains. The alternate-law and startup rows are descriptive
+controls. Pooling them with the primary row would reuse the same cases.
+
+\newpage
+\section{Which faults moved with the cue?}
+
+\begin{table}[ht]
+\centering\small
+\caption{Retuned results by controller decision. Every row uses the same
+disturbance widths and work orders across rules.}
+\medskip
+\begin{tabular}{lrrrrrr}
+\toprule
+Decision & Cases & Clock & Ticket & Milestone & Gains & Losses\\
+\midrule
+\ProjectRows
+\midrule
+Total & 840 & 586 & 626 & 704 & 131 & 13\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent
+Credit resets and servo holds account for 87 of 131 gains. Both depend
+on whether the robot is busy. The corresponding signal can locate that
+phase after service times change. All three rules reproduced every
+selected jam latch case. Braking gained four and lost four. The choice of trigger can change the affected jobs even when the
+aggregate count is identical.
+
+\lead{An apparent success without a causal test.}
+The original program failed without the selected injection on 15 brake
+cases and 16 inspection cases on the retuned lines. Dropping this control
+check and retaining the simpler signature-and-edit criterion would count
+615 clock and 733 milestone cases. We give the background failures zero
+credit. A passing baseline is a necessary control here, but a repeated
+signature does not prove a unique cause.
+
+\lead{Thirteen losses.}
+Twelve lost cases had no independent violation under the relative rule.
+In one brake case the scan requested an invalid pickup at 432\,ms.
+The defect at command issue persisted, but the rollers had stopped by
+actuation. The physical moving-grip alert disappeared. Requiring the
+same symptom is deliberately conservative.
+
+On profile 1215 the scan period is 15\,ms. The optical test lasts
+15\,ms too. Both placements in Table~\ref{tab:alias} contain a bus read.
+Only one image survives until a scan. An event-relative rule can align
+with the start of travel and still miss the receiving clock.
+
+\begin{table}[ht]
+\centering\small
+\caption{A shift of six milliseconds. The scans at 120 and 135\,ms read images
+sampled at 105 and 132\,ms. The sample at 118\,ms is overwritten.}
+\label{tab:alias}
+\medskip
+\begin{tabular}{llll}
+\toprule
+Rule & Pulse interval (ms) & Read inside pulse & Outcome\\
+\midrule
+Clock & $[120,135)$ & 132\,ms & Empty grip at 139\,ms\\
+Milestone & $[114,129)$ & 118\,ms & No early eye at a scan\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\newpage
+\section{An exact reduction for sampled pulses}
+
+The optical loss motivated a separate, post hoc computation. We vary
+both start and width at integer resolution. The optimization applies only
+to a single false photoeye signal or a loss of input frames. In this model
+the plant reads these disturbances only when it samples the bus. No
+physical transition, scan decision or other clock reads the pulse directly.
+The logged disturbance bit is metadata and does not influence control.
+
+\lead{Statement.}
+Fix the initial state, work order, program pair and all other parameters.
+Let $P=[a,a+w)$ be a representative pulse. Let $S(P)$ be the sorted union
+of all bus reads attempted in the two runs with $P$, including reads
+suppressed by link loss. For any admissible pulse $Q$ of the same kind,
+\begin{equation}
+ \forall s\in S(P),\quad {\bf 1}_{P}(s)={\bf 1}_{Q}(s)
+ \quad\Longrightarrow\quad
+ T_c(P)=T_c(Q)\quad\text{for each program }c,
+\end{equation}
+where $T_c$ contains the scan inputs, outputs, sampled physical states
+and event log, excluding the pulse metadata.
+
+\lead{Proof.}
+Take one program. Before the first tick, both executions have identical
+state, including packet queues and the next sampling time. Assume equality
+at the start of a tick. If no read is due, every update is independent
+of the pulse. If a read is due, its time belongs to $S(P)$ and the two
+membership bits are equal. Both executions therefore produce the same
+sample or suppress the same read. They compute the same next read time
+even when jitter depends on the current ticket. Commands, memory and
+physical state evolve identically. Induction covers the horizon. Applying
+the argument to each program proves the claim. \hfill$\square$
+
+\lead{Enumeration.}
+For sorted read times $s_1,\ldots,s_m$, suppose $s_i$ through $s_j$
+are marked. Define $s_0=-1$ and $s_{m+1}=H+1$ for horizon $H$.
+All intervals $Q=[b,b+v)$ with those marks satisfy
+\begin{equation}
+ s_{i-1}< b\le s_i,\qquad s_j<b+v\le s_{j+1}.
+\end{equation}
+We intersect these inequalities with the specified integer grid. For no
+marks, take the union of intervals fitting wholly between consecutive
+reads. We simulate the first unassigned point, mark its class and repeat.
+The proof gives identical future read times within a class, so two such
+classes cannot partially overlap. Each contains its representative.
+The procedure terminates on a finite grid.
+
+A replay regenerates its own pulse marker on each scan. It recomputes
+the useful-production deadline for the actual width. Equality of the
+trajectory does not license copying a width-dependent verdict.
+
+\newpage
+\section{A photoeye failure that looks like braking}
+
+We swept optical pulses on retuned profile 1215, starts 0--2,000\,ms and
+widths 1--20\,ms. We also swept link losses on retuned profile 1212,
+starts 0--249\,ms and widths 60--100\,ms. These profiles were selected
+after observing losses. Counts describe these finite grids only.
+
+\begin{table}[ht]
+\centering\small
+\caption{An independent exhaustive run checked both programs for every
+pulse. Every scan and event matched the expanded representative, including
+the regenerated disturbance bits. Failures refer to the original.}
+\medskip
+\begin{tabular}{lrrrrr}
+\toprule
+Pulse & Settings & Classes & Failures & Scans checked & Events checked\\
+\midrule
+\GridRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent
+The reduced enumeration used 852 program executions. The independent
+audit used 100,540. We did not measure elapsed time. A negative control
+compares two runs on the introductory line. Each has a single 1\,ms pause,
+at 999 or 1,000\,ms. Neither interval contains a bus read. Only the latter
+clears the cursor. Direct permit changes invalidate the proof. The
+implementation refuses them.
+
+\begin{figure}[ht]
+\centering\scriptsize
+\PulsePlot\par
+\swatch{papergray}{No read}\quad\swatch{slate}{No early eye at scan}\quad
+\swatch{mint}{Seen, no alert}\quad\swatch{ink}{Empty grip}\quad\swatch{warm}{Moving grip}
+\caption{The first 401 optical starts in milliseconds for five pulse
+widths in milliseconds. Each strip shows exact integer results.}
+\end{figure}
+
+\noindent
+Of the optical failures, 9,683 produced an empty grip. The other 526
+produced a moving grip, usually associated here with a brake timeout.
+The old edit grammar could not propose a correction for these six pulse
+classes. We traced the active request back to the issuing scan, including
+output transport delay. When that scan read an active beam without
+seating, the new rule considered deleting the speculative pickup branch.
+
+A 1\,ms pulse at 268\,ms illustrates the distinction. The carrier seated
+at 284\,ms. At 285\,ms the controller was still reading the 268\,ms
+image. The command reached the robot at 289\,ms, before inspection and
+while the rollers were moving. The line completed but misrouted a reject.
+Removing the branch restored one good and two rejected pieces. The same
+edit resolved all six classes and passed 268 reserved jobs in a separate
+check. On a brake-timeout control the unseated-input test was false and
+the timer edit was preserved.
+
+\newpage
+\section{Interpretation and reproducibility}
+
+\lead{Prior work.}
+R\"osch and colleagues use process timing diagrams and failure analysis
+to generate PLC fault tests \cite{plc}. FIM exposes fault actuation and
+duration \cite{fim}. Timed and conditional faults are established
+simulation features \cite{mathworks}, and Scenic supports behaviors
+interrupted by observations \cite{scenic}. We study a particular
+conversion from a selected execution to a trigger and compare it with
+the original timestamp under changed dynamics. The binary match used
+here differs from a temporal robustness margin \cite{donze}.
+
+Simulation campaigns can avoid repeated trajectories \cite{mancini}.
+Fault equivalence has also been used for circuit verification
+\cite{dao}. Our sufficient condition uses the two realized bus clocks
+and the exclusive sampling assumption. An asynchronous electrical
+transient, continuous sensor dynamics or a direct actuator effect would
+require another argument.
+
+\lead{Limits.}
+All cases share a compiler and plant implementation. The separate checker
+can detect incorrect acceptance or replay without ruling out a common
+model error. The seven defects are related, the corrected source is
+shared, and all data are simulated. On all three targets the original
+and edit received each injection at the same time. We tested missing and
+late triggers separately. We developed the additional edit rule after
+inspecting the optical failure. Its six classes provide regression tests.
+General repair ability remains untested. No hardware operation or safety
+property is established.
+
+\lead{Artifacts.}
+The \href{https://github.com/nazeeh111/CellProof}{source and evidence archive}
+contains the inputs, native programs and paired observations.
+Run \texttt{make retime} in a clean checkout for the controlled comparison,
+\texttt{make pulse-audit} for the exhaustive check and
+\texttt{make optical} for the revised diagnosis. The two-file article
+bundle builds with pdf\LaTeX{} alone.
+
+\begingroup
+\small
+\begin{thebibliography}{8}
+\setlength{\itemsep}{1pt}
+\bibitem{previous} N.~Abdul-Hadi.
+\emph{Joint timing models for controller fault discovery}.
+\href{https://github.com/nazeeh111/CellProof/blob/623a7ecc0302719d7c80957fa5e925af699df6bc/output/pdf/timing-repair.pdf}{Technical report and archived experiments}, revision 623a7ecc.
+\bibitem{plc} S.~R\"osch, D.~Tikhonov, D.~Sch\"utz and B.~Vogel-Heuser.
+Model-based testing of PLC software: Test of plants' reliability by using
+fault injection on component level. \emph{IFAC World Congress}, 3509--3515,
+2014. \doi{10.3182/20140824-6-ZA-1003.01238}.
+\bibitem{fim} E.~Bartocci, L.~Mariani, D.~Ni\v{c}kovi\'c and D.~Yadav.
+FIM: Fault injection and mutation for Simulink. \emph{ESEC/FSE}, 2022.
+\doi{10.1145/3540250.3558932}.
+\bibitem{mathworks} MathWorks. \href{https://www.mathworks.com/help/fault-analyzer/ug/fault-properties.html}{Simulink Fault Analyzer, Specify Fault Properties}, trigger type.
+\bibitem{scenic} D.~J. Fremont et al.
+Scenic: A language for scenario specification and data generation.
+\emph{Machine Learning}, 2022. \doi{10.1007/s10994-021-06120-5}.
+\bibitem{donze} A.~Donz\'e and O.~Maler.
+Robust satisfaction of temporal logic over real-valued signals.
+\emph{FORMATS}, 92--106, 2010.
+\bibitem{mancini} T.~Mancini, I.~Melatti and E.~Tronci.
+Optimising highly-parallel simulation-based verification of cyber-physical
+systems. \emph{IEEE Trans. Softw. Eng.}, 2023.
+\doi{10.1109/TSE.2023.3298432}.
+\bibitem{dao} A.~Q. Dao, M.~P.-H. Lin and A.~Mishchenko.
+SAT-based fault equivalence checking in functional safety verification.
+\emph{IEEE Trans. Comput.-Aided Des. Integr. Circuits Syst.} 37(12),
+3198--3205, 2018. \doi{10.1109/TCAD.2018.2791465}.
+\end{thebibliography}
+\endgroup
+\end{document}

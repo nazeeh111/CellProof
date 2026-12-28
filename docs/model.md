@@ -23,7 +23,7 @@ lwIP runs entirely in process with its own IPv4 loop interface. The TCP client a
 | 16, write multiple holding registers | 0–13 | permit, valid, beam, seated, moving, image ready, image reject, drive ready, jam, arm ready, busy, receipt reject, part ID, receipt |
 | 3, read holding registers | 100–108 | conveyor, servo, pick, divert, ticket, good, scrap, booked ID, phase |
 
-A complete write triggers one native scan. Reading the output image has no side effects. The [capture checker](../checks/packets.py) parses raw IPv4, validates checksums and sequence continuity, reassembles both TCP streams, and checks every Modbus header, transaction, function and register against the native trace. The [captures](../evidence/incidents/restart) have a synthetic TCP clock. They cannot estimate device latency. See the [Modbus Organization specifications](https://www.modbus.org/modbus-specifications).
+A complete write triggers one native scan. Reading the output image has no side effects. The [capture checker](../checks/packets.py) parses raw IPv4, validates checksums and sequence continuity, reassembles both TCP streams, and checks every Modbus header, transaction, function and register against the native trace. The [captures](../evidence/incidents/restart) have a synthetic TCP clock. They cannot estimate device latency. A process reuses the stack clock across connections. The number of TCP packets carrying only an acknowledgement can vary with earlier connections. Reproduce exact archive packet counts in a fresh process. Every transaction and every register must still match under repeated use. See the [Modbus Organization specifications](https://www.modbus.org/modbus-specifications).
 
 ## What constitutes a repair
 

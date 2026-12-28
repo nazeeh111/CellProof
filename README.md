@@ -2,7 +2,7 @@
 
 **A virtual commissioning studio for finding and replaying controller failures.** Run a simulated work order, change the scan or communication timing, and compare a proposed Structured Text edit with the original controller at the same instant.
 
-[Download the self-contained studio](https://raw.githubusercontent.com/nazeeh111/CellProof/main/output/CellProof.html) · [IEC projects](output/controller-projects.zip) · [Paper](output/pdf/timing-repair.pdf) · [LaTeX source](output/timing-repair-arxiv.zip) · [Results](results/summary.csv) · [Editable models](models)
+[Download the self-contained studio](https://raw.githubusercontent.com/nazeeh111/CellProof/main/output/CellProof.html) · [IEC projects](output/controller-projects.zip) · [Discovery paper](paper/README.md) · [Replay paper](paper/replay/README.md) · [Results](results/summary.csv) · [Editable models](models)
 
 Save the HTML file and open it locally in a modern WebAssembly-capable browser. GitHub may display its source. The downloaded file includes all eight library examples, their controller sources, geometry, fonts, patches and audit records. It uses no server, account or device connection.
 
@@ -19,6 +19,14 @@ At 1,000 ms the robot is carrying ticket 2. A 65 ms pause clears the controller'
 
 In **Replay**, step back one scan and compare the receipt with the booked ID. Open **Diagnosis & patch** to select a timing window or replay the two-piece, 1 ms witness. In **Scenario**, switch to alternate dynamics. The original pause then occurs before the second grip. **Verification** distinguishes the current local comparison from the independently checked archive.
 
+## Test the same failure on a changed line
+
+Open **Timing lab** on the duplicate count example. The original pause at 1,000 ms now misses the transfer. The sensor rule waits until ticket 2 is in transfer, preserves the original 30 ms delay and pauses at **1,130 ms**. Select that time to see the extra credit at 1,200 ms. Explore 117 operating points or choose one of the 840 archived cases across the seven benchmark programs. Save the comparison for [independent replay](docs/replay.md).
+
+On 840 previously selected cases, the sensor rule retained **704** failures with a passing edit after retuning, versus **586** at the original time. It gained 131 and lost 13. The [companion paper](output/pdf/sensor-replay.pdf) and [LaTeX source](output/sensor-replay-arxiv.zip) include the paired analysis and a proof for reducing sampled pulse tests. The [unpruned check](results/pulses/verified.json) matched every scan and event in 100,540 executions.
+
+For a harder diagnosis, choose **False photoeye → Diagnosis & patch → Open the 1 ms failure**. All three pieces finish, but one reject reaches the good tray. [Trace the grip to its issuing scan](docs/diagnoses.md#when-a-photoeye-fault-looks-like-braking) and compare the proposed edit with a brake timer correction.
+
 ## Reproduce from source
 
 Use Python 3.10+, Git, Make, C and C++17 compilers, Bison and Flex. The first build fetches pinned [MATIEC](https://github.com/beremiz/matiec/tree/dd35fae5004b5c678a8e31d0afe96fd504f7166b) and [lwIP](https://github.com/lwip-tcpip/lwip/tree/77dcd25a72509eb83f72b033d219b1d40cd8eb95) sources. The core replay uses only the Python standard library. Tests were developed on macOS arm64.
@@ -29,6 +37,7 @@ cd CellProof
 make replay
 make test
 make verify
+python3 -m checks.lab examples/cellproof-restart-timing.json --wire --require milestone
 ~~~
 
 A successful replay prints an expected failure followed by a pass. Each version runs directly and through a private Modbus TCP stack. The packet audit checks 992 transactions per version. The separate checker recompiles the ST, matches all 496 archived input records, reruns each closed loop and applies the original requirements to paired unseen scenarios. Work files stay in the ignored build and output directories.
@@ -95,7 +104,9 @@ python3 -m cellproof replay --case cellproof-edge.json
 
 [Compare competing explanations](docs/diagnoses.md) and the observations that distinguish them.
 
-## What the experiment found
+## What the discovery experiment found
+
+[Read the discovery paper](output/pdf/timing-repair.pdf) · [Download LaTeX](output/timing-repair-arxiv.zip)
 
 In 672 matched jobs per view, joint timing reached a verified repair in **526** jobs and the collapsed model in **485**. With a miss charged as test 15, the mean score improved by 0.84. Among the 466 jobs both solved the difference was 0.27. A [clean repetition](results/repeat) reproduced all 3,360 campaign decisions and 47,040 disturbance choices. Median charged compute time among successes changed from 2.34 s versus 2.26 s in the first run to 5.01 s versus 5.02 s in the repeat. Joint timing reduced missed repairs in this experiment. The timing data show no consistent speed advantage.
 

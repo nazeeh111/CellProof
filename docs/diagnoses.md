@@ -21,3 +21,20 @@ In the [missed-receipt trace](../evidence/edge/step-01), an absent drop and an u
 The reducer preserves a failure category. It can move the first failing millisecond or expose the same category on another ticket. One-minimal means that deleting any one interval, trimming either edge by one millisecond, or dropping the final piece cannot retain that category. Clock settings are held fixed. A different phase or a different workload could still produce a shorter example.
 
 The studio's timing map gives a second way to investigate this distinction. It enumerates all integer starts from 0 through 2,000 ms for a 65 ms pause on the same three-piece lot. The joint and synchronous rows differ in only three total alerts, yet 313 placements switch outcome. The [raw placement records](../results/windows) include the time of the first credit error, final counts and whether the two physical histories matched.
+
+## When a photoeye fault looks like braking
+
+A moving pickup has two plausible causes in this cell. A timer can bypass the stopped input, or an earlier sensor image can request a pickup before seating. The [1 ms optical case](../examples/coasting-eye.json) distinguishes them.
+
+| Time in ms | Recorded observation |
+|---:|---|
+| 268 | The sample shows an active eye, no seat and no verdict for ticket 1. |
+| 284 | The carrier reaches the stop. The rollers are still moving. |
+| 285 | The scan uses the 268 ms image and requests a pickup. |
+| 289 | The request arrives after a 4 ms transport delay. The robot takes a reject to the good tray before inspection. |
+
+The original finishes all three transfers with two good and one reject. The work order calls for one good and two rejects. Checking the total alone would miss the error.
+
+The [localizer](../cellproof/dispatch.py) subtracts the output transport delay and finds the last scan that could have reached the robot. It checks the ticket, command, freshness, seat and actual grip before offering the [branch removal](../evidence/optical/beam/controller.patch). Removing the pulse also clears the symptom. Shortening the scan or eliminating propagation delay moves the attempt earlier and produces an empty grip. These [interventions](../evidence/optical/beam/diagnosis.json) help distinguish a speculative request from slow braking. A separate [brake control](../evidence/optical/dispatch.json) already has a seated input and retains the timer diagnosis.
+
+Run `make optical` for the [one-piece witness](../evidence/optical/beam/minimal.json), original input replay and paired qualification. The [pulse experiment](replay.md#enumerate-only-distinguishable-pulses) shows where this symptom occurs.

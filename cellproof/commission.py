@@ -11,6 +11,7 @@ from pathlib import Path
 
 from .cases import ROOT, Case, Fault
 from .diagnose import discovery_cases
+from .dispatch import decision, describe, location_edits
 from .repair import Edit, alternatives, edits, explanation, minimize, patch
 from .runtime import compile_st, digest, save, simulate
 from .screen import screen
@@ -93,6 +94,7 @@ def suggestions(code, err, trace):
                     "Increment " + match[1] + " once per receipt",
                     code[: match.start(2)] + "1" + code[match.end(2) :],
                 )
+    yield from location_edits(code, trace, err)
     yield from edits(code, err, trace)
 
 
@@ -163,7 +165,8 @@ def commission(code, folder, extra=(), limit=8, *, transitions=False):
         save(incident / "minimal.json", small.to_dict())
         save(incident / "original.json", trace.export(), compact=True)
         candidate, attempted = choose(current, problem, trace, protected, small)
-        cause = explanation(trace, problem)
+        dispatch = decision(trace, problem)
+        cause = describe(dispatch) if dispatch else explanation(trace, problem)
         if problem.code == "route":
             cause = "The gripper received the wrong destination for an inspected ticket. Test the verdict-to-bin mapping."
         if problem.code == "tally" and (transition := unbooked_transition(trace)):

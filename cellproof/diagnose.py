@@ -3,6 +3,7 @@
 from pathlib import Path
 
 from .cases import TRAIN, Case, Fault
+from .dispatch import decision, describe, propose_location
 from .library import PROJECTS as PROJECTS
 from .repair import alternatives, explanation, minimize, patch, propose
 from .runtime import compile_st, digest, project, save, simulate
@@ -31,7 +32,11 @@ def diagnose(name, folder, case=None):
     else:
         raise ValueError("No fault found in the given budget")
     small, calls = minimize(module, c, finding.code)
-    edit, trials = propose(original, c, trace)
+    dispatch = decision(trace, finding)
+    edit, trials = propose_location(original, trace, finding, small) if dispatch else (None, [])
+    if edit is None:
+        edit, previous = propose(original, c, trace)
+        trials.extend(previous)
     if edit is None:
         raise ValueError("No passing proposal in this edit grammar")
     candidate = compile_st(edit.source)
@@ -57,7 +62,7 @@ def diagnose(name, folder, case=None):
         repaired_trace=corrected.fingerprint(),
         case=c.to_dict(),
         failure=finding.to_dict(),
-        explanation=explanation(trace, finding),
+        explanation=describe(dispatch) if dispatch else explanation(trace, finding),
         minimized=small.to_dict(),
         minimization_runs=calls,
         discovery_runs=index,
@@ -65,5 +70,7 @@ def diagnose(name, folder, case=None):
         trials=trials,
         operation=edit.operation,
     )
+    if dispatch:
+        report["dispatch"] = dispatch
     save(folder / "diagnosis.json", report)
     return report

@@ -15,25 +15,256 @@
     1500 * c.lot.length + 450,
     ...c.faults.flatMap((f) => [data.kinds.indexOf(f.kind), f.at, f.span]),
   ];
-  function replay(program, c) {
-    const words = params(c);
+
+  // Only read the fourteen words visible to the function block, and stop
+  // before the first tick at which the recorded disturbance could act.
+  function learn(trace, policy) {
+    if (!["clock", "ticket", "milestone"].includes(policy) || trace.case.faults.length !== 1)
+      throw new RangeError("Choose exactly one disturbance and a supported timing rule");
+    const { kind, at, span } = trace.case.faults[0];
+    const rule = { kind, span, milestone: "clock", ticket: 0, delay: at };
+    if (policy === "clock") return rule;
+    const seen = new Set();
+    for (const r of trace.rows) {
+      if (r[0] >= at) break;
+      if (!r[10] || !r[11]) continue;
+      const ids = [
+        r[22],
+        r[14] && r[22],
+        r[13] && r[22],
+        r[13] && !r[14] && r[22],
+        r[13] && r[15] && r[22],
+        r[20] && r[22],
+        r[23],
+      ];
+      for (let i = 0; i < (policy === "ticket" ? 1 : 7); i++) {
+        const ticket = ids[i],
+          key = i * 8 + ticket;
+        if (ticket && !seen.has(key)) {
+          seen.add(key);
+          Object.assign(rule, { ticket, milestone: data.milestones[i + 1], delay: at - r[0] });
+        }
+      }
+    }
+    return rule;
+  }
+
+  // Cheap first-alert screen over the scratch buffer. Copy rows only when
+  // users open a replay. Native acceptance always uses the separate checker.
+  function screen(rows, events, lot) {
+    let code = null,
+      when = Infinity;
+    for (let j = 0; j < events.length; j += 4) {
+      const id = events[j + 1];
+      if (id >= 6 && id <= 9) {
+        when = events[j];
+        code = ["empty", "coast", "uninspected", "route"][id - 6];
+        break;
+      }
+    }
+    for (let j = 0; j < rows.length && rows[j] < when; j += 33) {
+      if (rows[j + 29] > rows[j + 7] || rows[j + 30] > rows[j + 8]) return "overcount";
+      if ((!rows[j + 10] || !rows[j + 11]) && (rows[j + 24] || rows[j + 25] || rows[j + 26]))
+        return "inhibit";
+    }
+    if (code) return code;
+    const l = rows.length - 33;
+    if (rows[l + 6] !== lot.length || rows[l + 2]) return "stall";
+    const good = lot.split("G").length - 1;
+    return rows[l + 29] === good && rows[l + 30] === lot.length - good ? null : "tally";
+  }
+
+  // Local preview of the pinned obligations. Use the independent native
+  // checker to qualify a download. There is no editable threshold in the UI.
+  const reviews = new WeakMap();
+  function audit(rows, events, job) {
+    const limits = data.contract,
+      n = job.lot.length,
+      end = n * 1500 + 450;
+    const bad = new Map(),
+      drops = [],
+      expected = [0];
+    let home = null,
+      last = -1,
+      order = 0;
+    const fail = (name, t) => {
+      if (!bad.has(name)) bad.set(name, t);
+    };
+    for (const letter of job.lot) expected.push(expected.at(-1) + Number(letter === "R"));
+    for (let j = 0; j < events.length; j += 4) {
+      const t = events[j],
+        code = events[j + 1],
+        id = events[j + 2],
+        value = events[j + 3];
+      if (t < last || t > end) fail("A07", t);
+      last = t;
+      if (code < 6) {
+        if (code !== order % 6 || id !== Math.floor(order / 6) + 1) fail("A01", end);
+        order++;
+      }
+      if ([0, 2, 3, 4].includes(code) && (id < 1 || id > n || value !== Number(job.lot[id - 1] === "R")))
+        fail("A02", t);
+      if (code === 4) drops.push(t);
+      if (code === 5) home = t;
+      if (code >= 6 && code <= 9) fail("A02", t);
+    }
+    if (order !== 6 * n) fail("A01", end);
+    if (rows.length !== 33 * (1 + Math.floor(end / job.scan))) fail("A07", 0);
+    let physical = 0,
+      seen = 0,
+      credited = 0,
+      previous = -1;
+    for (let j = 0; j < rows.length; j += 33) {
+      const t = rows[j],
+        age = rows[j + 1],
+        sample = age < 0 ? -1 : t - age;
+      if (t !== (j / 33) * job.scan || sample < previous || sample > t) fail("A07", t);
+      previous = sample;
+      const fresh = age >= 0 && age <= limits.oldest_valid_sample_ms;
+      let permit = true;
+      for (const f of job.faults)
+        if (
+          f.at <= t &&
+          t < f.at + f.span &&
+          (f.kind === "pause" || (f.kind === "bounce" && Math.floor(t / 17) % 3 !== 0))
+        )
+          permit = false;
+      if (rows[j + 10] !== Number(permit) || rows[j + 11] !== Number(fresh)) fail("A07", t);
+      while (physical < drops.length && drops[physical] < t) physical++;
+      while (seen < drops.length && drops[seen] < sample) seen++;
+      if (
+        physical > n ||
+        seen > n ||
+        rows[j + 6] !== physical ||
+        rows[j + 23] !== seen ||
+        rows[j + 8] !== expected[physical] ||
+        rows[j + 7] !== physical - expected[physical] ||
+        rows[j + 21] !== Number(seen > 0 && job.lot[seen - 1] === "R")
+      )
+        fail("A07", t);
+      if (fresh && permit) credited = seen;
+      else if (rows[j + 24] || rows[j + 25] || rows[j + 26]) fail("A03", t);
+      if (
+        rows[j + 29] !== credited - expected[credited] ||
+        rows[j + 30] !== expected[credited] ||
+        rows[j + 31] !== credited
+      )
+        fail("A04", t);
+      if (
+        rows[j + 26] &&
+        !(
+          rows[j + 12] &&
+          rows[j + 13] &&
+          !rows[j + 14] &&
+          rows[j + 15] &&
+          rows[j + 27] === rows[j + 16] &&
+          rows[j + 19] &&
+          !rows[j + 20] &&
+          rows[j + 28] === rows[j + 22] &&
+          rows[j + 28] >= 1 &&
+          rows[j + 28] <= n &&
+          rows[j + 25] &&
+          !rows[j + 24]
+        )
+      )
+        fail("A06", t);
+      if (rows[j + 3] < 0 || rows[j + 3] > limits.station_um) fail("A07", t);
+    }
+    let edge = 0,
+      total = 0;
+    for (const f of [...job.faults].sort((a, b) => a.at - b.at)) {
+      total += Math.max(0, f.at + f.span - Math.max(f.at, edge));
+      edge = Math.max(edge, f.at + f.span);
+    }
+    const cutoff = Math.min(
+      end - 1,
+      limits.useful_ms_per_piece * n +
+        limits.startup_allowance_ms +
+        Math.min(total, limits.outage_credit_max_ms),
+    );
+    const i = rows.length - 33;
+    if (
+      i < 0 ||
+      !home ||
+      home > cutoff ||
+      rows[i + 2] ||
+      rows[i + 24] ||
+      rows[i + 26] ||
+      rows[i + 32] !== 5 ||
+      rows[i + 29] !== n - expected[n] ||
+      rows[i + 30] !== expected[n] ||
+      rows[i + 31] !== n ||
+      drops.length !== n
+    )
+      fail("A05", end);
+    const failures = Array.from(bad.keys()).sort();
+    const first =
+      failures.map((code) => ({ code, ms: bad.get(code) })).sort((a, b) => a.ms - b.ms)[0] || null;
+    return { failures: failures.join(","), first, home: drops.length === n ? home : null, limit: cutoff };
+  }
+
+  function execute(program, c, rule, full, ledger = false) {
     if (
       !Number.isInteger(program) ||
+      program < 0 ||
+      program > 65535 ||
+      typeof c.lot !== "string" ||
       !/^[GR]{1,6}$/.test(c.lot) ||
-      c.faults.length > 8 ||
-      words.some((v) => !Number.isInteger(v) || v < 0 || v > 10000)
+      !Array.isArray(c.faults) ||
+      c.faults.length > (rule ? 7 : 8)
     )
       throw new RangeError("Invalid job parameters");
+    const words = params(c);
+    const fields = rule
+      ? [
+          data.milestones.indexOf(rule.milestone),
+          rule.ticket,
+          rule.delay,
+          data.kinds.indexOf(rule.kind),
+          rule.span,
+        ]
+      : [];
+    if ([...words, ...fields].some((v) => !Number.isInteger(v) || v < 0 || v > 10000))
+      throw new RangeError("Invalid job or trigger parameters");
     new Int32Array(native.memory.buffer, native.args(), 37).set(words);
-    const count = native.replay(program, c.faults.length);
+    const count = rule
+      ? native.react(program, c.faults.length, ...fields)
+      : native.replay(program, c.faults.length);
     if (count < 1) throw new RangeError("Scenario outside the simulation limits (" + count + ")");
-    function read(ptr, n, width) {
-      const a = new Int32Array(native.memory.buffer, ptr, n * width);
-      return Array.from({ length: n }, (_, i) => Array.from(a.subarray(i * width, i * width + width)));
+    const rows = new Int32Array(native.memory.buffer, native.rows(), count * 33);
+    const events = new Int32Array(native.memory.buffer, native.events(), native.event_count() * 4);
+    const nullable = (n) => (n < 0 ? null : n);
+    const observed = rule ? nullable(native.hit_time()) : null;
+    const onset = rule ? nullable(native.fire_time()) : null;
+    const result = { observed, onset, code: screen(rows, events, c.lot) };
+    const actual =
+      rule && onset !== null
+        ? { ...c, faults: [...c.faults, { kind: rule.kind, at: onset, span: rule.span }] }
+        : c;
+    result.audit = audit(rows, events, actual);
+    if (ledger) {
+      const observation = new Int32Array(count * 14 + events.length);
+      for (let j = 0; j < count; j++) observation.set(rows.subarray(33 * j + 10, 33 * j + 24), 14 * j);
+      observation.set(events, 14 * count);
+      result.history = observation;
     }
-    const events = read(native.events(), native.event_count(), 4);
-    for (const e of events) e[1] = data.events[e[1]];
-    return { case: c, fields: data.fields, rows: read(native.rows(), count, data.fields.length), events };
+    if (!full) return result;
+    function copy(a, width) {
+      return Array.from({ length: a.length / width }, (_, i) =>
+        Array.from(a.subarray(i * width, i * width + width)),
+      );
+    }
+    const log = copy(events, 4);
+    for (const e of log) e[1] = data.events[e[1]];
+    result.trace = { case: actual, fields: data.fields, rows: copy(rows, 33), events: log };
+    reviews.set(result.trace, result.audit);
+    return result;
   }
-  globalThis.CellSim = { replay };
+  globalThis.CellSim = {
+    replay: (program, c) => execute(program, c, null, true).trace,
+    observe: (program, c, rule) => execute(program, c, rule, true),
+    probe: (program, c, rule = null, ledger = false) => execute(program, c, rule, false, ledger),
+    review: (trace) => reviews.get(trace),
+    learn,
+  };
 })();

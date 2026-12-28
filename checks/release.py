@@ -11,6 +11,7 @@ from checks.packets import audit_pcap
 from tools.controller_projects import BUNDLE, verified
 from tools.pack_studio import make_page
 from tools.paper_data import numeric_tables
+from tools.replay_data import numeric_tables as replay_tables
 
 
 def need(ok, message):
@@ -56,6 +57,21 @@ def verify():
                     (folder / (key + ".pcap")).read_bytes(), simulate(compile_st(code), case)
                 )
                 need(receipt["transactions"] == 992, "Truncated restart capture")
+    optics = ROOT / "evidence/optical"
+    folder = optics / "beam"
+    target = "controllers/specimens/beam.st"
+    applied(ROOT / target, folder / "controller.patch", folder / "proposed.st", target, "optical")
+    case = Case.load(ROOT / "examples/coasting-eye.json")
+    recorded = json.loads((folder / "diagnosis.json").read_text())["case"]
+    need(case == Case.from_dict(recorded), "Wrong pulse")
+    optical_audit = json.loads((optics / "verification/beam.json").read_text())
+    for kind, source in (("original", ROOT / target), ("repaired", folder / "proposed.st")):
+        receipt = audit_pcap(
+            (optics / "verification" / (kind + ".pcap")).read_bytes(),
+            simulate(compile_st(source.read_text()), case),
+        )
+        need(receipt["transactions"] == 662, "Truncated photoeye capture")
+        need(receipt == optical_audit["wire"][kind], "Optical capture differs from report")
     for tag, count in [("compound", 4), ("edge", 1)]:
         folder = ROOT / "evidence" / tag
         source = ROOT / "examples" / (tag + ".st")
@@ -67,11 +83,18 @@ def verify():
             applied(before, step / "change.patch", after, "controller.st", f"{tag}-{n}")
             before = after
         applied(source, folder / "combined.patch", folder / "proposed.st", "controller.st", tag)
-    need((ROOT / "paper/tables.tex").read_text() == numeric_tables(), "Stale paper tables")
-    with ZipFile(ROOT / "output/timing-repair-arxiv.zip") as z:
-        need(sorted(z.namelist()) == ["main.tex", "tables.tex"], "Unexpected submission payload")
-        for name in z.namelist():
-            need(z.read(name) == (ROOT / "paper" / name).read_bytes(), "Submission source differs")
+    for location, name_root, derive in (
+        ("paper", "timing-repair", numeric_tables),
+        ("paper/replay", "sensor-replay", replay_tables),
+    ):
+        folder = ROOT / location
+        need((folder / "tables.tex").read_text() == derive(), f"Stale tables in {location}")
+        with ZipFile(ROOT / "output" / (name_root + "-arxiv.zip")) as z:
+            need(sorted(z.namelist()) == ["main.tex", "tables.tex"], "Unexpected submission payload")
+            for name in z.namelist():
+                need(z.read(name) == (folder / name).read_bytes(), f"Submission differs in {location}")
+        pdf = (ROOT / "output/pdf" / (name_root + ".pdf")).read_bytes()
+        need(pdf.startswith(b"%PDF-") and pdf.rstrip().endswith(b"%%EOF"), f"Missing PDF for {location}")
     need((ROOT / "output/CellProof.html").read_text() == make_page(), "Stale offline studio")
     check = json.loads((ROOT / "evidence/scheduled.json").read_text())
     need(
@@ -104,7 +127,7 @@ def verify():
         "MCAP drift",
     )
     print(
-        "Verified seven benchmark edits, two example chains, configured IEC projects, both captures, tables, source archive, offline studio and MCAP digest."
+        "Verified seven benchmark edits, the optical diagnosis, two example chains, configured IEC projects, four captures, both papers and bundles, offline studio and MCAP digest."
     )
 
 

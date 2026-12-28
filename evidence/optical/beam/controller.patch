@@ -1,0 +1,14 @@
+--- a/controllers/specimens/beam.st
++++ b/controllers/specimens/beam.st
+@@ -61,10 +61,7 @@
+     IF Busy THEN
+         Phase := 4;
+     ELSIF PartID > 0 THEN
+-        IF Beam AND NOT Seated THEN
+-            Ticket := PartID;
+-            Pick := Servo;
+-        ELSIF NOT Located THEN
++        IF NOT Located THEN
+             Phase := 1;
+             Conveyor := DriveOK AND NOT JamTrip AND NOT Seated;
+         ELSIF NOT Stopped OR NOT Ready OR NOT Servo THEN

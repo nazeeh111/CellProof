@@ -1,0 +1,244 @@
+{
+  "brake_control": {
+    "code": "coast",
+    "flagged_unseated": false,
+    "operation": "Remove a timer override of Stopped",
+    "trace": "69aee1d88f239320cd94eb2e552fd2074827dd6acac28022adac4aecce301c98"
+  },
+  "optical": [
+    {
+      "cases": 161,
+      "evidence": {
+        "beam": 1,
+        "delivered_ms": 289,
+        "grip_ms": 289,
+        "inspected": 0,
+        "moving": 1,
+        "sample_ms": 268,
+        "scan_ms": 285,
+        "seat_ms": 284,
+        "seated": 0,
+        "ticket": 1
+      },
+      "frozen_grammar": "abstained",
+      "new_source": "5e043a19bbe4857fa8d74c99dbfe3a0bb074842032a2d30d65a016c61954deb2",
+      "reduced": {
+        "brake": 19,
+        "bus": 10,
+        "cycle": 327,
+        "dwell": 60,
+        "faults": [
+          {
+            "at": 268,
+            "kind": "glint",
+            "span": 1
+          }
+        ],
+        "lot": "R",
+        "mismatch": 1,
+        "offset": 5,
+        "rx": 2,
+        "scan": 15,
+        "speed": 1041,
+        "tx": 4
+      },
+      "start": 256,
+      "width": 13
+    },
+    {
+      "cases": 21,
+      "evidence": {
+        "beam": 1,
+        "delivered_ms": 289,
+        "grip_ms": 289,
+        "inspected": 0,
+        "moving": 1,
+        "sample_ms": 268,
+        "scan_ms": 285,
+        "seat_ms": 284,
+        "seated": 0,
+        "ticket": 1
+      },
+      "frozen_grammar": "abstained",
+      "new_source": "5e043a19bbe4857fa8d74c99dbfe3a0bb074842032a2d30d65a016c61954deb2",
+      "reduced": {
+        "brake": 19,
+        "bus": 10,
+        "cycle": 327,
+        "dwell": 60,
+        "faults": [
+          {
+            "at": 268,
+            "kind": "glint",
+            "span": 1
+          }
+        ],
+        "lot": "R",
+        "mismatch": 1,
+        "offset": 5,
+        "rx": 2,
+        "scan": 15,
+        "speed": 1041,
+        "tx": 4
+      },
+      "start": 263,
+      "width": 20
+    },
+    {
+      "cases": 153,
+      "evidence": {
+        "beam": 1,
+        "delivered_ms": 1024,
+        "grip_ms": 1024,
+        "inspected": 0,
+        "moving": 1,
+        "sample_ms": 1008,
+        "scan_ms": 1020,
+        "seat_ms": 1011,
+        "seated": 0,
+        "ticket": 2
+      },
+      "frozen_grammar": "abstained",
+      "new_source": "5e043a19bbe4857fa8d74c99dbfe3a0bb074842032a2d30d65a016c61954deb2",
+      "reduced": {
+        "brake": 19,
+        "bus": 10,
+        "cycle": 327,
+        "dwell": 60,
+        "faults": [
+          {
+            "at": 1008,
+            "kind": "glint",
+            "span": 1
+          }
+        ],
+        "lot": "RG",
+        "mismatch": 1,
+        "offset": 5,
+        "rx": 2,
+        "scan": 15,
+        "speed": 1041,
+        "tx": 4
+      },
+      "start": 995,
+      "width": 14
+    },
+    {
+      "cases": 36,
+      "evidence": {
+        "beam": 1,
+        "delivered_ms": 1024,
+        "grip_ms": 1024,
+        "inspected": 0,
+        "moving": 1,
+        "sample_ms": 1008,
+        "scan_ms": 1020,
+        "seat_ms": 1011,
+        "seated": 0,
+        "ticket": 2
+      },
+      "frozen_grammar": "abstained",
+      "new_source": "5e043a19bbe4857fa8d74c99dbfe3a0bb074842032a2d30d65a016c61954deb2",
+      "reduced": {
+        "brake": 19,
+        "bus": 10,
+        "cycle": 327,
+        "dwell": 60,
+        "faults": [
+          {
+            "at": 1008,
+            "kind": "glint",
+            "span": 1
+          }
+        ],
+        "lot": "RG",
+        "mismatch": 1,
+        "offset": 5,
+        "rx": 2,
+        "scan": 15,
+        "speed": 1041,
+        "tx": 4
+      },
+      "start": 1001,
+      "width": 20
+    },
+    {
+      "cases": 100,
+      "evidence": {
+        "beam": 1,
+        "delivered_ms": 1774,
+        "grip_ms": 1774,
+        "inspected": 0,
+        "moving": 1,
+        "sample_ms": 1758,
+        "scan_ms": 1770,
+        "seat_ms": 1769,
+        "seated": 0,
+        "ticket": 3
+      },
+      "frozen_grammar": "abstained",
+      "new_source": "5e043a19bbe4857fa8d74c99dbfe3a0bb074842032a2d30d65a016c61954deb2",
+      "reduced": {
+        "brake": 19,
+        "bus": 10,
+        "cycle": 327,
+        "dwell": 60,
+        "faults": [
+          {
+            "at": 1758,
+            "kind": "glint",
+            "span": 1
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 1,
+        "offset": 5,
+        "rx": 2,
+        "scan": 15,
+        "speed": 1041,
+        "tx": 4
+      },
+      "start": 1749,
+      "width": 10
+    },
+    {
+      "cases": 55,
+      "evidence": {
+        "beam": 1,
+        "delivered_ms": 1774,
+        "grip_ms": 1774,
+        "inspected": 0,
+        "moving": 1,
+        "sample_ms": 1758,
+        "scan_ms": 1770,
+        "seat_ms": 1769,
+        "seated": 0,
+        "ticket": 3
+      },
+      "frozen_grammar": "abstained",
+      "new_source": "5e043a19bbe4857fa8d74c99dbfe3a0bb074842032a2d30d65a016c61954deb2",
+      "reduced": {
+        "brake": 19,
+        "bus": 10,
+        "cycle": 327,
+        "dwell": 60,
+        "faults": [
+          {
+            "at": 1758,
+            "kind": "glint",
+            "span": 1
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 1,
+        "offset": 5,
+        "rx": 2,
+        "scan": 15,
+        "speed": 1041,
+        "tx": 4
+      },
+      "start": 1749,
+      "width": 20
+    }
+  ]
+}

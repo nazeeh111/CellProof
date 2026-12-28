@@ -33,6 +33,13 @@
     inhibit: "The scan requests motion without a valid input",
     tally: "The credited counts disagree with the lot",
     missing: "A fresh receipt remains uncredited",
+    A01: "The workpiece order is incomplete",
+    A02: "A transfer violates a physical requirement",
+    A03: "A motion command lacks permission",
+    A04: "The booked counts disagree with the visible receipts",
+    A05: "The job misses a production or return requirement",
+    A06: "The grip request lacks a required input",
+    A07: "The scan record is inconsistent",
   };
   const eventNames = {
     load: "Load",
@@ -113,6 +120,7 @@
     );
   const last = (t) => t.rows.at(-1);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  let lab = null;
   let frameHandle = 0,
     index = 0,
     item,
@@ -157,7 +165,7 @@
     const r = last(trace);
     if (r[2] || r[6] !== trace.case.lot.length) return { ms: r[0], code: "stall" };
     if (r[29] !== r[7] || r[30] !== r[8]) return { ms: r[0], code: "tally" };
-    return null;
+    return CellSim.review(trace)?.first || null;
   }
   function explain(f) {
     return f ? meaning[f.code] + " at " + ms(f.ms) + "." : "The local monitor found no failure in this run.";
@@ -189,11 +197,15 @@
       : Math.min(limit, Math.ceil((Math.max(...done, latestFault, fms) + 120) / 250) * 250);
     visible = Math.min(first.length - 1, Math.ceil(visible / c.scan));
     $("scrub").max = visible;
-    $("title").textContent = custom ? labels[index] + " · Custom run" : titles[index];
+    $("title").textContent = isOptical()
+      ? "A photoeye fault that looks like braking"
+      : custom
+        ? labels[index] + " · Custom run"
+        : titles[index];
     $("finding").textContent = hint || explain(failure);
     $("reset").hidden = !custom;
     $("pauseHere").disabled = job.faults.length >= 8;
-    $("runLabel").textContent = custom ? "Local comparison" : "Archived scenario";
+    $("runLabel").textContent = custom && !isOptical() ? "Local comparison" : "Archived scenario";
     $("jump").disabled = !failure;
     $("timeEnd").textContent = ms(visible * c.scan);
     $("settings").textContent =
@@ -216,6 +228,8 @@
     wireDownloads();
   }
   function choose(i) {
+    lab?.dispose();
+    lab = null;
     index = i;
     item = cases[i];
     $("incidentMobile").value = i;
@@ -472,6 +486,15 @@
       button.setAttribute("aria-pressed", active);
       $(button.dataset.tab).hidden = !active;
     }
+    document.querySelector(".heading").hidden = name === "timingLab";
+    if (name === "timingLab") {
+      lab ??= CellLab.mount(item, run, download, () => job);
+      $("runLabel").textContent = labels[index] + " · Local comparison";
+      $("export").setAttribute("aria-label", "Export timing comparison");
+    } else {
+      $("runLabel").textContent = custom && !isOptical() ? "Local comparison" : "Archived scenario";
+      $("export").setAttribute("aria-label", "Export scenario and traces");
+    }
     if (name === "replay") seek(cursor);
   }
   function addMap() {
@@ -540,10 +563,119 @@
       };
     }
   }
+  function addOpticalMap() {
+    const optical = data.photoeye;
+    const pane = document.createElement("section");
+    pane.className = "panel inner phaseMap optical";
+    pane.innerHTML =
+      '<div class="cueHeader"><div><h2>What the photoeye misses</h2>' +
+      '<p class="note">40,020 checked pulses on study line 1215 · 15 ms scans · alternate dynamics.</p></div>' +
+      '<button id="openGlint" class="primary">Open the 1 ms failure</button></div>' +
+      "<p>Each column moves an optical pulse by one millisecond. Each row changes its duration. Pick a point to inspect it.</p>" +
+      '<div class="opticalAxis"><span>20 ms</span><div id="eyeSurface" role="img" aria-label="Outcomes by start and width of a photoeye pulse"></div><span>1 ms</span></div>' +
+      '<div class="eyeTicks" id="eyeTicks"></div>' +
+      '<div class="cueLegend eyeLegend"><span><i class="eyeN"></i>No sample</span><span><i class="eyeS"></i>No early eye at scan</span>' +
+      '<span><i class="eyeV"></i>Seen, no alert</span><span><i class="eyeE"></i>Empty grip</span><span><i class="eyeC"></i>Moving grip</span></div>' +
+      '<div class="eyeControls"><label>Start <output id="eyeStartText"></output><input id="eyeStart" type="range" min="0" max="2000" step="1"></label>' +
+      '<label>Duration <output id="eyeWidthText"></output><input id="eyeWidth" type="range" min="1" max="20" step="1"></label>' +
+      '<button id="openPulse">Replay pulse</button></div>' +
+      '<p id="eyeNote" role="status"></p><div class="eyeExamples"><button data-eye="114">114 ms · missed</button>' +
+      '<button data-eye="120">120 ms · empty grip</button><button data-eye="268">268 ms · moving grip</button></div>';
+    $("causes").append(pane);
+    const selectedGlint = job.faults.length === 1 && job.faults[0].kind === "glint" ? job.faults[0] : null;
+    const init =
+      selectedGlint &&
+      selectedGlint.span <= 20 &&
+      selectedGlint.at <= 2000 &&
+      same({ ...job, faults: [] }, optical.base)
+        ? selectedGlint
+        : { at: 268, span: 1 };
+    const start = $("eyeStart"),
+      width = $("eyeWidth");
+    const notes = {
+      N: "The pulse falls between bus reads. No sample contains it.",
+      S: "The bus samples the pulse, but no scan sees an unseated part with the photoeye active.",
+      V: "A scan sees the early photoeye. The original program still completes this job without a monitor alert.",
+      E: "An early grip request reaches the robot before seating. The original attempts an empty grip.",
+      C: "The command reaches a seated carrier with the rollers still moving. An early eye can imitate a brake failure.",
+    };
+    let left = 0,
+      displayed = -1;
+    function paint() {
+      const a = Number(start.value),
+        w = Number(width.value);
+      // Keep a stable 401-column view while the pointer moves inside it.
+      if (a < left || a > left + 400) left = Math.max(0, Math.min(1600, a - 200));
+      $("eyeStartText").textContent = ms(a);
+      $("eyeWidthText").textContent = ms(w);
+      const k = optical.rows[w - 1][a];
+      $("eyeNote").textContent =
+        notes[k] +
+        (a === 268 && w === 1
+          ? " At 285 ms the controller still uses the 268 ms image. The carrier seated at 284 ms."
+          : "");
+      if (displayed !== left) {
+        const paths = { N: "", S: "", V: "", E: "", C: "" };
+        for (let row = 0; row < 20; row++) {
+          const line = optical.rows[19 - row];
+          let x = 0;
+          while (x < 401) {
+            const type = line[left + x];
+            let end = x + 1;
+            while (end < 401 && line[left + end] === type) end++;
+            paths[type] += "M" + x + " " + row + "h" + (end - x) + "v1H" + x + "Z";
+            x = end;
+          }
+        }
+        $("eyeSurface").innerHTML =
+          '<svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 401 20" preserveAspectRatio="none" shape-rendering="crispEdges">' +
+          Object.entries(paths)
+            .map(([name, path]) => (path ? '<path class="eye' + name + '" d="' + path + '"/>' : ""))
+            .join("") +
+          '</svg><span id="eyeCursor"></span>';
+        $("eyeTicks").innerHTML = [0, 100, 200, 300, 400]
+          .map((x) => "<span>" + (left + x) + "</span>")
+          .join("");
+        displayed = left;
+      }
+      $("eyeCursor").style.left = ((a - left + 0.5) / 401) * 100 + "%";
+      $("eyeCursor").style.top = ((20 - w + 0.5) / 20) * 100 + "%";
+    }
+    function pick(t, d) {
+      start.value = String(t);
+      width.value = String(d);
+      paint();
+    }
+    $("eyeSurface").onclick = (e) => {
+      const box = e.currentTarget.getBoundingClientRect();
+      const column = Math.max(0, Math.min(400, Math.floor((401 * (e.clientX - box.left)) / box.width)));
+      const row = Math.max(0, Math.min(19, Math.floor((20 * (e.clientY - box.top)) / box.height)));
+      pick(left + column, 20 - row);
+    };
+    pane
+      .querySelectorAll("[data-eye]")
+      .forEach((b) => (b.onclick = () => pick(+b.dataset.eye, b.dataset.eye === "268" ? 1 : 15)));
+    start.oninput = width.oninput = paint;
+    $("openGlint").onclick = () => run(structuredClone(optical.incident.case));
+    $("openPulse").onclick = () =>
+      run({
+        ...optical.base,
+        faults: [{ kind: "glint", at: Number(start.value), span: Number(width.value) }],
+      });
+    pick(init.at, init.span);
+  }
+
+  function isOptical() {
+    return item.project === "beam" && same(job, data.photoeye.incident.case);
+  }
   function review() {
-    const path = "../" + item.folder + "/";
+    const optical = isOptical();
+    const record = optical
+      ? { ...item, ...data.photoeye.incident, qualified: data.photoeye.qualified, audit: data.photoeye.audit }
+      : item;
+    const path = "../" + record.folder + "/";
     const local = traces.map((t) => findProblem(t));
-    const diff = item.patch
+    const diff = record.patch
       .trimEnd()
       .split("\n")
       .map(
@@ -559,13 +691,13 @@
           "</span>",
       )
       .join("");
-    const witness = item.minimized;
+    const witness = record.minimized;
     const detail = witness.faults
       .map(
         (f) => f.span + " ms of " + faultNames[data.kinds.indexOf(f.kind)].toLowerCase() + " at " + ms(f.at),
       )
       .join(", ");
-    const items = item.hypotheses
+    const items = record.hypotheses
       .map(
         (h, i) =>
           '<button class="eventRow" data-probe="' +
@@ -579,9 +711,9 @@
       .join("");
     $("causes").innerHTML =
       '<div class="reviewGrid"><div><section class="panel inner"><h2>Recorded diagnosis</h2><p class="summary">' +
-      esc(item.explanation) +
+      esc(record.explanation) +
       '</p><p class="note">' +
-      (custom
+      (custom && !optical
         ? "This explanation belongs to the archived example. Your edited input is shown in Replay."
         : "These interventions vary one condition of the original run. They test sensitivity within the model.") +
       "</p></section>" +
@@ -593,33 +725,40 @@
       "Download patch</button></div><pre>" +
       diff +
       '</pre><div class="inner"><p>' +
-      esc(item.operation) +
+      esc(record.operation) +
       '.</p><p class="note">Review only. This studio cannot deploy controller changes.</p><a class="button" href="' +
       path +
       'proposed.st" download>Save proposed ST</a> <a class="button" href="../' +
-      item.source +
+      record.source +
       '" download="' +
-      (item.project === "edge" ? "controller.st" : item.source.split("/").pop()) +
+      (record.project === "edge" ? "controller.st" : record.source.split("/").pop()) +
       '">Save original ST</a></div></section>' +
       '<section class="panel inner"><h2>Reduced replay</h2><p>Lot ' +
       witness.lot +
       " with " +
       detail +
       '.</p><p class="note">No single edge trim, interval deletion or final-piece deletion keeps this failure signature.</p><button id="mini">Run reduced case</button></section></div></div>';
-    if (item.project === "restart") addMap();
-    $("patch").onclick = () => download(item.project + ".patch", item.patch, "text/plain");
+    if (record.project === "restart") addMap();
+    if (record.project === "beam") addOpticalMap();
+    $("patch").onclick = () => download(record.project + ".patch", record.patch, "text/plain");
     $("mini").onclick = () => run(structuredClone(witness));
     $("causes")
       .querySelectorAll("[data-probe]")
-      .forEach((b) => (b.onclick = () => run(structuredClone(item.hypotheses[b.dataset.probe].case))));
+      .forEach((b) => (b.onclick = () => run(structuredClone(record.hypotheses[b.dataset.probe].case))));
     const finals = traces.map((t) => {
       const r = last(t);
       return r[29] + " good / " + r[30] + " reject";
     });
-    const auditURL = "../" + item.audit;
-    const replayCommand = "python3 -m cellproof replay --project " + item.project + " --wire";
-    const verifyCommand =
-      item.project === "edge"
+    const violations = traces.map((t) => CellSim.review(t).failures || "none");
+    const auditURL = "../" + record.audit;
+    const replayCommand =
+      "python3 -m cellproof replay --project " +
+      record.project +
+      " --wire" +
+      (optical ? " --incidents evidence/optical" : "");
+    const verifyCommand = optical
+      ? "python3 -m checks.verify --incidents evidence/optical --project beam --rounds 16 --seed 139531 --wire"
+      : record.project === "edge"
         ? "python3 -m checks.job examples/edge.st evidence/edge --seed 1797442087"
         : "make verify";
     const results = local
@@ -639,28 +778,32 @@
     $("checks").innerHTML =
       '<div class="reviewGrid"><div><section class="panel inner"><h2>Local comparison</h2>' +
       results +
-      '<p class="note">The browser screens these two executions. Run the separate Python checker for acceptance.</p></section>' +
+      '<p class="note">Local rule violations · original ' +
+      violations[0] +
+      " · edit " +
+      violations[1] +
+      ". Run the separate Python checker for acceptance.</p></section>" +
       '<section class="panel inner"><h2>Independent replay</h2><p>The checker replays recorded inputs, recomputes deposits, order, timing and counts, and runs both plant laws.</p><pre>make bootstrap tcp\n' +
       replayCommand +
       "\n" +
       verifyCommand +
       '</pre><p class="note">For a custom run, add --case and the exported JSON file to the replay command. The independent archive check uses the published inputs.</p></section></div>' +
       '<section class="panel inner"><h2>Archived repair evidence</h2><p>' +
-      (custom
+      (custom && !optical
         ? "This result covers the library example only."
         : "The original failed. The proposed edit passed the original and reduced scenarios.") +
       "</p>" +
       '<div class="pair"><div><small>Reserved checks passed</small><strong>' +
-      item.qualified +
+      record.qualified +
       " / " +
-      item.qualified +
+      record.qualified +
       "</strong></div><div><small>Original scans</small><strong>" +
-      Math.floor((1500 * item.case.lot.length + 450) / item.case.scan + 1) +
+      Math.floor((1500 * record.case.lot.length + 450) / record.case.scan + 1) +
       "</strong></div></div>" +
       '<p class="note">Every reserved input is checked with nominal and alternate dynamics. Only simulated equipment is represented.</p><a class="button" href="' +
       auditURL +
       '" download="' +
-      item.project +
+      record.project +
       '-audit.json">Download audit record</a> ' +
       '<a class="button" href="../output/controller-projects.zip" download>IEC projects (.zip)</a>' +
       '<p class="note">The checker rejects incomplete work, duplicate credits, an incorrect bin, inhibited commands and missing transfer prerequisites. No certification is implied.</p></section></div>';
@@ -790,10 +933,12 @@
     $("finding").textContent = "No failure found in " + tries + " tests. Other disturbances remain untested.";
   };
   $("export").onclick = () =>
-    download(
-      "cellproof-" + item.project + ".json",
-      JSON.stringify({ project: item.project, scenario: job, original: traces[0], proposed: traces[1] }),
-    );
+    tab === "timingLab"
+      ? lab.save()
+      : download(
+          "cellproof-" + item.project + ".json",
+          JSON.stringify({ project: item.project, scenario: job, original: traces[0], proposed: traces[1] }),
+        );
   $("importJob").onclick = () => {
     stop();
     $("file").click();
@@ -806,6 +951,15 @@
       const doc = JSON.parse(await file.text()),
         src = doc.scenario || doc.case || doc;
       const n = cases.findIndex((c) => c.project === doc.project);
+      if (doc.format === "cellproof.replay.v1") {
+        if (n < 0) throw new Error("Unknown controller");
+        const next = CellLab.restore(cases[n], doc);
+        choose(n);
+        setTab("timingLab");
+        lab.applySource(next);
+        return;
+      }
+      if (doc.project !== undefined && n < 0) throw new Error("Unknown program");
       const target = n < 0 ? index : n;
       if (Object.keys(src).some((k) => !(k in data.defaults))) throw new Error("Unknown scenario field");
       const c = structuredClone(data.defaults);
@@ -821,7 +975,8 @@
       run(c);
     } catch (err) {
       $("error").hidden = false;
-      $("error").textContent = "Cannot open this scenario. Check the lot, clocks and disturbance times.";
+      $("error").textContent =
+        "Cannot verify this file. Check the project, timing, work order and any saved comparison.";
     }
     e.target.value = "";
   };

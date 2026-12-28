@@ -1,0 +1,20 @@
+{
+  "brake": 19,
+  "bus": 10,
+  "cycle": 327,
+  "dwell": 60,
+  "faults": [
+    {
+      "at": 268,
+      "kind": "glint",
+      "span": 1
+    }
+  ],
+  "lot": "RGR",
+  "mismatch": 1,
+  "offset": 5,
+  "rx": 2,
+  "scan": 15,
+  "speed": 1041,
+  "tx": 4
+}

@@ -1,0 +1,32 @@
+{
+  "communication": {
+    "classes": 83,
+    "data_sha256": "3fd5b2934443e6d1a5cdf6ddd66be7e67e597c19460048443df1eb4d74d2d665",
+    "events": 369000,
+    "matching": 20500,
+    "program_executions": 20500,
+    "scans": 20315500
+  },
+  "direct_permit_control": {
+    "passed": [
+      true,
+      false
+    ],
+    "sampled": [
+      false,
+      false
+    ],
+    "starts_ms": [
+      999,
+      1000
+    ]
+  },
+  "photoeye": {
+    "classes": 343,
+    "data_sha256": "a5cb029bb53c34b9cc270db85a0335664d69dbb0e988664a7924004ab6ec63d8",
+    "events": 1451448,
+    "matching": 80040,
+    "program_executions": 80040,
+    "scans": 26493240
+  }
+}

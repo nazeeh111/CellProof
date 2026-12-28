@@ -9,7 +9,7 @@ Row *rows(void) { return samples; }
 Event *events(void) { return changes; }
 int event_count(void) { return n_changes; }
 
-int replay(int program,int count) {
+static int select_program(int program,int count) {
     if (program<0 || program>=N_PROGRAMS || count<0 || count>8) return -1;
     int *p=arguments;
     const int lo[]={4,2,0,0,550,3,10,210,0,1,0,0,1950};
@@ -21,5 +21,32 @@ int replay(int program,int count) {
             p[i+2]>1500 || p[i+1]+p[i+2]>p[12]) return -4;
     selected=program;
     n_changes=0;
-    return cp_run(p,p+13,count,samples,changes,NULL,&n_changes);
+    return 0;
+}
+
+int replay(int program, int count) {
+    int err = select_program(program, count);
+    if (err) return err;
+    return cp_run(arguments,arguments+13,count,samples,changes,NULL,&n_changes);
+}
+
+static int rule[5];
+int hit_time(void) { return rule[3]; }
+int fire_time(void) { return rule[4]; }
+
+int react(int program, int count, int key, int id, int delay, int kind, int width) {
+    int err = select_program(program, count);
+    if (err) return err;
+    if (count >= 8 || key < 0 || key > 7 || id < 0 || id > 6 ||
+        ((key == 0) != (id == 0)) || delay < 0 || (key && !delay) ||
+        delay > 9450 || kind < 0 || kind > 14 || width < 1 || width > 1500 ||
+        delay + width > 9450) return -5;
+    rule[0] = key;
+    rule[1] = id;
+    rule[2] = delay;
+    rule[3] = rule[4] = -1;
+    int *slot=arguments+13+3*count;
+    slot[0]=kind;
+    slot[2]=width;
+    return cp_observe(arguments,arguments+13,count,samples,changes,&n_changes,rule);
 }

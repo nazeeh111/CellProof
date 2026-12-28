@@ -1,0 +1,590 @@
+{
+  "accounting": {
+    "calibrations": 8,
+    "cases": 840,
+    "checker_executed": 11824,
+    "checker_requests": 45360,
+    "executed": 16534,
+    "linked": 1003,
+    "requests": 17640,
+    "source_runs": 840
+  },
+  "plan": "experiments/replay-protocol.md",
+  "primary": {
+    "equal_profiles": 0.1354072780903031,
+    "fraction": 0.14047619047619048,
+    "high": 0.18160919540229886,
+    "low": 0.09729064039408868,
+    "profiles_negative": 2,
+    "profiles_positive": 18,
+    "profiles_tied": 4
+  },
+  "resamples": 10000,
+  "seed": 904213,
+  "targets": {
+    "alternate": {
+      "by_policy": {
+        "adaptive": {
+          "both": 268,
+          "clock": 268,
+          "gains": 42,
+          "losses": 0,
+          "milestone": 310,
+          "n": 328,
+          "neither": 18,
+          "ticket": 275
+        },
+        "conventional": {
+          "both": 192,
+          "clock": 196,
+          "gains": 37,
+          "losses": 4,
+          "milestone": 229,
+          "n": 261,
+          "neither": 28,
+          "ticket": 204
+        },
+        "coverage": {
+          "both": 108,
+          "clock": 108,
+          "gains": 40,
+          "losses": 0,
+          "milestone": 148,
+          "n": 155,
+          "neither": 7,
+          "ticket": 134
+        },
+        "symbolic": {
+          "both": 193,
+          "clock": 195,
+          "gains": 32,
+          "losses": 2,
+          "milestone": 225,
+          "n": 259,
+          "neither": 32,
+          "ticket": 195
+        }
+      },
+      "by_project": {
+        "beam": {
+          "both": 130,
+          "clock": 132,
+          "gains": 6,
+          "losses": 2,
+          "milestone": 136,
+          "n": 142,
+          "neither": 4,
+          "ticket": 132
+        },
+        "brake": {
+          "both": 84,
+          "clock": 84,
+          "gains": 4,
+          "losses": 0,
+          "milestone": 88,
+          "n": 112,
+          "neither": 24,
+          "ticket": 87
+        },
+        "jam": {
+          "both": 152,
+          "clock": 152,
+          "gains": 0,
+          "losses": 0,
+          "milestone": 152,
+          "n": 152,
+          "neither": 0,
+          "ticket": 152
+        },
+        "network": {
+          "both": 123,
+          "clock": 123,
+          "gains": 9,
+          "losses": 0,
+          "milestone": 132,
+          "n": 138,
+          "neither": 6,
+          "ticket": 132
+        },
+        "restart": {
+          "both": 19,
+          "clock": 19,
+          "gains": 51,
+          "losses": 0,
+          "milestone": 70,
+          "n": 70,
+          "neither": 0,
+          "ticket": 32
+        },
+        "servo": {
+          "both": 63,
+          "clock": 63,
+          "gains": 52,
+          "losses": 0,
+          "milestone": 115,
+          "n": 119,
+          "neither": 4,
+          "ticket": 69
+        },
+        "vision": {
+          "both": 66,
+          "clock": 68,
+          "gains": 6,
+          "losses": 2,
+          "milestone": 72,
+          "n": 107,
+          "neither": 33,
+          "ticket": 72
+        }
+      },
+      "by_source": {
+        "collapsed": {
+          "both": 368,
+          "clock": 370,
+          "gains": 62,
+          "losses": 2,
+          "milestone": 430,
+          "n": 485,
+          "neither": 53,
+          "ticket": 390
+        },
+        "joint": {
+          "both": 393,
+          "clock": 397,
+          "gains": 89,
+          "losses": 4,
+          "milestone": 482,
+          "n": 518,
+          "neither": 32,
+          "ticket": 418
+        }
+      },
+      "changed_onsets": {
+        "clock": 0,
+        "milestone": 577,
+        "ticket": 216
+      },
+      "edited_failures": {
+        "clock": 0,
+        "milestone": 0,
+        "ticket": 0
+      },
+      "fallback": {
+        "clock": 0,
+        "milestone": 33,
+        "ticket": 33
+      },
+      "missing_edit_triggers": {
+        "clock": 0,
+        "milestone": 0,
+        "ticket": 0
+      },
+      "reasons": {
+        "clock": {
+          "baseline": 28,
+          "no_violation": 157,
+          "signature": 14,
+          "supported": 641
+        },
+        "milestone": {
+          "baseline": 28,
+          "no_violation": 30,
+          "signature": 17,
+          "supported": 765
+        },
+        "ticket": {
+          "baseline": 28,
+          "no_violation": 121,
+          "signature": 15,
+          "supported": 676
+        }
+      },
+      "total": {
+        "both": 637,
+        "clock": 641,
+        "gains": 128,
+        "losses": 4,
+        "milestone": 765,
+        "n": 840,
+        "neither": 71,
+        "ticket": 676
+      }
+    },
+    "retuned": {
+      "by_policy": {
+        "adaptive": {
+          "both": 250,
+          "clock": 254,
+          "gains": 38,
+          "losses": 4,
+          "milestone": 288,
+          "n": 328,
+          "neither": 36,
+          "ticket": 261
+        },
+        "conventional": {
+          "both": 151,
+          "clock": 157,
+          "gains": 52,
+          "losses": 6,
+          "milestone": 203,
+          "n": 261,
+          "neither": 52,
+          "ticket": 165
+        },
+        "coverage": {
+          "both": 98,
+          "clock": 100,
+          "gains": 49,
+          "losses": 2,
+          "milestone": 147,
+          "n": 155,
+          "neither": 6,
+          "ticket": 133
+        },
+        "symbolic": {
+          "both": 168,
+          "clock": 172,
+          "gains": 32,
+          "losses": 4,
+          "milestone": 200,
+          "n": 259,
+          "neither": 55,
+          "ticket": 178
+        }
+      },
+      "by_project": {
+        "beam": {
+          "both": 121,
+          "clock": 123,
+          "gains": 16,
+          "losses": 2,
+          "milestone": 137,
+          "n": 142,
+          "neither": 3,
+          "ticket": 130
+        },
+        "brake": {
+          "both": 56,
+          "clock": 60,
+          "gains": 4,
+          "losses": 4,
+          "milestone": 60,
+          "n": 112,
+          "neither": 48,
+          "ticket": 61
+        },
+        "jam": {
+          "both": 152,
+          "clock": 152,
+          "gains": 0,
+          "losses": 0,
+          "milestone": 152,
+          "n": 152,
+          "neither": 0,
+          "ticket": 152
+        },
+        "network": {
+          "both": 111,
+          "clock": 115,
+          "gains": 19,
+          "losses": 4,
+          "milestone": 130,
+          "n": 138,
+          "neither": 4,
+          "ticket": 128
+        },
+        "restart": {
+          "both": 27,
+          "clock": 27,
+          "gains": 41,
+          "losses": 0,
+          "milestone": 68,
+          "n": 70,
+          "neither": 2,
+          "ticket": 37
+        },
+        "servo": {
+          "both": 65,
+          "clock": 67,
+          "gains": 46,
+          "losses": 2,
+          "milestone": 111,
+          "n": 119,
+          "neither": 6,
+          "ticket": 74
+        },
+        "vision": {
+          "both": 41,
+          "clock": 42,
+          "gains": 5,
+          "losses": 1,
+          "milestone": 46,
+          "n": 107,
+          "neither": 60,
+          "ticket": 44
+        }
+      },
+      "by_source": {
+        "collapsed": {
+          "both": 320,
+          "clock": 328,
+          "gains": 84,
+          "losses": 8,
+          "milestone": 404,
+          "n": 485,
+          "neither": 73,
+          "ticket": 359
+        },
+        "joint": {
+          "both": 347,
+          "clock": 355,
+          "gains": 87,
+          "losses": 8,
+          "milestone": 434,
+          "n": 518,
+          "neither": 76,
+          "ticket": 378
+        }
+      },
+      "changed_onsets": {
+        "clock": 0,
+        "milestone": 756,
+        "ticket": 750
+      },
+      "edited_failures": {
+        "clock": 0,
+        "milestone": 0,
+        "ticket": 0
+      },
+      "fallback": {
+        "clock": 0,
+        "milestone": 33,
+        "ticket": 33
+      },
+      "missing_edit_triggers": {
+        "clock": 0,
+        "milestone": 0,
+        "ticket": 0
+      },
+      "reasons": {
+        "clock": {
+          "baseline": 31,
+          "no_violation": 205,
+          "signature": 18,
+          "supported": 586
+        },
+        "milestone": {
+          "baseline": 31,
+          "no_violation": 80,
+          "signature": 25,
+          "supported": 704
+        },
+        "ticket": {
+          "baseline": 31,
+          "no_violation": 161,
+          "signature": 22,
+          "supported": 626
+        }
+      },
+      "total": {
+        "both": 573,
+        "clock": 586,
+        "gains": 131,
+        "losses": 13,
+        "milestone": 704,
+        "n": 840,
+        "neither": 123,
+        "ticket": 626
+      }
+    },
+    "startup": {
+      "by_policy": {
+        "adaptive": {
+          "both": 123,
+          "clock": 123,
+          "gains": 198,
+          "losses": 0,
+          "milestone": 321,
+          "n": 328,
+          "neither": 7,
+          "ticket": 321
+        },
+        "conventional": {
+          "both": 70,
+          "clock": 70,
+          "gains": 179,
+          "losses": 0,
+          "milestone": 249,
+          "n": 261,
+          "neither": 12,
+          "ticket": 249
+        },
+        "coverage": {
+          "both": 101,
+          "clock": 101,
+          "gains": 52,
+          "losses": 0,
+          "milestone": 153,
+          "n": 155,
+          "neither": 2,
+          "ticket": 153
+        },
+        "symbolic": {
+          "both": 52,
+          "clock": 52,
+          "gains": 191,
+          "losses": 0,
+          "milestone": 243,
+          "n": 259,
+          "neither": 16,
+          "ticket": 244
+        }
+      },
+      "by_project": {
+        "beam": {
+          "both": 65,
+          "clock": 65,
+          "gains": 75,
+          "losses": 0,
+          "milestone": 140,
+          "n": 142,
+          "neither": 2,
+          "ticket": 138
+        },
+        "brake": {
+          "both": 8,
+          "clock": 8,
+          "gains": 91,
+          "losses": 0,
+          "milestone": 99,
+          "n": 112,
+          "neither": 13,
+          "ticket": 100
+        },
+        "jam": {
+          "both": 152,
+          "clock": 152,
+          "gains": 0,
+          "losses": 0,
+          "milestone": 152,
+          "n": 152,
+          "neither": 0,
+          "ticket": 152
+        },
+        "network": {
+          "both": 11,
+          "clock": 11,
+          "gains": 123,
+          "losses": 0,
+          "milestone": 134,
+          "n": 138,
+          "neither": 4,
+          "ticket": 134
+        },
+        "restart": {
+          "both": 15,
+          "clock": 15,
+          "gains": 55,
+          "losses": 0,
+          "milestone": 70,
+          "n": 70,
+          "neither": 0,
+          "ticket": 69
+        },
+        "servo": {
+          "both": 28,
+          "clock": 28,
+          "gains": 87,
+          "losses": 0,
+          "milestone": 115,
+          "n": 119,
+          "neither": 4,
+          "ticket": 117
+        },
+        "vision": {
+          "both": 10,
+          "clock": 10,
+          "gains": 88,
+          "losses": 0,
+          "milestone": 98,
+          "n": 107,
+          "neither": 9,
+          "ticket": 99
+        }
+      },
+      "by_source": {
+        "collapsed": {
+          "both": 171,
+          "clock": 171,
+          "gains": 291,
+          "losses": 0,
+          "milestone": 462,
+          "n": 485,
+          "neither": 23,
+          "ticket": 463
+        },
+        "joint": {
+          "both": 175,
+          "clock": 175,
+          "gains": 329,
+          "losses": 0,
+          "milestone": 504,
+          "n": 518,
+          "neither": 14,
+          "ticket": 504
+        }
+      },
+      "changed_onsets": {
+        "clock": 0,
+        "milestone": 807,
+        "ticket": 807
+      },
+      "edited_failures": {
+        "clock": 0,
+        "milestone": 0,
+        "ticket": 0
+      },
+      "fallback": {
+        "clock": 0,
+        "milestone": 33,
+        "ticket": 33
+      },
+      "missing_edit_triggers": {
+        "clock": 0,
+        "milestone": 0,
+        "ticket": 0
+      },
+      "reasons": {
+        "clock": {
+          "baseline": 17,
+          "no_violation": 523,
+          "signature": 11,
+          "supported": 289
+        },
+        "milestone": {
+          "baseline": 17,
+          "no_violation": 10,
+          "signature": 5,
+          "supported": 808
+        },
+        "ticket": {
+          "baseline": 17,
+          "no_violation": 10,
+          "signature": 4,
+          "supported": 809
+        }
+      },
+      "total": {
+        "both": 289,
+        "clock": 289,
+        "gains": 519,
+        "losses": 0,
+        "milestone": 808,
+        "n": 840,
+        "neither": 32,
+        "ticket": 809
+      }
+    }
+  }
+}

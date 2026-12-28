@@ -1,0 +1,40 @@
+{
+  "implementation": "5efe4aa64fdb232bc5e396531a8fc02a77f99386fa7f251285a17ce0f1ddad12",
+  "plan": "1f60fdcc51b92bc00228f4acef0b4f4739601315",
+  "policies": [
+    "clock",
+    "ticket",
+    "milestone"
+  ],
+  "sources": {
+    "source/1200.json.gz": "582830038d2dee06c7ceabe8c145df7fe2d89bfb6c7e9540fc74078fb31a9003",
+    "source/1201.json.gz": "8963c823084b95c5bf5d154da062460488b9bab851e857894c98fe47608af901",
+    "source/1202.json.gz": "6db5fc8e1e76316c5373aa5d1bc142056b84a1053354e40bbbd3e0dd365384d4",
+    "source/1203.json.gz": "c46899ed2a297de13cc5f686833f147bf35652389501da57bc6ff7a25d372dda",
+    "source/1204.json.gz": "66bfc4eba23ff80244ee60ba364cb70172bf2e1ed2dc3273ce7a439dd915c651",
+    "source/1205.json.gz": "a49952563d167d23713ab5624754b2d559bc3e2f74374417affa565a1207d4ac",
+    "source/1206.json.gz": "467bbfe6d9994825016e960212a48912d01587a1d935f79efe890cfd65edf1ef",
+    "source/1207.json.gz": "5ee32ff4b96310bc7f4916fbe48d2d3d27fb62f520df9bb1c29a40b6b93d8100",
+    "source/1208.json.gz": "5eca017d822fc6d5aa31318bb0a2df37f29c65f2ca362401e8872d112605385f",
+    "source/1209.json.gz": "129442fc01051188b6a62ad27cabdaab493c7fdbec528a26230cba02c9e77b5f",
+    "source/1210.json.gz": "93559e9f9ae5c0ecb8c30aad3065c4692d0b58a7c0d7cf24facb00e372522343",
+    "source/1211.json.gz": "aa5fe7698ed68ce3c3dab38e96702fb9315efe651f55ccf6048fd3a2ee89859c",
+    "source/1212.json.gz": "10d5dcaa312f7005df8deb139895b96568292dfbfbf6369f904ea97718d5a93f",
+    "source/1213.json.gz": "76b709d5c275988311a98849917e39642e061dc634d0d69496ac41d9888ad2ca",
+    "source/1214.json.gz": "a859d2f1039108df60ce102974106e3e008d05521bf3b36e5b678c34c2e60083",
+    "source/1215.json.gz": "b2c905a5c3d5186d7e86729101a60b757415a7ea507f2fdb1d246b0814921a45",
+    "source/1216.json.gz": "82c4b07bdf9be5f43499408cbcadfea037b3d47772ed74067fbe214d31ce056d",
+    "source/1217.json.gz": "814c984c5a24639a84d8626a7902abdd2103cde7162807464bd27e97c50a1b95",
+    "source/1218.json.gz": "d539975330dcda53ee1b797888ba70a8570f3b433dff5503141a30d3a2b3a6ec",
+    "source/1219.json.gz": "9175fd24b8f9843138b28086312a057c24bb5010fb51fb068bac246de72596fa",
+    "source/1220.json.gz": "ac72caf397ab596b963618dfb0ac182924ac2daa64f90e5b0c0cb044e3474372",
+    "source/1221.json.gz": "ac7c604df48668c21bfee8d7d18890c3888257168c6474a762b4a162556ed35b",
+    "source/1222.json.gz": "6d3db57b7cbd4a944ab31aac79e1791cacd25c004d0f833c2b7363292103e85a",
+    "source/1223.json.gz": "6d299b0d63adc0760ee0faedd07cfeaf383606ea6b45a098d5183b4ef2567491"
+  },
+  "targets": [
+    "retuned",
+    "alternate",
+    "startup"
+  ]
+}

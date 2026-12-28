@@ -21,3 +21,5 @@ The topic, authors, venue and citation identifiers were checked against primary 
 9. [Smith and colleagues on repair overfitting, author's conference paper](https://people.cs.umass.edu/~brun/pubs/pubs/Smith15fse.pdf)
 
 The policy comparison is specific to the four implementations shipped here. None of these references is evidence for the numerical results.
+
+The [companion article](replay/README.md) tests whether an accepted failure can be replayed after the line changes. Its trigger comparison and exhaustive pulse maps use separate data files and a separate LaTeX bundle.

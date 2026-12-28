@@ -1,0 +1,29 @@
+{
+  "communication": {
+    "cases": 10250,
+    "codes": {
+      "inhibit": 8897,
+      "none": 1353
+    },
+    "edit_failures": 0,
+    "monitored": 8897,
+    "not_sampled": 0,
+    "representatives": 83,
+    "sample_without_visible": 82,
+    "violated": 8897
+  },
+  "photoeye": {
+    "cases": 40020,
+    "codes": {
+      "coast": 526,
+      "empty": 9683,
+      "none": 29811
+    },
+    "edit_failures": 0,
+    "monitored": 10209,
+    "not_sampled": 10973,
+    "representatives": 343,
+    "sample_without_visible": 7613,
+    "violated": 10209
+  }
+}

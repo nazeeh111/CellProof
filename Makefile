@@ -2,9 +2,11 @@ PYTHON ?= python3
 NODE ?= node
 Z3 ?= z3
 STUDY_DIR ?= out/study
+REPLAY_DIR ?= out/retime
+PULSE_DIR ?= out/pulses
 export Z3
 
-.PHONY: all bootstrap tcp projects test verify replay find check studio offline parity paper models electrical bag recording study report repeat compare windows transfer edges minima lint
+.PHONY: all bootstrap tcp projects test verify replay find check studio offline parity paper models electrical bag recording study report repeat compare windows transfer edges minima lint retime retime-report pulse-audit pulses optical lab lab-parity replay-paper
 all: test verify replay
 
 bootstrap: build/matiec/iec2c
@@ -35,7 +37,7 @@ verify: bootstrap tcp
 find: bootstrap
 	$(PYTHON) -m cellproof find
 
-check: all parity
+check: all parity lab
 	$(PYTHON) -m checks.job examples/compound.st evidence/compound --seed 759984838
 	$(PYTHON) -m checks.job examples/edge.st evidence/edge --seed 1797442087
 
@@ -51,9 +53,49 @@ parity: bootstrap
 	$(NODE) tests/browser.mjs
 	$(PYTHON) -m checks.parity
 
-paper:
+paper: replay-paper
 	$(PYTHON) -m tools.paper_data
 	$(PYTHON) -m tools.paper --render
+
+replay-paper:
+	$(PYTHON) -m tools.replay_data
+	$(PYTHON) -m tools.paper --replay --render
+
+lab: bootstrap tcp
+	$(NODE) tests/timing.mjs
+	$(PYTHON) -m checks.lab examples/cellproof-restart-timing.json --wire --require milestone --out out/timing-lab.json
+	cmp evidence/timing-lab.json out/timing-lab.json
+
+lab-parity:
+	$(PYTHON) -m checks.retime_web
+
+retime-report:
+	$(PYTHON) -m experiments.retime_report --source results/retime --out out/retime-report.json
+	cmp results/retime/summary.json out/retime-report.json
+	$(PYTHON) -m checks.estimate > out/retime-estimates.json
+	cmp evidence/retime-estimates.json out/retime-estimates.json
+
+retime: bootstrap
+	$(PYTHON) -m experiments.retime --out "$(REPLAY_DIR)"
+	$(PYTHON) -m checks.retime --source "$(REPLAY_DIR)" --out "$(REPLAY_DIR)"
+	$(PYTHON) -m experiments.retime_report --source "$(REPLAY_DIR)" --out "$(REPLAY_DIR)/summary.json"
+	$(PYTHON) -m checks.archive retime "$(REPLAY_DIR)"
+
+pulses: bootstrap
+	$(PYTHON) -m experiments.pulses --out "$(PULSE_DIR)"
+	$(PYTHON) -m checks.archive pulses "$(PULSE_DIR)"
+
+pulse-audit: pulses
+	$(PYTHON) -m checks.pulses --source "$(PULSE_DIR)" --out "$(PULSE_DIR)/verified.json"
+	$(PYTHON) -m checks.archive pulses "$(PULSE_DIR)" --exhaustive
+
+optical: bootstrap tcp
+	$(PYTHON) -m cellproof find --project beam --case examples/coasting-eye.json --out out/optical
+	$(PYTHON) -m checks.verify --incidents out/optical --project beam --wire --rounds 16 --seed 139531 --out out/optical/verification
+	$(PYTHON) -m checks.dispatch
+	cmp evidence/optical/dispatch.json out/dispatch.json
+	diff -r evidence/optical/beam out/optical/beam
+	cmp evidence/optical/verification/beam.json out/optical/verification/beam.json
 
 models:
 	$(PYTHON) -m models.design

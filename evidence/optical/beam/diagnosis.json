@@ -1,0 +1,242 @@
+{
+  "case": {
+    "brake": 19,
+    "bus": 10,
+    "cycle": 327,
+    "dwell": 60,
+    "faults": [
+      {
+        "at": 268,
+        "kind": "glint",
+        "span": 1
+      }
+    ],
+    "lot": "RGR",
+    "mismatch": 1,
+    "offset": 5,
+    "rx": 2,
+    "scan": 15,
+    "speed": 1041,
+    "tx": 4
+  },
+  "discovery_runs": 1,
+  "dispatch": {
+    "beam": 1,
+    "delivered_ms": 289,
+    "grip_ms": 289,
+    "inspected": 0,
+    "moving": 1,
+    "sample_ms": 268,
+    "scan_ms": 285,
+    "seat_ms": 284,
+    "seated": 0,
+    "ticket": 1
+  },
+  "explanation": "The 268 ms image showed the photoeye without confirmed seating for ticket 1. The controller requested a grip at 285 ms. The carrier reached the stop at 284 ms and the grip began at 289 ms. Check the speculative photoeye branch before changing the brake timer.",
+  "failure": {
+    "code": "coast",
+    "detail": "Part 1, observed value 1041",
+    "ms": 289
+  },
+  "hypotheses": [
+    {
+      "case": {
+        "brake": 19,
+        "bus": 10,
+        "cycle": 327,
+        "dwell": 60,
+        "faults": [],
+        "lot": "RGR",
+        "mismatch": 1,
+        "offset": 5,
+        "rx": 2,
+        "scan": 15,
+        "speed": 1041,
+        "tx": 4
+      },
+      "intervention": "remove glint",
+      "result": null,
+      "same_signature": false
+    },
+    {
+      "case": {
+        "brake": 19,
+        "bus": 10,
+        "cycle": 327,
+        "dwell": 60,
+        "faults": [
+          {
+            "at": 268,
+            "kind": "glint",
+            "span": 1
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 1,
+        "offset": 5,
+        "rx": 2,
+        "scan": 4,
+        "speed": 1041,
+        "tx": 4
+      },
+      "intervention": "shorter scan",
+      "result": {
+        "code": "empty",
+        "detail": "Part 1, observed value 238348",
+        "ms": 276
+      },
+      "same_signature": false
+    },
+    {
+      "case": {
+        "brake": 19,
+        "bus": 10,
+        "cycle": 327,
+        "dwell": 60,
+        "faults": [
+          {
+            "at": 268,
+            "kind": "glint",
+            "span": 1
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 1,
+        "offset": 5,
+        "rx": 0,
+        "scan": 15,
+        "speed": 1041,
+        "tx": 0
+      },
+      "intervention": "no propagation delay",
+      "result": {
+        "code": "empty",
+        "detail": "Part 1, observed value 229834",
+        "ms": 270
+      },
+      "same_signature": false
+    },
+    {
+      "case": {
+        "brake": 19,
+        "bus": 10,
+        "cycle": 327,
+        "dwell": 60,
+        "faults": [
+          {
+            "at": 268,
+            "kind": "glint",
+            "span": 1
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 1,
+        "offset": 5,
+        "rx": 2,
+        "scan": 15,
+        "speed": 800,
+        "tx": 4
+      },
+      "intervention": "change belt speed",
+      "result": {
+        "code": "empty",
+        "detail": "Part 1, observed value 187527",
+        "ms": 289
+      },
+      "same_signature": false
+    },
+    {
+      "case": {
+        "brake": 19,
+        "bus": 10,
+        "cycle": 490,
+        "dwell": 60,
+        "faults": [
+          {
+            "at": 268,
+            "kind": "glint",
+            "span": 1
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 1,
+        "offset": 5,
+        "rx": 2,
+        "scan": 15,
+        "speed": 1041,
+        "tx": 4
+      },
+      "intervention": "change robot cycle",
+      "result": {
+        "code": "coast",
+        "detail": "Part 1, observed value 1041",
+        "ms": 289
+      },
+      "same_signature": true
+    },
+    {
+      "case": {
+        "brake": 19,
+        "bus": 10,
+        "cycle": 327,
+        "dwell": 65,
+        "faults": [
+          {
+            "at": 268,
+            "kind": "glint",
+            "span": 1
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 1,
+        "offset": 5,
+        "rx": 2,
+        "scan": 15,
+        "speed": 1041,
+        "tx": 4
+      },
+      "intervention": "change inspection dwell",
+      "result": {
+        "code": "coast",
+        "detail": "Part 1, observed value 1041",
+        "ms": 289
+      },
+      "same_signature": true
+    }
+  ],
+  "minimization_runs": 5,
+  "minimized": {
+    "brake": 19,
+    "bus": 10,
+    "cycle": 327,
+    "dwell": 60,
+    "faults": [
+      {
+        "at": 268,
+        "kind": "glint",
+        "span": 1
+      }
+    ],
+    "lot": "R",
+    "mismatch": 1,
+    "offset": 5,
+    "rx": 2,
+    "scan": 15,
+    "speed": 1041,
+    "tx": 4
+  },
+  "operation": "Remove the unconfirmed photoeye pickup",
+  "original_sha256": "bd16112f8f2e4ae89ae5ba017b75912ddb95fb8836e7cf55c7781d2957792fd8",
+  "original_trace": "76358813ed32229c6c4dbbf4e40698aa86ae469c009b476580d759ac8fae6663",
+  "patch_sha256": "71d5c66e91302c4c7b6cf3d6697a1012abd92373456573c0d0cf4bd75298d8f6",
+  "project": "beam",
+  "proposed_sha256": "5e043a19bbe4857fa8d74c99dbfe3a0bb074842032a2d30d65a016c61954deb2",
+  "repaired_trace": "c3e442b9982b522598cd046023d4706d0da297e69e9fd73a232d243d3839afa6",
+  "source": "controllers/specimens/beam.st",
+  "trials": [
+    [
+      "Remove the unconfirmed photoeye pickup",
+      "proposed"
+    ]
+  ]
+}

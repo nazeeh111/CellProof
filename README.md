@@ -1,8 +1,8 @@
 # CellProof
 
-**Catch the wrong workpiece even when every counter looks right.** Drop a Structured Text sorting controller into the offline studio. Map its signals once. Follow an actual release through the network, PLC scan and executed source statements, then export the smallest reproduced case and check a correction on the same inputs.
+**Catch the wrong workpiece even when every counter looks right.** Drop a Structured Text sorting controller into the offline studio. Map its signals once. Follow an actual release through the network, PLC scan and executed source statements, then export the reduced case and check a correction on the same inputs.
 
-[Download the self-contained studio](https://raw.githubusercontent.com/nazeeh111/CellProof/main/output/CellProof.html) · [IEC projects](output/controller-projects.zip) · [Four studies](#research-and-replication) · [Results](results/summary.csv) · [Editable models](models)
+[Download the self-contained studio](https://raw.githubusercontent.com/nazeeh111/CellProof/main/output/CellProof.html) · [IEC projects](output/controller-projects.zip) · [Five studies](#research-and-replication) · [Results](results/summary.csv) · [Editable models](models)
 
 Save the HTML file and open it locally in a modern WebAssembly-capable browser. GitHub may display its source. The downloaded file includes all eight library examples, their controller sources, geometry, fonts, patches and audit records. It uses no server, account or device connection.
 
@@ -24,6 +24,12 @@ node output/regressions/SortLane-link.mjs examples/independent/SortLaneFixed.st
 **Check my .st file** preserves the binding, timing and original input trace. A candidate must complete production, preserve the original movement and pass both the timing tests and 504 checks covering all supported orders. A deliberately incorrect fifth-ticket edit passed the [earlier tests](results/imported/controls.json) and is rejected by the new sweep.
 
 The three new [example controllers](examples/independent) were written for this project. Their names, layouts and logic differ from the original library. One uses a private booking field, an on-delay timer, a rising edge and four inverted contacts. Their frozen edits passed 1,056 [additional native comparisons](results/imported), including 72 runs on a separately implemented conveyor. These are targeted simulations. The [import guide](docs/import.md) describes the supported language subset, signal contract and limits of the evidence.
+
+## Which stored value carried the error?
+
+Choose **My controller → Same signals, different causes**. All four programs show the same one-scan mistake, even though the smallest set of internal values that can move the mistake differs. Try Logic C for three interacting values, then Logic D for two equally small explanations.
+
+The [two-way test](docs/state.md) restores values observed in the healthy run, then tries giving the interrupted values to the healthy run. A match must clear every incorrect ID in one direction and reproduce the wrong ID in the other. It must preserve the other eight outputs throughout both recordings. No live controller is connected. A successful exchange helps explain a particular trace. The program edit has to pass a separate test.
 
 ## Restart before the next scan
 
@@ -159,8 +165,9 @@ For any accepted row, [extract its replay and patch](docs/experiments.md#reading
 | Which testing policies find a verified repair under matched budgets? | [Discovery](output/pdf/timing-repair.pdf) | [Source](output/timing-repair-arxiv.zip) | [Campaigns](docs/experiments.md) |
 | Which failures recur after motion and clocks change? | [Sensor replay](output/pdf/sensor-replay.pdf) | [Source](output/sensor-replay-arxiv.zip) | [Matched replays and pulse grids](docs/replay.md) |
 | When do repeated camera readings support a correct decision? | [Inspection](output/pdf/camera-reports.pdf) | [Source](output/camera-reports-arxiv.zip) | [Observation and throughput tests](docs/inspection.md) |\n| What state must survive a task restart? | [Restart state](output/pdf/restart-state.pdf) | [Source](output/restart-state-arxiv.zip) | [Recovery bounds and comparisons](docs/restarts.md) |
+| Which private values can move a wrong credit between otherwise fixed runs? | [Attribution](output/pdf/receipt-attribution.pdf) | [Source](output/receipt-attribution-arxiv.zip) | [State comparisons](docs/state.md) |
 
-The four studies ask different questions. Their counts and budgets should be interpreted separately. Each source package builds independently. Reference records for [discovery](paper/README.md), [replay](paper/replay/README.md), [inspection](paper/inspection/README.md) and [restart state](paper/restart/README.md) accompany the articles.
+The five studies ask different questions. Their counts and budgets should be interpreted separately. Each source package builds independently. Reference records for [discovery](paper/README.md), [replay](paper/replay/README.md), [inspection](paper/inspection/README.md), [restart state](paper/restart/README.md) and [attribution](paper/attribution/README.md) accompany the articles.
 
 ## Engineering handoff
 

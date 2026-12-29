@@ -1,0 +1,169 @@
+{
+  "ticket": 3,
+  "healthy_ms": 1880,
+  "incident_ms": 1900,
+  "private_words": 7,
+  "differences": 3,
+  "pairs": 3,
+  "tests": [
+    {
+      "changes": [
+        {
+          "field": "FREIERTAKT",
+          "healthy": 1,
+          "incident": 0
+        }
+      ],
+      "restore": {
+        "first_ms": null,
+        "changed_scans": 0,
+        "credited": 2,
+        "all_ids": false,
+        "other_outputs": true
+      },
+      "introduce": {
+        "first_ms": null,
+        "changed_scans": 0,
+        "credited": 3,
+        "all_ids": true,
+        "other_outputs": true
+      },
+      "bidirectional": false
+    },
+    {
+      "changes": [
+        {
+          "field": "STARTFLANKE.M",
+          "healthy": 1,
+          "incident": 0
+        }
+      ],
+      "restore": {
+        "first_ms": 1900,
+        "changed_scans": 1,
+        "credited": 3,
+        "all_ids": true,
+        "other_outputs": true
+      },
+      "introduce": {
+        "first_ms": null,
+        "changed_scans": 0,
+        "credited": 3,
+        "all_ids": true,
+        "other_outputs": true
+      },
+      "bidirectional": false
+    },
+    {
+      "changes": [
+        {
+          "field": "UNTERBRECHUNG.Q",
+          "healthy": 0,
+          "incident": 1
+        }
+      ],
+      "restore": {
+        "first_ms": 1900,
+        "changed_scans": 1,
+        "credited": 3,
+        "all_ids": true,
+        "other_outputs": true
+      },
+      "introduce": {
+        "first_ms": null,
+        "changed_scans": 0,
+        "credited": 3,
+        "all_ids": true,
+        "other_outputs": true
+      },
+      "bidirectional": false
+    },
+    {
+      "changes": [
+        {
+          "field": "FREIERTAKT",
+          "healthy": 1,
+          "incident": 0
+        },
+        {
+          "field": "STARTFLANKE.M",
+          "healthy": 1,
+          "incident": 0
+        }
+      ],
+      "restore": {
+        "first_ms": 1900,
+        "changed_scans": 1,
+        "credited": 3,
+        "all_ids": true,
+        "other_outputs": true
+      },
+      "introduce": {
+        "first_ms": null,
+        "changed_scans": 0,
+        "credited": 3,
+        "all_ids": true,
+        "other_outputs": true
+      },
+      "bidirectional": false
+    },
+    {
+      "changes": [
+        {
+          "field": "FREIERTAKT",
+          "healthy": 1,
+          "incident": 0
+        },
+        {
+          "field": "UNTERBRECHUNG.Q",
+          "healthy": 0,
+          "incident": 1
+        }
+      ],
+      "restore": {
+        "first_ms": 1900,
+        "changed_scans": 1,
+        "credited": 3,
+        "all_ids": true,
+        "other_outputs": true
+      },
+      "introduce": {
+        "first_ms": null,
+        "changed_scans": 0,
+        "credited": 3,
+        "all_ids": true,
+        "other_outputs": true
+      },
+      "bidirectional": false
+    },
+    {
+      "changes": [
+        {
+          "field": "STARTFLANKE.M",
+          "healthy": 1,
+          "incident": 0
+        },
+        {
+          "field": "UNTERBRECHUNG.Q",
+          "healthy": 0,
+          "incident": 1
+        }
+      ],
+      "restore": {
+        "first_ms": 1900,
+        "changed_scans": 1,
+        "credited": 3,
+        "all_ids": true,
+        "other_outputs": true
+      },
+      "introduce": {
+        "first_ms": 1880,
+        "changed_scans": 1,
+        "credited": 2,
+        "all_ids": false,
+        "other_outputs": true
+      },
+      "bidirectional": true
+    }
+  ]
+}

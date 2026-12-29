@@ -61,6 +61,18 @@ for (const [name, record, ids, width, aligned] of [
   assert(why.experiments.some((g) => !g.isolates));
   const prior = why.chain.find((n) => n.role === "receipt" && n.value === ids[1]);
   assert(prior && prior.sample < why.release);
+  const states = CellCauses.transfer(replay);
+  assert.deepEqual(states, parsed(loc + "state.json"));
+  const witnesses = states.tests.filter((t) => t.bidirectional);
+  assert.equal(witnesses.length, 1);
+  assert.equal(witnesses[0].changes.length, name === "Weiche" ? 2 : 1);
+  for (const field of witnesses[0].changes) {
+    assert(!Object.values(record.mapping.signals).some((v) => v.name.toUpperCase() === field.field));
+  }
+  if (name === "Weiche") {
+    assert.equal(states.pairs, 3);
+    assert.equal(states.tests.filter((t) => t.changes.length === 1 && t.restore.all_ids).length, 2);
+  }
   const proposed = CellCauses.suggest(replay, why);
   assert.equal(proposed.candidate, read(loc + "proposed.st"));
   assert.equal(proposed.patch, read(loc + "controller.patch"));

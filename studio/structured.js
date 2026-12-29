@@ -252,6 +252,7 @@
                   ? "INT"
                   : bool;
               map[field] = add(t.key + "." + field, dt, "internal");
+              if (field === "M" && ["R_TRIG", "F_TRIG"].includes(type)) map[field].edgeMemory = true;
             }
             blocksByName.set(t.key, { type, map });
           } else {
@@ -750,7 +751,7 @@
     };
   }
 
-  function compile(block, links, period) {
+  function compile(block, links, period, watches = []) {
     if (!Number.isInteger(period) || period < 4 || period > 25) throw Error("Bad task period.");
     const entry = [...lit(256), 0x21, 3];
     for (const v of block.vars) if (v.scope === "VAR_TEMP") entry.push(...store(v, lit(v.initial)));
@@ -797,7 +798,13 @@
       ]),
       ...section(3, [1, 0]),
       ...section(6, [...unsigned(block.vars.length), ...globals]),
-      ...section(7, [1, ...str("scan"), 0, block.trace ? 1 : 0]),
+      ...section(7, [
+        ...unsigned(1 + watches.length),
+        ...str("scan"),
+        0,
+        block.trace ? 1 : 0,
+        ...watches.flatMap((v, i) => [...str("local" + i), 3, ...unsigned(v.id)]),
+      ]),
       ...section(10, [1, ...vec(code)]),
     ]);
     return new WebAssembly.Module(bytes);

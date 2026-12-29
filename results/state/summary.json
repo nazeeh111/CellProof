@@ -1,0 +1,23 @@
+{
+  "attempts": 450,
+  "baseline": "4d543ab8c4c0d336e0dd4657aa4d14661220bd0879d177abfab405085ff9d4c9",
+  "either_direction": 311,
+  "minimum_fields": {
+    "1": 37,
+    "2": 19,
+    "3": 8
+  },
+  "outcomes": {
+    "both": 83,
+    "introduces_only": 114,
+    "neither": 139,
+    "restores_only": 114
+  },
+  "parent": "80fac3b02046683074404bf6ceb8c0fae506224a2dd3cb7bb9c912fd01ddc283",
+  "programs": 64,
+  "requirements": "2d5692fa33308e68ac0ad09dcdd1820d7d4597754ec50b10f8aa277b4eac705f",
+  "rows": "473e8c37a24892d39bbbbef91c65f51cf4e659e6446dce18f8fccfa3a65a5686",
+  "scans_per_tape": 346,
+  "tapes_per_compiler": 900,
+  "tied": 17
+}

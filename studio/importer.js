@@ -28,6 +28,11 @@
         <textarea id="sourceText" rows="10" spellcheck="false" autocapitalize="off"></textarea>
         <div class="cpActions"><button id="useText" class="primary">Read declarations</button>
         <button id="cancelPaste">Cancel</button></div></div>
+       <details id="equalIO"><summary>Same signals, different causes</summary>
+         <p class="note">These four programs agree on every ordinary input history. Run a program, then inspect which private values carry the error. Each challenge uses the same two recordings after reduction.</p>
+         <div class="cpActions"><button id="logic1">Logic A</button><button id="logic4">Logic B</button>
+           <button id="logic0">Logic C</button><button id="logic3">Logic D</button></div>
+       </details>
        <details id="support"><summary>Which controllers can I use?</summary>
        <p>Use one symbolic sorting block with a persistent receipt ID, ticketed pick and separate good, reject and credited ID fields. Idle can be a BOOL or phase 5. You can observe a written local variable. A total alone cannot show which item was credited.</p>
        <p class="note">Supported here are 8–32 bit integers, BOOL, millisecond TIME, scalar locals, constants, IF, CASE, FOR, WHILE, RETURN, selected conversions and standard timers, edges, latches and counters. There is a 256-iteration budget per scan. Vendor instructions, hardware addresses, multiple source units, arrays and tasks require a different integration. This bounded compiler emits WebAssembly for the simulator.</p>
@@ -330,6 +335,13 @@
     }
     $("parcelExample").onclick = () => useExample(0);
     $("laneExample").onclick = () => useExample(1);
+    for (const example of CellData.equalIO) {
+      $("logic" + example.index).onclick = () => {
+        source(example.source, null, example.name, false);
+        settings({ ...CellData.defaults, lot: "GRGR" }, "pause");
+        return search();
+      };
+    }
     $("timerExample").onclick = () => useExample(2);
     $("chooseSource").onclick = () => $("sourceFile").click();
     $("openTicket").onclick = () => $("ticketFile").click();

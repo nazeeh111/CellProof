@@ -14,6 +14,7 @@ from checks.audit import inspect
 from checks.dropin import evaluate, read
 from checks.imported import FIXTURES, NAMES, frozen, rebuild
 from checks.receipts import reconcile
+from checks.state_transfer import audit as transfer_state
 
 
 class ImportedTest(unittest.TestCase):
@@ -31,6 +32,16 @@ class ImportedTest(unittest.TestCase):
                 self.assertEqual(old.rows[-1].y[5:7], fixed.rows[-1].y[5:7])
                 self.assertTrue(inspect(fixed)["passed"])
                 self.assertFalse(inspect(old)["passed"])
+
+    def test_matched_private_state(self):
+        for name in NAMES:
+            doc, src, _ = rebuild(name)
+            observation = transfer_state(doc, src)
+            self.assertEqual(observation, json.loads((FIXTURES / name / "state.json").read_text()))
+            self.assertEqual(sum(s["bidirectional"] for s in observation["tests"]), 1)
+        doc["control"]["rows"][5][1] += 1
+        with self.assertRaisesRegex(ValueError, "Reference"):
+            transfer_state(doc, src)
 
     def test_tamper_detection(self):
         doc, source, edit = rebuild("ParcelStation")

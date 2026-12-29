@@ -12,6 +12,7 @@ from cellproof.adapter import generate
 from cellproof.runtime import ROOT, digest, save
 from checks.dropin import evaluate, read
 from checks.reserve import evaluate as challenge
+from checks.state_transfer import audit as transfer_state
 from checks.verify import require
 
 FIXTURES = ROOT / "evidence/imported"
@@ -72,6 +73,12 @@ def rebuild(name):
 def main(name, seed, out, additional):
     doc, a, b = rebuild(name)
     local = json.loads((FIXTURES / name / "local.json").read_text())
+    swaps = transfer_state(doc, a)
+    require(
+        swaps == json.loads((FIXTURES / name / "state.json").read_text()),
+        "Private-state intervention differs",
+    )
+    save(out / (name + "-state.json"), swaps)
     verdict = evaluate(doc, a, b, wire=True)
     require(verdict["transfer"] == local["transfer"], "Timing transfer disagreement")
     require(

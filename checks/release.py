@@ -1,5 +1,6 @@
 """Validate committed materials, independently apply every edit, and check static outputs."""
 
+import base64
 import json
 import os
 from subprocess import run
@@ -8,11 +9,12 @@ from zipfile import ZipFile
 from cellproof.cases import ROOT, Case
 from cellproof.runtime import compile_st, digest, project, simulate
 from checks.packets import audit_pcap
+from tools.attribution_data import numeric_tables as attribution_tables
 from tools.controller_projects import BUNDLE, verified
 from tools.inspection_data import numeric_tables as inspection_tables
 from tools.pack_studio import make_page
 from tools.paper_data import numeric_tables
-from tools.portable import portable, sample_programs
+from tools.portable import equivalents, portable, sample_programs
 from tools.replay_data import numeric_tables as replay_tables
 from tools.restart_data import numeric_tables as restart_tables
 
@@ -91,6 +93,7 @@ def verify():
         ("paper/replay", "sensor-replay", replay_tables),
         ("paper/inspection", "camera-reports", inspection_tables),
         ("paper/restart", "restart-state", restart_tables),
+        ("paper/attribution", "receipt-attribution", attribution_tables),
     ):
         folder = ROOT / location
         need((folder / "tables.tex").read_text() == derive(), f"Stale tables in {location}")
@@ -103,7 +106,10 @@ def verify():
     need((ROOT / "output/CellProof.html").read_text() == make_page(), "Stale offline studio")
     js = (ROOT / "studio/programs.js").read_text().split("globalThis.CellData=", 1)[1]
     bundle = json.loads(js.strip().removesuffix(";"))
-    need(bundle["importExamples"] == sample_programs(), "Source examples changed")
+    need(
+        bundle["importExamples"] == sample_programs() and bundle["equalIO"] == equivalents(),
+        "Source examples changed",
+    )
     need((bundle["testPage"], bundle["ci"]) == portable(bundle), "Frozen checker changed")
     from checks.imported import NAMES, frozen, rebuild
     from checks.live import verify as readback
@@ -111,7 +117,6 @@ def verify():
     frozen()
     for name in NAMES:
         doc, _, _ = rebuild(name)
-        import base64
 
         fixture = base64.b64encode(
             json.dumps(doc, ensure_ascii=False, separators=(",", ":")).encode()
@@ -181,7 +186,7 @@ def verify():
         "MCAP drift",
     )
     print(
-        "Verified seven benchmark edits, the optical diagnosis, two example chains, configured IEC projects, four papers, offline studio, three source regressions, middleware readbacks and MCAP digest."
+        "Verified seven benchmark edits, the optical diagnosis, two example chains, configured IEC projects, five papers, offline studio, three source regressions, middleware readbacks and MCAP digest."
     )
 
 

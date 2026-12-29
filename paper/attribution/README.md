@@ -1,0 +1,14 @@
+# Workpiece attribution manuscript
+
+[PDF](../../output/pdf/receipt-attribution.pdf) · [LaTeX bundle](../../output/receipt-attribution-arxiv.zip) · [Example regressions](../../output/regressions) · [State comparison protocol](../../experiments/state-protocol.md)
+
+The article separates three tests. It asks whether a timing change reproduces the same wrong credit, whether an exchange of observed private values moves that error both ways, and whether an actual edit still completes the order. The 64-controller enumeration is a synthetic discrimination control. No human study, factory code, field measurements or priority claim is implied.
+
+Use `make state-challenge` for the two compiler runs. The [data check](../../tools/attribution_data.py) independently enumerates complementary truth-table entries, verifies all minimum sets and recomputes the tables. Run `make attribution-paper` to produce the two-file archive, compile the extracted copy three times and render all pages. The paper is prepared for submission. It has not been submitted or peer reviewed.
+
+## Reference checks
+
+- The [Saarland publication record](https://www.st.cs.uni-saarland.de/papers/fse2002/) describes intervention on state differences across a passing and a failing execution. We do not claim to have invented state substitution.
+- [Zeller and Hildebrandt](https://www.st.cs.uni-saarland.de/publications/details/zeller-tse-2002/) describe reduction of failure-inducing inputs. The implemented neighborhoods for timing and workpieces have their own limits.
+- [Biallas, Friedrich, Simon and Kowalewski](https://www.sciencedirect.com/science/article/pii/S2405896315007156) address causes of violations in counterexamples for cyclic controllers.
+- The [author's bibliographic record for Smith, Barr, Le Goues and Brun](https://people.cs.umass.edu/~brun/pubs.php?bib=pubs%2Fbrun.bib&key=Smith15fse) identifies the independent-test overfitting study. Our fifth-ticket control is separate from that work.

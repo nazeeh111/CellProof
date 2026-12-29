@@ -86,6 +86,23 @@
        </section>
       </div>
       <section class="panel inner">
+        <h2>Which stored value carried the error?</h2>
+        <p id="stateSummary" class="summary"></p>
+        <p class="note" id="stateScope"></p>
+        <div id="stateExchange">
+          <div class="cpLanes" aria-live="polite">
+            <div id="restoreTrial"></div><div id="introduceTrial"></div>
+          </div>
+          <details><summary>Compare internal values on both recordings</summary>
+            <p class="note">Select a row to see the exchange. M is the bit an edge detector remembers from its previous call. Q is a standard block’s Boolean output.</p>
+            <div id="stateTrials" class="cpScroll"></div>
+            <h3 id="stateFields"></h3><pre id="stateDirection"></pre>
+            <p class="note">Check this separately on trusted source with MATIEC after saving the original and test JSON.</p>
+            <pre id="stateCommand"></pre>
+          </details>
+        </div>
+      </section>
+      <section class="panel inner">
         <div class="cpTitle"><div><h2>Check a change against this trace</h2>
         <p class="note" id="testScope"></p></div>
         <div class="cpActions"><input hidden type="file" accept=".st,.txt" id="editedFile">
@@ -349,6 +366,102 @@ node regression.mjs my-fix.st</pre>
       );
       $("saveParts").append(action("Decision trace", () => save(tag + "-decisions.json", json(why))));
     } else put("traceScope", options.traceError || "Line-level tracing unavailable.");
+    function showSwaps(analysis) {
+      const found = analysis.tests.filter((r) => r.bidirectional);
+      const names = (row) => row.changes.map((v) => v.field).join(" + ");
+      const qualifier = analysis.tests.some((t) => t.error) ? " Some variants could not run." : "";
+      put(
+        "stateSummary",
+        found.length
+          ? names(found[0]) +
+              " moved the error in both directions." +
+              (found.length > 1 ? " " + found.length + " tested alternatives did this." : "") +
+              qualifier
+          : "No tested exchange moved this error both ways." + qualifier,
+      );
+      put(
+        "stateScope",
+        "Compared " +
+          analysis.private_words +
+          " private values before ticket " +
+          ticket(sig.ticket) +
+          ". " +
+          analysis.differences +
+          " differed. Each trial exchanges only observed values between new copies of the two recordings. Inputs and mapped outputs cannot be exchanged. " +
+          (analysis.pairs ? "All " + analysis.pairs + " pairs of differing values were also tested. " : "") +
+          (analysis.differences > 24 ? "Only the first 24 differences were tried. " : "") +
+          (analysis.tests.some((t) => t.changes.length > 2)
+            ? "Larger sets were tested through size " +
+              Math.max(...analysis.tests.map((t) => t.changes.length)) +
+              ". "
+            : "") +
+          "A match here is specific to these two histories.",
+      );
+      const delta = (row) => row.changes.map((v) => v.healthy + " / " + v.incident).join(" · ");
+      function focus(r) {
+        put("stateFields", names(r));
+        put(
+          "stateDirection",
+          r.changes
+            .map((v) => v.field + "   " + v.healthy + " healthy   /   " + v.incident + " after interruption")
+            .join("\n"),
+        );
+        for (const [el, result, at, expected] of [
+          ["restoreTrial", r.restore, analysis.incident_ms, sig.ticket],
+          ["introduceTrial", r.introduce, analysis.healthy_ms, sig.credited],
+        ]) {
+          const b = $(el);
+          b.replaceChildren();
+          if (!result) {
+            b.append(node("span", r.error || "Unavailable"));
+            continue;
+          }
+          const restore = el === "restoreTrial";
+          const keep = result.other_outputs;
+          const supports = keep && result.credited === expected && (!restore || result.all_ids);
+          b.append(
+            node(
+              "span",
+              (restore ? "Fault with healthy value" : "Control with interrupted value") + " · " + time(at),
+            ),
+            node("strong", "Credit " + ticket(result.credited)),
+            node(
+              "small",
+              supports
+                ? restore
+                  ? "Every ID restored"
+                  : "Same error introduced"
+                : "Did not isolate the error",
+            ),
+            node("small", keep ? "Other eight outputs unchanged" : "Other outputs changed"),
+          );
+        }
+      }
+      if (analysis.tests.length) {
+        const selected = found[0] || analysis.tests[0];
+        focus(selected);
+        table(
+          $("stateTrials"),
+          ["Values exchanged", "Clean / fault", "Restores IDs", "Creates error", "Both ways"],
+          analysis.tests.map((r) => [
+            action(names(r), () => focus(r)),
+            delta(r),
+            r.restore ? yes(r.restore.all_ids && r.restore.other_outputs) : "—",
+            r.introduce ? yes(r.introduce.other_outputs && r.introduce.credited === sig.credited) : "—",
+            node("strong", yes(r.bidirectional), r.bidirectional ? "ok" : ""),
+          ]),
+          "Matched input tapes with observed private values exchanged",
+        );
+      } else $("stateExchange").hidden = true;
+      $("saveParts").append(action("State comparisons", () => save(tag + "-state.json", json(analysis))));
+      put("stateCommand", "python3 -m checks.state_transfer " + tag + ".json --original " + originalName);
+    }
+    try {
+      showSwaps(CellCauses.transfer(doc));
+    } catch (error) {
+      put("stateSummary", "State comparison unavailable. " + error.message);
+      $("stateExchange").hidden = true;
+    }
     function renderTransfer(t) {
       const hit = (n) => (n === null ? "—" : n ? "Hit" : "Miss");
       const stats = [

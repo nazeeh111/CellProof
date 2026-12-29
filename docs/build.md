@@ -36,10 +36,12 @@ From the repository root, `make replay` bootstraps the two native dependencies u
 | make electrical | ngspice 47 or NGSPICE set to the executable | Compare a transient solution to closed-form values |
 | make recording | Python standard library only | Reconcile counts, transforms and receiving trays from the ROS 2 recording and robot models |
 | make bag | mcap 1.7.0 and mcap-ros2-support 0.7.0 | Encode and read back the ROS 2 observation file |
-| make paper | pdfLaTeX, amsmath, amssymb, geometry, booktabs, xcolor, hyperref, pdftoppm | Recheck all four papers, package two TeX files per article, extract, compile three times without shell escape and render all pages |
+| make paper | pdfLaTeX, amsmath, amssymb, geometry, booktabs, xcolor, hyperref, pdftoppm | Recheck all five papers, package two TeX files per article, extract, compile three times without shell escape and render all pages |
 | make inspection-paper | Same as make paper | Build only the article on repeated camera readings |
 | make replay-paper | Same as make paper | Build only the article on sensor-triggered replay |
 
+| make attribution-paper | Same as make paper | Recompute state explanations, intervention outcomes and timing tables before packaging |
+| make state-challenge | Node 22+ | Compare all 64 generated controller variants in two compilers against a Boolean oracle |
 | make restart-paper | Same as make paper | Build the state recovery article and compare its data with the raw records |
 | make ticket-demo | Node 22+ | Recompile imported examples, apply edits, check identity, source decisions and negative controls |
 | make ticket-exports | Node 22+ | Rebuild the three portable HTML and Node tests and evidence, then compare bytes |

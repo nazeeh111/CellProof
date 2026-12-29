@@ -334,11 +334,27 @@ const timer = await $("timerExample").onclick();
 assert(timer, $("intakeStatus").textContent);
 assert.equal(timer.job.lot, "GRG");
 assert.equal(timer.search.shorter, 65);
+assert.match($("stateSummary").textContent, /STARTFLANKE.M.*UNTERBRECHUNG.Q/);
+assert.equal($("stateTrials").querySelectorAll("button").length, 6);
+$("stateTrials").querySelector("button").click();
+assert.match($("stateFields").textContent, /FREIERTAKT/);
+assert.match($("introduceTrial").textContent, /Did not isolate/);
 assert.equal($("bind-booked").value, "MELDUNG");
 assert.match($("proposalText").textContent, /all 504 order checks/);
 console.log(
   "Unmodified FB and PROGRAM, mapped output, signal discovery, original and edited replays checked",
 );
+
+const three = await $("logic0").onclick();
+assert(three, $("intakeStatus").textContent);
+assert.match($("stateScope").textContent, /through size 3/);
+assert.equal($("stateTrials").querySelectorAll("button").length, 14);
+const tied = await $("logic3").onclick();
+assert(tied, $("intakeStatus").textContent);
+assert.deepEqual(tied.original, three.original);
+assert.deepEqual(tied.control, three.control);
+assert.match($("stateSummary").textContent, /2 tested alternatives/);
+console.log("Equal I/O challenge recovered a three-value exchange and tied single-value explanations");
 
 // Open the exported HTML in a fresh global context, without original studio state.
 async function portableTest(packet, valid) {
@@ -375,6 +391,7 @@ async function portableTest(packet, valid) {
   }
   assert(get("testStart").hidden, msg);
   assert(get("regression").hidden);
+  assert.match(get("stateSummary").textContent, /SUSPENDED/);
   assert.match(get("creditHeadline").textContent, /Ticket #2 landed/);
   await doc.ondrop({
     preventDefault() {},

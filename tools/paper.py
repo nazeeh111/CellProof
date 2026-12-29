@@ -18,6 +18,9 @@ def main():
     which.add_argument("--replay", action="store_true", help="Build the sensor replay companion")
     which.add_argument("--inspection", action="store_true", help="Build the camera report study")
     which.add_argument("--restart", action="store_true", help="Build the restart information study")
+    which.add_argument(
+        "--attribution", action="store_true", help="Build the two-way state-exchange study"
+    )
     args = parser.parse_args()
     folder = ROOT / "paper"
     name_root = "timing-repair"
@@ -27,6 +30,8 @@ def main():
         folder, name_root = folder / "inspection", "camera-reports"
     if args.restart:
         folder, name_root = folder / "restart", "restart-state"
+    if args.attribution:
+        folder, name_root = folder / "attribution", "receipt-attribution"
     out = ROOT / "output"
     (out / "pdf").mkdir(parents=True, exist_ok=True)
     archive = out / (name_root + "-arxiv.zip")

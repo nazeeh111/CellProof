@@ -1,0 +1,429 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},pdftitle={Which workpiece was credited?}]{hyperref}
+\definecolor{ink}{HTML}{125F71}
+\definecolor{wrong}{HTML}{A53726}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\parindent}{1.1em}
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\yes}{\textcolor{ink}{Yes}}
+\newcommand{\no}{No}
+\input{tables.tex}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Which workpiece was credited?\par}
+\vspace{6pt}
+{\large Two-way state exchange at matched receipts in cyclic controllers\par}
+\vspace{10pt}
+Nazeeh Abdul-Hadi
+\end{center}
+\begin{abstract}
+A cyclic sorting controller can increment the correct counter for the
+wrong ticket and erase the discrepancy at the next scan. We align a
+healthy execution and a failing execution at the first eligible
+observation of the same physical receipt. A subset of private values
+must both restore all credited IDs in the failing run and introduce
+the specific error in the healthy run, with all other outputs preserved.
+In three simulated controllers this test separates an overwritten flag
+from a remembered suspension and exposes an interaction between a
+timer and an edge detector. We construct 64 programs with identical
+ordinary input--output behavior and derive the distribution of the
+minimum exchange size. Two compiler paths agree with all 450 tested
+subsets, including 17 programs with tied minimum explanations. A
+separate check of three source edits uses 1,056 additional comparisons.
+The examples are constructed, and the exchanges identify sensitivities
+of recorded runs under stated interventions.
+\end{abstract}
+
+\section{A failure invisible at completion}
+A good item and a reject leave a simulated sorter. A brief interruption
+in sampling delays the second receipt. The controller increments its
+reject count correctly while publishing the ID of the preceding good
+piece. The previous ID remains visible for one scan and then disappears
+from the accounting record.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Time (ms)&Received ID&Good&Reject&Credited ID\\
+\midrule
+1,260&1&1&0&1\\
+1,270&2&1&1&\textcolor{wrong}{\bfseries 1}\\
+1,280&2&1&1&2\\
+3,450&2&1&1&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The underlying release is at 1,214\,ms. The first fresh
+observation moves from 1,230 to 1,270\,ms. The display at the
+deadline is correct in both histories. At 1,270\,ms, however, the reject
+is attributed to a ticket already counted as good.
+
+Three questions are distinct. Can the same physical error be reproduced
+after the clocks change? Which internal values transport the error
+between recordings? Does a proposed source edit still perform the job?
+We give each question its own test and an explicit failure criterion.
+
+\clearpage
+\section{From release to booking}
+
+The plant advances in 1\,ms steps. It models conveyor movement, seating,
+inspection, a serial robot transfer, release to a tray and return. Frames
+may be delayed. A link outage prevents new acquisitions while leaving
+previous frames in flight. A pause removes a local permit. Each object
+has a positive consecutive ID. The controller receives a held last-release
+number and tray flag. The reference release log is inaccessible to it.
+
+On a tick the bus samples before the plant advances. Let $d_i$ be the
+physical release time, $b_i\in\{0,1\}$ its tray, $s_j$ the scan time,
+and $a_j$ the age of the latest frame. The received number and the
+required booking prefix satisfy
+\[
+ n_j=\#\{i:d_i<s_j-a_j\},\qquad
+ m_j=\begin{cases}
+ n_j &\text{if permitted and fresh},\\
+ m_{j-1}&\text{otherwise}.
+ \end{cases}
+ \tag{1}
+\]
+An absent sample means $n_j=0$ and is ineligible. Freshness requires
+$0\le a_j\le42$\,ms. Initially $m=0$. With
+$R(k)=\sum_{i=1}^k b_i$, the required output is
+$(m_j-R(m_j), R(m_j),m_j)$. We check the receiver against physical
+events and check the intended disposition separately. On this line an
+eligible update advances by at most one.
+
+\lead{Admission.}
+An undisturbed control must pass the full order. The first accounting
+failure must occur at a new eligible receipt $i$. Both tray counts must
+advance correctly while the published ID is a different issued number
+$k$. The robot must return on time and the final counts must match.
+A link witness must also preserve the physical release and delay the
+fresh observation. Mistaken routing or suppression of motion cannot
+serve as this witness.
+
+\lead{Reduction.}
+Search tries interruptions around healthy release, sample and scan
+events. We reduce the order and interval, requiring the same fault kind,
+$i$, $k$, and every grade through $\max(i,k)$. The grade condition
+was added after an earlier reducer turned a good third piece into a
+reject while preserving the numbers. We retained that earlier record.
+The final replay is tested against event removal, both one-millisecond
+edge trims and every legal one-piece deletion. For a pause we also
+test every proper nonempty subinterval. For link loss we test all shorter
+integer intervals starting after the release through the first clean
+sample observed for that receipt. A later start cannot suppress that
+sample. These are bounded reduction neighborhoods in the sense of
+failure-preserving input simplification \cite{min}.
+
+The 36\,ms outage on page 1 survives comparison with 385 shorter
+placements. In the timed example a pause covers two consecutive 10\,ms
+scans. All 65 shorter subintervals of the retained 11\,ms pulse fail
+to reproduce the matched error.
+
+\clearpage
+\section{A two-way intervention}
+
+For each recording choose the first permitted, fresh observation of
+ticket $i$. This gives scan indices $j_H$ and $j_F$ in the healthy and
+failing runs. These need not have the same wall time or scan index.
+Write $H$ and $F$ for the private states immediately before executing
+those scans. Let $\Delta$ be the set of observed coordinates on which
+the two states differ.
+
+A recording supplies fourteen input words per scan. It also stores
+nine outputs, namely four commands, the requested ticket, two tray
+counts, the credited ID and a phase value. The ordinary program is
+recompiled and must first reproduce all nine outputs on each of the two
+input tapes. For $S\subseteq\Delta$, replay each tape afresh,
+replacing values once at its matched scan. We write the two updates as
+\[
+     F\gets F[S\leftarrow H_S], \qquad
+     H\gets H[S\leftarrow F_S].
+ \tag{2}
+\]
+Both right sides use the original states. The replay continues through
+the recorded idle tail. Neither incoming frames nor external outputs
+are patched. The plant does not react to these diagnostic trials.
+
+\lead{An exchange succeeds if both tests hold.}
+On the failing tape all published IDs must now agree with (1), with
+the first output change at $j_F$. On the healthy tape the first change
+must be the wrong credit $k$ at $j_H$. For both tapes the remaining
+eight outputs must match their own original recording at every scan.
+Define $A(S)$ and $B(S)$ to be these two tests, respectively. The
+reported family is
+\[
+ \mathcal M=\mathop{\rm arg\,min}_{S\subseteq\Delta}
+     \bigl\{|S|: A(S)\land B(S)\bigr\}.
+ \tag{3}
+\]
+An empty family is possible. With at most six differences the search
+finishes every subset size through the first successful level. It returns
+all ties. With seven to ten differences it stops at pairs. With more,
+it tries at most 24 individual differences in identifier order. A
+trapped or omitted trial prevents an unrestricted minimality claim.
+
+\lead{Observation boundary.}
+The implementation uses private scalar locals, standard block Boolean
+outputs, counter values and edge memory. It excludes mapped fields,
+external ports, temporary variables and clocks. A timer output can be
+tested separately from its elapsed time. A resulting internal state
+need not be reachable by any ordinary input. This is a diagnostic of
+state sensitivity. It cannot establish that a particular physical
+failure occurred or prescribe an intervention on operating machinery.
+
+\clearpage
+\section{Three sorting programs}
+
+We wrote three source fixtures for the same serial sorting
+contract. They use different port names, declaration orders and internal
+logic. The first caches an earlier sample across suspension. The second
+refreshes a displayed ID from its cursor each scan. The third combines
+a rising edge and a 9\,ms on-delay and exposes the credited ID through
+a monitored local. We call them cached, one scan and timed. The first
+and third are function blocks, the second a program.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcrrrrr@{}}
+\toprule
+Program & Order & Release & Onset & Width & Credit & IDs\\
+\midrule
+\ExampleRows
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Times are in milliseconds. G and R denote the intended trays.
+The final column gives expected and reported IDs. The middle case is
+a link outage. The others are permit interruptions.
+
+\lead{Independent execution paths.}
+One compiler emits WebAssembly from a bounded symbolic subset of
+Structured Text. It sends only the named process image through the
+existing plant callback. A separate native checker compiles the
+unchanged source through MATIEC and derives its binding again from
+declarations and generated C types. The same C plant is shared.
+Instrumented WebAssembly additionally records executed assignments
+and branch decisions. All recorded outputs must agree with ordinary
+execution. The native state test instead uses scalar accessors on a
+separate copy of the compiled task. Both paths agreed on the nine
+single-field and pair trials across the three examples.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Program & Exchanged state & Restores & Introduces\\
+\midrule
+Cached & Resume flag &\yes&\yes\\
+One scan & Active flag &\no&\no\\
+One scan & Suspended flag &\yes&\yes\\
+Timed & Edge memory alone &\yes&\no\\
+Timed & Timer output alone &\yes&\no\\
+Timed & Edge memory and timer output &\yes&\yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The last three rows are selected from six timed trials.
+The overwritten flag has no effect. A rising edge alone is insufficient
+when the timer output is false. Conversely, an active timer alone
+is insufficient without a rising edge. Either value can clear the
+observed error, yet both are needed to introduce it. This distinguishes
+a two-way explanation from a list of changes that make one test pass.
+
+For the cached block the failing assignment reads a value saved at
+1,220\,ms from the 1,211\,ms sample. The new delivery occurs three
+milliseconds after that sample. The resume flag selects the stale value
+even though the current input holds the correct receipt.
+
+\clearpage
+\section{What observation alone cannot distinguish}
+
+Let $d$ Boolean latches all start at zero. At the end of each scan
+write the same suspension bit into all of them. At the next eligible
+credit a predicate $f$ of their old values selects the cached ID when
+true and the current receipt otherwise. Require $f(0^d)=0$ and
+$f(1^d)=1$. During ordinary execution the latches are always equal by
+induction. Consequently every such predicate gives the same selection
+on every input history. The commands, counts and displayed ID agree
+even on a plant that reacts to the controller.
+
+At a matched credit the healthy values are $0^d$ and the interrupted
+values $1^d$. Let $e_S$ denote the indicator vector of a set of
+latches. In this family (2) succeeds in both directions precisely when
+\[
+              f(e_S)=1,\qquad f(\mathbf{1}-e_S)=0 .
+ \tag{4}
+\]
+The first condition induces the error and the second removes it. The
+latches are overwritten after the selection. No other output depends
+on them. A further differing bit that is overwritten before the branch
+serves as a negative control.
+
+\lead{Counting the smallest sets.}
+Pair each nonempty proper subset with its complement. There are
+$P=2^{d-1}-1$ such pairs. For $0\le j<d$, let $a_j$ count pairs
+with exactly one member of size at most $j$ and $b_j$ pairs with both.
+The number of predicates with minimum exchange size greater than $j$
+is
+\[
+              3^{a_j}\,2^{b_j}\,4^{P-a_j-b_j}.
+ \tag{5}
+\]
+Each pair has four independent assignments. Testing one member forbids
+one assignment, testing both forbids two. The full set always succeeds.
+At $d=3$ there are $64$ predicates. Of these $27$ have no successful
+singleton and eight require all three latches.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Minimum size & Programs & Cumulative\\
+\midrule
+\SizeRows
+\bottomrule
+\end{tabular}
+\hspace{12pt}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Exchange outcome & Subsets\\
+\midrule
+\ExchangeRows
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent We generated all 64 programs, varying the latch names and
+their declaration order. The extra overwritten bit brings the number
+of differing coordinates to four. We tested
+$64\binom41+27\binom42+8\binom43=450$ subsets on each compiler.
+Both reproduced every truth-table outcome and all tied minimum sets.
+Seventeen programs have more than one minimum explanation. These
+are deliberately related synthetic programs.
+
+\clearpage
+\section{Transfer and repair are separate tests}
+
+We changed the scan and bus periods to $(7,5)$ or $(13,11)$\,ms,
+the bus phase to 0, 1 or 4\,ms and the motion law to either nominal or
+alternate. Input latency was 2 or 7\,ms respectively for the two
+clock pairs, with an additional variable delay in the alternate model.
+The robot service duration and belt response also change under that
+model. We required a passing control and the same wrong IDs with
+correct final counts for a hit. Each cell below counts hits out of 12.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Program & Original clock & Aligned onset & Adjusted duration\\
+\midrule
+\TimingRows
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Alignment preserves the offset relative to the healthy
+receipt scan for a pause or its sample for a link loss, constrained to
+start after release for link loss. A dash indicates no third trial.
+The third column of results changes the exposure. For a release at $d$,
+scan period $P$ and minimum latency $r$, put
+$s=P(1+\lfloor(d+42)/P\rfloor)$. Blocking samples from $d+1$ through
+$s-r$ inclusive makes every available sample at $s$ older than 42\,ms.
+For a multi-scan pause we round the elapsed time between inhibited
+scans up to a whole number of new periods and add one millisecond.
+These are offline schedules based on the unedited control.
+
+\lead{Testing an actual change.}
+The editor tries replacing a numeric expression in an executed
+definition with the mapped receipt. The resulting source is recompiled.
+It must pass the original contract in closed loop, change an output
+on the original tape, and preserve the trajectory, phase and commands.
+The original visible tests comprised 150 or 162 trials per edit,
+including other tickets, disturbances and clocks. We froze the edits
+before drawing the additional cases below. Counts in the middle three
+columns are original failures. The last column counts passing edits.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Program & Reserved / 76 & Last receipt / 252 & Other line / 24 & Edit / 352\\
+\midrule
+\PanelRows
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The 76 cases use six controls and four rounds of eight
+disturbance families on two laws. The 252 cases target the last receipt
+of each of 126 orders on both laws. The separate simulator applies
+three profiles to each three-piece order. All 816 original failures
+had correct final tray counts. These include a cleared ID on a first
+receipt. They need not meet the narrower positive wrong-ID search
+criterion. All 1,056 edited runs preserved the motion and matched
+the edited program on the original inputs.
+
+\clearpage
+\section{Scope and reproducibility}
+
+\lead{A false pass.}
+A deliberately incorrect variant reported the first ID for any
+receipt above four. It passed all 150 original visible checks of the
+cached example. We subsequently added a mandatory sweep over every
+one-to-six-piece order under two motion laws, clean and challenged
+at the last receipt. The variant fails 384 of 504 checks. The 252
+disturbed cases overlap with the preceding panel and are no longer
+unseen. A separate edit memorizing ticket two passed its witness but
+failed 64 of the earlier 150 tests. A stopped line failed the production
+contract.
+
+\lead{Relation to earlier work.}
+State substitution between executions is established in automated
+debugging \cite{state}. Input reduction follows the broader principle
+of retaining a specific failure during simplification \cite{min}.
+For cyclic PLC programs, Biallas and colleagues locate candidate
+causes in counterexamples to specifications \cite{plc}. Independent
+tests matter because repair can overfit available examples
+\cite{overfit}. Here the comparison point is a matched physical
+receipt, both directions are required, and all other outputs are
+protected across each recording. Equation (5) gives a finite check of
+how often one-field tests must miss a two-way explanation in the
+constructed family.
+
+\lead{Limits.}
+The three controllers are project fixtures. The 64 variants are an
+exhaustive enumeration within a small Boolean construction. None
+was sampled from an industrial corpus. The two compilers share a plant and an interpretation
+of the signal map. A mislabeled internal field can falsify an
+interpretation in both. A successful exchange is local to the
+chosen tapes and observation set. No fault probability, general
+correctness, physical timing or certification follows.
+
+\lead{Reproduction.}
+The accompanying source includes the per-scan records, exact controller
+sources, signal maps, input generator, per-subset observations and
+native verdicts. Run \texttt{make ticket-demo} and
+\texttt{make ticket-checks} for the examples. Run
+\texttt{make state-challenge} for the Boolean family. The recorded
+seed for the reserved draws is 517273456. All inputs and interventions
+are simulated. No external controller is connected.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{state} A. Zeller.
+\href{https://www.st.cs.uni-saarland.de/papers/fse2002/}{Isolating cause-effect chains from computer programs}.
+In \emph{ACM SIGSOFT FSE-10}, 2002.
+\bibitem{min} A. Zeller and R. Hildebrandt.
+\href{https://www.st.cs.uni-saarland.de/publications/details/zeller-tse-2002/}{Simplifying and isolating failure-inducing input}.
+\emph{IEEE Transactions on Software Engineering} 28(2), 183--200, 2002.
+\bibitem{plc} S. Biallas, N. Friedrich, H. Simon and S. Kowalewski.
+\href{https://doi.org/10.1016/j.ifacol.2015.06.476}{Automatic error cause localization of faulty PLC programs}.
+\emph{IFAC-PapersOnLine} 48(7), 79--84, 2015.
+\bibitem{overfit} E. K. Smith, E. Barr, C. Le Goues and Y. Brun.
+\href{https://doi.org/10.1145/2786805.2786825}{Is the cure worse than the disease? Overfitting in automated program repair}.
+In \emph{ESEC/FSE}, 532--543, 2015.
+\end{thebibliography}
+\end{document}

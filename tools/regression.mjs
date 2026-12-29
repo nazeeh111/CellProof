@@ -44,11 +44,12 @@ function diagnose(doc) {
     "regression.html": CellTrial.portable(doc),
     "regression.mjs": CellTrial.runner(doc),
     "decisions.json": json(why),
+    "state.json": json(CellCauses.transfer(doc)),
     "timing.json": json(transfer),
     "attempts.json": json(edit.tried),
   };
   if (edit.candidate) {
-    files["proposed.st"] = edit.candidate;
+    files[sim.block.name.toLowerCase() === "proposed" ? "controller-fix.st" : "proposed.st"] = edit.candidate;
     files["controller.patch"] = edit.patch;
     files["verdict.json"] = json(edit.verdict);
   }

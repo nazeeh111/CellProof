@@ -62,7 +62,7 @@ parity: bootstrap
 	$(NODE) tests/motion.mjs
 	$(PYTHON) -m checks.parity
 
-paper: replay-paper inspection-paper restart-paper
+paper: replay-paper inspection-paper restart-paper attribution-paper
 	$(PYTHON) -m tools.paper_data
 	$(PYTHON) -m tools.paper --render
 
@@ -277,3 +277,12 @@ ticket-exports:
 restart-paper:
 	$(PYTHON) -m tools.restart_data
 	$(PYTHON) -m tools.paper --restart --render
+
+
+.PHONY: state-challenge attribution-paper
+state-challenge: bootstrap
+	$(PYTHON) -m checks.state_challenge --compare
+
+attribution-paper:
+	$(PYTHON) -m tools.attribution_data
+	$(PYTHON) -m tools.paper --attribution --render

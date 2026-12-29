@@ -36,6 +36,7 @@ for (const [name, kind, lot, signals] of examples) {
   write("adapter.c", CellAdapter.adapter(plc.block, doc.mapping));
   write("record.json", JSON.stringify(doc) + "\n");
   write("decisions.json", plain(why));
+  write("state.json", plain(CellCauses.transfer(doc)));
   write("proposed.st", suggestion.candidate);
   write("controller.patch", suggestion.patch);
   // Full verdict rows are regenerated from native execution separately.

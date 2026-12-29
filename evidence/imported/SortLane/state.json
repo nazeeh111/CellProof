@@ -1,0 +1,58 @@
+{
+  "ticket": 2,
+  "healthy_ms": 1230,
+  "incident_ms": 1270,
+  "private_words": 4,
+  "differences": 2,
+  "pairs": 0,
+  "tests": [
+    {
+      "changes": [
+        {
+          "field": "ACTIVE",
+          "healthy": 1,
+          "incident": 0
+        }
+      ],
+      "restore": {
+        "first_ms": null,
+        "changed_scans": 0,
+        "credited": 1,
+        "all_ids": false,
+        "other_outputs": true
+      },
+      "introduce": {
+        "first_ms": null,
+        "changed_scans": 0,
+        "credited": 2,
+        "all_ids": true,
+        "other_outputs": true
+      },
+      "bidirectional": false
+    },
+    {
+      "changes": [
+        {
+          "field": "SUSPENDED",
+          "healthy": 0,
+          "incident": 1
+        }
+      ],
+      "restore": {
+        "first_ms": 1270,
+        "changed_scans": 1,
+        "credited": 2,
+        "all_ids": true,
+        "other_outputs": true
+      },
+      "introduce": {
+        "first_ms": 1230,
+        "changed_scans": 1,
+        "credited": 1,
+        "all_ids": false,
+        "other_outputs": true
+      },
+      "bidirectional": true
+    }
+  ]
+}

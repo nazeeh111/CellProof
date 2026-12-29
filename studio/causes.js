@@ -256,5 +256,111 @@
       reason: "No tested receipt substitution passed. Check your own change against the same trace.",
     };
   }
-  globalThis.CellCauses = Object.freeze({ explain, suggest, patch });
+  // Exchange one naturally occurring private value just before the same
+  // credit on two frozen input tapes. This diagnostic module is never
+  // installed in the plant callback table. All ports, tied inputs, timers'
+  // clocks, temporary variables and every mapped observation are excluded.
+  function transfer(doc) {
+    const block = CellST.parse(doc.source);
+    const links = CellAdapter.bind(block, doc.mapping);
+    const pins = new Set([...links.inputs, ...links.outputs].map((x) => x.v.id));
+    const watches = block.vars
+      .filter(
+        (v) =>
+          !pins.has(v.id) &&
+          v.type !== "TIME" &&
+          (v.scope === "VAR" || v.edgeMemory || (v.scope === "internal" && /\.(?:Q1?|CV)$/.test(v.key))),
+      )
+      .sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+    const module = CellST.compile(block, links, doc.job.scan, watches);
+    const target = doc.signature;
+    const tapes = [doc.control, doc.original];
+    const indices = tapes.map((t) => t.rows.findIndex((r) => r[10] && r[11] && r[23] === target.ticket));
+    if (indices.includes(-1) || tapes[1].rows[indices[1]][0] !== target.at)
+      throw Error("Missing matched receipt scans.");
+    function run(side, positions = [], donor = null) {
+      const memory = new WebAssembly.Memory({ initial: 1, maximum: 1 });
+      const io = new Int32Array(memory.buffer, 0, 23);
+      const state = new WebAssembly.Instance(module, { cell: { memory } }).exports;
+      let snapshot,
+        first = null,
+        different = 0,
+        expected = 0,
+        correct = true,
+        other = true,
+        posted = null;
+      for (const [index, r] of tapes[side].rows.entries()) {
+        if (index === indices[side]) {
+          snapshot = watches.map((_, i) => state["local" + i].value);
+          for (const i of positions) state["local" + i].value = donor[i];
+        }
+        io.set(r.slice(10, 24));
+        if (state.scan(0, 0, 56) !== 0) throw Error("Loop budget exhausted during state comparison.");
+        const y = Array.from(io.subarray(14));
+        if (r[10] && r[11]) expected = r[23];
+        if (y[7] !== expected) correct = false;
+        if (y.some((word, i) => word !== r[24 + i] && i !== 7)) other = false;
+        if (index === indices[side]) posted = y[7];
+        if (!equal(y, r.slice(24))) {
+          if (first === null) first = r[0];
+          different++;
+        }
+      }
+      if (!positions.length) {
+        if (different) throw Error("State observation changed the reference outputs.");
+        return snapshot;
+      }
+      return {
+        first_ms: first,
+        changed_scans: different,
+        credited: posted,
+        all_ids: correct,
+        other_outputs: other,
+      };
+    }
+    const good = run(0),
+      bad = run(1);
+    const delta = watches.flatMap((_, i) => (good[i] !== bad[i] ? [i] : []));
+    function attempt(positions) {
+      const changes = positions.map((i) => ({ field: watches[i].key, healthy: good[i], incident: bad[i] }));
+      try {
+        const restore = run(1, positions, good),
+          introduce = run(0, positions, bad);
+        const passes = restore.all_ids && restore.other_outputs && restore.first_ms === target.at;
+        const reproduces =
+          introduce.other_outputs &&
+          introduce.credited === target.credited &&
+          introduce.first_ms === tapes[0].rows[indices[0]][0];
+        return { changes, restore, introduce, bidirectional: passes && reproduces };
+      } catch (error) {
+        return { changes, error: error.message, bidirectional: false };
+      }
+    }
+    const rows = delta.slice(0, 24).map((i) => attempt([i]));
+    // Finish a cardinality level before stopping so equal-size
+    // explanations survive. A timer and a remembered edge can jointly
+    // explain a transfer even if neither suffices on its own.
+    const limit = delta.length <= 6 ? delta.length : delta.length <= 10 ? 2 : 1;
+    let pairCount = 0;
+    function level(start, remaining, chosen) {
+      if (!remaining) {
+        rows.push(attempt(chosen));
+        if (chosen.length === 2) pairCount++;
+        return;
+      }
+      for (let i = start; i <= delta.length - remaining; i++)
+        level(i + 1, remaining - 1, [...chosen, delta[i]]);
+    }
+    for (let size = 2; size <= limit && !rows.some((r) => r.bidirectional); size++) level(0, size, []);
+    return {
+      ticket: target.ticket,
+      healthy_ms: tapes[0].rows[indices[0]][0],
+      incident_ms: target.at,
+      private_words: watches.length,
+      differences: delta.length,
+      pairs: pairCount,
+      tests: rows,
+    };
+  }
+  globalThis.CellCauses = Object.freeze({ explain, suggest, patch, transfer });
 })();

@@ -22,16 +22,50 @@ def identifier(name):
     return name.upper()
 
 
+def lexical_source(text, *, preserve_blocks=False):
+    """Read the symbolic subset's comments in order, without joining tokens.
+
+    The pinned MATIEC build does not consume an initial UTF-8 signature or
+    double-slash remarks. The archived source and every location inside its
+    program remain unchanged. For the compiler, mask line comments only and
+    enable MATIEC's nested IEC comment handling.
+    """
+    text = text.removeprefix("\ufeff")
+    out = []
+    i = 0
+    while i < len(text):
+        if text.startswith("//", i):
+            end = text.find("\n", i)
+            if end < 0:
+                end = len(text)
+            out.append("".join(c if c == "\r" else " " for c in text[i:end]))
+            i = end
+        elif text.startswith("(*", i):
+            j = i + 2
+            depth = 1
+            while j < len(text) and depth:
+                if text.startswith("(*", j):
+                    depth += 1
+                    j += 2
+                elif text.startswith("*)", j):
+                    depth -= 1
+                    j += 2
+                else:
+                    j += 1
+            if depth:
+                raise ValueError("Unclosed IEC comment")
+            out.append(text[i:j] if preserve_blocks else " ")
+            i = j
+        else:
+            out.append(text[i])
+            i += 1
+    return "".join(out)
+
+
 def declarations(text):
     # Scope and direction are obtained independently of the browser's code
     # generator. The emitted POUS.h is also checked before compiling C.
-    clean = text.removeprefix("\ufeff")
-    clean = re.sub(r"//[^\n]*", " ", clean)
-    for _ in range(65):
-        cleaned = re.sub(r"\(\*(?:(?!\(\*|\*\)).)*\*\)", " ", clean, flags=re.S)
-        if cleaned == clean:
-            break
-        clean = cleaned
+    clean = lexical_source(text)
     header = re.match(r"\s*(PROGRAM|FUNCTION_BLOCK)\s+([A-Za-z_]\w*)\b", clean, re.I)
     if not header:
         raise ValueError("Expected a cyclic PROGRAM or FUNCTION_BLOCK")
@@ -163,13 +197,24 @@ def _build(text, bindings, scan):
     if type(scan) is not int or not 4 <= scan <= 25:
         raise ValueError("Unsupported cyclic period")
     code, name, pins = generate(text, json.loads(bindings))
+    prepared = lexical_source(text, preserve_blocks=True)
     compiler = ROOT / "build/matiec/iec2c"
     if not compiler.is_file():
         raise ValueError("Run make bootstrap before compiling a native controller.")
     twin = ROOT / "native/twin.c"
     lib = ROOT / ".work/matiec/lib"
     key = digest(
-        canonical([digest(text), digest(code), scan, compiler_digest(), digest(twin.read_bytes())])
+        canonical(
+            [
+                digest(text),
+                digest(prepared),
+                digest(code),
+                scan,
+                compiler_digest(),
+                digest(twin.read_bytes()),
+                "nested-v1",
+            ]
+        )
     )
     folder = ROOT / "build/imported" / key
     folder.mkdir(parents=True, exist_ok=True)
@@ -178,7 +223,11 @@ def _build(text, bindings, scan):
         fcntl.flock(lock, fcntl.LOCK_EX)
         if not so.is_file():
             (folder / "controller.st").write_bytes(text.encode())
-            executable([compiler, "-I", lib, "-T", ".", "controller.st"], folder)
+            unit = "controller.st"
+            if prepared != text:
+                unit = "compiler-input.st"
+                (folder / unit).write_bytes(prepared.encode())
+            executable([compiler, "-n", "-I", lib, "-T", ".", unit], folder)
             if (folder / "LOCATED_VARIABLES.h").read_bytes().strip():
                 raise ValueError("Located I/O is outside the offline fixture")
             header = (folder / "POUS.h").read_text()

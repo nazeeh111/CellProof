@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from cellproof.adapter import compile_mapped, declarations, generate
+from cellproof.adapter import compile_mapped, declarations, generate, lexical_source
 from cellproof.cases import ROOT, Case
 from cellproof.runtime import Controller, simulate
 from checks.audit import inspect
@@ -59,6 +59,27 @@ class ImportedTest(unittest.TestCase):
             f.write_text("<html><script>throw new Error()</script></html>")
             with self.assertRaisesRegex(ValueError, "unique fixture"):
                 read(f)
+
+    def test_exact_bytes_with_line_and_nested_comments(self):
+        doc = read(FIXTURES / "SortLane/record.json")
+        text = (
+            "\ufeff(* https://example.invalid/abc (* état *) *)\n"
+            "// (* not an open IEC comment\n"
+            + doc["source"].replace("IF active THEN", "IF active THEN // Current booking")
+            + "// end of file"
+        ).replace("\n", "\r\n")
+        native = compile_mapped(text, doc["mapping"], doc["job"]["scan"])
+        work = Path(native._name).parent
+        self.assertEqual((work / "controller.st").read_bytes(), text.encode())
+        compiler_input = (work / "compiler-input.st").read_bytes()
+        self.assertIn(b"https://example.invalid/abc", compiler_input)
+        self.assertNotIn(b"Current booking", compiler_input)
+        self.assertEqual(compiler_input.count(b"\n"), text.count("\n"))
+        self.assertEqual(generate(text, doc["mapping"]), generate(doc["source"], doc["mapping"]))
+        run = simulate(native, Case.from_dict(doc["job"]))
+        self.assertEqual(json.loads(json.dumps(run.export())), doc["original"])
+        with self.assertRaisesRegex(ValueError, "Unclosed"):
+            lexical_source("(* https://example.invalid/")
 
     def test_reject_binding_changes(self):
         doc, source, _ = rebuild("Weiche")

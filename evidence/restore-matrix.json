@@ -1,0 +1,4321 @@
+{
+  "binary_fields": {
+    "edges": [
+      {
+        "bits": 1,
+        "booked": 0,
+        "intermediate": [],
+        "new": 8,
+        "old": 0,
+        "rejects": 0,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 0,
+        "intermediate": [],
+        "new": 1,
+        "old": 0,
+        "rejects": 0,
+        "tray": 1
+      },
+      {
+        "bits": 2,
+        "booked": 1,
+        "intermediate": [
+          0,
+          24
+        ],
+        "new": 16,
+        "old": 8,
+        "rejects": 0,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 1,
+        "intermediate": [],
+        "new": 9,
+        "old": 8,
+        "rejects": 0,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 1,
+        "intermediate": [],
+        "new": 9,
+        "old": 1,
+        "rejects": 1,
+        "tray": 0
+      },
+      {
+        "bits": 2,
+        "booked": 1,
+        "intermediate": [
+          0,
+          3
+        ],
+        "new": 2,
+        "old": 1,
+        "rejects": 1,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 2,
+        "intermediate": [],
+        "new": 24,
+        "old": 16,
+        "rejects": 0,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 2,
+        "intermediate": [],
+        "new": 17,
+        "old": 16,
+        "rejects": 0,
+        "tray": 1
+      },
+      {
+        "bits": 2,
+        "booked": 2,
+        "intermediate": [
+          1,
+          25
+        ],
+        "new": 17,
+        "old": 9,
+        "rejects": 1,
+        "tray": 0
+      },
+      {
+        "bits": 2,
+        "booked": 2,
+        "intermediate": [
+          8,
+          11
+        ],
+        "new": 10,
+        "old": 9,
+        "rejects": 1,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 2,
+        "intermediate": [],
+        "new": 10,
+        "old": 2,
+        "rejects": 2,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 2,
+        "intermediate": [],
+        "new": 3,
+        "old": 2,
+        "rejects": 2,
+        "tray": 1
+      },
+      {
+        "bits": 3,
+        "booked": 3,
+        "intermediate": [
+          0,
+          8,
+          16,
+          40,
+          48,
+          56
+        ],
+        "new": 32,
+        "old": 24,
+        "rejects": 0,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 3,
+        "intermediate": [],
+        "new": 25,
+        "old": 24,
+        "rejects": 0,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 3,
+        "intermediate": [],
+        "new": 25,
+        "old": 17,
+        "rejects": 1,
+        "tray": 0
+      },
+      {
+        "bits": 2,
+        "booked": 3,
+        "intermediate": [
+          16,
+          19
+        ],
+        "new": 18,
+        "old": 17,
+        "rejects": 1,
+        "tray": 1
+      },
+      {
+        "bits": 2,
+        "booked": 3,
+        "intermediate": [
+          2,
+          26
+        ],
+        "new": 18,
+        "old": 10,
+        "rejects": 2,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 3,
+        "intermediate": [],
+        "new": 11,
+        "old": 10,
+        "rejects": 2,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 3,
+        "intermediate": [],
+        "new": 11,
+        "old": 3,
+        "rejects": 3,
+        "tray": 0
+      },
+      {
+        "bits": 3,
+        "booked": 3,
+        "intermediate": [
+          0,
+          1,
+          2,
+          5,
+          6,
+          7
+        ],
+        "new": 4,
+        "old": 3,
+        "rejects": 3,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 40,
+        "old": 32,
+        "rejects": 0,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 33,
+        "old": 32,
+        "rejects": 0,
+        "tray": 1
+      },
+      {
+        "bits": 3,
+        "booked": 4,
+        "intermediate": [
+          1,
+          9,
+          17,
+          41,
+          49,
+          57
+        ],
+        "new": 33,
+        "old": 25,
+        "rejects": 1,
+        "tray": 0
+      },
+      {
+        "bits": 2,
+        "booked": 4,
+        "intermediate": [
+          24,
+          27
+        ],
+        "new": 26,
+        "old": 25,
+        "rejects": 1,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 26,
+        "old": 18,
+        "rejects": 2,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 19,
+        "old": 18,
+        "rejects": 2,
+        "tray": 1
+      },
+      {
+        "bits": 2,
+        "booked": 4,
+        "intermediate": [
+          3,
+          27
+        ],
+        "new": 19,
+        "old": 11,
+        "rejects": 3,
+        "tray": 0
+      },
+      {
+        "bits": 3,
+        "booked": 4,
+        "intermediate": [
+          8,
+          9,
+          10,
+          13,
+          14,
+          15
+        ],
+        "new": 12,
+        "old": 11,
+        "rejects": 3,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 12,
+        "old": 4,
+        "rejects": 4,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 5,
+        "old": 4,
+        "rejects": 4,
+        "tray": 1
+      },
+      {
+        "bits": 2,
+        "booked": 5,
+        "intermediate": [
+          32,
+          56
+        ],
+        "new": 48,
+        "old": 40,
+        "rejects": 0,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 41,
+        "old": 40,
+        "rejects": 0,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 41,
+        "old": 33,
+        "rejects": 1,
+        "tray": 0
+      },
+      {
+        "bits": 2,
+        "booked": 5,
+        "intermediate": [
+          32,
+          35
+        ],
+        "new": 34,
+        "old": 33,
+        "rejects": 1,
+        "tray": 1
+      },
+      {
+        "bits": 3,
+        "booked": 5,
+        "intermediate": [
+          2,
+          10,
+          18,
+          42,
+          50,
+          58
+        ],
+        "new": 34,
+        "old": 26,
+        "rejects": 2,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 27,
+        "old": 26,
+        "rejects": 2,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 27,
+        "old": 19,
+        "rejects": 3,
+        "tray": 0
+      },
+      {
+        "bits": 3,
+        "booked": 5,
+        "intermediate": [
+          16,
+          17,
+          18,
+          21,
+          22,
+          23
+        ],
+        "new": 20,
+        "old": 19,
+        "rejects": 3,
+        "tray": 1
+      },
+      {
+        "bits": 2,
+        "booked": 5,
+        "intermediate": [
+          4,
+          28
+        ],
+        "new": 20,
+        "old": 12,
+        "rejects": 4,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 13,
+        "old": 12,
+        "rejects": 4,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 13,
+        "old": 5,
+        "rejects": 5,
+        "tray": 0
+      },
+      {
+        "bits": 2,
+        "booked": 5,
+        "intermediate": [
+          4,
+          7
+        ],
+        "new": 6,
+        "old": 5,
+        "rejects": 5,
+        "tray": 1
+      }
+    ],
+    "hybrids": 60,
+    "tearable": 18
+  },
+  "blind": {
+    "alphabet": 28,
+    "bits": 5,
+    "compiled_first_scans": 1218560,
+    "edges": [
+      {
+        "bits": 1,
+        "booked": 0,
+        "intermediate": [],
+        "new": 1,
+        "old": 0,
+        "rejects": 0,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 0,
+        "intermediate": [],
+        "new": 16,
+        "old": 0,
+        "rejects": 0,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 1,
+        "intermediate": [],
+        "new": 3,
+        "old": 1,
+        "rejects": 0,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 1,
+        "intermediate": [],
+        "new": 17,
+        "old": 1,
+        "rejects": 0,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 1,
+        "intermediate": [],
+        "new": 17,
+        "old": 16,
+        "rejects": 1,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 1,
+        "intermediate": [],
+        "new": 24,
+        "old": 16,
+        "rejects": 1,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 2,
+        "intermediate": [],
+        "new": 2,
+        "old": 3,
+        "rejects": 0,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 2,
+        "intermediate": [],
+        "new": 19,
+        "old": 3,
+        "rejects": 0,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 2,
+        "intermediate": [],
+        "new": 19,
+        "old": 17,
+        "rejects": 1,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 2,
+        "intermediate": [],
+        "new": 25,
+        "old": 17,
+        "rejects": 1,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 2,
+        "intermediate": [],
+        "new": 25,
+        "old": 24,
+        "rejects": 2,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 2,
+        "intermediate": [],
+        "new": 8,
+        "old": 24,
+        "rejects": 2,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 3,
+        "intermediate": [],
+        "new": 6,
+        "old": 2,
+        "rejects": 0,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 3,
+        "intermediate": [],
+        "new": 18,
+        "old": 2,
+        "rejects": 0,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 3,
+        "intermediate": [],
+        "new": 18,
+        "old": 19,
+        "rejects": 1,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 3,
+        "intermediate": [],
+        "new": 27,
+        "old": 19,
+        "rejects": 1,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 3,
+        "intermediate": [],
+        "new": 27,
+        "old": 25,
+        "rejects": 2,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 3,
+        "intermediate": [],
+        "new": 9,
+        "old": 25,
+        "rejects": 2,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 3,
+        "intermediate": [],
+        "new": 9,
+        "old": 8,
+        "rejects": 3,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 3,
+        "intermediate": [],
+        "new": 12,
+        "old": 8,
+        "rejects": 3,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 7,
+        "old": 6,
+        "rejects": 0,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 22,
+        "old": 6,
+        "rejects": 0,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 22,
+        "old": 18,
+        "rejects": 1,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 26,
+        "old": 18,
+        "rejects": 1,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 26,
+        "old": 27,
+        "rejects": 2,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 11,
+        "old": 27,
+        "rejects": 2,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 11,
+        "old": 9,
+        "rejects": 3,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 13,
+        "old": 9,
+        "rejects": 3,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 13,
+        "old": 12,
+        "rejects": 4,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 28,
+        "old": 12,
+        "rejects": 4,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 5,
+        "old": 7,
+        "rejects": 0,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 23,
+        "old": 7,
+        "rejects": 0,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 23,
+        "old": 22,
+        "rejects": 1,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 30,
+        "old": 22,
+        "rejects": 1,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 30,
+        "old": 26,
+        "rejects": 2,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 10,
+        "old": 26,
+        "rejects": 2,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 10,
+        "old": 11,
+        "rejects": 3,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 15,
+        "old": 11,
+        "rejects": 3,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 15,
+        "old": 13,
+        "rejects": 4,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 29,
+        "old": 13,
+        "rejects": 4,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 29,
+        "old": 28,
+        "rejects": 5,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 20,
+        "old": 28,
+        "rejects": 5,
+        "tray": 1
+      }
+    ],
+    "largest_observation": [],
+    "legal_tuples": 85,
+    "mandatory": [
+      {
+        "order": "",
+        "prefix": [
+          0,
+          0
+        ],
+        "word": 0
+      },
+      {
+        "order": "G",
+        "prefix": [
+          1,
+          0
+        ],
+        "word": 1
+      },
+      {
+        "order": "R",
+        "prefix": [
+          1,
+          1
+        ],
+        "word": 16
+      },
+      {
+        "order": "GG",
+        "prefix": [
+          2,
+          0
+        ],
+        "word": 3
+      },
+      {
+        "order": "RG",
+        "prefix": [
+          2,
+          1
+        ],
+        "word": 17
+      },
+      {
+        "order": "RR",
+        "prefix": [
+          2,
+          2
+        ],
+        "word": 24
+      },
+      {
+        "order": "GGG",
+        "prefix": [
+          3,
+          0
+        ],
+        "word": 2
+      },
+      {
+        "order": "GRG",
+        "prefix": [
+          3,
+          1
+        ],
+        "word": 19
+      },
+      {
+        "order": "RRG",
+        "prefix": [
+          3,
+          2
+        ],
+        "word": 25
+      },
+      {
+        "order": "RRR",
+        "prefix": [
+          3,
+          3
+        ],
+        "word": 8
+      },
+      {
+        "order": "GGGG",
+        "prefix": [
+          4,
+          0
+        ],
+        "word": 6
+      },
+      {
+        "order": "GGRG",
+        "prefix": [
+          4,
+          1
+        ],
+        "word": 18
+      },
+      {
+        "order": "GRRG",
+        "prefix": [
+          4,
+          2
+        ],
+        "word": 27
+      },
+      {
+        "order": "RRRG",
+        "prefix": [
+          4,
+          3
+        ],
+        "word": 9
+      },
+      {
+        "order": "RRRR",
+        "prefix": [
+          4,
+          4
+        ],
+        "word": 12
+      },
+      {
+        "order": "GGGGG",
+        "prefix": [
+          5,
+          0
+        ],
+        "word": 7
+      },
+      {
+        "order": "GGGRG",
+        "prefix": [
+          5,
+          1
+        ],
+        "word": 22
+      },
+      {
+        "order": "GGRRG",
+        "prefix": [
+          5,
+          2
+        ],
+        "word": 26
+      },
+      {
+        "order": "GRRRG",
+        "prefix": [
+          5,
+          3
+        ],
+        "word": 11
+      },
+      {
+        "order": "RRRRG",
+        "prefix": [
+          5,
+          4
+        ],
+        "word": 13
+      },
+      {
+        "order": "RRRRR",
+        "prefix": [
+          5,
+          5
+        ],
+        "word": 28
+      },
+      {
+        "order": "GGGGGG",
+        "prefix": [
+          6,
+          0
+        ],
+        "word": 5
+      },
+      {
+        "order": "GGGGRG",
+        "prefix": [
+          6,
+          1
+        ],
+        "word": 23
+      },
+      {
+        "order": "GGGRRG",
+        "prefix": [
+          6,
+          2
+        ],
+        "word": 30
+      },
+      {
+        "order": "GGRRRG",
+        "prefix": [
+          6,
+          3
+        ],
+        "word": 10
+      },
+      {
+        "order": "GRRRRG",
+        "prefix": [
+          6,
+          4
+        ],
+        "word": 15
+      },
+      {
+        "order": "RRRRRG",
+        "prefix": [
+          6,
+          5
+        ],
+        "word": 29
+      },
+      {
+        "order": "RRRRRR",
+        "prefix": [
+          6,
+          6
+        ],
+        "word": 20
+      }
+    ],
+    "prefixes": [
+      {
+        "booked": 0,
+        "images": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "rejects": 0,
+        "word": 0
+      },
+      {
+        "booked": 1,
+        "images": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "rejects": 0,
+        "word": 1
+      },
+      {
+        "booked": 1,
+        "images": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "rejects": 1,
+        "word": 16
+      },
+      {
+        "booked": 2,
+        "images": [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "rejects": 0,
+        "word": 3
+      },
+      {
+        "booked": 2,
+        "images": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "rejects": 1,
+        "word": 17
+      },
+      {
+        "booked": 2,
+        "images": [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "rejects": 2,
+        "word": 24
+      },
+      {
+        "booked": 3,
+        "images": [
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "rejects": 0,
+        "word": 2
+      },
+      {
+        "booked": 3,
+        "images": [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "rejects": 1,
+        "word": 19
+      },
+      {
+        "booked": 3,
+        "images": [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "rejects": 2,
+        "word": 25
+      },
+      {
+        "booked": 3,
+        "images": [
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "rejects": 3,
+        "word": 8
+      },
+      {
+        "booked": 4,
+        "images": [
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "rejects": 0,
+        "word": 6
+      },
+      {
+        "booked": 4,
+        "images": [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "rejects": 1,
+        "word": 18
+      },
+      {
+        "booked": 4,
+        "images": [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "rejects": 2,
+        "word": 27
+      },
+      {
+        "booked": 4,
+        "images": [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "rejects": 3,
+        "word": 9
+      },
+      {
+        "booked": 4,
+        "images": [
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "rejects": 4,
+        "word": 12
+      },
+      {
+        "booked": 5,
+        "images": [
+          [
+            5,
+            0
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 0,
+        "word": 7
+      },
+      {
+        "booked": 5,
+        "images": [
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 1,
+        "word": 22
+      },
+      {
+        "booked": 5,
+        "images": [
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 2,
+        "word": 26
+      },
+      {
+        "booked": 5,
+        "images": [
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 3,
+        "word": 11
+      },
+      {
+        "booked": 5,
+        "images": [
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 4,
+        "word": 13
+      },
+      {
+        "booked": 5,
+        "images": [
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 5,
+        "word": 28
+      },
+      {
+        "booked": 6,
+        "images": [
+          [
+            6,
+            0
+          ]
+        ],
+        "rejects": 0,
+        "word": 5
+      },
+      {
+        "booked": 6,
+        "images": [
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 1,
+        "word": 23
+      },
+      {
+        "booked": 6,
+        "images": [
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 2,
+        "word": 30
+      },
+      {
+        "booked": 6,
+        "images": [
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 3,
+        "word": 10
+      },
+      {
+        "booked": 6,
+        "images": [
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 4,
+        "word": 15
+      },
+      {
+        "booked": 6,
+        "images": [
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 5,
+        "word": 29
+      },
+      {
+        "booked": 6,
+        "images": [
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 6,
+        "word": 20
+      }
+    ],
+    "program": "93d1faf89a1ead13b13e55f89c46f030ef8cebefef5add32c316b33352775f25"
+  },
+  "number": {
+    "alphabet": 13,
+    "bits": 4,
+    "compiled_first_scans": 1218560,
+    "edges": [
+      {
+        "bits": 1,
+        "booked": 0,
+        "intermediate": [],
+        "new": 1,
+        "old": 0,
+        "rejects": 0,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 0,
+        "intermediate": [],
+        "new": 2,
+        "old": 0,
+        "rejects": 0,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 1,
+        "intermediate": [],
+        "new": 9,
+        "old": 1,
+        "rejects": 0,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 1,
+        "intermediate": [],
+        "new": 0,
+        "old": 1,
+        "rejects": 0,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 1,
+        "intermediate": [],
+        "new": 0,
+        "old": 2,
+        "rejects": 1,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 1,
+        "intermediate": [],
+        "new": 3,
+        "old": 2,
+        "rejects": 1,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 2,
+        "intermediate": [],
+        "new": 8,
+        "old": 9,
+        "rejects": 0,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 2,
+        "intermediate": [],
+        "new": 1,
+        "old": 9,
+        "rejects": 0,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 2,
+        "intermediate": [],
+        "new": 1,
+        "old": 0,
+        "rejects": 1,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 2,
+        "intermediate": [],
+        "new": 2,
+        "old": 0,
+        "rejects": 1,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 2,
+        "intermediate": [],
+        "new": 2,
+        "old": 3,
+        "rejects": 2,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 2,
+        "intermediate": [],
+        "new": 7,
+        "old": 3,
+        "rejects": 2,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 3,
+        "intermediate": [],
+        "new": 10,
+        "old": 8,
+        "rejects": 0,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 3,
+        "intermediate": [],
+        "new": 9,
+        "old": 8,
+        "rejects": 0,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 3,
+        "intermediate": [],
+        "new": 9,
+        "old": 1,
+        "rejects": 1,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 3,
+        "intermediate": [],
+        "new": 0,
+        "old": 1,
+        "rejects": 1,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 3,
+        "intermediate": [],
+        "new": 0,
+        "old": 2,
+        "rejects": 2,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 3,
+        "intermediate": [],
+        "new": 3,
+        "old": 2,
+        "rejects": 2,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 3,
+        "intermediate": [],
+        "new": 3,
+        "old": 7,
+        "rejects": 3,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 3,
+        "intermediate": [],
+        "new": 6,
+        "old": 7,
+        "rejects": 3,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 11,
+        "old": 10,
+        "rejects": 0,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 8,
+        "old": 10,
+        "rejects": 0,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 8,
+        "old": 9,
+        "rejects": 1,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 1,
+        "old": 9,
+        "rejects": 1,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 1,
+        "old": 0,
+        "rejects": 2,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 2,
+        "old": 0,
+        "rejects": 2,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 2,
+        "old": 3,
+        "rejects": 3,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 7,
+        "old": 3,
+        "rejects": 3,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 7,
+        "old": 6,
+        "rejects": 4,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 4,
+        "old": 6,
+        "rejects": 4,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 15,
+        "old": 11,
+        "rejects": 0,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 10,
+        "old": 11,
+        "rejects": 0,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 10,
+        "old": 8,
+        "rejects": 1,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 9,
+        "old": 8,
+        "rejects": 1,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 9,
+        "old": 1,
+        "rejects": 2,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 0,
+        "old": 1,
+        "rejects": 2,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 0,
+        "old": 2,
+        "rejects": 3,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 3,
+        "old": 2,
+        "rejects": 3,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 3,
+        "old": 7,
+        "rejects": 4,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 6,
+        "old": 7,
+        "rejects": 4,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 6,
+        "old": 4,
+        "rejects": 5,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 5,
+        "old": 4,
+        "rejects": 5,
+        "tray": 1
+      }
+    ],
+    "largest_observation": [
+      6
+    ],
+    "legal_tuples": 85,
+    "mandatory": [
+      {
+        "order": "GGGGGG",
+        "prefix": [
+          5,
+          0
+        ],
+        "word": 11
+      },
+      {
+        "order": "GGGGRG",
+        "prefix": [
+          5,
+          1
+        ],
+        "word": 8
+      },
+      {
+        "order": "GGGRRG",
+        "prefix": [
+          5,
+          2
+        ],
+        "word": 1
+      },
+      {
+        "order": "GGRRRG",
+        "prefix": [
+          5,
+          3
+        ],
+        "word": 2
+      },
+      {
+        "order": "GRRRRG",
+        "prefix": [
+          5,
+          4
+        ],
+        "word": 7
+      },
+      {
+        "order": "RRRRRG",
+        "prefix": [
+          5,
+          5
+        ],
+        "word": 4
+      },
+      {
+        "order": "GGGGGG",
+        "prefix": [
+          6,
+          0
+        ],
+        "word": 15
+      },
+      {
+        "order": "GGGGRG",
+        "prefix": [
+          6,
+          1
+        ],
+        "word": 10
+      },
+      {
+        "order": "GGGRRG",
+        "prefix": [
+          6,
+          2
+        ],
+        "word": 9
+      },
+      {
+        "order": "GGRRRG",
+        "prefix": [
+          6,
+          3
+        ],
+        "word": 0
+      },
+      {
+        "order": "GRRRRG",
+        "prefix": [
+          6,
+          4
+        ],
+        "word": 3
+      },
+      {
+        "order": "RRRRRG",
+        "prefix": [
+          6,
+          5
+        ],
+        "word": 6
+      },
+      {
+        "order": "RRRRRR",
+        "prefix": [
+          6,
+          6
+        ],
+        "word": 5
+      }
+    ],
+    "prefixes": [
+      {
+        "booked": 0,
+        "images": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "rejects": 0,
+        "word": 0
+      },
+      {
+        "booked": 1,
+        "images": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "rejects": 0,
+        "word": 1
+      },
+      {
+        "booked": 1,
+        "images": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "rejects": 1,
+        "word": 2
+      },
+      {
+        "booked": 2,
+        "images": [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "rejects": 0,
+        "word": 9
+      },
+      {
+        "booked": 2,
+        "images": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "rejects": 1,
+        "word": 0
+      },
+      {
+        "booked": 2,
+        "images": [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "rejects": 2,
+        "word": 3
+      },
+      {
+        "booked": 3,
+        "images": [
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "rejects": 0,
+        "word": 8
+      },
+      {
+        "booked": 3,
+        "images": [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "rejects": 1,
+        "word": 1
+      },
+      {
+        "booked": 3,
+        "images": [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "rejects": 2,
+        "word": 2
+      },
+      {
+        "booked": 3,
+        "images": [
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "rejects": 3,
+        "word": 7
+      },
+      {
+        "booked": 4,
+        "images": [
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "rejects": 0,
+        "word": 10
+      },
+      {
+        "booked": 4,
+        "images": [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "rejects": 1,
+        "word": 9
+      },
+      {
+        "booked": 4,
+        "images": [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "rejects": 2,
+        "word": 0
+      },
+      {
+        "booked": 4,
+        "images": [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "rejects": 3,
+        "word": 3
+      },
+      {
+        "booked": 4,
+        "images": [
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "rejects": 4,
+        "word": 6
+      },
+      {
+        "booked": 5,
+        "images": [
+          [
+            5,
+            0
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 0,
+        "word": 11
+      },
+      {
+        "booked": 5,
+        "images": [
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 1,
+        "word": 8
+      },
+      {
+        "booked": 5,
+        "images": [
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 2,
+        "word": 1
+      },
+      {
+        "booked": 5,
+        "images": [
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 3,
+        "word": 2
+      },
+      {
+        "booked": 5,
+        "images": [
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 4,
+        "word": 7
+      },
+      {
+        "booked": 5,
+        "images": [
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 5,
+        "word": 4
+      },
+      {
+        "booked": 6,
+        "images": [
+          [
+            6,
+            0
+          ]
+        ],
+        "rejects": 0,
+        "word": 15
+      },
+      {
+        "booked": 6,
+        "images": [
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 1,
+        "word": 10
+      },
+      {
+        "booked": 6,
+        "images": [
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 2,
+        "word": 9
+      },
+      {
+        "booked": 6,
+        "images": [
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 3,
+        "word": 0
+      },
+      {
+        "booked": 6,
+        "images": [
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 4,
+        "word": 3
+      },
+      {
+        "booked": 6,
+        "images": [
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 5,
+        "word": 6
+      },
+      {
+        "booked": 6,
+        "images": [
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 6,
+        "word": 5
+      }
+    ],
+    "program": "4df2d89ffe71ba46e7ebf03d92cd97a35d80b19ecc1c967ae648ea629efe8b09"
+  },
+  "tray": {
+    "alphabet": 12,
+    "bits": 4,
+    "compiled_first_scans": 1218560,
+    "edges": [
+      {
+        "bits": 1,
+        "booked": 0,
+        "intermediate": [],
+        "new": 1,
+        "old": 0,
+        "rejects": 0,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 0,
+        "intermediate": [],
+        "new": 8,
+        "old": 0,
+        "rejects": 0,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 1,
+        "intermediate": [],
+        "new": 3,
+        "old": 1,
+        "rejects": 0,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 1,
+        "intermediate": [],
+        "new": 0,
+        "old": 1,
+        "rejects": 0,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 1,
+        "intermediate": [],
+        "new": 0,
+        "old": 8,
+        "rejects": 1,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 1,
+        "intermediate": [],
+        "new": 9,
+        "old": 8,
+        "rejects": 1,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 2,
+        "intermediate": [],
+        "new": 2,
+        "old": 3,
+        "rejects": 0,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 2,
+        "intermediate": [],
+        "new": 1,
+        "old": 3,
+        "rejects": 0,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 2,
+        "intermediate": [],
+        "new": 1,
+        "old": 0,
+        "rejects": 1,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 2,
+        "intermediate": [],
+        "new": 8,
+        "old": 0,
+        "rejects": 1,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 2,
+        "intermediate": [],
+        "new": 8,
+        "old": 9,
+        "rejects": 2,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 2,
+        "intermediate": [],
+        "new": 11,
+        "old": 9,
+        "rejects": 2,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 3,
+        "intermediate": [],
+        "new": 6,
+        "old": 2,
+        "rejects": 0,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 3,
+        "intermediate": [],
+        "new": 3,
+        "old": 2,
+        "rejects": 0,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 3,
+        "intermediate": [],
+        "new": 3,
+        "old": 1,
+        "rejects": 1,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 3,
+        "intermediate": [],
+        "new": 0,
+        "old": 1,
+        "rejects": 1,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 3,
+        "intermediate": [],
+        "new": 0,
+        "old": 8,
+        "rejects": 2,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 3,
+        "intermediate": [],
+        "new": 9,
+        "old": 8,
+        "rejects": 2,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 3,
+        "intermediate": [],
+        "new": 9,
+        "old": 11,
+        "rejects": 3,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 3,
+        "intermediate": [],
+        "new": 10,
+        "old": 11,
+        "rejects": 3,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 7,
+        "old": 6,
+        "rejects": 0,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 2,
+        "old": 6,
+        "rejects": 0,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 2,
+        "old": 3,
+        "rejects": 1,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 1,
+        "old": 3,
+        "rejects": 1,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 1,
+        "old": 0,
+        "rejects": 2,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 8,
+        "old": 0,
+        "rejects": 2,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 8,
+        "old": 9,
+        "rejects": 3,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 11,
+        "old": 9,
+        "rejects": 3,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 11,
+        "old": 10,
+        "rejects": 4,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 4,
+        "intermediate": [],
+        "new": 14,
+        "old": 10,
+        "rejects": 4,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 15,
+        "old": 7,
+        "rejects": 0,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 6,
+        "old": 7,
+        "rejects": 0,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 6,
+        "old": 2,
+        "rejects": 1,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 3,
+        "old": 2,
+        "rejects": 1,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 3,
+        "old": 1,
+        "rejects": 2,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 0,
+        "old": 1,
+        "rejects": 2,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 0,
+        "old": 8,
+        "rejects": 3,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 9,
+        "old": 8,
+        "rejects": 3,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 9,
+        "old": 11,
+        "rejects": 4,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 10,
+        "old": 11,
+        "rejects": 4,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 10,
+        "old": 14,
+        "rejects": 5,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 5,
+        "intermediate": [],
+        "new": 15,
+        "old": 14,
+        "rejects": 5,
+        "tray": 1
+      }
+    ],
+    "largest_observation": [
+      6,
+      0
+    ],
+    "legal_tuples": 85,
+    "mandatory": [
+      {
+        "order": "GGGGGG",
+        "prefix": [
+          5,
+          0
+        ],
+        "word": 7
+      },
+      {
+        "order": "GGGGRG",
+        "prefix": [
+          5,
+          1
+        ],
+        "word": 2
+      },
+      {
+        "order": "GGGRRG",
+        "prefix": [
+          5,
+          2
+        ],
+        "word": 1
+      },
+      {
+        "order": "GGRRRG",
+        "prefix": [
+          5,
+          3
+        ],
+        "word": 8
+      },
+      {
+        "order": "GRRRRG",
+        "prefix": [
+          5,
+          4
+        ],
+        "word": 11
+      },
+      {
+        "order": "RRRRRG",
+        "prefix": [
+          5,
+          5
+        ],
+        "word": 14
+      },
+      {
+        "order": "GGGGGG",
+        "prefix": [
+          6,
+          0
+        ],
+        "word": 15
+      },
+      {
+        "order": "GGGGRG",
+        "prefix": [
+          6,
+          1
+        ],
+        "word": 6
+      },
+      {
+        "order": "GGGRRG",
+        "prefix": [
+          6,
+          2
+        ],
+        "word": 3
+      },
+      {
+        "order": "GGRRRG",
+        "prefix": [
+          6,
+          3
+        ],
+        "word": 0
+      },
+      {
+        "order": "GRRRRG",
+        "prefix": [
+          6,
+          4
+        ],
+        "word": 9
+      },
+      {
+        "order": "RRRRRG",
+        "prefix": [
+          6,
+          5
+        ],
+        "word": 10
+      }
+    ],
+    "prefixes": [
+      {
+        "booked": 0,
+        "images": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "rejects": 0,
+        "word": 0
+      },
+      {
+        "booked": 1,
+        "images": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "rejects": 0,
+        "word": 1
+      },
+      {
+        "booked": 1,
+        "images": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "rejects": 1,
+        "word": 8
+      },
+      {
+        "booked": 2,
+        "images": [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "rejects": 0,
+        "word": 3
+      },
+      {
+        "booked": 2,
+        "images": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "rejects": 1,
+        "word": 0
+      },
+      {
+        "booked": 2,
+        "images": [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "rejects": 2,
+        "word": 9
+      },
+      {
+        "booked": 3,
+        "images": [
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "rejects": 0,
+        "word": 2
+      },
+      {
+        "booked": 3,
+        "images": [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "rejects": 1,
+        "word": 1
+      },
+      {
+        "booked": 3,
+        "images": [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "rejects": 2,
+        "word": 8
+      },
+      {
+        "booked": 3,
+        "images": [
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "rejects": 3,
+        "word": 11
+      },
+      {
+        "booked": 4,
+        "images": [
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "rejects": 0,
+        "word": 6
+      },
+      {
+        "booked": 4,
+        "images": [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "rejects": 1,
+        "word": 3
+      },
+      {
+        "booked": 4,
+        "images": [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "rejects": 2,
+        "word": 0
+      },
+      {
+        "booked": 4,
+        "images": [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "rejects": 3,
+        "word": 9
+      },
+      {
+        "booked": 4,
+        "images": [
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "rejects": 4,
+        "word": 10
+      },
+      {
+        "booked": 5,
+        "images": [
+          [
+            5,
+            0
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 0,
+        "word": 7
+      },
+      {
+        "booked": 5,
+        "images": [
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 1,
+        "word": 2
+      },
+      {
+        "booked": 5,
+        "images": [
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 2,
+        "word": 1
+      },
+      {
+        "booked": 5,
+        "images": [
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 3,
+        "word": 8
+      },
+      {
+        "booked": 5,
+        "images": [
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 4,
+        "word": 11
+      },
+      {
+        "booked": 5,
+        "images": [
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 5,
+        "word": 14
+      },
+      {
+        "booked": 6,
+        "images": [
+          [
+            6,
+            0
+          ]
+        ],
+        "rejects": 0,
+        "word": 15
+      },
+      {
+        "booked": 6,
+        "images": [
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 1,
+        "word": 6
+      },
+      {
+        "booked": 6,
+        "images": [
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 2,
+        "word": 3
+      },
+      {
+        "booked": 6,
+        "images": [
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 3,
+        "word": 0
+      },
+      {
+        "booked": 6,
+        "images": [
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 4,
+        "word": 9
+      },
+      {
+        "booked": 6,
+        "images": [
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 5,
+        "word": 10
+      },
+      {
+        "booked": 6,
+        "images": [
+          [
+            6,
+            1
+          ]
+        ],
+        "rejects": 6,
+        "word": 15
+      }
+    ],
+    "program": "d42ed1c4e63b26a5539657bebda0a4114121b9d28d04b3b1e2a50344d03c55f0"
+  },
+  "triangle": {
+    "edges": [
+      {
+        "bits": 1,
+        "booked": 0,
+        "intermediate": [],
+        "new": 1,
+        "old": 0,
+        "rejects": 0,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 0,
+        "intermediate": [],
+        "new": 2,
+        "old": 0,
+        "rejects": 0,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 1,
+        "intermediate": [],
+        "new": 3,
+        "old": 1,
+        "rejects": 0,
+        "tray": 0
+      },
+      {
+        "bits": 2,
+        "booked": 1,
+        "intermediate": [
+          0,
+          5
+        ],
+        "new": 4,
+        "old": 1,
+        "rejects": 0,
+        "tray": 1
+      },
+      {
+        "bits": 2,
+        "booked": 1,
+        "intermediate": [
+          0,
+          6
+        ],
+        "new": 4,
+        "old": 2,
+        "rejects": 1,
+        "tray": 0
+      },
+      {
+        "bits": 3,
+        "booked": 1,
+        "intermediate": [
+          0,
+          1,
+          3,
+          4,
+          6,
+          7
+        ],
+        "new": 5,
+        "old": 2,
+        "rejects": 1,
+        "tray": 1
+      },
+      {
+        "bits": 2,
+        "booked": 2,
+        "intermediate": [
+          2,
+          7
+        ],
+        "new": 6,
+        "old": 3,
+        "rejects": 0,
+        "tray": 0
+      },
+      {
+        "bits": 1,
+        "booked": 2,
+        "intermediate": [],
+        "new": 7,
+        "old": 3,
+        "rejects": 0,
+        "tray": 1
+      },
+      {
+        "bits": 2,
+        "booked": 2,
+        "intermediate": [
+          5,
+          6
+        ],
+        "new": 7,
+        "old": 4,
+        "rejects": 1,
+        "tray": 0
+      },
+      {
+        "bits": 2,
+        "booked": 2,
+        "intermediate": [
+          0,
+          12
+        ],
+        "new": 8,
+        "old": 4,
+        "rejects": 1,
+        "tray": 1
+      },
+      {
+        "bits": 3,
+        "booked": 2,
+        "intermediate": [
+          0,
+          1,
+          4,
+          9,
+          12,
+          13
+        ],
+        "new": 8,
+        "old": 5,
+        "rejects": 2,
+        "tray": 0
+      },
+      {
+        "bits": 2,
+        "booked": 2,
+        "intermediate": [
+          1,
+          13
+        ],
+        "new": 9,
+        "old": 5,
+        "rejects": 2,
+        "tray": 1
+      },
+      {
+        "bits": 2,
+        "booked": 3,
+        "intermediate": [
+          2,
+          14
+        ],
+        "new": 10,
+        "old": 6,
+        "rejects": 0,
+        "tray": 0
+      },
+      {
+        "bits": 3,
+        "booked": 3,
+        "intermediate": [
+          2,
+          3,
+          7,
+          10,
+          14,
+          15
+        ],
+        "new": 11,
+        "old": 6,
+        "rejects": 0,
+        "tray": 1
+      },
+      {
+        "bits": 2,
+        "booked": 3,
+        "intermediate": [
+          3,
+          15
+        ],
+        "new": 11,
+        "old": 7,
+        "rejects": 1,
+        "tray": 0
+      },
+      {
+        "bits": 3,
+        "booked": 3,
+        "intermediate": [
+          4,
+          5,
+          6,
+          13,
+          14,
+          15
+        ],
+        "new": 12,
+        "old": 7,
+        "rejects": 1,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 3,
+        "intermediate": [],
+        "new": 12,
+        "old": 8,
+        "rejects": 2,
+        "tray": 0
+      },
+      {
+        "bits": 2,
+        "booked": 3,
+        "intermediate": [
+          9,
+          12
+        ],
+        "new": 13,
+        "old": 8,
+        "rejects": 2,
+        "tray": 1
+      },
+      {
+        "bits": 1,
+        "booked": 3,
+        "intermediate": [],
+        "new": 13,
+        "old": 9,
+        "rejects": 3,
+        "tray": 0
+      },
+      {
+        "bits": 3,
+        "booked": 3,
+        "intermediate": [
+          8,
+          10,
+          11,
+          12,
+          13,
+          15
+        ],
+        "new": 14,
+        "old": 9,
+        "rejects": 3,
+        "tray": 1
+      },
+      {
+        "bits": 2,
+        "booked": 4,
+        "intermediate": [
+          11,
+          14
+        ],
+        "new": 15,
+        "old": 10,
+        "rejects": 0,
+        "tray": 0
+      },
+      {
+        "bits": 3,
+        "booked": 4,
+        "intermediate": [
+          0,
+          2,
+          8,
+          18,
+          24,
+          26
+        ],
+        "new": 16,
+        "old": 10,
+        "rejects": 0,
+        "tray": 1
+      },
+      {
+        "bits": 4,
+        "booked": 4,
+        "intermediate": [
+          0,
+          1,
+          2,
+          3,
+          8,
+          9,
+          10,
+          17,
+          18,
+          19,
+          24,
+          25,
+          26,
+          27
+        ],
+        "new": 16,
+        "old": 11,
+        "rejects": 1,
+        "tray": 0
+      },
+      {
+        "bits": 3,
+        "booked": 4,
+        "intermediate": [
+          1,
+          3,
+          9,
+          19,
+          25,
+          27
+        ],
+        "new": 17,
+        "old": 11,
+        "rejects": 1,
+        "tray": 1
+      },
+      {
+        "bits": 4,
+        "booked": 4,
+        "intermediate": [
+          0,
+          1,
+          4,
+          5,
+          8,
+          9,
+          13,
+          16,
+          20,
+          21,
+          24,
+          25,
+          28,
+          29
+        ],
+        "new": 17,
+        "old": 12,
+        "rejects": 2,
+        "tray": 0
+      },
+      {
+        "bits": 4,
+        "booked": 4,
+        "intermediate": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          14,
+          16,
+          20,
+          22,
+          24,
+          26,
+          28,
+          30
+        ],
+        "new": 18,
+        "old": 12,
+        "rejects": 2,
+        "tray": 1
+      },
+      {
+        "bits": 5,
+        "booked": 4,
+        "intermediate": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "new": 18,
+        "old": 13,
+        "rejects": 3,
+        "tray": 0
+      },
+      {
+        "bits": 4,
+        "booked": 4,
+        "intermediate": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          15,
+          17,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31
+        ],
+        "new": 19,
+        "old": 13,
+        "rejects": 3,
+        "tray": 1
+      },
+      {
+        "bits": 4,
+        "booked": 4,
+        "intermediate": [
+          2,
+          3,
+          6,
+          7,
+          10,
+          11,
+          15,
+          18,
+          22,
+          23,
+          26,
+          27,
+          30,
+          31
+        ],
+        "new": 19,
+        "old": 14,
+        "rejects": 4,
+        "tray": 0
+      },
+      {
+        "bits": 3,
+        "booked": 4,
+        "intermediate": [
+          4,
+          6,
+          12,
+          22,
+          28,
+          30
+        ],
+        "new": 20,
+        "old": 14,
+        "rejects": 4,
+        "tray": 1
+      },
+      {
+        "bits": 3,
+        "booked": 5,
+        "intermediate": [
+          5,
+          7,
+          13,
+          23,
+          29,
+          31
+        ],
+        "new": 21,
+        "old": 15,
+        "rejects": 0,
+        "tray": 0
+      },
+      {
+        "bits": 3,
+        "booked": 5,
+        "intermediate": [
+          6,
+          7,
+          14,
+          23,
+          30,
+          31
+        ],
+        "new": 22,
+        "old": 15,
+        "rejects": 0,
+        "tray": 1
+      },
+      {
+        "bits": 2,
+        "booked": 5,
+        "intermediate": [
+          18,
+          20
+        ],
+        "new": 22,
+        "old": 16,
+        "rejects": 1,
+        "tray": 0
+      },
+      {
+        "bits": 3,
+        "booked": 5,
+        "intermediate": [
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "new": 23,
+        "old": 16,
+        "rejects": 1,
+        "tray": 1
+      },
+      {
+        "bits": 2,
+        "booked": 5,
+        "intermediate": [
+          19,
+          21
+        ],
+        "new": 23,
+        "old": 17,
+        "rejects": 2,
+        "tray": 0
+      },
+      {
+        "bits": 2,
+        "booked": 5,
+        "intermediate": [
+          16,
+          25
+        ],
+        "new": 24,
+        "old": 17,
+        "rejects": 2,
+        "tray": 1
+      },
+      {
+        "bits": 2,
+        "booked": 5,
+        "intermediate": [
+          16,
+          26
+        ],
+        "new": 24,
+        "old": 18,
+        "rejects": 3,
+        "tray": 0
+      },
+      {
+        "bits": 3,
+        "booked": 5,
+        "intermediate": [
+          16,
+          17,
+          19,
+          24,
+          26,
+          27
+        ],
+        "new": 25,
+        "old": 18,
+        "rejects": 3,
+        "tray": 1
+      },
+      {
+        "bits": 2,
+        "booked": 5,
+        "intermediate": [
+          17,
+          27
+        ],
+        "new": 25,
+        "old": 19,
+        "rejects": 4,
+        "tray": 0
+      },
+      {
+        "bits": 2,
+        "booked": 5,
+        "intermediate": [
+          18,
+          27
+        ],
+        "new": 26,
+        "old": 19,
+        "rejects": 4,
+        "tray": 1
+      },
+      {
+        "bits": 3,
+        "booked": 5,
+        "intermediate": [
+          16,
+          18,
+          22,
+          24,
+          28,
+          30
+        ],
+        "new": 26,
+        "old": 20,
+        "rejects": 5,
+        "tray": 0
+      },
+      {
+        "bits": 4,
+        "booked": 5,
+        "intermediate": [
+          16,
+          17,
+          18,
+          19,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          28,
+          29,
+          30,
+          31
+        ],
+        "new": 27,
+        "old": 20,
+        "rejects": 5,
+        "tray": 1
+      }
+    ],
+    "hybrids": 224,
+    "tearable": 36
+  }
+}

@@ -1,0 +1,23 @@
+# How much state has to survive a controller restart?
+
+This internal protocol precedes the restart comparisons. Keep the matched study, its two raw archives, the camera jobs, the 1,512 warm interruption pairs and the evaluation contract unchanged at a251ca17b459f23f0d00617cf82777cc1cb39ab2. This is a separate qualification of a new fault family. No prevalence, hardware durability, safety or real-time performance estimate follows.
+
+## Scope
+
+Start from the corrected retained-receipt block in evidence/incidents/restart/proposed.st. The controller can be reinitialized between completed scans. Every local variable and output is lost except the explicit retained field or fields specified by the experiment. The receiver, its monotone receipt ID and tray, the plant, pending output delivery and the simulated clock continue. A scan still occurs on time. Longer interruptions are modeled as a separate removal of permit. A reset gives no extension to the deadline.
+
+Test three information budgets for restoring the previous accepted prefix before applying the ordinary scan. The decoder can use only the retained word, that word and the current receipt ID, or that word and the receipt ID and tray. A serial order contains one to six pieces. The visible receipt at restart is the last credited ticket or the next ticket. Verify the latter assumption on every trace and justify it separately. No work order, elapsed time, ticket history or true bin counts are available to the decoder.
+
+Find a lower bound by exhibiting sets of histories with the same allowed observation and different required prefixes. Seek matching encoders with at most one changed bit per credit. Independently enumerate the admissible prefix, receipt, tray and permit combinations. Check every possible mixture of the bits of adjacent retained symbols. Distinguish avoiding an intermediate symbol from retaining the correct published state. Test the boundary where publication leads storage by one scan. Include an indistinguishable pair if one exists.
+
+## Closed-loop comparison
+
+1. Use all 126 grade strings on both plant laws. Run a plain order and a disturbed order per string and law. Use the 10 ms default example clocks. The disturbed inputs reuse the existing temporary wedge and reordering burst, plus a one-millisecond permit interruption on the first visible receipt of each ticket. Derive the placements using the frozen control. Reject drift in trigger times.
+2. Compare full loss, separate writes that leave the previous ticket ID or previous totals, and the three complete single-word edits. Include negative controls for delayed publication of the retained word and truncation to three bits. A split write restores the newer field(s) from the last completed scan and the older field(s) from its predecessor. Reboot at each possible scan boundary including the idle tail. Count immediate ledger discrepancies against a validated reference. Distinguish individual boundary probes from full closed-loop runs. Store enough information to locate every mismatching scan.
+3. In actual closed loops reinitialize every scan and on selected boundaries. Recompile the proposed source. Compare all events, commands, observations and credits to the successful no-reset job. Check the original contract and actual physical releases independently. Reconcile a selected native run with an isolated Modbus TCP capture. Require the verifier to reject a stopped controller, altered evidence, lost credits and wrong dispositions. Include a minimized discrepancy and reviewable patch.
+4. Freeze the compared sources before drawing new cases. Pair the held disturbance families across both motion laws. Keep all outcomes. Distinguish job failures already present in the no-reset comparison from changes induced by the restart. Report the seed and raw scenario records. Use identical reset instants per policy.
+5. Add a separately implemented simulated line to challenge common assumptions if feasible. Keep its validation results separate. Any process restart test concerns software process state alone.
+
+## Reporting
+
+Use actual executions, equal inputs within each comparison and deterministic, documented counts. Preserve the tape before selecting an edit. The original qualification governs the whole job even if the final tally matches. Only the new analytic result and these additional experiments may be attributed to the new test. Record any deviations, especially the distinction between a simultaneous write and simulated interruption of an in-progress update. No claim concerns uncontrolled power loss on a real controller.

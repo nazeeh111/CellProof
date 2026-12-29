@@ -3,6 +3,9 @@ set -eo pipefail
 source /opt/ros/jazzy/setup.bash
 source /ws/install/setup.bash
 # The recording is simulation data. Never publish it on a plant network.
+if [[ "$1" = "audit" ]]; then
+    exec bash /ws/audit.bash /results
+fi
 if [[ "$1" = "bag" ]]; then
     exec ros2 bag info --storage mcap /recorded.mcap
 fi

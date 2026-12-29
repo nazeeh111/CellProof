@@ -222,3 +222,7 @@ edges: bootstrap
 lint:
 	ruff check cellproof checks controllers experiments models tests tools
 	ruff format --check cellproof checks controllers experiments models tests tools
+
+.PHONY: robot-readback
+robot-readback: recording
+	$(PYTHON) -m checks.live

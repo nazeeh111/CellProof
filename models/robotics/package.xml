@@ -10,10 +10,16 @@
   <depend>rclcpp</depend>
   <depend>sensor_msgs</depend>
   <depend>moveit_core</depend>
+  <depend>moveit_msgs</depend>
+  <depend>shape_msgs</depend>
   <depend>srdfdom</depend>
   <depend>urdf</depend>
   <depend>gz_transport_vendor</depend>
   <depend>gz_msgs_vendor</depend>
   <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>rosbag2_py</exec_depend>
+  <exec_depend>rosbag2_storage_mcap</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>tf2_ros_py</exec_depend>
   <export><build_type>ament_cmake</build_type></export>
 </package>

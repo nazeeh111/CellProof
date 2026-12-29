@@ -1,0 +1,5 @@
+Observed 496 time-aligned ROS joint states
+MoveIt bounds, collision obstacle and signed tool controls passed.
+Gazebo observed all 496 commanded pose triples.
+Checked 496 sampled configurations and published recorded joint states.
+Checked 4464 CDR messages, 1488 TF lookups and 1488 Gazebo poses

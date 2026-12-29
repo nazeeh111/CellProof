@@ -1,0 +1,33 @@
+{
+  "bag": "dd5bba31148783b41ae98e20f76dbabb37f6e87d1d657581b06d19eb6c913c1b",
+  "channels": {
+    "/cellproof/edited_good": 496,
+    "/cellproof/edited_reject": 496,
+    "/cellproof/original_good": 496,
+    "/cellproof/original_reject": 496,
+    "/cellproof/physical_good": 496,
+    "/cellproof/physical_reject": 496,
+    "/cellproof/receipt": 496,
+    "/cellproof/recorded_joint_states": 496,
+    "/cellproof/recorded_transforms": 496
+  },
+  "edited": [
+    2,
+    1
+  ],
+  "first_excess_ms": 1070,
+  "messages": 4464,
+  "moveit_states": 496,
+  "original": [
+    3,
+    1
+  ],
+  "physical": [
+    2,
+    1
+  ],
+  "pose_checks": 1488,
+  "ros_received": 496,
+  "scene_frames": 496,
+  "tf_lookups": 1488
+}

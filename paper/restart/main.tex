@@ -1,0 +1,502 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},pdftitle={How much state must survive a sorting controller restart?}]{hyperref}
+\definecolor{mark}{HTML}{15596C}
+\definecolor{error}{HTML}{9C422B}
+\definecolor{pale}{HTML}{DFE9EA}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\parindent}{1.1em}
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\rev}{\operatorname{rev}}
+\newcommand{\bits}{\operatorname{bits}}
+\input{tables.tex}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries How much state must survive a\\[3pt]sorting controller restart?\par}
+\vspace{7pt}
+{\large Exact recovery with a persistent receiver and one outstanding release\par}
+\vspace{10pt}
+Nazeeh Abdul-Hadi
+\end{center}
+
+\begin{abstract}
+A sorting task can lose an already published credit for one scan and
+still finish with correct counts. We study a task that restarts between
+scans while its receiver continues. For up to $N$ items, exact recovery
+of the published booking requires $(N+1)(N+2)/2$ retained symbols
+without a receipt, $2N+1$ with the latest receipt number, and $2N$
+with its number and tray. We give matching encoders with one bit
+change per credit. At $N=6$ the three designs use five, four and four
+bits. Compiled controllers reproduced the uninterrupted histories on
+900 simulated orders with two restart schedules each. A marker
+delayed by one scan passed all 504 primary orders but failed on four
+reserved orders when restarted every scan. We characterize the
+vulnerable boundary and exhibit two executions that no decoder of the
+delayed state can distinguish. These results assume a serial receiver
+and an explicit publication model.
+\end{abstract}
+
+\section{A disappearing booking}
+One good workpiece reaches its tray at 606\,ms. A receiver records
+the release. The program credits the piece at 638\,ms. It is then
+reinitialized and its next input image is too old to act on. A
+controller that restores the penultimate booking reports zero at
+660\,ms. The next fresh scan restores one. A comparison made only at
+the end of the job would accept this execution.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Task time (ms)&616&638&660&682\\
+\midrule
+Receipt number at task input&0&1&1&1\\
+Input age (ms)&21&22&44&17\\
+Published good count, on time&0&1&1&1\\
+Published good count, delayed&0&1&\textcolor{error}{\bfseries 0}&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The task period is 22\,ms and the freshness limit is
+42\,ms. Sampling is interrupted for 15\,ms starting at 623\,ms. The
+robot returns at 736\,ms in both runs.
+
+The question is how to recover the booking that was already visible
+to other tasks. Reissuing an action, freezing the cell or allowing a
+later total to overwrite a transient discrepancy changes the question.
+We first count the histories a decoder must distinguish. We then test
+the resulting storage rules under compiled, closed-loop execution.
+
+\clearpage
+\section{A one-receipt model}
+
+An order has at most $N\geq1$ workpieces. Tickets are consecutive
+and begin at one. A release updates a stable receiver with its ticket
+$n$ and tray $b$, where $b=1$ denotes reject. Initially $(n,b)=(0,0)$.
+Images may be delayed but cannot regress. Let $g$ and $r$ be the
+published good and reject counts. The last credited ID is $m=g+r$.
+A correct booking belongs to
+\[
+ \mathcal P_N=\{(g,r)\in\mathbb Z_{\geq0}^{\,2}\mid g+r\leq N\}.
+\]
+A scan is eligible when it has both permission and a fresh image.
+It must credit a new receipt once on the first eligible observation,
+and hold all three fields otherwise. On a restart the decoder must
+recover the previous booking before applying this rule.
+
+\lead{One outstanding release.}
+At the recovering scan $n\in\{m,m+1\}$. A receipt with $n=m>0$
+comes from the published prefix, so the indicated tray has a
+positive count. For $n=m+1$ the tray may be either value.
+No additional information about the order is supplied.
+
+In the simulated cell the robot takes one ticket at a time. A new grip
+requires a permitted, fresh image of the next part. That image already
+includes the preceding release. The correct task credits that release
+before the next transfer can complete. A delayed command for an old
+ticket cannot start another transfer. Together with nonregressing
+images this gives the stated bound for the reference controller. For a
+different line it is an assumption to check.
+
+\lead{The information question.}
+Let $z$ be the observation available for restoration. It is empty,
+$n$, or $(n,b)$. An encoder $E$ of the previous prefix must admit a
+decoder $D$ satisfying
+\[
+ D\bigl(E(g,r),z\bigr)=(g,r)
+ \quad\text{for every admissible }(g,r,z).
+ \tag{1}
+\]
+This is a zero-error problem with side information at the decoder
+\cite{wits}. If two prefixes admit the same $z$, their retained
+symbols must differ. Eligibility cannot rescue a collision because
+the recovering scan may be inhibited in either history.
+
+\lead{Lower bounds.}
+With no observation, counting all prefixes gives
+$|\mathcal P_N|=(N+1)(N+2)/2$. With $n=N$, the prefix lengths
+$N-1$ and $N$ admit $N$ and $N+1$ different reject counts.
+A decoder using the ID needs at least $2N+1$ symbols. Further fixing
+$b=0$ removes just the all-reject prefix of length $N$. All $N$
+shorter prefixes still admit a good last delivery. This yields $2N$
+symbols. These arguments count distinct required bookings even if
+the encoder were allowed to depend on the entire preceding history.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llcr@{}}
+\toprule
+Visible to decoder & Possible $m$ & Possible $r$ & Bookings\\
+\midrule
+Nothing & $0,\ldots,6$ & $0,\ldots,m$ & 28\\
+$n=6$ & $5$ or $6$ & $0,\ldots,m$ & 13\\
+$n=6,\ b=0$ & $5$ or $6$ & $0,\ldots,5$ & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent With six tickets and a good last delivery, five rejects
+could mean either that five pieces have been credited and the good
+piece is pending or that all six have been credited. Only the latter
+history permits a published good count of one.
+
+\clearpage
+\section{Encoders attaining the bounds}
+
+Write $d=g-r=m-2r$. Each new booking changes $d$ by one in
+absolute step size. With a receipt number, $m$ is the unique member
+of $\{n-1,n\}\cap[0,N]$ with the parity of $d$. Hence
+\[
+              g=(m+d)/2,\qquad r=(m-d)/2.
+ \tag{2}
+\]
+The $2N+1$ values $-N,\ldots,N$ suffice. With the tray available we
+retain $d\bmod 2N$. Only $-N$ and $N$ collide and both imply $m=N$.
+The last delivery then distinguishes all rejects from all good.
+This proves equality in the two receipt bounds. The no-input bound
+is attained by an injective numbering of the triangle.
+
+\lead{One-bit updates.}
+Define the reflected Gray label $\gr(j)=j\oplus\lfloor j/2\rfloor$,
+where $\oplus$ denotes bitwise exclusive or. Consecutive labels
+differ in one bit \cite{gray}. Use
+$\gr(N+d)\oplus\gr(N)$ for an ID-only marker. The second term sets
+the initial word to zero. To close the cycle when the tray is
+available, put $k=\lceil\log_2 N\rceil$, $i=d\bmod 2N$ and set
+\[
+ E_T(i)=
+ \begin{cases}
+  \gr(i),&0\leq i<N,\\
+  2^k+\gr(2N-1-i),&N\leq i<2N .
+ \end{cases}
+ \tag{3}
+\]
+The two halves traverse the same path in opposite directions with
+different high bits. Both junctions change just that bit. This uses
+$\lceil\log_2(2N)\rceil$ bits, attaining the counting bound.
+For $N=6$ the labels around the cycle are
+$0,1,3,2,6,7,15,14,10,11,9,8$.
+
+\lead{Without a receipt.}
+Let $h=\lceil\log_2(N+1)\rceil$. Use $w=2h$ if $N=2^h-1$ and
+$w=2h-1$ otherwise. Reverse the low $w$ bits, including leading zeros,
+in the second term of
+\[
+           E_0(g,r)=\gr(g)\oplus\rev_w(\gr(r)).
+ \tag{4}
+\]
+Disjoint bit ranges give immediate injectivity when $w=2h$. In the
+other case the ranges overlap in exactly their highest Gray bit.
+A collision of distinct pairs would require toggling only that bit
+in each label. Inverting Gray labels by successive prefix exclusive
+ors shows this complements all $h$ binary bits. The two good counts
+would sum to $2^h-1$, as would the reject counts. Their combined
+length would exceed $2N$, a contradiction.
+
+Each update changes one coordinate by one. Equation (4) therefore
+changes exactly one bit. At $N=6$ its five bits are necessary for 28
+symbols. In general it is within one bit of the counting bound since
+$N\geq 2^{h-1}$ and $|\mathcal P_N|>2^{2h-3}$. We do not assert
+minimum binary width for every no-input instance. In the disjoint
+case $N=2^h-1$, the stronger inequality
+$|\mathcal P_N|=2^{h-1}(2^h+1)>2^{2h-1}$ makes all $2h$ bits necessary.
+
+\lead{Worked example.}
+For $N=6$ an inhibited recovery scan sees ticket six in the good
+tray. The two five-reject histories on the preceding page have
+$(g,r)=(0,5)$ and $(1,5)$. Their differences are $-5$ and $-4$.
+The cyclic indices are 7 and 8. The stored words are
+$\mathtt{1110}$ and $\mathtt{1010}$. One changed bit records
+whether ticket six was already credited.
+
+\clearpage
+\section{Publication order and an impossibility}
+
+A transition from one word to another may leave an arbitrary mixture
+of their bits in a simple interrupted-write model. When the words
+differ in one bit, every mixture is an endpoint. That fact alone does
+not specify which endpoint is durable. For the positive result we
+assume that the marker for a completed scan becomes durable with
+the booking it publishes. The first scan of a new job starts at zero.
+
+\lead{Repeated reinitialization.}
+The reference task has no other persistent state affecting its
+commands. All non-ledger outputs are recomputed from the current
+image. With on-time publication, (1) restores the reference booking.
+An identical image therefore gives identical next outputs, including
+the same ticket and route. The pending commands, plant and receiver
+are untouched, so the next input also agrees under identical external
+disturbances. Induction gives equality for any set of between-scan
+resets, provided no task invocation is missed and the receiver premise
+continues to hold. This is a conditional statement about the specified
+controller and tick order.
+
+\lead{A pair that storage delay makes indistinguishable.}
+Suppose all durable state at the start of scan $j$ is a deterministic
+function of the history only through scan $j-2$. The following two
+executions share that history. A single good piece was released at
+554\,ms. A 10\,ms task sees its receipt at 570\,ms. Both executions
+restart at 580\,ms.
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Permit interruption & Booking at 560 & Booking at 570 & Required at 580\\
+\midrule
+$[580,581)$ ms &0&1&1\\
+$[570,581)$ ms &0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent At 580\,ms both tasks receive exactly
+$(0,1,0,0,0,0,0,1,0,1,1,0,1,1)$, in the input order given below.
+The current time and the durable history are identical. A deterministic
+decoder must give the same answer and therefore cannot satisfy both
+bookings. Increasing the capacity of a delayed field cannot fix this
+pair. A separate surviving record of the 570\,ms publication would
+change the information model.
+
+\lead{Predicting the vulnerable boundary.}
+Let $a_j$ indicate eligibility and $n_j$ the receipt in scan $j$. Let
+$m_j$ denote the credited ID just after the uninterrupted scan. For
+an isolated restart with a marker one scan behind, suppose also that
+$n_j=m_{j-1}$ whenever scan $j-1$ advanced the booking. The exact
+condition for a first-scan discrepancy is
+\[
+             (m_{j-1}>m_{j-2})\ \land\ \neg a_j .
+ \tag{5}
+\]
+Indeed, without an advance the marker is current. With an advance
+the restored prefix is one behind. An eligible scan immediately
+recredits the same receipt and an inhibited scan cannot. The initial
+booking before the first scan is zero.
+
+\clearpage
+\section{Checking the compiled programs}
+
+We used a serial conveyor, photoeye, settling stop, inspection result,
+single-transfer robot and two receiving trays. The plant advances in
+integer milliseconds. On a tick, pending outputs are delivered, the
+bus may sample, available frames arrive, a due task runs, and the
+plant advances. A release on tick $t$ is first visible in a sample
+strictly after $t$. Samples are accepted in nondecreasing timestamp
+order. Permission is local and an image expires above 42\,ms of age.
+
+The fourteen inputs are permit, freshness, beam, seated, moving,
+inspection ready, reject grade, drive ready, jam, robot ready, busy,
+last tray, part ID and receipt ID. The nine outputs are belt, servo,
+grip, route, requested ticket, good count, reject count, credited ID
+and phase. MATIEC translates each Structured Text function block
+to C. At a reset the fixture recreates the instance and installs only
+the stated fields. The clock, outstanding commands and plant continue.
+
+\lead{A finite enumeration.}
+An independent checker first drives the compiled blocks through every
+order up to six pieces and observes the markers. It enumerates the
+possible histories of the received prefix separately. There are 85
+distinct $(m,r,n,b)$ tuples. For each tuple it tests all $2^{11}$
+other Boolean images and seven current ticket values, comparing all
+nine outputs, the next word and successful decoding with the transition
+rule. Some inputs in this Cartesian product are physically implausible.
+This check covers $85\cdot 2^{11}\cdot7=1{,}218{,}560$ first scans per
+decoder. All agree. At 3,900\,ms the simulated line itself realizes
+12 distinct required bookings with identical fourteen-word inputs.
+A thirteenth appears if the tray field is hidden.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Encoding & Useful bits & Edges with hybrids & Hybrid words\\
+\midrule
+\BitRows
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Each of the 42 edges adds one good or one reject.
+An edge changing $q$ bits contributes $2^q-2$ hybrid words, counted
+separately on each edge. The reference encodings are $8g+r$ and
+$m(m+1)/2+r$. These counts describe possible mixtures without
+assigning a probability to the write process. The implementation
+stores each marker in one 32-bit signed field.
+
+\lead{A second compilation path.}
+Ten periodic task configurations exercised the generated scheduler.
+Another test ran 45 local worker instances across 15 software jobs.
+An isolated in-process TCP stack moved 5,190 scan images using
+10,380 Modbus transactions. Recreated workers matched the direct
+compiled runs, including the expected negative controls. The
+supervisor explicitly retained the simulated marker.
+
+\clearpage
+\section{Closed-loop comparisons}
+
+The primary panel contains the $2^1+\cdots+2^6=126$ nonempty grade
+strings, each under two plant laws, with and without an interruption
+sequence. Nominal motion uses a driven belt and coasting stop. The
+alternate law changes acceleration, drag, load-dependent slip, transfer
+time, inspection time and bus jitter. The disturbed job combines a
+temporary obstruction, delayed packets and a 1\,ms loss of permission
+on the first receipt image of each ticket. Placement uses the original
+uninterrupted controller. All profiles receive the same schedule.
+
+We fixed the compared programs before drawing 396 additional
+jobs with seed 254620412. There are six controls and 24 rounds of
+eight families, paired across both laws. Families include intermittent
+permission, spurious and occluded beams, prolonged coast, obstruction,
+loss of drive and arm readiness, interrupted exposure and packet
+reordering. The generator was already known. Only the draws were
+reserved. All 900 reference jobs passed.
+
+The checker requires ordered service of every piece, correct disposition,
+valid grip conditions, withdrawal of motion on inhibited scans, exact
+booking on each scan, consistent physical history and timely idle
+return. With $L$ pieces and $U$ milliseconds of combined disturbance
+duration, counting overlaps once, the deadline in milliseconds is
+\[
+  \min\{1500L+449,\ 1200L+150+\min(U,900)\}.
+\]
+Missing or suppressing output cannot satisfy completion.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Restore profile & Bad probes & Once passed & Every passed & Hidden\\
+\midrule
+\ProfileRows
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent A probe starts independently at one boundary on the
+reference history and compares the first booking. There are
+630,326 probes per profile, including idle time. The next two columns
+count complete passing jobs out of 900 each. A single cut occurs on the
+scan after the final credit. The other schedule restarts the task on
+every positive scan. The last column counts every-scan failures whose
+two final counts match the actual trays. A split write restores one
+field group from the previous scan and the rest from its predecessor.
+The three-bit profile discards the high bit of (3).
+
+Across 14,400 complete comparisons, the checker reconstructed
+10,099,616 scans from command changes and checked the compiled
+outputs, event history and marker stream. The on-time designs matched
+the reference throughout. Delayed save passed all primary jobs.
+All four reserved every-scan failures of this profile were hidden by
+the final counts. A single restart after the last credit missed all four.
+
+\clearpage
+\section{Targeted follow-up and scope}
+
+Equation (5) was derived after examining the discrepancies. Reconstructing
+$m_j$ from the input images alone located the same four vulnerable
+cuts among all 630,326 isolated delayed-save probes. This retrospective
+agreement motivated two follow-up challenges.
+
+\lead{Shifting the cut.}
+For each combination of task period 4 through 25\,ms, two motion laws
+and two grades, we located the first healthy credit of one workpiece.
+We independently placed a one-millisecond permit interruption and a
+restart at that scan or either of the following two. Only one of the
+nine combinations per baseline failed with delayed storage.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Restart relative to healthy credit}\\
+\cmidrule(l){2-4}
+Interruption begins & Same scan & One later & Two later\\
+\midrule
+Same scan&0&0&0\\
+One later&0&\textcolor{error}{\bfseries 88}&0\\
+Two later&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Each entry is failures out of 88. All 88 failures had correct
+final counts. On-time restoration passed all 792 combinations.
+
+\lead{Letting a sample expire.}
+A separate panel varied the same periods, laws and grades with
+input delays 1, 9 and 17\,ms. We interrupted sampling for 70\,ms,
+starting one millisecond after the acquisition supplying the first
+credit. Let $a$ now denote that sample's age at credit and $P$ the
+task period. If no later sample arrives, the next invocation is
+inhibited precisely when $a+P>42$\,ms. The rule predicted the
+observed 18 delayed-save failures in 264 jobs. The on-time controller
+passed all 264. Searching subintervals of the first failing outage
+by increasing integer duration gave the 15\,ms example on page 1
+after 896 tests. Minimality here is within that outage at a fixed cut.
+
+\lead{An independently implemented conveyor.}
+A second simulator used a first-order drive with slip, compliant
+settling, variable network delays and bin-dependent service. We ran
+each of 126 orders under a clean profile, combined jam and inspection
+interruption, and a profile with permit, link and robot interruptions.
+All 378 no-reset jobs passed. With a fresh task every positive scan,
+each on-time code reproduced all 378 histories. Complete loss of state
+passed six. Four-substep fourth-order integration agreed with the
+closed form on recorded micrometre positions and the discrete event
+sequence. An intentionally overloaded profile failed the production
+requirement under every strategy.
+
+\clearpage
+\section{Interpretation and reproducibility}
+
+Manufacturing restart design can minimize the set of control states
+needed to resume useful operation \cite{restart}. The present question
+concerns the information required to preserve an already published
+booking when the rest of the line keeps running. The relation between
+side information and distinguishable states follows the zero-error
+framework \cite{wits}. Reflected Gray paths are standard
+\cite{gray}. The contribution here is the explicit construction for a
+serial two-tray receiver and the separation of encoding from publication.
+
+Intermittent execution work studies where to checkpoint and which
+computations can be reexecuted \cite{ratchet}. Bounded crash testing
+has also been effective at exposing failures around persistence
+operations \cite{crash}. In this task, the eligibility of the next
+scan controls whether reexecution can hide an old value. Recording
+both the image and the credit makes that boundary testable.
+
+\lead{Reproduction.}
+The accompanying source tree contains the protocol, exact source
+digests, controller listings, input generator, raw command changes
+and per-job verdicts. Run \texttt{make restart-demo} for the five
+reduced discrepancies and \texttt{make restart-proof} for the compiled
+transition matrix. Run \texttt{make restarts} for the panels and
+\texttt{make restart-parity} to compare against a separately compiled
+WebAssembly build. The theoretical encoding formulas were additionally
+enumerated for $N=1,\ldots,64$. The closed-loop programs have a
+six-item cap.
+
+\lead{Limitations.}
+The results do not estimate industrial failure rates. The receiver,
+clock and publication assumptions require independent validation.
+Partitioned power loss, interruption during execution, multiple
+outstanding receipts and lost receiver state can all invalidate the
+model. The simulated storage semantics are imposed by a fixture.
+No physical persistence, safety function or certification was tested.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{restart} K. Andersson, B. Lennartson, P. Falkman and M. Fabian.
+Generation of restart states for manufacturing cell controllers.
+\emph{Control Engineering Practice} 19(9), 1014--1022, 2011.
+\href{https://doi.org/10.1016/j.conengprac.2011.05.013}{doi:10.1016/j.conengprac.2011.05.013}.
+\bibitem{wits} H. S. Witsenhausen. The zero-error side information problem and
+chromatic numbers. \emph{IEEE Transactions on Information Theory} 22(5),
+592--593, 1976.
+\href{https://doi.org/10.1109/TIT.1976.1055607}{doi:10.1109/TIT.1976.1055607}.
+\bibitem{gray} T. M\"utze. Combinatorial Gray codes---an updated survey.
+\href{https://arxiv.org/abs/2202.01280v4}{arXiv:2202.01280v4}, 2024.
+\bibitem{ratchet} J. Van Der Woude and M. Hicks.
+\href{https://www.usenix.org/conference/osdi16/technical-sessions/presentation/vanderwoude}{Intermittent computation without hardware support or programmer intervention}.
+In \emph{12th USENIX OSDI}, 17--32, 2016.
+\bibitem{crash} J. Mohan, A. Martinez, S. Ponnapalli, P. Raju and V. Chidambaram.
+\href{https://www.usenix.org/conference/osdi18/presentation/mohan}{Finding crash-consistency bugs with bounded black-box crash testing}.
+In \emph{13th USENIX OSDI}, 33--50, 2018.
+\end{thebibliography}
+\end{document}

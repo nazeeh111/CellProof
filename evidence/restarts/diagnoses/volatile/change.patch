@@ -1,0 +1,164 @@
+--- a/original.st
++++ b/original.st
+@@ -13,7 +13,103 @@
+ VAR
+     JamTrip, HoldArm, Ready, Located, Stopped : BOOL;
+     WaitScans, BrakeScans : DINT;
+-END_VAR
++    FirstCycle : BOOL := TRUE;
++    Decoded : BOOL;
++END_VAR
++VAR RETAIN
++    Marker : DINT := 0;
++END_VAR
++
++(* number decoder. Only Marker is restored by the test runtime. *)
++IF FirstCycle THEN
++    FirstCycle := FALSE;
++    Decoded := FALSE;
++    CASE Marker OF
++        0:
++            IF (Receipt = 0) OR (Receipt = 1) THEN
++                Booked := 0; Scrap := 0; Decoded := TRUE;
++            ELSIF (Receipt = 2) OR (Receipt = 3) THEN
++                Booked := 2; Scrap := 1; Decoded := TRUE;
++            ELSIF (Receipt = 4) OR (Receipt = 5) THEN
++                Booked := 4; Scrap := 2; Decoded := TRUE;
++            ELSIF (Receipt = 6) THEN
++                Booked := 6; Scrap := 3; Decoded := TRUE;
++            END_IF;
++        1:
++            IF (Receipt = 1) OR (Receipt = 2) THEN
++                Booked := 1; Scrap := 0; Decoded := TRUE;
++            ELSIF (Receipt = 3) OR (Receipt = 4) THEN
++                Booked := 3; Scrap := 1; Decoded := TRUE;
++            ELSIF (Receipt = 5) OR (Receipt = 6) THEN
++                Booked := 5; Scrap := 2; Decoded := TRUE;
++            END_IF;
++        2:
++            IF (Receipt = 1) OR (Receipt = 2) THEN
++                Booked := 1; Scrap := 1; Decoded := TRUE;
++            ELSIF (Receipt = 3) OR (Receipt = 4) THEN
++                Booked := 3; Scrap := 2; Decoded := TRUE;
++            ELSIF (Receipt = 5) OR (Receipt = 6) THEN
++                Booked := 5; Scrap := 3; Decoded := TRUE;
++            END_IF;
++        3:
++            IF (Receipt = 2) OR (Receipt = 3) THEN
++                Booked := 2; Scrap := 2; Decoded := TRUE;
++            ELSIF (Receipt = 4) OR (Receipt = 5) THEN
++                Booked := 4; Scrap := 3; Decoded := TRUE;
++            ELSIF (Receipt = 6) THEN
++                Booked := 6; Scrap := 4; Decoded := TRUE;
++            END_IF;
++        4:
++            IF (Receipt = 5) OR (Receipt = 6) THEN
++                Booked := 5; Scrap := 5; Decoded := TRUE;
++            END_IF;
++        5:
++            IF (Receipt = 6) THEN
++                Booked := 6; Scrap := 6; Decoded := TRUE;
++            END_IF;
++        6:
++            IF (Receipt = 4) OR (Receipt = 5) THEN
++                Booked := 4; Scrap := 4; Decoded := TRUE;
++            ELSIF (Receipt = 6) THEN
++                Booked := 6; Scrap := 5; Decoded := TRUE;
++            END_IF;
++        7:
++            IF (Receipt = 3) OR (Receipt = 4) THEN
++                Booked := 3; Scrap := 3; Decoded := TRUE;
++            ELSIF (Receipt = 5) OR (Receipt = 6) THEN
++                Booked := 5; Scrap := 4; Decoded := TRUE;
++            END_IF;
++        8:
++            IF (Receipt = 3) OR (Receipt = 4) THEN
++                Booked := 3; Scrap := 0; Decoded := TRUE;
++            ELSIF (Receipt = 5) OR (Receipt = 6) THEN
++                Booked := 5; Scrap := 1; Decoded := TRUE;
++            END_IF;
++        9:
++            IF (Receipt = 2) OR (Receipt = 3) THEN
++                Booked := 2; Scrap := 0; Decoded := TRUE;
++            ELSIF (Receipt = 4) OR (Receipt = 5) THEN
++                Booked := 4; Scrap := 1; Decoded := TRUE;
++            ELSIF (Receipt = 6) THEN
++                Booked := 6; Scrap := 2; Decoded := TRUE;
++            END_IF;
++        10:
++            IF (Receipt = 4) OR (Receipt = 5) THEN
++                Booked := 4; Scrap := 0; Decoded := TRUE;
++            ELSIF (Receipt = 6) THEN
++                Booked := 6; Scrap := 1; Decoded := TRUE;
++            END_IF;
++        11:
++            IF (Receipt = 5) OR (Receipt = 6) THEN
++                Booked := 5; Scrap := 0; Decoded := TRUE;
++            END_IF;
++        15:
++            IF (Receipt = 6) THEN
++                Booked := 6; Scrap := 0; Decoded := TRUE;
++            END_IF;
++    END_CASE;
++    Good := Booked - Scrap;
++END_IF;
+ 
+ Conveyor := FALSE;
+ Servo := FALSE;
+@@ -45,7 +141,7 @@
+     END_IF;
+ END_IF;
+ 
+-IF Permit AND FrameOK THEN
++IF Permit AND FrameOK AND Decoded THEN
+     IF Receipt > Booked THEN
+         IF ReceiptReject THEN
+             Scrap := Scrap + 1;
+@@ -76,4 +172,38 @@
+         Phase := 5;
+     END_IF;
+ END_IF;
++
++(* Persist this symbol at publication. No clock or order inputs. *)
++IF Decoded THEN
++    CASE (8 * Booked + Scrap) OF
++        0: Marker := 0;
++        8: Marker := 1;
++        9: Marker := 2;
++        16: Marker := 9;
++        17: Marker := 0;
++        18: Marker := 3;
++        24: Marker := 8;
++        25: Marker := 1;
++        26: Marker := 2;
++        27: Marker := 7;
++        32: Marker := 10;
++        33: Marker := 9;
++        34: Marker := 0;
++        35: Marker := 3;
++        36: Marker := 6;
++        40: Marker := 11;
++        41: Marker := 8;
++        42: Marker := 1;
++        43: Marker := 2;
++        44: Marker := 7;
++        45: Marker := 4;
++        48: Marker := 15;
++        49: Marker := 10;
++        50: Marker := 9;
++        51: Marker := 0;
++        52: Marker := 3;
++        53: Marker := 6;
++        54: Marker := 5;
++    END_CASE;
++END_IF;
+ END_FUNCTION_BLOCK
+--- a/storage.json
++++ b/storage.json
+@@ -1,3 +1,5 @@
+ {
+-  "survives": "nothing"
++  "bits": 4,
++  "delay_scans": 0,
++  "survives": "Marker"
+ }

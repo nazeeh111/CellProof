@@ -1,6 +1,6 @@
 # Build and evidence guide
 
-From the repository root, `make replay` bootstraps the two native dependencies using immutable Git revisions. A clean build requires network access to the upstream Git repositories once. The replay itself uses only the private simulated loop interface. The test suite uses Python's standard library. The optional paths below have additional requirements.
+From the repository root, `make replay` bootstraps the two native dependencies using immutable Git revisions. A clean build requires network access to the upstream Git repositories once. The replay itself uses only the private simulated loop interface. The test suite uses the Python standard library and Node 22+ for compiler comparisons. The optional paths below have additional requirements.
 
 | Command | Extra requirement | Observation |
 |---|---|---|
@@ -36,15 +36,26 @@ From the repository root, `make replay` bootstraps the two native dependencies u
 | make electrical | ngspice 47 or NGSPICE set to the executable | Compare a transient solution to closed-form values |
 | make recording | Python standard library only | Reconcile counts, transforms and receiving trays from the ROS 2 recording and robot models |
 | make bag | mcap 1.7.0 and mcap-ros2-support 0.7.0 | Encode and read back the ROS 2 observation file |
-| make paper | pdfLaTeX, amsmath, amssymb, geometry, booktabs, xcolor, hyperref, pdftoppm | Recheck all three papers, package two TeX files per article, extract, compile three times without shell escape and render all pages |
+| make paper | pdfLaTeX, amsmath, amssymb, geometry, booktabs, xcolor, hyperref, pdftoppm | Recheck all four papers, package two TeX files per article, extract, compile three times without shell escape and render all pages |
 | make inspection-paper | Same as make paper | Build only the article on repeated camera readings |
 | make replay-paper | Same as make paper | Build only the article on sensor-triggered replay |
 
+| make restart-paper | Same as make paper | Build the state recovery article and compare its data with the raw records |
+| make ticket-demo | Node 22+ | Recompile imported examples, apply edits, check identity, source decisions and negative controls |
+| make ticket-exports | Node 22+ | Rebuild the three portable HTML and Node tests and evidence, then compare bytes |
+| make ticket-checks | None | Run 1,056 extra native comparisons and check a separate correction on the original tape |
+| make restart-demo | Node 22+ | Reproduce five minimized resets, apply each patch and check a communication outage |
+| make restart-proof | None | Enumerate the marker formulas through 64 and test the three six-part decoders in compiled code |
+| make restart-projects | None | Compile ten full IEC task models and verify simulated retention behavior |
+| make restarts | Node 22+ | Regenerate the restart panels, process experiments, timing neighbors and separate line |
+| make restart-parity | Node 22+ | Match all 14,400 closed loops and 5,042,608 boundary probes to the native records |
+| make robot-readback | None | Independently decode MCAP and compare two recorded Gazebo playback runs, ROS and MoveIt |
+
 ## Operator build
 
-The single file under output contains 32 distinct compiled function blocks including the camera variants, the native plant compiled for WebAssembly, the parametric scene and the downloadable record set. The browser never compiles uploaded source. It can import plain scenario JSON or its own export. A [Timing lab download](replay.md) includes both line configurations and a complete set of rule outcomes. A [Camera lab download](inspection.md) includes every output change. Its independent checker reconstructs the image and motion from those changes. Use the CLI on trusted local ST for changes.
+The single file under output contains 35 distinct compiled function blocks including the camera and restart variants, the native plant compiled for WebAssembly, the parametric scene and the downloadable record set. For local .st files the [declaration adapter](import.md) and bounded compiler emit a separate WebAssembly scan module. Plain scenario JSON and self-contained regressions can be reopened offline. A [Timing lab download](replay.md) includes both line configurations and a complete set of rule outcomes. A [Camera lab download](inspection.md) includes every output change. Its independent checker reconstructs the image and motion from those changes. Use the CLI on trusted local ST for changes.
 
-Set WASI_CC to the SDK's clang. The builder retains each generated data layout and function body. Each program has its own type, initializer and scan wrapper. The eight examples use one 14-input, 9-output interface. The freestanding ABI implements just the Boolean, signed integer and minimum operations required by these blocks. It has no imported functions. The motion comparison cross-checks the display and robot limits on a separate sweep. A new IEC type or function requires a deliberate port and new parity checks. The generated bundle can be run without the SDK. The parity check compares every row and event on 16 archived runs and 940 additional native and WebAssembly runs.
+Set WASI_CC to the SDK's clang. The builder retains each generated data layout and function body. Each program has its own type, initializer and scan wrapper. The eight examples use one 14-input, 9-output interface. The freestanding plant module has no imports. For local Structured Text the scan callback temporarily occupies one reserved table slot. The ordinary scan module imports the process memory alone. Instrumented replays use private memory and a scalar observer, and must reproduce every original output. The motion comparison cross-checks the display and robot limits on a separate sweep. A new IEC type or function requires a deliberate port and new parity checks. The generated bundle can be run without the SDK. The parity check compares every row and event on 16 archived runs and 940 additional native and WebAssembly runs.
 
 The optional DOM test uses linkedom's worker module. Set DOM_MODULE to an absolute worker.js path for a local source checkout. It exercises the packaged scripts, controls and canvases without launching a browser. It cannot establish CSS layout or compatibility in a particular browser. The separate browser test was not validated on the build host.
 

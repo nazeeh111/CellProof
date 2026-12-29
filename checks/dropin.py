@@ -114,6 +114,7 @@ def simpler(c):
 def minimize_check(block, c, expected):
     f = c.faults[0]
     controls = {}
+    last_id = max(expected["ticket"], expected["credited"])
 
     def try_case(smaller):
         if smaller.lot not in controls:
@@ -121,7 +122,9 @@ def minimize_check(block, c, expected):
         control = controls[smaller.lot]
         result = failure(control, simulate(block, smaller)) if smaller.faults else None
         require(
-            not result or any(result[k] != expected[k] for k in ("kind", "ticket", "credited")),
+            smaller.lot[:last_id] != c.lot[:last_id]
+            or not result
+            or any(result[k] != expected[k] for k in ("kind", "ticket", "credited")),
             "A smaller input retains the selected wrong credit",
         )
 
@@ -138,6 +141,12 @@ def minimize_check(block, c, expected):
             for at in range(start + 1, seen.ms - seen.age + 1):
                 if at + duration <= c.deadline:
                     try_case(replace(c, faults=(Fault("link", at, duration),)))
+                    shorter += 1
+    else:
+        for start in range(f.at, f.at + f.span):
+            for stop in range(start + 1, f.at + f.span + 1):
+                if stop - start < f.span:
+                    try_case(replace(c, faults=(Fault("pause", start, stop - start),)))
                     shorter += 1
     return count, shorter
 
@@ -277,6 +286,8 @@ def evaluate(doc, original, fixed=None, wire=False):
         and doc["request"]["kind"] in ("either", sig["kind"]),
         "Search parameters differ",
     )
+    end = max(sig["ticket"], sig["credited"])
+    require(c.lot[:end] == initial.lot[:end], "Reduction changed workpiece grades")
     prior = failure(simulate(old, request), simulate(old, initial))
     require(
         prior and all(prior[k] == sig[k] for k in ("kind", "ticket", "credited")),
@@ -352,11 +363,34 @@ if __name__ == "__main__":
     parser.add_argument("--original", type=Path, required=True)
     parser.add_argument("--fix", type=Path)
     parser.add_argument("--wire", action="store_true")
+    parser.add_argument(
+        "--challenge-seed",
+        type=int,
+        help="Also run 352 additional native checks, including a separate plant",
+    )
     parser.add_argument("--out", type=Path, default=ROOT / "out/ticket-verdict.json")
     options = parser.parse_args()
     src = options.original.read_bytes().decode("utf-8")
     fix = options.fix.read_bytes().decode("utf-8") if options.fix else None
-    result = evaluate(read(options.regression), src, fix, options.wire)
+    document = read(options.regression)
+    result = evaluate(document, src, fix, options.wire)
+    if fix is not None and result["accepted"]:
+        from checks.reserve import all_orders
+
+        sweep = all_orders(src, fix, document["mapping"])
+        result["orders"] = sweep
+        result["accepted"] &= sweep["passed"] == sweep["total"]
+        print("All work orders", sweep["passed"], "of", sweep["total"], flush=True)
+    if options.challenge_seed is not None:
+        from checks.reserve import evaluate as challenge
+
+        require(fix is not None, "Supply a trusted --fix to run additional challenges")
+        held = challenge(
+            src, fix, document["mapping"], options.challenge_seed, options.out.with_suffix(".jsonl.gz")
+        )
+        result["additional"] = held
+        result["accepted"] &= held["passed"] == held["total"]
+        print("Additional native tests", held["passed"], "of", held["total"], flush=True)
     save(options.out, result)
     print("Reproduced", result["wrong_credit"], "on", result["recorded_inputs"], "inputs")
     if fix is not None:

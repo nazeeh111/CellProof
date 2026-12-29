@@ -1,0 +1,912 @@
+{
+  "requirements": "2d5692fa33308e68ac0ad09dcdd1820d7d4597754ec50b10f8aa277b4eac705f",
+  "scans": 5190,
+  "scenarios": {
+    "pending-blind": {
+      "audit": {
+        "deposits": [
+          554
+        ],
+        "failures": {},
+        "home_ms": 685,
+        "limit_ms": 1361,
+        "passed": true
+      },
+      "capture": "badcd9217ab16d950dfab966cda2c157150dc6890485366b647db238819b90d6",
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 570,
+            "kind": "pause",
+            "span": 11
+          }
+        ],
+        "lot": "G",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "cuts": [
+        580
+      ],
+      "policy": "blind",
+      "started": 2,
+      "tcp": {
+        "packets": 826,
+        "request_bytes": 10388,
+        "response_bytes": 7644,
+        "scans": 196,
+        "transactions": 392
+      },
+      "trace": "d786581bb9c034f72deea6ad809ba1638bce62bc499853149b43973756e0be60",
+      "words_supplied_by_scan": [
+        [
+          0,
+          0
+        ],
+        [
+          58,
+          0
+        ]
+      ]
+    },
+    "pending-late": {
+      "audit": {
+        "deposits": [
+          554
+        ],
+        "failures": {},
+        "home_ms": 685,
+        "limit_ms": 1361,
+        "passed": true
+      },
+      "capture": "e1174a38ff0b9d01a7cffc083c303a51c43412ec5a11f5757a8114f5304a3635",
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 570,
+            "kind": "pause",
+            "span": 11
+          }
+        ],
+        "lot": "G",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "cuts": [
+        580
+      ],
+      "policy": "late",
+      "started": 2,
+      "tcp": {
+        "packets": 825,
+        "request_bytes": 10388,
+        "response_bytes": 7644,
+        "scans": 196,
+        "transactions": 392
+      },
+      "trace": "d786581bb9c034f72deea6ad809ba1638bce62bc499853149b43973756e0be60",
+      "words_supplied_by_scan": [
+        [
+          0,
+          0
+        ],
+        [
+          58,
+          0
+        ]
+      ]
+    },
+    "pending-number": {
+      "audit": {
+        "deposits": [
+          554
+        ],
+        "failures": {},
+        "home_ms": 685,
+        "limit_ms": 1361,
+        "passed": true
+      },
+      "capture": "b27688120d724798b2c03b6c1a4ead9f6c4d1b750735abbc9902bec90e20ffb6",
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 570,
+            "kind": "pause",
+            "span": 11
+          }
+        ],
+        "lot": "G",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "cuts": [
+        580
+      ],
+      "policy": "number",
+      "started": 2,
+      "tcp": {
+        "packets": 825,
+        "request_bytes": 10388,
+        "response_bytes": 7644,
+        "scans": 196,
+        "transactions": 392
+      },
+      "trace": "d786581bb9c034f72deea6ad809ba1638bce62bc499853149b43973756e0be60",
+      "words_supplied_by_scan": [
+        [
+          0,
+          0
+        ],
+        [
+          58,
+          0
+        ]
+      ]
+    },
+    "pending-tray": {
+      "audit": {
+        "deposits": [
+          554
+        ],
+        "failures": {},
+        "home_ms": 685,
+        "limit_ms": 1361,
+        "passed": true
+      },
+      "capture": "32f24fc745219345f217809ddad43314507958133ee811f88b24e9e4d2a9a65e",
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 570,
+            "kind": "pause",
+            "span": 11
+          }
+        ],
+        "lot": "G",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "cuts": [
+        580
+      ],
+      "policy": "tray",
+      "started": 2,
+      "tcp": {
+        "packets": 824,
+        "request_bytes": 10388,
+        "response_bytes": 7644,
+        "scans": 196,
+        "transactions": 392
+      },
+      "trace": "d786581bb9c034f72deea6ad809ba1638bce62bc499853149b43973756e0be60",
+      "words_supplied_by_scan": [
+        [
+          0,
+          0
+        ],
+        [
+          58,
+          0
+        ]
+      ]
+    },
+    "pending-volatile": {
+      "audit": {
+        "deposits": [
+          554
+        ],
+        "failures": {},
+        "home_ms": 685,
+        "limit_ms": 1361,
+        "passed": true
+      },
+      "capture": "16eed0360d630c29fa056589787265a091605acdba01d4335f62597cbbe71ff9",
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 570,
+            "kind": "pause",
+            "span": 11
+          }
+        ],
+        "lot": "G",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "cuts": [
+        580
+      ],
+      "policy": "volatile",
+      "started": 2,
+      "tcp": {
+        "packets": 825,
+        "request_bytes": 10388,
+        "response_bytes": 7644,
+        "scans": 196,
+        "transactions": 392
+      },
+      "trace": "d786581bb9c034f72deea6ad809ba1638bce62bc499853149b43973756e0be60",
+      "words_supplied_by_scan": [
+        [
+          0,
+          0
+        ],
+        [
+          58,
+          0
+        ]
+      ]
+    },
+    "published-blind": {
+      "audit": {
+        "deposits": [
+          554
+        ],
+        "failures": {},
+        "home_ms": 673,
+        "limit_ms": 1351,
+        "passed": true
+      },
+      "capture": "1e963877a5bf4f369b04aed7a3589dfdd545e0663d1d04b14ed592f7fcd11bd8",
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 580,
+            "kind": "pause",
+            "span": 1
+          }
+        ],
+        "lot": "G",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "cuts": [
+        580
+      ],
+      "policy": "blind",
+      "started": 2,
+      "tcp": {
+        "packets": 825,
+        "request_bytes": 10388,
+        "response_bytes": 7644,
+        "scans": 196,
+        "transactions": 392
+      },
+      "trace": "ca1a36ab7be351dc9613d5959238e51490c73a00af32a714fb5bf014aafdcbcf",
+      "words_supplied_by_scan": [
+        [
+          0,
+          0
+        ],
+        [
+          58,
+          1
+        ]
+      ]
+    },
+    "published-late": {
+      "audit": {
+        "deposits": [
+          554
+        ],
+        "failures": {
+          "A04": {
+            "ms": 580,
+            "reason": "Expected credit through 1, got G=0 R=0 ID=0"
+          }
+        },
+        "home_ms": 673,
+        "limit_ms": 1351,
+        "passed": false
+      },
+      "capture": "3fbb2dd405e5f2db4e995dc92dfee20cb232d2967f70b3180e5f04a16ed328ca",
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 580,
+            "kind": "pause",
+            "span": 1
+          }
+        ],
+        "lot": "G",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "cuts": [
+        580
+      ],
+      "policy": "late",
+      "started": 2,
+      "tcp": {
+        "packets": 826,
+        "request_bytes": 10388,
+        "response_bytes": 7644,
+        "scans": 196,
+        "transactions": 392
+      },
+      "trace": "e566cd38b202a8a3f0ce51cd88dc2551d03e8bff4e749b8d6ef8aff868a9b462",
+      "words_supplied_by_scan": [
+        [
+          0,
+          0
+        ],
+        [
+          58,
+          0
+        ]
+      ]
+    },
+    "published-number": {
+      "audit": {
+        "deposits": [
+          554
+        ],
+        "failures": {},
+        "home_ms": 673,
+        "limit_ms": 1351,
+        "passed": true
+      },
+      "capture": "ecbbced8ac204275ce3cbd066b947103cee68eb422e908a09fc2487a7ae6d7fa",
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 580,
+            "kind": "pause",
+            "span": 1
+          }
+        ],
+        "lot": "G",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "cuts": [
+        580
+      ],
+      "policy": "number",
+      "started": 2,
+      "tcp": {
+        "packets": 825,
+        "request_bytes": 10388,
+        "response_bytes": 7644,
+        "scans": 196,
+        "transactions": 392
+      },
+      "trace": "ca1a36ab7be351dc9613d5959238e51490c73a00af32a714fb5bf014aafdcbcf",
+      "words_supplied_by_scan": [
+        [
+          0,
+          0
+        ],
+        [
+          58,
+          1
+        ]
+      ]
+    },
+    "published-tray": {
+      "audit": {
+        "deposits": [
+          554
+        ],
+        "failures": {},
+        "home_ms": 673,
+        "limit_ms": 1351,
+        "passed": true
+      },
+      "capture": "657b8476364c1139796465a685537c656a058010518548d3e6cdd895499d2262",
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 580,
+            "kind": "pause",
+            "span": 1
+          }
+        ],
+        "lot": "G",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "cuts": [
+        580
+      ],
+      "policy": "tray",
+      "started": 2,
+      "tcp": {
+        "packets": 825,
+        "request_bytes": 10388,
+        "response_bytes": 7644,
+        "scans": 196,
+        "transactions": 392
+      },
+      "trace": "ca1a36ab7be351dc9613d5959238e51490c73a00af32a714fb5bf014aafdcbcf",
+      "words_supplied_by_scan": [
+        [
+          0,
+          0
+        ],
+        [
+          58,
+          1
+        ]
+      ]
+    },
+    "published-volatile": {
+      "audit": {
+        "deposits": [
+          554
+        ],
+        "failures": {
+          "A04": {
+            "ms": 580,
+            "reason": "Expected credit through 1, got G=0 R=0 ID=0"
+          }
+        },
+        "home_ms": 673,
+        "limit_ms": 1351,
+        "passed": false
+      },
+      "capture": "3d66077ad1564b62f1735c448af5acd91cff82c14eb475819a0d8a2ac9233d62",
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 580,
+            "kind": "pause",
+            "span": 1
+          }
+        ],
+        "lot": "G",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "cuts": [
+        580
+      ],
+      "policy": "volatile",
+      "started": 2,
+      "tcp": {
+        "packets": 825,
+        "request_bytes": 10388,
+        "response_bytes": 7644,
+        "scans": 196,
+        "transactions": 392
+      },
+      "trace": "e566cd38b202a8a3f0ce51cd88dc2551d03e8bff4e749b8d6ef8aff868a9b462",
+      "words_supplied_by_scan": [
+        [
+          0,
+          0
+        ],
+        [
+          58,
+          0
+        ]
+      ]
+    },
+    "several-blind": {
+      "audit": {
+        "deposits": [
+          627,
+          1383,
+          2131,
+          2897
+        ],
+        "failures": {},
+        "home_ms": 3018,
+        "limit_ms": 4950,
+        "passed": true
+      },
+      "capture": "66b901c71a33867e88b187ed173491fb17b18016dce2b725f063f3b249903efe",
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [],
+        "lot": "RGRG",
+        "mismatch": 1,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "cuts": [
+        850,
+        1670,
+        2490,
+        3370
+      ],
+      "policy": "blind",
+      "started": 5,
+      "tcp": {
+        "packets": 2707,
+        "request_bytes": 34238,
+        "response_bytes": 25194,
+        "scans": 646,
+        "transactions": 1292
+      },
+      "trace": "9e7dfc615e3b5e82fa615dbfbcd65736a294d3f0a5c169f811a897043fda5c59",
+      "words_supplied_by_scan": [
+        [
+          0,
+          0
+        ],
+        [
+          85,
+          16
+        ],
+        [
+          167,
+          17
+        ],
+        [
+          249,
+          25
+        ],
+        [
+          337,
+          27
+        ]
+      ]
+    },
+    "several-late": {
+      "audit": {
+        "deposits": [
+          627,
+          1383,
+          2131,
+          2897
+        ],
+        "failures": {},
+        "home_ms": 3018,
+        "limit_ms": 4950,
+        "passed": true
+      },
+      "capture": "8dfb8ad9ace95262321207c3589775f284270c9a9aa1b5279d6060bb51d4eb7f",
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [],
+        "lot": "RGRG",
+        "mismatch": 1,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "cuts": [
+        850,
+        1670,
+        2490,
+        3370
+      ],
+      "policy": "late",
+      "started": 5,
+      "tcp": {
+        "packets": 2707,
+        "request_bytes": 34238,
+        "response_bytes": 25194,
+        "scans": 646,
+        "transactions": 1292
+      },
+      "trace": "9e7dfc615e3b5e82fa615dbfbcd65736a294d3f0a5c169f811a897043fda5c59",
+      "words_supplied_by_scan": [
+        [
+          0,
+          0
+        ],
+        [
+          85,
+          8
+        ],
+        [
+          167,
+          0
+        ],
+        [
+          249,
+          8
+        ],
+        [
+          337,
+          0
+        ]
+      ]
+    },
+    "several-number": {
+      "audit": {
+        "deposits": [
+          627,
+          1383,
+          2131,
+          2897
+        ],
+        "failures": {},
+        "home_ms": 3018,
+        "limit_ms": 4950,
+        "passed": true
+      },
+      "capture": "ec57441497ffbaf2e5031f5530f194165062102d847827922db08789a27903b4",
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [],
+        "lot": "RGRG",
+        "mismatch": 1,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "cuts": [
+        850,
+        1670,
+        2490,
+        3370
+      ],
+      "policy": "number",
+      "started": 5,
+      "tcp": {
+        "packets": 2707,
+        "request_bytes": 34238,
+        "response_bytes": 25194,
+        "scans": 646,
+        "transactions": 1292
+      },
+      "trace": "9e7dfc615e3b5e82fa615dbfbcd65736a294d3f0a5c169f811a897043fda5c59",
+      "words_supplied_by_scan": [
+        [
+          0,
+          0
+        ],
+        [
+          85,
+          2
+        ],
+        [
+          167,
+          0
+        ],
+        [
+          249,
+          2
+        ],
+        [
+          337,
+          0
+        ]
+      ]
+    },
+    "several-tray": {
+      "audit": {
+        "deposits": [
+          627,
+          1383,
+          2131,
+          2897
+        ],
+        "failures": {},
+        "home_ms": 3018,
+        "limit_ms": 4950,
+        "passed": true
+      },
+      "capture": "a9d174137f1e9f7c672058c45e507e2b9a573cf62a9447c53f5e1374c99d8d55",
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [],
+        "lot": "RGRG",
+        "mismatch": 1,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "cuts": [
+        850,
+        1670,
+        2490,
+        3370
+      ],
+      "policy": "tray",
+      "started": 5,
+      "tcp": {
+        "packets": 2707,
+        "request_bytes": 34238,
+        "response_bytes": 25194,
+        "scans": 646,
+        "transactions": 1292
+      },
+      "trace": "9e7dfc615e3b5e82fa615dbfbcd65736a294d3f0a5c169f811a897043fda5c59",
+      "words_supplied_by_scan": [
+        [
+          0,
+          0
+        ],
+        [
+          85,
+          8
+        ],
+        [
+          167,
+          0
+        ],
+        [
+          249,
+          8
+        ],
+        [
+          337,
+          0
+        ]
+      ]
+    },
+    "several-volatile": {
+      "audit": {
+        "deposits": [
+          627,
+          1383,
+          2131,
+          2897
+        ],
+        "failures": {
+          "A04": {
+            "ms": 1670,
+            "reason": "Expected credit through 2, got G=1 R=0 ID=2"
+          },
+          "A05": {
+            "ms": 6450,
+            "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+          }
+        },
+        "home_ms": 3018,
+        "limit_ms": 4950,
+        "passed": false
+      },
+      "capture": "0df01f11eccf9e4d7a2c170e002c3eefa996676e2769ec42eb8f874b2276f824",
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [],
+        "lot": "RGRG",
+        "mismatch": 1,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "cuts": [
+        850,
+        1670,
+        2490,
+        3370
+      ],
+      "policy": "volatile",
+      "started": 5,
+      "tcp": {
+        "packets": 2707,
+        "request_bytes": 34238,
+        "response_bytes": 25194,
+        "scans": 646,
+        "transactions": 1292
+      },
+      "trace": "cdb1b7bb4e65152be42cf522e3f8aff4a2eef627531094167c0c545650d53793",
+      "words_supplied_by_scan": [
+        [
+          0,
+          0
+        ],
+        [
+          85,
+          0
+        ],
+        [
+          167,
+          0
+        ],
+        [
+          249,
+          0
+        ],
+        [
+          337,
+          0
+        ]
+      ]
+    }
+  },
+  "transactions": 10380,
+  "workers": 45
+}

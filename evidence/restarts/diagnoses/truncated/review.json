@@ -1,0 +1,147 @@
+{
+  "actual": [
+    1,
+    1,
+    2
+  ],
+  "alternatives": [
+    {
+      "final": [
+        0,
+        1,
+        2
+      ],
+      "policy": "volatile",
+      "signature": "loss"
+    },
+    {
+      "final": [
+        0,
+        2,
+        2
+      ],
+      "policy": "totals_first",
+      "signature": null
+    },
+    {
+      "final": [
+        0,
+        2,
+        2
+      ],
+      "policy": "ticket_first",
+      "signature": null
+    },
+    {
+      "final": [
+        0,
+        2,
+        2
+      ],
+      "policy": "blind",
+      "signature": null
+    },
+    {
+      "final": [
+        0,
+        2,
+        2
+      ],
+      "policy": "number",
+      "signature": null
+    },
+    {
+      "final": [
+        0,
+        2,
+        2
+      ],
+      "policy": "tray",
+      "signature": null
+    },
+    {
+      "final": [
+        0,
+        2,
+        2
+      ],
+      "policy": "late",
+      "signature": null
+    },
+    {
+      "final": [
+        1,
+        1,
+        2
+      ],
+      "policy": "truncated",
+      "signature": "grade"
+    }
+  ],
+  "comparison": "7cf73d8df73cacfb29543e3722c94f362b5bd33095b15895c615f07fa6ee834b",
+  "cost": {
+    "boundary_probes": 4230,
+    "full_replays": 3,
+    "reference_jobs": 14
+  },
+  "cut_ms": 1230,
+  "edit": "d42ed1c4e63b26a5539657bebda0a4114121b9d28d04b3b1e2a50344d03c55f0",
+  "explanation": "The recovery input discarded the high bit of the saved marker. Different prefixes can then supply the same observation.",
+  "fault": "truncated",
+  "incident": "9f6c4ca1249b6f11c993423f0424e3329a421f0160035893dd8ad913ed4da962",
+  "initial": {
+    "brake": 8,
+    "bus": 7,
+    "cycle": 360,
+    "dwell": 32,
+    "faults": [],
+    "lot": "RR",
+    "mismatch": 0,
+    "offset": 0,
+    "rx": 4,
+    "scan": 10,
+    "speed": 1000,
+    "tx": 3
+  },
+  "initial_cut_ms": 1230,
+  "observed": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    2,
+    2
+  ],
+  "patch": "63dd1bfb385f3ef046bd00301ef40f57474032ae57752403cb40b42e3a7cf441",
+  "previous": [
+    0,
+    1,
+    1
+  ],
+  "reduction_trials": 123,
+  "required": [
+    0,
+    2,
+    2
+  ],
+  "requires": {
+    "bits": 4,
+    "delay_scans": 0,
+    "survives": "Marker"
+  },
+  "restore": "tray",
+  "source": "d42ed1c4e63b26a5539657bebda0a4114121b9d28d04b3b1e2a50344d03c55f0",
+  "symptom": "grade",
+  "written_before": [
+    8,
+    8
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "inputs": {
+    "evidence/imported/ParcelStation/adapter.c": "ffba2fae6af068d9227160d32950b703760a59932b11025e8b8723037f465555",
+    "evidence/imported/ParcelStation/controller.patch": "2e004436363d847a4a3af824f68801c9b97349e02bd97872020cfa3a461a6442",
+    "evidence/imported/ParcelStation/decisions.json": "1cca46fd38600423ee38ddb160ca347b436f063b30407a8cde254c14a3ad19d9",
+    "evidence/imported/ParcelStation/local.json": "3da3d89ba8cbbbc97bdbe7a3504ea0e100f13344f9c7136e8f9dc663869133f9",
+    "evidence/imported/ParcelStation/proposed.st": "0506ed4133266daba289ab416a9c30e85cf110b94753d6a10d5c0928671c3149",
+    "evidence/imported/ParcelStation/record.json": "6b6e24381a8a64740556d0402b56c78c6e26577d93ab0bb913e3a606afc47351",
+    "evidence/imported/ParcelStation/signals.json": "fdba120d5e847cc1e22b30a7c1b37044ec63f7c140ff4e4162a37629d017a33e",
+    "evidence/imported/SortLane/adapter.c": "e0131af00e9c0bde118c1fa3555a3bf67c57adc92a78dc330a195990f88c9f7a",
+    "evidence/imported/SortLane/controller.patch": "14f910b24fa0401c0477811349423e6ba83b4abc8492a3f6966f83b9650b797c",
+    "evidence/imported/SortLane/decisions.json": "787a6fa6d51286d9f4023b037627e80279faec2c6058db6cddc0ed1c4a50a85e",
+    "evidence/imported/SortLane/local.json": "955f87a2a9bccceb212a12acd03ab3462f2e5fb0b78c0dbbacd63bffc3d7e618",
+    "evidence/imported/SortLane/proposed.st": "d4f8999302e76f200ef14465358bff045d3993a0bfb028a8bf563e2c7c0a3259",
+    "evidence/imported/SortLane/record.json": "06b878ea32b24662f3ac1a09f078a30329f8d7b99ddbb11c5545104a07628bc3",
+    "evidence/imported/SortLane/signals.json": "27a21e8977182e9899dbf1b33ed924b7dbdd73738ae93f721ea01073fb2b2e6a",
+    "evidence/imported/Weiche/adapter.c": "4a77bf291f41c41451dbaa0000bcd71b856cf3b047a64e38a7a28fc466a237dd",
+    "evidence/imported/Weiche/controller.patch": "19defb1a0fb0e77c9a3929b25aac7733c70932f26d835d589c0a00e4f48391a3",
+    "evidence/imported/Weiche/decisions.json": "17d4642d4d089cc42c2f54215e04886057cc482969f0a041564e90efcc6e57dc",
+    "evidence/imported/Weiche/local.json": "b8b7e190d3a6c9e42b52dceed6af53e87694d5c1a2e6b7d7c2cd4f6a38d9ae50",
+    "evidence/imported/Weiche/proposed.st": "3ba700c80923a302a3b93ca12b30235f3adfe59cf85a00ad382d589cd5840350",
+    "evidence/imported/Weiche/record.json": "8bcc0e0d89f0cff0621d47fd2aad0c1fec5669c5c2e1ac7942e7ecb92795c36b",
+    "evidence/imported/Weiche/signals.json": "72ffc8310fef8d9f30ae372ed011b59d956280f2e62981fd93b2827e95fbc7b2",
+    "examples/independent/Corrected.st": "78ec5f062a26c17c46dddbd2c61c1dbd0195518cabd10d94a2507c9350bedeb0",
+    "examples/independent/ParcelStation.st": "c31c74723d454551dd38b251ba905598e798a79cb4783d94077edb6a89524f74",
+    "examples/independent/SortLane.st": "80fac3b02046683074404bf6ceb8c0fae506224a2dd3cb7bb9c912fd01ddc283",
+    "examples/independent/SortLaneFixed.st": "5fac96db52538f7464621583ba46f0ed3b06a1bba4c740a264e4be6459442b5c",
+    "examples/independent/Weiche-signals.json": "72ffc8310fef8d9f30ae372ed011b59d956280f2e62981fd93b2827e95fbc7b2",
+    "examples/independent/Weiche.st": "4b965de29c9f7a26dd4f270d1e2631c15e97decd0d286073b39e7769ca3e09a5"
+  },
+  "revision": "f11a3432ce6b3ea3f48912968ae2909de18349d0",
+  "seed": 517273456
+}

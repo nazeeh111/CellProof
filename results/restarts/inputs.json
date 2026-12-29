@@ -1,0 +1,17 @@
+{
+  "pilots": 12,
+  "primary": 504,
+  "programs": {
+    "blind": "93d1faf89a1ead13b13e55f89c46f030ef8cebefef5add32c316b33352775f25",
+    "late": "d42ed1c4e63b26a5539657bebda0a4114121b9d28d04b3b1e2a50344d03c55f0",
+    "number": "4df2d89ffe71ba46e7ebf03d92cd97a35d80b19ecc1c967ae648ea629efe8b09",
+    "ticket_first": "5e043a19bbe4857fa8d74c99dbfe3a0bb074842032a2d30d65a016c61954deb2",
+    "totals_first": "5e043a19bbe4857fa8d74c99dbfe3a0bb074842032a2d30d65a016c61954deb2",
+    "tray": "d42ed1c4e63b26a5539657bebda0a4114121b9d28d04b3b1e2a50344d03c55f0",
+    "truncated": "d42ed1c4e63b26a5539657bebda0a4114121b9d28d04b3b1e2a50344d03c55f0",
+    "volatile": "5e043a19bbe4857fa8d74c99dbfe3a0bb074842032a2d30d65a016c61954deb2"
+  },
+  "reserved": 396,
+  "rounds": 24,
+  "seed": 254620412
+}

@@ -17,10 +17,44 @@ extern unsigned long long common_ticktime__;
 extern COMMISSIONING_data__ SIMCPU__STATION;
 static unsigned long ticks;
 static int invalid_cycle;
+static unsigned long epoch;
+#ifdef REBOOT_SCAN
+// Reset the task's entire process state at a scan boundary. The simulated
+// field device and outer clock keep running. Only the named values survive.
+static int previous_totals[3];
+static int previous_mark;
+static void restart_task(SORTCELL_data__ *s) {
+    int g=s->GOOD.value, r=s->SCRAP.value, id=s->BOOKED.value;
+#if REBOOT_MODE >= 3
+    int mark=s->MARKER.value;
+#endif
+    if (ticks==REBOOT_SCAN) {
+        memset(&SIMCPU__STATION,0,sizeof SIMCPU__STATION);
+        config_init__();
+        epoch=ticks;
+        if (SIMCPU__STATION.SCANS.value!=0) invalid_cycle=1;
+#if REBOOT_MODE == 1
+        s->GOOD.value=g; s->SCRAP.value=r; s->BOOKED.value=previous_totals[2];
+#elif REBOOT_MODE == 2
+        s->GOOD.value=previous_totals[0]; s->SCRAP.value=previous_totals[1]; s->BOOKED.value=id;
+#elif REBOOT_MODE == 6
+        s->MARKER.value=previous_mark;
+#elif REBOOT_MODE == 7
+        s->MARKER.value=mark&7;
+#elif REBOOT_MODE >= 3
+        s->MARKER.value=mark;
+#endif
+    }
+    previous_totals[0]=g; previous_totals[1]=r; previous_totals[2]=id;
+#if REBOOT_MODE >= 3
+    previous_mark=mark;
+#endif
+}
+#endif
 
 void *cp_create(void) {
     config_init__();
-    ticks = 0;
+    ticks = epoch = 0;
     invalid_cycle = SIMCPU__STATION.SCANS.value != 0;
     return &SIMCPU__STATION.SORTER;
 }
@@ -29,6 +63,9 @@ void cp_destroy(void *state) { (void)state; }
 
 void cp_scan(void *state, const int *x, int *y) {
     SORTCELL_data__ *s = state;
+#ifdef REBOOT_SCAN
+    restart_task(s);
+#endif
     s->PERMIT.value = x[PERMIT];
     s->FRAMEOK.value = x[VALID];
     s->BEAM.value = x[BEAM];
@@ -47,7 +84,7 @@ void cp_scan(void *state, const int *x, int *y) {
     // This is the compiler's configuration entry point. Only the generated
     // resource scheduler decides whether the structured-text program runs.
     config_run__(ticks++);
-    if ((unsigned long)SIMCPU__STATION.SCANS.value != ticks)
+    if ((unsigned long)SIMCPU__STATION.SCANS.value != ticks-epoch)
         invalid_cycle = 1;
 
     y[DRIVE] = s->CONVEYOR.value;

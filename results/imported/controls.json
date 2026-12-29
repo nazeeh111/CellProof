@@ -1,0 +1,58 @@
+{
+  "unchanged": {
+    "source_sha256": "c31c74723d454551dd38b251ba905598e798a79cb4783d94077edb6a89524f74",
+    "incident": false,
+    "motion": true,
+    "passed": 41,
+    "tests": 150,
+    "initial_acceptance": false,
+    "longer_job": true,
+    "first_alarm": null
+  },
+  "stopped": {
+    "source_sha256": "ff825f744f7204059012afaf4d10434af5eec431717ceb7db4d0a807cebded23",
+    "incident": false,
+    "motion": false,
+    "passed": 0,
+    "tests": 150,
+    "initial_acceptance": false,
+    "longer_job": false,
+    "first_alarm": {
+      "code": "A01",
+      "ms": 7950
+    }
+  },
+  "memorized": {
+    "source_sha256": "4bfcc5f02b8ea566732cf922ca9f1abda006e8f6f07a1cbaa2f954bae9d41530",
+    "incident": true,
+    "motion": true,
+    "passed": 86,
+    "tests": 150,
+    "initial_acceptance": false,
+    "longer_job": true,
+    "first_alarm": null
+  },
+  "fifth": {
+    "source_sha256": "5f9e783f176d7a52b90aea758ed71abf937ea56d8f4bbdd7201ff708a048c721",
+    "incident": true,
+    "motion": true,
+    "passed": 150,
+    "tests": 150,
+    "initial_acceptance": true,
+    "longer_job": false,
+    "first_alarm": {
+      "code": "A04",
+      "ms": 3210
+    }
+  },
+  "proposed": {
+    "source_sha256": "0506ed4133266daba289ab416a9c30e85cf110b94753d6a10d5c0928671c3149",
+    "incident": true,
+    "motion": true,
+    "passed": 150,
+    "tests": 150,
+    "initial_acceptance": true,
+    "longer_job": true,
+    "first_alarm": null
+  }
+}

@@ -26,6 +26,7 @@
       </div>
       <div class="scope"><span>Commissioning studio</span><span class="slash">/</span>Sorting cell</div>
       <span class="offline"><span></span>Offline simulation</span>
+      <button id="importSource" class="primary">Import ST</button>
       <button id="export" class="quiet" aria-label="Export scenario and traces">
         <i data-icon="download"></i><span>Export</span>
       </button>
@@ -37,7 +38,7 @@
       <div class="navBottom">
         <span class="navTitle">Workspace</span>
         <button id="importJob"><i data-icon="folder"></i>Open scenario</button>
-        <input type="file" hidden accept=".json,application/json" id="file" />
+        <input type="file" hidden accept=".json,.st,.txt,.html,application/json" id="file" />
         <a href="../models/mechanical/sorter.step" download><i data-icon="box"></i>Mechanical CAD</a>
         <a href="../checks/contract.json" download="requirements.json"
           ><i data-icon="list"></i>Requirements</a
@@ -62,6 +63,8 @@
       </section>
       <div class="tabs" aria-label="Incident views">
         <button data-tab="replay" aria-pressed="true">Replay</button>
+        <button data-tab="importLab" aria-pressed="false">My controller</button>
+        <button data-tab="restartLab" aria-pressed="false">Restart</button>
         <button data-tab="timingLab" aria-pressed="false">Timing lab</button>
         <button data-tab="cameraLab" aria-pressed="false">Camera lab</button>
         <button data-tab="causes" aria-pressed="false">Diagnosis &amp; patch</button>
@@ -146,6 +149,8 @@
           <span id="settings"></span><button id="pauseHere" class="text">Inject pause here</button>
         </div>
       </section>
+      <section id="importLab" class="page cpFlow" hidden></section>
+      <section id="restartLab" class="page cpFlow" hidden></section>
       <section id="timingLab" class="page" hidden></section>
       <section id="cameraLab" class="page" hidden></section>
       <section id="causes" class="page" hidden></section>
@@ -191,6 +196,14 @@
     <script src="scene.js"></script>
     <script src="timing.js"></script>
     <script src="camera.js"></script>
+    <script src="structured.js"></script>
+    <script src="adapter.js"></script>
+    <script src="wiring.js"></script>
+    <script src="trial.js"></script>
+    <script src="causes.js"></script>
+    <script src="receipt.js"></script>
+    <script src="importer.js"></script>
+    <script src="restart.js"></script>
     <script src="studio.js"></script>
   </body>
 </html>

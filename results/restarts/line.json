@@ -1,0 +1,197 @@
+{
+  "baseline_discarded": 51869,
+  "baseline_stale": 882,
+  "data": "9495701290f86d5f6b469624fc6f1baa0050056517a95626852cde27373165ad",
+  "integration_controls": 379,
+  "jobs": 378,
+  "max_position_delta_um": 0,
+  "overload": {
+    "case": {
+      "brake": 35,
+      "bus": 19,
+      "cycle": 700,
+      "dwell": 150,
+      "faults": [],
+      "lot": "GRGRGR",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 15,
+      "scan": 25,
+      "speed": 550,
+      "tx": 14
+    },
+    "runs": [
+      {
+        "deposits": 5,
+        "discarded": 0,
+        "error_ms": null,
+        "events_sha256": "580884eb1da701e4ad15c928649e95f72ea03e25ec67d3de177eb9a911956f5e",
+        "home_ms": null,
+        "integrator_error_um": 0,
+        "limit_ms": 7350,
+        "lot": "GRGRGR",
+        "mode": "warm",
+        "passed": 0,
+        "profile": "overload",
+        "rows_sha256": "12386c063284fa0f301ba3224168f55074e8a8d8a123bb00d9e494dcb5618f32",
+        "rules": "A01 A05",
+        "same_tape": 1,
+        "scans": 379,
+        "stale": 14
+      },
+      {
+        "deposits": 5,
+        "discarded": 0,
+        "error_ms": 2275,
+        "events_sha256": "580884eb1da701e4ad15c928649e95f72ea03e25ec67d3de177eb9a911956f5e",
+        "home_ms": null,
+        "integrator_error_um": 0,
+        "limit_ms": 7350,
+        "lot": "GRGRGR",
+        "mode": "volatile",
+        "passed": 0,
+        "profile": "overload",
+        "rows_sha256": "133c1d4c5ca5bb3b959a6a628f59b6b7d3b1a1dbb17c32009d8f3fc8dda20c39",
+        "rules": "A01 A04 A05",
+        "same_tape": 0,
+        "scans": 379,
+        "stale": 14
+      },
+      {
+        "deposits": 5,
+        "discarded": 0,
+        "error_ms": null,
+        "events_sha256": "580884eb1da701e4ad15c928649e95f72ea03e25ec67d3de177eb9a911956f5e",
+        "home_ms": null,
+        "integrator_error_um": 0,
+        "limit_ms": 7350,
+        "lot": "GRGRGR",
+        "mode": "blind",
+        "passed": 0,
+        "profile": "overload",
+        "rows_sha256": "12386c063284fa0f301ba3224168f55074e8a8d8a123bb00d9e494dcb5618f32",
+        "rules": "A01 A05",
+        "same_tape": 1,
+        "scans": 379,
+        "stale": 14
+      },
+      {
+        "deposits": 5,
+        "discarded": 0,
+        "error_ms": null,
+        "events_sha256": "580884eb1da701e4ad15c928649e95f72ea03e25ec67d3de177eb9a911956f5e",
+        "home_ms": null,
+        "integrator_error_um": 0,
+        "limit_ms": 7350,
+        "lot": "GRGRGR",
+        "mode": "number",
+        "passed": 0,
+        "profile": "overload",
+        "rows_sha256": "12386c063284fa0f301ba3224168f55074e8a8d8a123bb00d9e494dcb5618f32",
+        "rules": "A01 A05",
+        "same_tape": 1,
+        "scans": 379,
+        "stale": 14
+      },
+      {
+        "deposits": 5,
+        "discarded": 0,
+        "error_ms": null,
+        "events_sha256": "580884eb1da701e4ad15c928649e95f72ea03e25ec67d3de177eb9a911956f5e",
+        "home_ms": null,
+        "integrator_error_um": 0,
+        "limit_ms": 7350,
+        "lot": "GRGRGR",
+        "mode": "tray",
+        "passed": 0,
+        "profile": "overload",
+        "rows_sha256": "12386c063284fa0f301ba3224168f55074e8a8d8a123bb00d9e494dcb5618f32",
+        "rules": "A01 A05",
+        "same_tape": 1,
+        "scans": 379,
+        "stale": 14
+      }
+    ]
+  },
+  "passed": {
+    "blind": 378,
+    "number": 378,
+    "tray": 378,
+    "volatile": 6,
+    "warm": 378
+  },
+  "profiles": {
+    "asynchronous": {
+      "brake": 8,
+      "bus": 13,
+      "cycle": 410,
+      "dwell": 33,
+      "faults": [
+        {
+          "at": 683,
+          "kind": "pause",
+          "span": 52
+        },
+        {
+          "at": 496,
+          "kind": "link",
+          "span": 89
+        },
+        {
+          "at": 702,
+          "kind": "arm",
+          "span": 117
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 4,
+      "rx": 9,
+      "scan": 17,
+      "speed": 990,
+      "tx": 8
+    },
+    "clean": {
+      "brake": 7,
+      "bus": 8,
+      "cycle": 360,
+      "dwell": 28,
+      "faults": [],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 4,
+      "scan": 10,
+      "speed": 1000,
+      "tx": 4
+    },
+    "obstruction": {
+      "brake": 9,
+      "bus": 5,
+      "cycle": 342,
+      "dwell": 40,
+      "faults": [
+        {
+          "at": 109,
+          "kind": "jam",
+          "span": 82
+        },
+        {
+          "at": 445,
+          "kind": "camera",
+          "span": 63
+        }
+      ],
+      "lot": "GRG",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 3,
+      "scan": 7,
+      "speed": 1070,
+      "tx": 2
+    }
+  },
+  "requirements": "2d5692fa33308e68ac0ad09dcdd1820d7d4597754ec50b10f8aa277b4eac705f",
+  "runs": 1890,
+  "scans": 1539380
+}

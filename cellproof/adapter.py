@@ -111,7 +111,7 @@ def generate(text, mapping):
                 read.append(f"    y[{i}] = {active}p->{pin}.value{option};")
             else:
                 load.append(f"    p->{pin}.value = {active}x[{i}];")
-    for field, value in mapping["constants"].items():
+    for field, value in sorted(mapping["constants"].items()):
         pin, typ = take(field, False)
         if type(value) is not int or value not in (0, 1) or typ not in INTS | {"BOOL"}:
             raise ValueError("Bad input constant")

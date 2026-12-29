@@ -1,0 +1,235 @@
+{
+  "accepted": true,
+  "passed": 162,
+  "total": 162,
+  "motion": true,
+  "changed": [
+    1900
+  ],
+  "wrong": {
+    "scan": 190,
+    "at": 1900,
+    "sample": 1890,
+    "deposit": 1874,
+    "ticket": 3,
+    "credited": 2,
+    "bin": "R",
+    "correct_bin_increment": true,
+    "counts": [
+      1,
+      2
+    ]
+  },
+  "repaired": {
+    "expected": [
+      1,
+      2
+    ],
+    "final": [
+      1,
+      2
+    ],
+    "claims": [
+      {
+        "scan": 57,
+        "at": 570,
+        "sample": 560,
+        "deposit": 554,
+        "ticket": 1,
+        "credited": 1,
+        "bin": "G",
+        "correct_bin_increment": true,
+        "counts": [
+          1,
+          0
+        ]
+      },
+      {
+        "scan": 123,
+        "at": 1230,
+        "sample": 1225,
+        "deposit": 1214,
+        "ticket": 2,
+        "credited": 2,
+        "bin": "R",
+        "correct_bin_increment": true,
+        "counts": [
+          1,
+          1
+        ]
+      },
+      {
+        "scan": 190,
+        "at": 1900,
+        "sample": 1890,
+        "deposit": 1874,
+        "ticket": 3,
+        "credited": 3,
+        "bin": "R",
+        "correct_bin_increment": true,
+        "counts": [
+          1,
+          2
+        ]
+      }
+    ],
+    "wrong": null,
+    "mismatches": [],
+    "totals_match": true,
+    "physical": [
+      1,
+      2
+    ]
+  },
+  "trigger": [
+    1,
+    2,
+    3
+  ],
+  "transfer": [
+    {
+      "scan": 7,
+      "bus": 5,
+      "offset": 0,
+      "mismatch": 0,
+      "control": true,
+      "at": 1876,
+      "clock": false,
+      "aligned": false,
+      "span": 15,
+      "expired": true
+    },
+    {
+      "scan": 7,
+      "bus": 5,
+      "offset": 1,
+      "mismatch": 0,
+      "control": true,
+      "at": 1869,
+      "clock": false,
+      "aligned": false,
+      "span": 15,
+      "expired": true
+    },
+    {
+      "scan": 7,
+      "bus": 5,
+      "offset": 4,
+      "mismatch": 0,
+      "control": true,
+      "at": 1876,
+      "clock": false,
+      "aligned": false,
+      "span": 15,
+      "expired": true
+    },
+    {
+      "scan": 13,
+      "bus": 11,
+      "offset": 0,
+      "mismatch": 0,
+      "control": true,
+      "at": 1937,
+      "clock": false,
+      "aligned": false,
+      "span": 14,
+      "expired": true
+    },
+    {
+      "scan": 13,
+      "bus": 11,
+      "offset": 1,
+      "mismatch": 0,
+      "control": true,
+      "at": 1950,
+      "clock": false,
+      "aligned": false,
+      "span": 14,
+      "expired": true
+    },
+    {
+      "scan": 13,
+      "bus": 11,
+      "offset": 4,
+      "mismatch": 0,
+      "control": true,
+      "at": 1950,
+      "clock": false,
+      "aligned": false,
+      "span": 14,
+      "expired": true
+    },
+    {
+      "scan": 7,
+      "bus": 5,
+      "offset": 0,
+      "mismatch": 1,
+      "control": true,
+      "at": 2121,
+      "clock": false,
+      "aligned": false,
+      "span": 15,
+      "expired": true
+    },
+    {
+      "scan": 7,
+      "bus": 5,
+      "offset": 1,
+      "mismatch": 1,
+      "control": true,
+      "at": 2114,
+      "clock": false,
+      "aligned": false,
+      "span": 15,
+      "expired": true
+    },
+    {
+      "scan": 7,
+      "bus": 5,
+      "offset": 4,
+      "mismatch": 1,
+      "control": true,
+      "at": 2128,
+      "clock": false,
+      "aligned": false,
+      "span": 15,
+      "expired": true
+    },
+    {
+      "scan": 13,
+      "bus": 11,
+      "offset": 0,
+      "mismatch": 1,
+      "control": true,
+      "at": 2184,
+      "clock": false,
+      "aligned": false,
+      "span": 14,
+      "expired": true
+    },
+    {
+      "scan": 13,
+      "bus": 11,
+      "offset": 1,
+      "mismatch": 1,
+      "control": true,
+      "at": 2197,
+      "clock": false,
+      "aligned": false,
+      "span": 14,
+      "expired": true
+    },
+    {
+      "scan": 13,
+      "bus": 11,
+      "offset": 4,
+      "mismatch": 1,
+      "control": true,
+      "at": 2197,
+      "clock": false,
+      "aligned": false,
+      "span": 14,
+      "expired": true
+    }
+  ]
+}

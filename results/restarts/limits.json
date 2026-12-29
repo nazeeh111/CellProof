@@ -1,0 +1,524 @@
+{
+  "intact": 792,
+  "late_failures": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      88,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "late_witnesses": [
+    {
+      "available_word": 0,
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 580,
+            "kind": "pause",
+            "span": 1
+          }
+        ],
+        "lot": "G",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "fingerprints": [
+        "e566cd38b202a8a3f0ce51cd88dc2551d03e8bff4e749b8d6ef8aff868a9b462",
+        "ca1a36ab7be351dc9613d5959238e51490c73a00af32a714fb5bf014aafdcbcf"
+      ],
+      "image": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "last_durable_ms": 560,
+      "late": {
+        "deposits": [
+          554
+        ],
+        "failures": {
+          "A04": {
+            "ms": 580,
+            "reason": "Expected credit through 1, got G=0 R=0 ID=0"
+          }
+        },
+        "home_ms": 673,
+        "limit_ms": 1351,
+        "passed": false
+      },
+      "on_time_word": 1,
+      "required": [
+        1,
+        0,
+        1
+      ],
+      "returned": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "available_word": 0,
+      "case": {
+        "brake": 8,
+        "bus": 7,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 570,
+            "kind": "pause",
+            "span": 11
+          }
+        ],
+        "lot": "G",
+        "mismatch": 0,
+        "offset": 0,
+        "rx": 4,
+        "scan": 10,
+        "speed": 1000,
+        "tx": 3
+      },
+      "fingerprints": [
+        "d786581bb9c034f72deea6ad809ba1638bce62bc499853149b43973756e0be60",
+        "d786581bb9c034f72deea6ad809ba1638bce62bc499853149b43973756e0be60"
+      ],
+      "image": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "last_durable_ms": 560,
+      "late": {
+        "deposits": [
+          554
+        ],
+        "failures": {},
+        "home_ms": 685,
+        "limit_ms": 1361,
+        "passed": true
+      },
+      "on_time_word": 0,
+      "required": [
+        0,
+        0,
+        0
+      ],
+      "returned": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "ledger_witnesses": [
+    {
+      "before": "4982c4a00374765a8d5c43e9233a522ace280b8cf821edc2bb25a8d80c8f05b9",
+      "inputs": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        6,
+        6
+      ],
+      "lot": "GGGGGG",
+      "number": 11,
+      "pause_ms": 3890,
+      "required": [
+        5,
+        0,
+        5
+      ],
+      "tray": 7
+    },
+    {
+      "before": "17699e0a24fded02f0a3644e600cebd1726c4223565cb5e62e9a8ac936d66f90",
+      "inputs": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        6,
+        6
+      ],
+      "lot": "RGGGGG",
+      "number": 8,
+      "pause_ms": 3890,
+      "required": [
+        4,
+        1,
+        5
+      ],
+      "tray": 2
+    },
+    {
+      "before": "df6212255151e7a0e496c354d6ce6de66508aa7c388818a509ddba8ee706713c",
+      "inputs": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        6,
+        6
+      ],
+      "lot": "RRGGGG",
+      "number": 1,
+      "pause_ms": 3890,
+      "required": [
+        3,
+        2,
+        5
+      ],
+      "tray": 1
+    },
+    {
+      "before": "786c0747c4bc6725f89b5e812e21a10dfb1172b484e27f2be8ab3f7767874631",
+      "inputs": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        6,
+        6
+      ],
+      "lot": "RRRGGG",
+      "number": 2,
+      "pause_ms": 3890,
+      "required": [
+        2,
+        3,
+        5
+      ],
+      "tray": 8
+    },
+    {
+      "before": "3d039a3f56c3120761f5ec4789cf9188597d06157e946f36dd86d2f93e9ac015",
+      "inputs": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        6,
+        6
+      ],
+      "lot": "RRRRGG",
+      "number": 7,
+      "pause_ms": 3890,
+      "required": [
+        1,
+        4,
+        5
+      ],
+      "tray": 11
+    },
+    {
+      "before": "47cfb77ed5180bcf16e5dbc989985417381a014306b7770024a70d8a5121dcd9",
+      "inputs": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        6,
+        6
+      ],
+      "lot": "RRRRRG",
+      "number": 4,
+      "pause_ms": 3890,
+      "required": [
+        0,
+        5,
+        5
+      ],
+      "tray": 14
+    },
+    {
+      "before": "b62902bf7358ff25df32f64ccf9ad0648ebc8b5856c978805cdd0e09671f2ede",
+      "inputs": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        6,
+        6
+      ],
+      "lot": "GGGGGG",
+      "number": 15,
+      "pause_ms": 3900,
+      "required": [
+        6,
+        0,
+        6
+      ],
+      "tray": 15
+    },
+    {
+      "before": "203dfe14ce54d72cd18694d906a9b4777b1dfebf81171f6653af34c43a5d57db",
+      "inputs": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        6,
+        6
+      ],
+      "lot": "RGGGGG",
+      "number": 10,
+      "pause_ms": 3900,
+      "required": [
+        5,
+        1,
+        6
+      ],
+      "tray": 6
+    },
+    {
+      "before": "c395ec9fd1e7c6b367f9f54570212d42d3671021aab3c1bcb2bdf11ba0e477b4",
+      "inputs": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        6,
+        6
+      ],
+      "lot": "RRGGGG",
+      "number": 9,
+      "pause_ms": 3900,
+      "required": [
+        4,
+        2,
+        6
+      ],
+      "tray": 3
+    },
+    {
+      "before": "275d1c617432cbb708387b67898b4f833d85f7e82ddaf4bc1800d1ab5bb2f998",
+      "inputs": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        6,
+        6
+      ],
+      "lot": "RRRGGG",
+      "number": 0,
+      "pause_ms": 3900,
+      "required": [
+        3,
+        3,
+        6
+      ],
+      "tray": 0
+    },
+    {
+      "before": "c53272f2744a0bed59bf4af63447c2a036b934e155d1fba04a82d64af9b636cd",
+      "inputs": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        6,
+        6
+      ],
+      "lot": "RRRRGG",
+      "number": 3,
+      "pause_ms": 3900,
+      "required": [
+        2,
+        4,
+        6
+      ],
+      "tray": 9
+    },
+    {
+      "before": "8cbafcbd968bd679346e85a7f89558665d90621ab3d02c6fea28b31f2a7f2ac8",
+      "inputs": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        6,
+        6
+      ],
+      "lot": "RRRRRG",
+      "number": 6,
+      "pause_ms": 3900,
+      "required": [
+        1,
+        5,
+        6
+      ],
+      "tray": 10
+    },
+    {
+      "before": "40ab22e881f8aa0e6ef83fed380ce02d716b830626f18733d30f211a248c09e1",
+      "inputs": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        6,
+        6
+      ],
+      "lot": "RRRRRR",
+      "number": 5,
+      "pause_ms": 3900,
+      "required": [
+        0,
+        6,
+        6
+      ],
+      "tray": 15
+    }
+  ],
+  "neighborhood": 792,
+  "requirements": "2d5692fa33308e68ac0ad09dcdd1820d7d4597754ec50b10f8aa277b4eac705f",
+  "same_totals_on_failures": 88
+}

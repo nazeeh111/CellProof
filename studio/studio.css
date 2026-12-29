@@ -1710,3 +1710,473 @@ button.point[aria-pressed="true"] {
 .point.over:not(i) {
   background-image: repeating-linear-gradient(135deg, transparent 0 4px, #1116 4px 5px, transparent 5px 9px);
 }
+
+/* Shared receipt, restart and portable regression views. */
+.cpFlow,
+.cpTicket .cpSheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.cpFlow > *,
+.cpPair > *,
+.cpTitle > * {
+  min-width: 0;
+}
+.cpTicket {
+  --rail: 0px;
+  min-height: 100vh;
+  padding: 16px;
+  background: #edf4f5;
+}
+.cpTicket .cpSheet {
+  max-width: 1160px;
+  margin: auto;
+  padding: clamp(12px, 3vw, 30px);
+  background: white;
+  border-radius: 12px;
+}
+.cpTicket .cpBanner {
+  font-size: 14px;
+  color: var(--accent);
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+}
+.cpTitle,
+.cpActions,
+.cpControls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.cpTitle {
+  justify-content: space-between;
+  gap: 12px;
+}
+.cpTitle > div:first-child {
+  flex: 1 1 310px;
+}
+.cpTitle > div > h1 {
+  font-size: clamp(20px, 2.2vw, 28px);
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+.cpTitle p,
+.cpFlow .inner p {
+  line-height: 1.5;
+}
+.cpTitle p {
+  color: var(--dim);
+}
+.cpFlow .cpTitle h2 {
+  margin-bottom: 3px;
+}
+.cpKicker {
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.1px;
+  color: var(--accent);
+  margin-bottom: 6px;
+  overflow-wrap: anywhere;
+}
+.cpActions:not(:empty),
+.cpSettings,
+#copyEditor,
+#pastePanel,
+.cpControls {
+  margin-block: 13px 3px;
+}
+.cpTitle .cpActions,
+.cpFlow .inner .cpActions button,
+.cpFlow .inner .cpTitle .button {
+  margin: 0;
+}
+.cpFlow details {
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.cpFlow summary {
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--accent);
+  padding-block: 4px;
+}
+.cpFlow details[open] summary {
+  margin-bottom: 8px;
+}
+.cpFlow textarea {
+  width: 100%;
+  display: block;
+  resize: vertical;
+  margin-top: 6px;
+  padding: 12px;
+  font: 13px/1.6 var(--mono);
+  color: var(--ink);
+  background: #f7fafb;
+  border-radius: 6px;
+  border: 1px solid var(--ctrl);
+  white-space: pre;
+  overflow: auto;
+}
+.cpFlow label:not(.toggle) {
+  color: var(--dim);
+  font-size: 13px;
+}
+.cpFlow pre {
+  margin-block: 8px;
+  max-height: 380px;
+}
+.cpFlow code {
+  font: 12px/1.5 var(--mono);
+  overflow-wrap: anywhere;
+}
+.cpFlow h3 {
+  margin-top: 14px;
+}
+#dropSource {
+  padding: 18px;
+  background: #f5fafb;
+  border: 1px dashed #90b4bd;
+  border-radius: 6px;
+}
+#sourceHeading,
+#sourceDetail,
+#intakeStatus,
+#editStatus {
+  overflow-wrap: anywhere;
+}
+#ticketProgress {
+  margin: 0;
+}
+#ticketProgress:has(#intakeStatus:empty):has(#stopCredit[hidden]) {
+  display: none;
+}
+#ticketResults {
+  scroll-margin-top: 18px;
+}
+.cpSettings,
+.cpMap,
+.cpPair,
+.cpSteps,
+.cpLanes,
+.cpProof {
+  display: grid;
+  gap: 16px;
+}
+.cpPair,
+.cpMap {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cpSettings {
+  grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
+  align-items: end;
+  gap: 12px;
+}
+#setupTicket > .cpSettings {
+  grid-template-columns: minmax(96px, 1fr) minmax(150px, 1.25fr) repeat(2, minmax(72px, 0.7fr)) auto;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.cpSettings label,
+.cpSettings input,
+.cpSettings select {
+  display: block;
+  width: 100%;
+}
+.cpSettings select,
+.cpSettings input {
+  font-size: 14px;
+  margin-top: 4px;
+  color: var(--ink);
+}
+#extraSettings {
+  margin-bottom: 12px;
+}
+.cpPin {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(88px, 1fr) minmax(114px, 1.5fr) auto;
+  gap: 8px;
+  margin: 6px 0;
+}
+.cpPin select {
+  max-width: 100%;
+  width: 100%;
+  font-size: 13px;
+}
+.cpFlip {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.cpFlip input {
+  margin: 0 1px 0 0;
+}
+.cpFlip:has(input:disabled) {
+  opacity: 0.38;
+}
+.cpRequired select {
+  border-color: var(--bad);
+}
+#tieOff .cpPin {
+  grid-template-columns: 1fr minmax(124px, 1.25fr);
+  overflow-wrap: anywhere;
+}
+#mapAdvice {
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+.cpSteps {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+.cpSteps button,
+.cpProof button,
+.cpLanes > div {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  align-items: flex-start;
+  gap: 2px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--dim);
+  padding: 12px 14px;
+  white-space: normal;
+  border-color: var(--line);
+}
+.cpSteps button:last-child {
+  border-color: #e5c5bb;
+  background: #fff6f2;
+}
+.cpSteps button:last-child strong {
+  color: #992e23;
+}
+.cpSteps strong,
+.cpLanes strong {
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--ink);
+  font-weight: 600;
+}
+.cpControls input {
+  flex: 1;
+  min-width: 60px;
+}
+#receiptCell {
+  display: block;
+  width: 100%;
+  height: clamp(173px, 18vw, 252px);
+  background: var(--wash);
+}
+#ticketResults .cpControls {
+  margin-inline: 13px;
+}
+.cpScroll {
+  overflow: auto;
+  margin-block: 11px 6px;
+  max-height: 355px;
+}
+.cpTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  table-layout: auto;
+}
+.cpTable th,
+.cpTable td,
+.cpTable th:first-child,
+.cpTable td:first-child,
+.cpTable td:last-child,
+.cpTable th:last-child {
+  height: auto;
+  padding: 9px 11px;
+  white-space: nowrap;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+  color: var(--ink);
+}
+.cpTable th,
+.cpTable th:first-child,
+.cpTable th:last-child {
+  position: sticky;
+  top: 0;
+  background: var(--wash);
+  font-size: 12px;
+  color: var(--dim);
+  z-index: 1;
+}
+.cpTable tr:last-child td {
+  border-bottom: 0;
+}
+#compareCredit .cpTable td,
+#compareCredit .cpTable th {
+  padding: 8px 9px;
+}
+#compareCredit tr:nth-child(3) td {
+  color: var(--good);
+}
+#compareCredit tbody tr:nth-child(2) {
+  background: #fff7f2;
+}
+.cpPaths {
+  margin: 13px 0;
+}
+.cpPaths button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) auto;
+  justify-items: start;
+  gap: 4px 9px;
+  padding: 10px 12px;
+  margin-block: 5px;
+  white-space: normal;
+  text-align: left;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.cpPaths button:first-child {
+  background: #fff6f2;
+  border-color: #f0d7cd;
+}
+.cpPaths button span {
+  color: var(--dim);
+  font-size: 12px;
+}
+.cpPaths button strong {
+  grid-column: 2;
+  grid-row: 1/3;
+  align-self: center;
+  font-size: 19px;
+}
+.cpPaths p {
+  padding-block: 4px;
+}
+.cpResult {
+  padding: 11px 14px;
+  margin-top: 13px;
+  border-left: 3px solid var(--accent);
+  background: var(--wash);
+}
+.cpResult.ok {
+  border-color: var(--good);
+  background: #eaf6f1;
+}
+.cpResult.bad {
+  border-color: var(--bad);
+  background: #fef3ef;
+}
+.cpLanes {
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 9px;
+  margin-top: 14px;
+}
+.cpLanes > div {
+  background: var(--wash);
+  border-radius: 6px;
+}
+.cpLanes > div strong {
+  color: var(--accent);
+}
+.cpLanes small {
+  font-size: 12px;
+}
+.cpProof {
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 8px;
+  margin: 12px auto;
+}
+.cpProof button strong {
+  color: var(--ink);
+}
+.cpProof button code {
+  color: var(--accent);
+}
+#cutScores .cpStrip {
+  position: relative;
+  width: 100%;
+  min-width: 120px;
+  height: 17px;
+  min-height: 17px;
+  border: none;
+  border-radius: 3px;
+}
+.cpStrip span {
+  position: absolute;
+  height: 23px;
+  top: -3px;
+  width: 2px;
+  background: #17262b;
+}
+#cutScores .text[aria-pressed="true"] {
+  font-weight: 600;
+  text-decoration: underline;
+}
+#cutScores {
+  max-height: none;
+}
+#cutDecoder {
+  margin-bottom: 12px;
+}
+#cutScores td {
+  padding-block: 6px;
+}
+@media (max-width: 1160px) {
+  .tabs {
+    column-gap: 16px;
+  }
+  #runLabel {
+    display: none;
+  }
+  .cpMap {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 835px) {
+  .cpPair {
+    grid-template-columns: 1fr;
+  }
+  #setupTicket > .cpSettings {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 610px) {
+  .bar .offline {
+    display: none;
+  }
+  #importSource {
+    margin-left: auto;
+  }
+  .cpSteps {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cpPin {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .cpPin > label:first-child {
+    grid-column: 1/-1;
+  }
+  .cpTicket {
+    padding: 4px;
+  }
+  .cpControls {
+    gap: 5px;
+  }
+  .cpControls button {
+    padding-inline: 7px;
+  }
+  #setupTicket > .cpSettings {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .cpSettings select {
+    padding-inline: 5px;
+  }
+  .cpProof {
+    grid-template-columns: 1fr 1fr;
+  }
+}

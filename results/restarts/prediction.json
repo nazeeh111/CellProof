@@ -1,0 +1,257 @@
+{
+  "hits": [
+    {
+      "at": 680,
+      "case": {
+        "brake": 8,
+        "bus": 9,
+        "cycle": 465,
+        "dwell": 27,
+        "faults": [
+          {
+            "at": 647,
+            "kind": "bounce",
+            "span": 186
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 0,
+        "offset": 3,
+        "rx": 5,
+        "scan": 17,
+        "speed": 1042,
+        "tx": 10
+      },
+      "image": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "key": "bounce-1/0"
+    },
+    {
+      "at": 793,
+      "case": {
+        "brake": 10,
+        "bus": 15,
+        "cycle": 335,
+        "dwell": 50,
+        "faults": [
+          {
+            "at": 598,
+            "kind": "bounce",
+            "span": 237
+          }
+        ],
+        "lot": "RGR",
+        "mismatch": 1,
+        "offset": 5,
+        "rx": 2,
+        "scan": 13,
+        "speed": 1058,
+        "tx": 5
+      },
+      "image": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "key": "bounce-10/1"
+    },
+    {
+      "at": 848,
+      "case": {
+        "brake": 37,
+        "bus": 12,
+        "cycle": 435,
+        "dwell": 28,
+        "faults": [
+          {
+            "at": 834,
+            "kind": "bounce",
+            "span": 185
+          },
+          {
+            "at": 1035,
+            "kind": "bounce",
+            "span": 66
+          }
+        ],
+        "lot": "GRRG",
+        "mismatch": 1,
+        "offset": 5,
+        "rx": 8,
+        "scan": 16,
+        "speed": 795,
+        "tx": 2
+      },
+      "image": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "key": "bounce-15/1"
+    },
+    {
+      "at": 912,
+      "case": {
+        "brake": 28,
+        "bus": 15,
+        "cycle": 401,
+        "dwell": 52,
+        "faults": [
+          {
+            "at": 253,
+            "kind": "lens",
+            "span": 252
+          },
+          {
+            "at": 897,
+            "kind": "bounce",
+            "span": 66
+          }
+        ],
+        "lot": "RGG",
+        "mismatch": 0,
+        "offset": 1,
+        "rx": 6,
+        "scan": 16,
+        "speed": 895,
+        "tx": 1
+      },
+      "image": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "key": "lens-15/0"
+    }
+  ],
+  "link": {
+    "boundaries": 46284,
+    "cut_ms": 660,
+    "first": {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 617,
+          "kind": "link",
+          "span": 70
+        }
+      ],
+      "lot": "G",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 17,
+      "scan": 22,
+      "speed": 1000,
+      "tx": 3
+    },
+    "intact": {
+      "deposits": [
+        606
+      ],
+      "failures": {},
+      "home_ms": 736,
+      "limit_ms": 1365,
+      "passed": true
+    },
+    "intact_pass": 264,
+    "jobs": 264,
+    "late": {
+      "deposits": [
+        606
+      ],
+      "failures": {
+        "A04": {
+          "ms": 660,
+          "reason": "Expected credit through 1, got G=0 R=0 ID=0"
+        }
+      },
+      "home_ms": 736,
+      "limit_ms": 1365,
+      "passed": false
+    },
+    "late_failures": 18,
+    "minimal": {
+      "brake": 8,
+      "bus": 7,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 623,
+          "kind": "link",
+          "span": 15
+        }
+      ],
+      "lot": "G",
+      "mismatch": 0,
+      "offset": 0,
+      "rx": 17,
+      "scan": 22,
+      "speed": 1000,
+      "tx": 3
+    },
+    "predicted": 18,
+    "subintervals_tried": 896
+  },
+  "panels": {
+    "primary": {
+      "compared": 407880,
+      "positives": 0
+    },
+    "reserved": {
+      "compared": 222446,
+      "positives": 4
+    }
+  },
+  "requirements": "2d5692fa33308e68ac0ad09dcdd1820d7d4597754ec50b10f8aa277b4eac705f"
+}

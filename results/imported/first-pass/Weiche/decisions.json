@@ -1,0 +1,126 @@
+{
+  "release": 1874,
+  "bin": "R",
+  "sample": 1890,
+  "visible": 3,
+  "scans": 496,
+  "conditions": [
+    {
+      "kind": "if",
+      "at": 1900,
+      "line": 50,
+      "value": 1,
+      "text": "Laufend < Quittung",
+      "operands": [
+        {
+          "kind": "write",
+          "at": 1230,
+          "name": "Laufend",
+          "line": 56,
+          "value": 2,
+          "text": "Laufend := Quittung"
+        },
+        {
+          "kind": "input",
+          "at": 1900,
+          "sample": 1890,
+          "role": "receipt",
+          "name": "Quittung",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "kind": "sel",
+      "at": 1900,
+      "line": 57,
+      "value": 1,
+      "text": "Ersatz AND (Quittung > 2)",
+      "operands": []
+    }
+  ],
+  "chain": [
+    {
+      "kind": "write",
+      "at": 1900,
+      "name": "Meldung",
+      "line": 57,
+      "value": 2,
+      "text": "Meldung := SEL(Ersatz AND (Quittung > 2), Quittung, Vorher)",
+      "site": 26
+    },
+    {
+      "kind": "write",
+      "at": 1900,
+      "name": "Ersatz",
+      "line": 23,
+      "value": 1,
+      "text": "Ersatz := Startflanke.Q AND Unterbrechung.Q",
+      "site": 1
+    },
+    {
+      "kind": "input",
+      "at": 1900,
+      "sample": 1890,
+      "role": "receipt",
+      "name": "Quittung",
+      "value": 3
+    },
+    {
+      "kind": "write",
+      "at": 1870,
+      "name": "Vorher",
+      "line": 59,
+      "value": 2,
+      "text": "Vorher := Quittung",
+      "site": 27
+    },
+    {
+      "kind": "block",
+      "at": 1900,
+      "name": "STARTFLANKE.Q",
+      "value": 1
+    },
+    {
+      "kind": "block",
+      "at": 1900,
+      "name": "UNTERBRECHUNG.Q",
+      "value": 1
+    },
+    {
+      "kind": "input",
+      "at": 1870,
+      "sample": 1862,
+      "role": "receipt",
+      "name": "Quittung",
+      "value": 2
+    }
+  ],
+  "experiments": [
+    {
+      "kind": "sel",
+      "at": 1900,
+      "line": 57,
+      "value": 1,
+      "text": "Ersatz AND (Quittung > 2)",
+      "first": 1900,
+      "flipped": true,
+      "all_ids": true,
+      "other_outputs": true,
+      "isolates": true
+    },
+    {
+      "kind": "if",
+      "at": 1900,
+      "line": 50,
+      "value": 1,
+      "text": "Laufend < Quittung",
+      "first": 1900,
+      "flipped": true,
+      "all_ids": false,
+      "other_outputs": false,
+      "isolates": false
+    }
+  ],
+  "truncated": false
+}

@@ -12,7 +12,9 @@ from tools.controller_projects import BUNDLE, verified
 from tools.inspection_data import numeric_tables as inspection_tables
 from tools.pack_studio import make_page
 from tools.paper_data import numeric_tables
+from tools.portable import portable, sample_programs
 from tools.replay_data import numeric_tables as replay_tables
+from tools.restart_data import numeric_tables as restart_tables
 
 
 def need(ok, message):
@@ -88,6 +90,7 @@ def verify():
         ("paper", "timing-repair", numeric_tables),
         ("paper/replay", "sensor-replay", replay_tables),
         ("paper/inspection", "camera-reports", inspection_tables),
+        ("paper/restart", "restart-state", restart_tables),
     ):
         folder = ROOT / location
         need((folder / "tables.tex").read_text() == derive(), f"Stale tables in {location}")
@@ -98,6 +101,32 @@ def verify():
         pdf = (ROOT / "output/pdf" / (name_root + ".pdf")).read_bytes()
         need(pdf.startswith(b"%PDF-") and pdf.rstrip().endswith(b"%%EOF"), f"Missing PDF for {location}")
     need((ROOT / "output/CellProof.html").read_text() == make_page(), "Stale offline studio")
+    js = (ROOT / "studio/programs.js").read_text().split("globalThis.CellData=", 1)[1]
+    bundle = json.loads(js.strip().removesuffix(";"))
+    need(bundle["importExamples"] == sample_programs(), "Source examples changed")
+    need((bundle["testPage"], bundle["ci"]) == portable(bundle), "Frozen checker changed")
+    from checks.imported import NAMES, frozen, rebuild
+    from checks.live import verify as readback
+
+    frozen()
+    for name in NAMES:
+        doc, _, _ = rebuild(name)
+        import base64
+
+        fixture = base64.b64encode(
+            json.dumps(doc, ensure_ascii=False, separators=(",", ":")).encode()
+        ).decode()
+        for suffix, template, marker in [
+            ("html", "testPage", "REPLACE_TICKET_DATA"),
+            ("mjs", "ci", "REPLACE_CI_DATA"),
+        ]:
+            src = base64.b64decode(bundle[template]).decode()
+            path = ROOT / "output/regressions" / (name + "-" + doc["signature"]["kind"] + "." + suffix)
+            need(
+                src.count(marker) == 1 and path.read_text() == src.replace(marker, fixture),
+                "Stale standalone test " + name,
+            )
+    readback()
     check = json.loads((ROOT / "evidence/scheduled.json").read_text())
     need(
         check["wrong_period_rejected"] and check["bundle"] == digest(BUNDLE.read_bytes()),
@@ -152,7 +181,7 @@ def verify():
         "MCAP drift",
     )
     print(
-        "Verified seven benchmark edits, the optical diagnosis, two example chains, configured IEC projects, four captures, three papers and source bundles, offline studio and MCAP digest."
+        "Verified seven benchmark edits, the optical diagnosis, two example chains, configured IEC projects, four papers, offline studio, three source regressions, middleware readbacks and MCAP digest."
     )
 
 

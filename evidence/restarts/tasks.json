@@ -1,0 +1,220 @@
+{
+  "bundle": "ca8ad1b3beef75d8b68a2261bccc40fa5eabb25119473df0967395c997a21983",
+  "requirements": "2d5692fa33308e68ac0ad09dcdd1820d7d4597754ec50b10f8aa277b4eac705f",
+  "tasks": {
+    "restart-link/late": {
+      "period_ms": 22,
+      "reset_ms": 660,
+      "scans": 89,
+      "source": "e429d0199926a6a4f04a1edcd8d44149a3898a786633ce25fdee8b376f7e4ac6",
+      "trace": "8450511f022c8d0451b285d1cae4bebd07a38a8f21f51608dd650b10ecb14144",
+      "verdict": {
+        "deposits": [
+          606
+        ],
+        "failures": {
+          "A04": {
+            "ms": 660,
+            "reason": "Expected credit through 1, got G=0 R=0 ID=0"
+          }
+        },
+        "home_ms": 736,
+        "limit_ms": 1365,
+        "passed": false
+      }
+    },
+    "restart-link/tray": {
+      "period_ms": 22,
+      "reset_ms": 660,
+      "scans": 89,
+      "source": "e429d0199926a6a4f04a1edcd8d44149a3898a786633ce25fdee8b376f7e4ac6",
+      "trace": "473f701fed47e7fcc437b86fa5a8aa736e0b3e06b6a64cfe8c95dbfa23eaafe8",
+      "verdict": {
+        "deposits": [
+          606
+        ],
+        "failures": {},
+        "home_ms": 736,
+        "limit_ms": 1365,
+        "passed": true
+      }
+    },
+    "restart-receipt/blind": {
+      "period_ms": 10,
+      "reset_ms": 1240,
+      "scans": 346,
+      "source": "542910ccbd56ead205e2c666497b7b3bf7abd11e06425d0a91746e566a96d598",
+      "trace": "65db65ba8d712297a3cfb95daab6cd74b0e3ca1da00da145d3512188fe26d831",
+      "verdict": {
+        "deposits": [
+          554,
+          1214
+        ],
+        "failures": {},
+        "home_ms": 1333,
+        "limit_ms": 2551,
+        "passed": true
+      }
+    },
+    "restart-receipt/late": {
+      "period_ms": 10,
+      "reset_ms": 1240,
+      "scans": 346,
+      "source": "fbadb0e796fd7e05f91c0f36c747a82dda136dc542810f3d9b1708e8141b77c8",
+      "trace": "006f0a03d788f05a8784ea169f566b0e1b612c345a5bfcde3498d0b5be072239",
+      "verdict": {
+        "deposits": [
+          554,
+          1214
+        ],
+        "failures": {
+          "A04": {
+            "ms": 1240,
+            "reason": "Expected credit through 2, got G=0 R=1 ID=1"
+          }
+        },
+        "home_ms": 1333,
+        "limit_ms": 2551,
+        "passed": false
+      }
+    },
+    "restart-receipt/number": {
+      "period_ms": 10,
+      "reset_ms": 1240,
+      "scans": 346,
+      "source": "414d59ab45f4a08c704efeefb0282404b730f2feadc376cfb093247fedb400c7",
+      "trace": "65db65ba8d712297a3cfb95daab6cd74b0e3ca1da00da145d3512188fe26d831",
+      "verdict": {
+        "deposits": [
+          554,
+          1214
+        ],
+        "failures": {},
+        "home_ms": 1333,
+        "limit_ms": 2551,
+        "passed": true
+      }
+    },
+    "restart-receipt/ticket_first": {
+      "period_ms": 10,
+      "reset_ms": 1240,
+      "scans": 346,
+      "source": "8480cb90b9ef931b55df2dab74458c47bf9a091acb688ebe02cd2b88446ebc89",
+      "trace": "d054b2795f664bbce87aeafc63b9ca969cb8948914f0f7b0944e4a3de0384f8b",
+      "verdict": {
+        "deposits": [
+          554,
+          1214
+        ],
+        "failures": {
+          "A04": {
+            "ms": 1240,
+            "reason": "Expected credit through 2, got G=0 R=1 ID=2"
+          },
+          "A05": {
+            "ms": 3450,
+            "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+          }
+        },
+        "home_ms": 1333,
+        "limit_ms": 2551,
+        "passed": false
+      }
+    },
+    "restart-receipt/totals_first": {
+      "period_ms": 10,
+      "reset_ms": 1240,
+      "scans": 346,
+      "source": "8480cb90b9ef931b55df2dab74458c47bf9a091acb688ebe02cd2b88446ebc89",
+      "trace": "ed25d4e441cea945f4bf37ef035b65f08fc6e7f172cdd0ea9ea17873e043e9b2",
+      "verdict": {
+        "deposits": [
+          554,
+          1214
+        ],
+        "failures": {
+          "A04": {
+            "ms": 1240,
+            "reason": "Expected credit through 2, got G=0 R=2 ID=1"
+          },
+          "A05": {
+            "ms": 3450,
+            "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+          }
+        },
+        "home_ms": 1333,
+        "limit_ms": 2551,
+        "passed": false
+      }
+    },
+    "restart-receipt/tray": {
+      "period_ms": 10,
+      "reset_ms": 1240,
+      "scans": 346,
+      "source": "fbadb0e796fd7e05f91c0f36c747a82dda136dc542810f3d9b1708e8141b77c8",
+      "trace": "65db65ba8d712297a3cfb95daab6cd74b0e3ca1da00da145d3512188fe26d831",
+      "verdict": {
+        "deposits": [
+          554,
+          1214
+        ],
+        "failures": {},
+        "home_ms": 1333,
+        "limit_ms": 2551,
+        "passed": true
+      }
+    },
+    "restart-receipt/truncated": {
+      "period_ms": 10,
+      "reset_ms": 1240,
+      "scans": 346,
+      "source": "fbadb0e796fd7e05f91c0f36c747a82dda136dc542810f3d9b1708e8141b77c8",
+      "trace": "1ce24210504f37b1cbd9ca65b781bd2466d065fe8da439d31a23c461346a6b15",
+      "verdict": {
+        "deposits": [
+          554,
+          1214
+        ],
+        "failures": {
+          "A04": {
+            "ms": 1240,
+            "reason": "Expected credit through 2, got G=1 R=0 ID=1"
+          },
+          "A05": {
+            "ms": 3450,
+            "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+          }
+        },
+        "home_ms": 1333,
+        "limit_ms": 2551,
+        "passed": false
+      }
+    },
+    "restart-receipt/volatile": {
+      "period_ms": 10,
+      "reset_ms": 1240,
+      "scans": 346,
+      "source": "8480cb90b9ef931b55df2dab74458c47bf9a091acb688ebe02cd2b88446ebc89",
+      "trace": "19d56b28872882dbb259b13f55ba8ac617339a0e5fcd0e1d341eabf0285d0afd",
+      "verdict": {
+        "deposits": [
+          554,
+          1214
+        ],
+        "failures": {
+          "A04": {
+            "ms": 1240,
+            "reason": "Expected credit through 2, got G=0 R=0 ID=0"
+          },
+          "A05": {
+            "ms": 3450,
+            "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+          }
+        },
+        "home_ms": 1333,
+        "limit_ms": 2551,
+        "passed": false
+      }
+    }
+  }
+}

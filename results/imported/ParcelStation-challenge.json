@@ -1,0 +1,56 @@
+{
+  "candidate": "0506ed4133266daba289ab416a9c30e85cf110b94753d6a10d5c0928671c3149",
+  "controls_failed": 0,
+  "edited_scans": 257178,
+  "edits_failed": 0,
+  "identical_tape": 352,
+  "mapping": "ef503d0b96a79ac4b629b5a67bf1baca99f29b07dffa092815decd4a382f3ece",
+  "original": "c31c74723d454551dd38b251ba905598e798a79cb4783d94077edb6a89524f74",
+  "original_failed": 276,
+  "original_hidden": 276,
+  "panels": {
+    "independent": {
+      "controls_failed": 0,
+      "edited_scans": 11968,
+      "edits_failed": 0,
+      "identical_tape": 24,
+      "original_failed": 24,
+      "original_hidden": 24,
+      "passed": 24,
+      "total": 24,
+      "unavailable": 0,
+      "unchanged_motion": 24
+    },
+    "orders": {
+      "controls_failed": 0,
+      "edited_scans": 204192,
+      "edits_failed": 0,
+      "identical_tape": 252,
+      "original_failed": 252,
+      "original_hidden": 252,
+      "passed": 252,
+      "total": 252,
+      "unavailable": 0,
+      "unchanged_motion": 252
+    },
+    "reserved": {
+      "controls_failed": 0,
+      "edited_scans": 41018,
+      "edits_failed": 0,
+      "identical_tape": 76,
+      "original_failed": 0,
+      "original_hidden": 0,
+      "passed": 76,
+      "total": 76,
+      "unavailable": 0,
+      "unchanged_motion": 76
+    }
+  },
+  "passed": 352,
+  "raw": "5cb0997a04c305764fc195591232bc733a0e6f466fa3da9873342823b088095c",
+  "requirements": "2d5692fa33308e68ac0ad09dcdd1820d7d4597754ec50b10f8aa277b4eac705f",
+  "seed": 517273456,
+  "total": 352,
+  "unavailable": 0,
+  "unchanged_motion": 352
+}

@@ -1,0 +1,898 @@
+[
+  {
+    "cap": 1,
+    "symbols": [
+      3,
+      3,
+      2
+    ],
+    "transitions": 2,
+    "widths": [
+      2,
+      2,
+      1
+    ]
+  },
+  {
+    "cap": 2,
+    "symbols": [
+      6,
+      5,
+      4
+    ],
+    "transitions": 6,
+    "widths": [
+      3,
+      3,
+      2
+    ]
+  },
+  {
+    "cap": 3,
+    "symbols": [
+      10,
+      7,
+      6
+    ],
+    "transitions": 12,
+    "widths": [
+      4,
+      3,
+      3
+    ]
+  },
+  {
+    "cap": 4,
+    "symbols": [
+      15,
+      9,
+      8
+    ],
+    "transitions": 20,
+    "widths": [
+      5,
+      4,
+      3
+    ]
+  },
+  {
+    "cap": 5,
+    "symbols": [
+      21,
+      11,
+      10
+    ],
+    "transitions": 30,
+    "widths": [
+      5,
+      4,
+      4
+    ]
+  },
+  {
+    "cap": 6,
+    "symbols": [
+      28,
+      13,
+      12
+    ],
+    "transitions": 42,
+    "widths": [
+      5,
+      4,
+      4
+    ]
+  },
+  {
+    "cap": 7,
+    "symbols": [
+      36,
+      15,
+      14
+    ],
+    "transitions": 56,
+    "widths": [
+      6,
+      4,
+      4
+    ]
+  },
+  {
+    "cap": 8,
+    "symbols": [
+      45,
+      17,
+      16
+    ],
+    "transitions": 72,
+    "widths": [
+      7,
+      5,
+      4
+    ]
+  },
+  {
+    "cap": 9,
+    "symbols": [
+      55,
+      19,
+      18
+    ],
+    "transitions": 90,
+    "widths": [
+      7,
+      5,
+      5
+    ]
+  },
+  {
+    "cap": 10,
+    "symbols": [
+      66,
+      21,
+      20
+    ],
+    "transitions": 110,
+    "widths": [
+      7,
+      5,
+      5
+    ]
+  },
+  {
+    "cap": 11,
+    "symbols": [
+      78,
+      23,
+      22
+    ],
+    "transitions": 132,
+    "widths": [
+      7,
+      5,
+      5
+    ]
+  },
+  {
+    "cap": 12,
+    "symbols": [
+      91,
+      25,
+      24
+    ],
+    "transitions": 156,
+    "widths": [
+      7,
+      5,
+      5
+    ]
+  },
+  {
+    "cap": 13,
+    "symbols": [
+      105,
+      27,
+      26
+    ],
+    "transitions": 182,
+    "widths": [
+      7,
+      5,
+      5
+    ]
+  },
+  {
+    "cap": 14,
+    "symbols": [
+      120,
+      29,
+      28
+    ],
+    "transitions": 210,
+    "widths": [
+      7,
+      5,
+      5
+    ]
+  },
+  {
+    "cap": 15,
+    "symbols": [
+      136,
+      31,
+      30
+    ],
+    "transitions": 240,
+    "widths": [
+      8,
+      5,
+      5
+    ]
+  },
+  {
+    "cap": 16,
+    "symbols": [
+      153,
+      33,
+      32
+    ],
+    "transitions": 272,
+    "widths": [
+      9,
+      6,
+      5
+    ]
+  },
+  {
+    "cap": 17,
+    "symbols": [
+      171,
+      35,
+      34
+    ],
+    "transitions": 306,
+    "widths": [
+      9,
+      6,
+      6
+    ]
+  },
+  {
+    "cap": 18,
+    "symbols": [
+      190,
+      37,
+      36
+    ],
+    "transitions": 342,
+    "widths": [
+      9,
+      6,
+      6
+    ]
+  },
+  {
+    "cap": 19,
+    "symbols": [
+      210,
+      39,
+      38
+    ],
+    "transitions": 380,
+    "widths": [
+      9,
+      6,
+      6
+    ]
+  },
+  {
+    "cap": 20,
+    "symbols": [
+      231,
+      41,
+      40
+    ],
+    "transitions": 420,
+    "widths": [
+      9,
+      6,
+      6
+    ]
+  },
+  {
+    "cap": 21,
+    "symbols": [
+      253,
+      43,
+      42
+    ],
+    "transitions": 462,
+    "widths": [
+      9,
+      6,
+      6
+    ]
+  },
+  {
+    "cap": 22,
+    "symbols": [
+      276,
+      45,
+      44
+    ],
+    "transitions": 506,
+    "widths": [
+      9,
+      6,
+      6
+    ]
+  },
+  {
+    "cap": 23,
+    "symbols": [
+      300,
+      47,
+      46
+    ],
+    "transitions": 552,
+    "widths": [
+      9,
+      6,
+      6
+    ]
+  },
+  {
+    "cap": 24,
+    "symbols": [
+      325,
+      49,
+      48
+    ],
+    "transitions": 600,
+    "widths": [
+      9,
+      6,
+      6
+    ]
+  },
+  {
+    "cap": 25,
+    "symbols": [
+      351,
+      51,
+      50
+    ],
+    "transitions": 650,
+    "widths": [
+      9,
+      6,
+      6
+    ]
+  },
+  {
+    "cap": 26,
+    "symbols": [
+      378,
+      53,
+      52
+    ],
+    "transitions": 702,
+    "widths": [
+      9,
+      6,
+      6
+    ]
+  },
+  {
+    "cap": 27,
+    "symbols": [
+      406,
+      55,
+      54
+    ],
+    "transitions": 756,
+    "widths": [
+      9,
+      6,
+      6
+    ]
+  },
+  {
+    "cap": 28,
+    "symbols": [
+      435,
+      57,
+      56
+    ],
+    "transitions": 812,
+    "widths": [
+      9,
+      6,
+      6
+    ]
+  },
+  {
+    "cap": 29,
+    "symbols": [
+      465,
+      59,
+      58
+    ],
+    "transitions": 870,
+    "widths": [
+      9,
+      6,
+      6
+    ]
+  },
+  {
+    "cap": 30,
+    "symbols": [
+      496,
+      61,
+      60
+    ],
+    "transitions": 930,
+    "widths": [
+      9,
+      6,
+      6
+    ]
+  },
+  {
+    "cap": 31,
+    "symbols": [
+      528,
+      63,
+      62
+    ],
+    "transitions": 992,
+    "widths": [
+      10,
+      6,
+      6
+    ]
+  },
+  {
+    "cap": 32,
+    "symbols": [
+      561,
+      65,
+      64
+    ],
+    "transitions": 1056,
+    "widths": [
+      11,
+      7,
+      6
+    ]
+  },
+  {
+    "cap": 33,
+    "symbols": [
+      595,
+      67,
+      66
+    ],
+    "transitions": 1122,
+    "widths": [
+      11,
+      7,
+      7
+    ]
+  },
+  {
+    "cap": 34,
+    "symbols": [
+      630,
+      69,
+      68
+    ],
+    "transitions": 1190,
+    "widths": [
+      11,
+      7,
+      7
+    ]
+  },
+  {
+    "cap": 35,
+    "symbols": [
+      666,
+      71,
+      70
+    ],
+    "transitions": 1260,
+    "widths": [
+      11,
+      7,
+      7
+    ]
+  },
+  {
+    "cap": 36,
+    "symbols": [
+      703,
+      73,
+      72
+    ],
+    "transitions": 1332,
+    "widths": [
+      11,
+      7,
+      7
+    ]
+  },
+  {
+    "cap": 37,
+    "symbols": [
+      741,
+      75,
+      74
+    ],
+    "transitions": 1406,
+    "widths": [
+      11,
+      7,
+      7
+    ]
+  },
+  {
+    "cap": 38,
+    "symbols": [
+      780,
+      77,
+      76
+    ],
+    "transitions": 1482,
+    "widths": [
+      11,
+      7,
+      7
+    ]
+  },
+  {
+    "cap": 39,
+    "symbols": [
+      820,
+      79,
+      78
+    ],
+    "transitions": 1560,
+    "widths": [
+      11,
+      7,
+      7
+    ]
+  },
+  {
+    "cap": 40,
+    "symbols": [
+      861,
+      81,
+      80
+    ],
+    "transitions": 1640,
+    "widths": [
+      11,
+      7,
+      7
+    ]
+  },
+  {
+    "cap": 41,
+    "symbols": [
+      903,
+      83,
+      82
+    ],
+    "transitions": 1722,
+    "widths": [
+      11,
+      7,
+      7
+    ]
+  },
+  {
+    "cap": 42,
+    "symbols": [
+      946,
+      85,
+      84
+    ],
+    "transitions": 1806,
+    "widths": [
+      11,
+      7,
+      7
+    ]
+  },
+  {
+    "cap": 43,
+    "symbols": [
+      990,
+      87,
+      86
+    ],
+    "transitions": 1892,
+    "widths": [
+      11,
+      7,
+      7
+    ]
+  },
+  {
+    "cap": 44,
+    "symbols": [
+      1035,
+      89,
+      88
+    ],
+    "transitions": 1980,
+    "widths": [
+      11,
+      7,
+      7
+    ]
+  },
+  {
+    "cap": 45,
+    "symbols": [
+      1081,
+      91,
+      90
+    ],
+    "transitions": 2070,
+    "widths": [
+      11,
+      7,
+      7
+    ]
+  },
+  {
+    "cap": 46,
+    "symbols": [
+      1128,
+      93,
+      92
+    ],
+    "transitions": 2162,
+    "widths": [
+      11,
+      7,
+      7
+    ]
+  },
+  {
+    "cap": 47,
+    "symbols": [
+      1176,
+      95,
+      94
+    ],
+    "transitions": 2256,
+    "widths": [
+      11,
+      7,
+      7
+    ]
+  },
+  {
+    "cap": 48,
+    "symbols": [
+      1225,
+      97,
+      96
+    ],
+    "transitions": 2352,
+    "widths": [
+      11,
+      7,
+      7
+    ]
+  },
+  {
+    "cap": 49,
+    "symbols": [
+      1275,
+      99,
+      98
+    ],
+    "transitions": 2450,
+    "widths": [
+      11,
+      7,
+      7
+    ]
+  },
+  {
+    "cap": 50,
+    "symbols": [
+      1326,
+      101,
+      100
+    ],
+    "transitions": 2550,
+    "widths": [
+      11,
+      7,
+      7
+    ]
+  },
+  {
+    "cap": 51,
+    "symbols": [
+      1378,
+      103,
+      102
+    ],
+    "transitions": 2652,
+    "widths": [
+      11,
+      7,
+      7
+    ]
+  },
+  {
+    "cap": 52,
+    "symbols": [
+      1431,
+      105,
+      104
+    ],
+    "transitions": 2756,
+    "widths": [
+      11,
+      7,
+      7
+    ]
+  },
+  {
+    "cap": 53,
+    "symbols": [
+      1485,
+      107,
+      106
+    ],
+    "transitions": 2862,
+    "widths": [
+      11,
+      7,
+      7
+    ]
+  },
+  {
+    "cap": 54,
+    "symbols": [
+      1540,
+      109,
+      108
+    ],
+    "transitions": 2970,
+    "widths": [
+      11,
+      7,
+      7
+    ]
+  },
+  {
+    "cap": 55,
+    "symbols": [
+      1596,
+      111,
+      110
+    ],
+    "transitions": 3080,
+    "widths": [
+      11,
+      7,
+      7
+    ]
+  },
+  {
+    "cap": 56,
+    "symbols": [
+      1653,
+      113,
+      112
+    ],
+    "transitions": 3192,
+    "widths": [
+      11,
+      7,
+      7
+    ]
+  },
+  {
+    "cap": 57,
+    "symbols": [
+      1711,
+      115,
+      114
+    ],
+    "transitions": 3306,
+    "widths": [
+      11,
+      7,
+      7
+    ]
+  },
+  {
+    "cap": 58,
+    "symbols": [
+      1770,
+      117,
+      116
+    ],
+    "transitions": 3422,
+    "widths": [
+      11,
+      7,
+      7
+    ]
+  },
+  {
+    "cap": 59,
+    "symbols": [
+      1830,
+      119,
+      118
+    ],
+    "transitions": 3540,
+    "widths": [
+      11,
+      7,
+      7
+    ]
+  },
+  {
+    "cap": 60,
+    "symbols": [
+      1891,
+      121,
+      120
+    ],
+    "transitions": 3660,
+    "widths": [
+      11,
+      7,
+      7
+    ]
+  },
+  {
+    "cap": 61,
+    "symbols": [
+      1953,
+      123,
+      122
+    ],
+    "transitions": 3782,
+    "widths": [
+      11,
+      7,
+      7
+    ]
+  },
+  {
+    "cap": 62,
+    "symbols": [
+      2016,
+      125,
+      124
+    ],
+    "transitions": 3906,
+    "widths": [
+      11,
+      7,
+      7
+    ]
+  },
+  {
+    "cap": 63,
+    "symbols": [
+      2080,
+      127,
+      126
+    ],
+    "transitions": 4032,
+    "widths": [
+      12,
+      7,
+      7
+    ]
+  },
+  {
+    "cap": 64,
+    "symbols": [
+      2145,
+      129,
+      128
+    ],
+    "transitions": 4160,
+    "widths": [
+      13,
+      8,
+      7
+    ]
+  }
+]

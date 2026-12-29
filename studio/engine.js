@@ -203,12 +203,12 @@
     return { failures: failures.join(","), first, home: drops.length === n ? home : null, limit: cutoff };
   }
 
-  function execute(program, c, rule, full, ledger = false, camera = null) {
+  function execute(program, c, rule, full, ledger = false, camera = null, restart = null, custom = null) {
     if (
       !Number.isInteger(program) ||
       program < 0 ||
       program > 65535 ||
-      (!camera && program >= data.gallerySize) ||
+      (!camera && !restart && program >= data.gallerySize) ||
       typeof c.lot !== "string" ||
       !/^[GR]{1,6}$/.test(c.lot) ||
       !Array.isArray(c.faults) ||
@@ -229,11 +229,15 @@
     if ([...words, ...fields].some((v) => !Number.isInteger(v) || v < 0 || v > 10000))
       throw new RangeError("Invalid job or trigger parameters");
     new Int32Array(native.memory.buffer, native.args(), 37).set(words);
-    const count = camera
-      ? native.camera(program, c.faults.length, ...fields)
-      : rule
-        ? native.react(program, c.faults.length, ...fields)
-        : native.replay(program, c.faults.length);
+    const count = custom
+      ? runCustom(custom, c.faults.length)
+      : restart
+        ? native.reboot(program, c.faults.length, restart.policy, restart.cut)
+        : camera
+          ? native.camera(program, c.faults.length, ...fields)
+          : rule
+            ? native.react(program, c.faults.length, ...fields)
+            : native.replay(program, c.faults.length);
     if (count < 1) throw new RangeError("Scenario outside the simulation limits (" + count + ")");
     const rows = new Int32Array(native.memory.buffer, native.rows(), count * 33);
     const events = new Int32Array(native.memory.buffer, native.events(), native.event_count() * 4);
@@ -246,6 +250,25 @@
         ? { ...c, faults: [...c.faults, { kind: rule.kind, at: onset, span: rule.span }] }
         : c;
     result.audit = audit(rows, events, actual);
+    if (custom && !full) {
+      // A final-receipt challenge needs just two times from the healthy
+      // original. Avoid allocating hundreds of full arrays of scan rows.
+      result.deposit = null;
+      result.observed = null;
+      for (let j = 0; j < events.length; j += 4)
+        if (events[j + 1] === 4 && events[j + 2] === c.lot.length) result.deposit = events[j];
+      for (let j = 0; j < rows.length; j += 33) {
+        if (rows[j + 10] && rows[j + 11] && rows[j + 23] === c.lot.length) {
+          result.observed = rows[j];
+          break;
+        }
+      }
+    }
+    if (restart) {
+      result.markers = Array.from(new Int32Array(native.memory.buffer, native.restart_words(), count));
+      if (!restart.cut)
+        result.masks = Array.from(new Int32Array(native.memory.buffer, native.restart_masks(), count));
+    }
     if (ledger) {
       const observation = new Int32Array(count * 14 + events.length);
       for (let j = 0; j < count; j++) observation.set(rows.subarray(33 * j + 10, 33 * j + 24), 14 * j);
@@ -304,7 +327,49 @@
     }
     return job;
   }
+  function reboot(name, c, when) {
+    const policy = data.restart.policies.findIndex((v) => v.name === name);
+    if (
+      policy < 0 ||
+      (when !== "every" &&
+        when !== "probes" &&
+        (!Number.isInteger(when) || when <= 0 || when % c.scan || when > c.lot.length * 1500 + 450))
+    )
+      throw new RangeError("Invalid restart");
+    const cut = when === "every" ? -1 : when === "probes" ? 0 : when / c.scan;
+    return execute(data.restart.policies[policy].program, c, null, true, false, null, { policy, cut });
+  }
+  // The same C simulation and event order are used for the library and
+  // the customer block. Each invocation owns freshly initialized globals.
+  function runCustom(module, n) {
+    const table = native.__indirect_function_table;
+    const slot = native.adapter_slot(),
+      prior = table.get(slot);
+    const plc = new WebAssembly.Instance(module, { cell: { memory: native.memory } });
+    try {
+      table.set(slot, plc.exports.scan);
+      const result = native.custom_run(n, slot);
+      if (result === -3) throw Error("The controller exceeded the loop budget on one scan.");
+      return result;
+    } finally {
+      table.set(slot, prior);
+    }
+  }
+  function scanTape(module, inputs) {
+    const plc = new WebAssembly.Instance(module, { cell: { memory: native.memory } });
+    const base = native.args();
+    const io = new Int32Array(native.memory.buffer, base, 23);
+    return inputs.map((x) => {
+      if (x.length !== 14 || !x.every(Number.isInteger)) throw Error("Incomplete input tape.");
+      io.set(x);
+      if (plc.exports.scan(0, base, base + 56) !== 0) throw Error("Scan exceeded the loop budget.");
+      return Array.from(io.subarray(14, 23));
+    });
+  }
   globalThis.CellSim = {
+    custom: (module, job, full = true) => execute(0, job, null, full, false, null, null, module),
+    scanTape,
+    reboot,
     interrupted,
     pathLimits,
     replay: (program, c) => execute(program, c, null, true).trace,

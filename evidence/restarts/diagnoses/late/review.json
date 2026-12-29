@@ -1,0 +1,153 @@
+{
+  "actual": [
+    0,
+    0,
+    0
+  ],
+  "alternatives": [
+    {
+      "final": [
+        1,
+        0,
+        1
+      ],
+      "policy": "volatile",
+      "signature": "transient"
+    },
+    {
+      "final": [
+        2,
+        0,
+        1
+      ],
+      "policy": "totals_first",
+      "signature": "excess"
+    },
+    {
+      "final": [
+        0,
+        0,
+        1
+      ],
+      "policy": "ticket_first",
+      "signature": "loss"
+    },
+    {
+      "final": [
+        1,
+        0,
+        1
+      ],
+      "policy": "blind",
+      "signature": null
+    },
+    {
+      "final": [
+        1,
+        0,
+        1
+      ],
+      "policy": "number",
+      "signature": null
+    },
+    {
+      "final": [
+        1,
+        0,
+        1
+      ],
+      "policy": "tray",
+      "signature": null
+    },
+    {
+      "final": [
+        1,
+        0,
+        1
+      ],
+      "policy": "late",
+      "signature": "transient"
+    },
+    {
+      "final": [
+        1,
+        0,
+        1
+      ],
+      "policy": "truncated",
+      "signature": null
+    }
+  ],
+  "comparison": "ca1a36ab7be351dc9613d5959238e51490c73a00af32a714fb5bf014aafdcbcf",
+  "cost": {
+    "boundary_probes": 390,
+    "full_replays": 1,
+    "reference_jobs": 2
+  },
+  "cut_ms": 580,
+  "edit": "d42ed1c4e63b26a5539657bebda0a4114121b9d28d04b3b1e2a50344d03c55f0",
+  "explanation": "The output was published one scan ahead of its saved marker. A paused recovery scan has to preserve the previous booking.",
+  "fault": "late",
+  "incident": "e566cd38b202a8a3f0ce51cd88dc2551d03e8bff4e749b8d6ef8aff868a9b462",
+  "initial": {
+    "brake": 8,
+    "bus": 7,
+    "cycle": 360,
+    "dwell": 32,
+    "faults": [
+      {
+        "at": 580,
+        "kind": "pause",
+        "span": 1
+      }
+    ],
+    "lot": "G",
+    "mismatch": 0,
+    "offset": 0,
+    "rx": 4,
+    "scan": 10,
+    "speed": 1000,
+    "tx": 3
+  },
+  "initial_cut_ms": 580,
+  "observed": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1
+  ],
+  "patch": "3bbf36e34a0e7fa1df40974071f0ef535dda4781624b84e3ad82b6da7e75d48a",
+  "previous": [
+    1,
+    0,
+    1
+  ],
+  "reduction_trials": 58,
+  "required": [
+    1,
+    0,
+    1
+  ],
+  "requires": {
+    "bits": 4,
+    "delay_scans": 0,
+    "survives": "Marker"
+  },
+  "restore": "tray",
+  "source": "d42ed1c4e63b26a5539657bebda0a4114121b9d28d04b3b1e2a50344d03c55f0",
+  "symptom": "transient",
+  "written_before": [
+    1,
+    1
+  ]
+}

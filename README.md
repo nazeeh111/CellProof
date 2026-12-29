@@ -1,12 +1,33 @@
 # CellProof
 
-**A virtual commissioning studio for finding and replaying controller failures.** Run a simulated work order, change the scan or communication timing, and compare a proposed Structured Text edit with the original controller at the same instant.
+**Catch the wrong workpiece even when every counter looks right.** Drop a Structured Text sorting controller into the offline studio. Map its signals once. Follow an actual release through the network, PLC scan and executed source statements, then export the smallest reproduced case and check a correction on the same inputs.
 
-[Download the self-contained studio](https://raw.githubusercontent.com/nazeeh111/CellProof/main/output/CellProof.html) · [IEC projects](output/controller-projects.zip) · [Three studies](#research-and-replication) · [Results](results/summary.csv) · [Editable models](models)
+[Download the self-contained studio](https://raw.githubusercontent.com/nazeeh111/CellProof/main/output/CellProof.html) · [IEC projects](output/controller-projects.zip) · [Four studies](#research-and-replication) · [Results](results/summary.csv) · [Editable models](models)
 
 Save the HTML file and open it locally in a modern WebAssembly-capable browser. GitHub may display its source. The downloaded file includes all eight library examples, their controller sources, geometry, fonts, patches and audit records. It uses no server, account or device connection.
 
 ![The simulated conveyor, photoeye, camera, two-axis gantry and two receiving bins during the interrupted transfer](docs/cell.png)
+
+## Try it without a toolchain
+
+Choose **Import ST → One-scan error after packet loss**. The robot releases ticket 2 at 1,214 ms. A 36 ms gap in bus sampling delays the first fresh receipt by 40 ms. At 1,270 ms the block credits ticket 1. The next scan fixes the display. Both final bin counts and even the last ID look right.
+
+[Open the standalone regression](output/regressions/SortLane-link.html) · [Read the controller](examples/independent/SortLane.st) · [Review the one-line patch](evidence/imported/SortLane/controller.patch) · [Check your own code](docs/import.md)
+
+The regression includes the original source. Keep private programs local. For an automated check, the exported Node test needs no installed packages.
+
+~~~sh
+node output/regressions/SortLane-link.mjs --baseline
+node output/regressions/SortLane-link.mjs examples/independent/SortLaneFixed.st
+~~~
+
+**Check my .st file** preserves the binding, timing and original input trace. A candidate must complete production, preserve the original movement and pass both the timing tests and 504 checks covering all supported orders. A deliberately incorrect fifth-ticket edit passed the [earlier tests](results/imported/controls.json) and is rejected by the new sweep.
+
+The three new [example controllers](examples/independent) were written for this project. Their names, layouts and logic differ from the original library. One uses a private booking field, an on-delay timer, a rising edge and four inverted contacts. Their frozen edits passed 1,056 [additional native comparisons](results/imported), including 72 runs on a separately implemented conveyor. These are targeted simulations. The [import guide](docs/import.md) describes the supported language subset, signal contract and limits of the evidence.
+
+## Restart before the next scan
+
+In **Restart**, step from 638 to 660 ms. The first task instance published a good count of one. The next sees a stale image. Delaying storage by one scan silently loses the credit, even though both profiles finish with one good item. Explore the [12 histories with identical live inputs](docs/restarts.md), test each restart boundary and compare the three compiled recovery edits. The [periodic tasks](output/restart-projects.zip) run in a simulated memory fixture.
 
 ## Start at the duplicate count
 
@@ -41,7 +62,7 @@ In a separate panel the two-scan rule misrouted 284 of 880 jobs. A fixed 13-peri
 
 ## Reproduce from source
 
-Use Python 3.10+, Git, Make, C and C++17 compilers, Bison and Flex. The first build fetches pinned [MATIEC](https://github.com/beremiz/matiec/tree/dd35fae5004b5c678a8e31d0afe96fd504f7166b) and [lwIP](https://github.com/lwip-tcpip/lwip/tree/77dcd25a72509eb83f72b033d219b1d40cd8eb95) sources. The core replay uses only the Python standard library. Tests were developed on macOS arm64.
+Use Python 3.10+, Git, Make, C and C++17 compilers, Bison and Flex. The complete tests also use Node 22 or later. The first build fetches pinned [MATIEC](https://github.com/beremiz/matiec/tree/dd35fae5004b5c678a8e31d0afe96fd504f7166b) and [lwIP](https://github.com/lwip-tcpip/lwip/tree/77dcd25a72509eb83f72b033d219b1d40cd8eb95) sources. The core replay uses only the Python standard library. Tests were developed on macOS arm64.
 
 ~~~sh
 git clone https://github.com/nazeeh111/CellProof.git
@@ -49,6 +70,8 @@ cd CellProof
 make replay
 make test
 make verify
+make ticket-demo
+make restart-demo
 make inspection-demo
 python3 -m checks.lab examples/cellproof-restart-timing.json --wire --require milestone
 ~~~
@@ -76,7 +99,7 @@ out/iec/restart/repaired
 
 The [task checks](evidence/scheduled.json) require exactly one program invocation per 10 ms tick. They compare every scan and physical event against the archive. A deliberately mismatched 11 ms configuration must fail before the first scan. These runs test simulated scheduling only.
 
-## Diagnose a local controller
+## Diagnose several issues in a SortCell block
 
 Use a trusted function block implementing the [SortCell interface](docs/model.md). The tools compile native code, so do not run untrusted programs. The following example combines four faults. Search never receives the corrected controller. Each accepted development step must fix its witness and keep earlier successful runs working.
 
@@ -135,16 +158,16 @@ For any accepted row, [extract its replay and patch](docs/experiments.md#reading
 |---|---|---|---|
 | Which testing policies find a verified repair under matched budgets? | [Discovery](output/pdf/timing-repair.pdf) | [Source](output/timing-repair-arxiv.zip) | [Campaigns](docs/experiments.md) |
 | Which failures recur after motion and clocks change? | [Sensor replay](output/pdf/sensor-replay.pdf) | [Source](output/sensor-replay-arxiv.zip) | [Matched replays and pulse grids](docs/replay.md) |
-| When do repeated camera readings support a correct decision? | [Inspection](output/pdf/camera-reports.pdf) | [Source](output/camera-reports-arxiv.zip) | [Observation and throughput tests](docs/inspection.md) |
+| When do repeated camera readings support a correct decision? | [Inspection](output/pdf/camera-reports.pdf) | [Source](output/camera-reports-arxiv.zip) | [Observation and throughput tests](docs/inspection.md) |\n| What state must survive a task restart? | [Restart state](output/pdf/restart-state.pdf) | [Source](output/restart-state-arxiv.zip) | [Recovery bounds and comparisons](docs/restarts.md) |
 
-The three studies ask different questions. Their counts and budgets should be interpreted separately. Each source package builds independently. Reference records for [discovery](paper/README.md), [replay](paper/replay/README.md) and [inspection](paper/inspection/README.md) accompany the articles.
+The four studies ask different questions. Their counts and budgets should be interpreted separately. Each source package builds independently. Reference records for [discovery](paper/README.md), [replay](paper/replay/README.md), [inspection](paper/inspection/README.md) and [restart state](paper/restart/README.md) accompany the articles.
 
 ## Engineering handoff
 
 - [Model and protocol](docs/model.md) covers the scan ABI, workpiece ledger and isolated TCP capture.
 - [Mechanical and electrical handoff](models/README.md) includes OpenSCAD, STEP, the bill of parts, ngspice models, signal mapping and analytical checks.
 - [Between-scan motion](docs/motion.md) compares the kinematic trajectory with URDF velocity limits and flags fast returns in the studio.
-- [Recorded robotics](models/robotics/README.md) includes a ROS 2 MCAP recording, URDF, SRDF, SDF and a MoveIt 2 / Gazebo replay package. Run `make recording` to reconstruct the extra credit from [recorded observations](evidence/ros2/reconciliation.json) without running the simulator. The file and trajectory checks ran locally. The ROS graph, MoveIt collision run and Gazebo playback remain unverified.
+- [Recorded robotics](models/robotics/README.md) includes a ROS 2 MCAP recording, URDF, SRDF, SDF and a MoveIt 2 / Gazebo replay package. Run `make recording` to reconstruct the extra credit from [recorded observations](evidence/ros2/reconciliation.json) without running the simulator. Two isolated Jazzy runs checked 496 live joint messages, 496 MoveIt configurations and 1,488 Gazebo poses each. Run `make robot-readback` to check the [observations](evidence/ros2/live) against the recording. Playback uses kinematic display models.
 - [Build and evidence guide](docs/build.md) separates the optional dependencies, direct verification commands and remaining limits.
 
 **Simulation only.** The controller runs in software. No hardware-in-the-loop experiment, machinery connection, functional-safety assessment or safety certification is represented. The system cannot authorize operation, change safeguards or deploy a repair. There is no AI in the execution path.

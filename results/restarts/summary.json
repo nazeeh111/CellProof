@@ -1,0 +1,449 @@
+{
+  "primary": {
+    "audit_sha256": "7610cfee841c82fddfa43ff099a1aee4880898de64eb0c3122be1fc267bd3223",
+    "by_mode": {
+      "blind": {
+        "boundaries": 407880,
+        "credit_errors": 0,
+        "every": {
+          "hidden": 0,
+          "new_failures": 0,
+          "passed": 504,
+          "reference_failures": 0,
+          "rules": {
+            "pass": 504
+          },
+          "same": 504
+        },
+        "motion_differences": 0,
+        "once": {
+          "hidden": 0,
+          "new_failures": 0,
+          "passed": 504,
+          "reference_failures": 0,
+          "rules": {
+            "pass": 504
+          },
+          "same": 504
+        },
+        "symbol_differences": 0
+      },
+      "late": {
+        "boundaries": 407880,
+        "credit_errors": 0,
+        "every": {
+          "hidden": 0,
+          "new_failures": 0,
+          "passed": 504,
+          "reference_failures": 0,
+          "rules": {
+            "pass": 504
+          },
+          "same": 504
+        },
+        "motion_differences": 0,
+        "once": {
+          "hidden": 0,
+          "new_failures": 0,
+          "passed": 504,
+          "reference_failures": 0,
+          "rules": {
+            "pass": 504
+          },
+          "same": 504
+        },
+        "symbol_differences": 0
+      },
+      "number": {
+        "boundaries": 407880,
+        "credit_errors": 0,
+        "every": {
+          "hidden": 0,
+          "new_failures": 0,
+          "passed": 504,
+          "reference_failures": 0,
+          "rules": {
+            "pass": 504
+          },
+          "same": 504
+        },
+        "motion_differences": 0,
+        "once": {
+          "hidden": 0,
+          "new_failures": 0,
+          "passed": 504,
+          "reference_failures": 0,
+          "rules": {
+            "pass": 504
+          },
+          "same": 504
+        },
+        "symbol_differences": 0
+      },
+      "ticket_first": {
+        "boundaries": 407880,
+        "credit_errors": 2568,
+        "every": {
+          "hidden": 6,
+          "new_failures": 504,
+          "passed": 0,
+          "reference_failures": 0,
+          "rules": {
+            "A04": 6,
+            "A04 A05": 498
+          },
+          "same": 0
+        },
+        "motion_differences": 0,
+        "once": {
+          "hidden": 0,
+          "new_failures": 504,
+          "passed": 0,
+          "reference_failures": 0,
+          "rules": {
+            "A04 A05": 504
+          },
+          "same": 0
+        },
+        "symbol_differences": 0
+      },
+      "totals_first": {
+        "boundaries": 407880,
+        "credit_errors": 2568,
+        "every": {
+          "hidden": 0,
+          "new_failures": 504,
+          "passed": 0,
+          "reference_failures": 0,
+          "rules": {
+            "A04 A05": 504
+          },
+          "same": 0
+        },
+        "motion_differences": 0,
+        "once": {
+          "hidden": 0,
+          "new_failures": 504,
+          "passed": 0,
+          "reference_failures": 0,
+          "rules": {
+            "A04 A05": 504
+          },
+          "same": 0
+        },
+        "symbol_differences": 0
+      },
+      "tray": {
+        "boundaries": 407880,
+        "credit_errors": 0,
+        "every": {
+          "hidden": 0,
+          "new_failures": 0,
+          "passed": 504,
+          "reference_failures": 0,
+          "rules": {
+            "pass": 504
+          },
+          "same": 504
+        },
+        "motion_differences": 0,
+        "once": {
+          "hidden": 0,
+          "new_failures": 0,
+          "passed": 504,
+          "reference_failures": 0,
+          "rules": {
+            "pass": 504
+          },
+          "same": 504
+        },
+        "symbol_differences": 0
+      },
+      "truncated": {
+        "boundaries": 407880,
+        "credit_errors": 104869,
+        "every": {
+          "hidden": 60,
+          "new_failures": 260,
+          "passed": 244,
+          "reference_failures": 0,
+          "rules": {
+            "A04": 60,
+            "A04 A05": 200,
+            "pass": 244
+          },
+          "same": 244
+        },
+        "motion_differences": 0,
+        "once": {
+          "hidden": 0,
+          "new_failures": 160,
+          "passed": 344,
+          "reference_failures": 0,
+          "rules": {
+            "A04 A05": 160,
+            "pass": 344
+          },
+          "same": 344
+        },
+        "symbol_differences": 104869
+      },
+      "volatile": {
+        "boundaries": 407880,
+        "credit_errors": 337624,
+        "every": {
+          "hidden": 0,
+          "new_failures": 496,
+          "passed": 8,
+          "reference_failures": 0,
+          "rules": {
+            "A04 A05": 496,
+            "pass": 8
+          },
+          "same": 8
+        },
+        "motion_differences": 0,
+        "once": {
+          "hidden": 0,
+          "new_failures": 496,
+          "passed": 8,
+          "reference_failures": 0,
+          "rules": {
+            "A04 A05": 496,
+            "pass": 8
+          },
+          "same": 8
+        },
+        "symbol_differences": 0
+      }
+    },
+    "closed_loops": 8064,
+    "jobs": 504,
+    "raw_sha256": "88bc66674196ca9cafe044f1a18d9b3633150312a3b334a02527ed69ba3cf542",
+    "scans": 6534144
+  },
+  "requirements": "2d5692fa33308e68ac0ad09dcdd1820d7d4597754ec50b10f8aa277b4eac705f",
+  "reserved": {
+    "audit_sha256": "a3d178bfac7db39eff8d93b07bbe12a486cbf18474ce0193fb5ea39e257b2ce7",
+    "by_mode": {
+      "blind": {
+        "boundaries": 222446,
+        "credit_errors": 0,
+        "every": {
+          "hidden": 0,
+          "new_failures": 0,
+          "passed": 396,
+          "reference_failures": 0,
+          "rules": {
+            "pass": 396
+          },
+          "same": 396
+        },
+        "motion_differences": 0,
+        "once": {
+          "hidden": 0,
+          "new_failures": 0,
+          "passed": 396,
+          "reference_failures": 0,
+          "rules": {
+            "pass": 396
+          },
+          "same": 396
+        },
+        "symbol_differences": 0
+      },
+      "late": {
+        "boundaries": 222446,
+        "credit_errors": 4,
+        "every": {
+          "hidden": 4,
+          "new_failures": 4,
+          "passed": 392,
+          "reference_failures": 0,
+          "rules": {
+            "A04": 4,
+            "pass": 392
+          },
+          "same": 392
+        },
+        "motion_differences": 0,
+        "once": {
+          "hidden": 0,
+          "new_failures": 0,
+          "passed": 396,
+          "reference_failures": 0,
+          "rules": {
+            "pass": 396
+          },
+          "same": 396
+        },
+        "symbol_differences": 4
+      },
+      "number": {
+        "boundaries": 222446,
+        "credit_errors": 0,
+        "every": {
+          "hidden": 0,
+          "new_failures": 0,
+          "passed": 396,
+          "reference_failures": 0,
+          "rules": {
+            "pass": 396
+          },
+          "same": 396
+        },
+        "motion_differences": 0,
+        "once": {
+          "hidden": 0,
+          "new_failures": 0,
+          "passed": 396,
+          "reference_failures": 0,
+          "rules": {
+            "pass": 396
+          },
+          "same": 396
+        },
+        "symbol_differences": 0
+      },
+      "ticket_first": {
+        "boundaries": 222446,
+        "credit_errors": 1286,
+        "every": {
+          "hidden": 65,
+          "new_failures": 396,
+          "passed": 0,
+          "reference_failures": 0,
+          "rules": {
+            "A04": 65,
+            "A04 A05": 331
+          },
+          "same": 0
+        },
+        "motion_differences": 0,
+        "once": {
+          "hidden": 0,
+          "new_failures": 396,
+          "passed": 0,
+          "reference_failures": 0,
+          "rules": {
+            "A04 A05": 396
+          },
+          "same": 0
+        },
+        "symbol_differences": 0
+      },
+      "totals_first": {
+        "boundaries": 222446,
+        "credit_errors": 1286,
+        "every": {
+          "hidden": 0,
+          "new_failures": 396,
+          "passed": 0,
+          "reference_failures": 0,
+          "rules": {
+            "A04 A05": 396
+          },
+          "same": 0
+        },
+        "motion_differences": 0,
+        "once": {
+          "hidden": 0,
+          "new_failures": 396,
+          "passed": 0,
+          "reference_failures": 0,
+          "rules": {
+            "A04 A05": 396
+          },
+          "same": 0
+        },
+        "symbol_differences": 0
+      },
+      "tray": {
+        "boundaries": 222446,
+        "credit_errors": 0,
+        "every": {
+          "hidden": 0,
+          "new_failures": 0,
+          "passed": 396,
+          "reference_failures": 0,
+          "rules": {
+            "pass": 396
+          },
+          "same": 396
+        },
+        "motion_differences": 0,
+        "once": {
+          "hidden": 0,
+          "new_failures": 0,
+          "passed": 396,
+          "reference_failures": 0,
+          "rules": {
+            "pass": 396
+          },
+          "same": 396
+        },
+        "symbol_differences": 0
+      },
+      "truncated": {
+        "boundaries": 222446,
+        "credit_errors": 1111,
+        "every": {
+          "hidden": 66,
+          "new_failures": 68,
+          "passed": 328,
+          "reference_failures": 0,
+          "rules": {
+            "A04": 66,
+            "A04 A05": 2,
+            "pass": 328
+          },
+          "same": 328
+        },
+        "motion_differences": 0,
+        "once": {
+          "hidden": 0,
+          "new_failures": 2,
+          "passed": 394,
+          "reference_failures": 0,
+          "rules": {
+            "A04 A05": 2,
+            "pass": 394
+          },
+          "same": 394
+        },
+        "symbol_differences": 1111
+      },
+      "volatile": {
+        "boundaries": 222446,
+        "credit_errors": 158207,
+        "every": {
+          "hidden": 0,
+          "new_failures": 396,
+          "passed": 0,
+          "reference_failures": 0,
+          "rules": {
+            "A04 A05": 396
+          },
+          "same": 0
+        },
+        "motion_differences": 0,
+        "once": {
+          "hidden": 0,
+          "new_failures": 396,
+          "passed": 0,
+          "reference_failures": 0,
+          "rules": {
+            "A04 A05": 396
+          },
+          "same": 0
+        },
+        "symbol_differences": 0
+      }
+    },
+    "closed_loops": 6336,
+    "jobs": 396,
+    "raw_sha256": "26122cf2619cc4ff6d5685b0bd193c5b27be28746fb1f5bb6e465f828af296a3",
+    "scans": 3565472
+  },
+  "seed": 254620412
+}

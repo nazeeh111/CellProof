@@ -1,0 +1,190 @@
+{
+  "diagnoses": {
+    "late": {
+      "changed_scans": 1,
+      "controller_changed": false,
+      "earlier_or_smaller": 58,
+      "edited": "ca1a36ab7be351dc9613d5959238e51490c73a00af32a714fb5bf014aafdcbcf",
+      "first_change_ms": 580,
+      "original": {
+        "deposits": [
+          554
+        ],
+        "failures": {
+          "A04": {
+            "ms": 580,
+            "reason": "Expected credit through 1, got G=0 R=0 ID=0"
+          }
+        },
+        "home_ms": 673,
+        "limit_ms": 1351,
+        "passed": false
+      },
+      "recorded_inputs": 196,
+      "repair": {
+        "deposits": [
+          554
+        ],
+        "failures": {},
+        "home_ms": 673,
+        "limit_ms": 1351,
+        "passed": true
+      },
+      "signature": "transient",
+      "trace": "e566cd38b202a8a3f0ce51cd88dc2551d03e8bff4e749b8d6ef8aff868a9b462"
+    },
+    "ticket_first": {
+      "changed_scans": 138,
+      "controller_changed": true,
+      "earlier_or_smaller": 57,
+      "edited": "6110c0b5eb993a039b8ca5f253d28762e85a46e0adb6b029955eff114bd82079",
+      "first_change_ms": 580,
+      "original": {
+        "deposits": [
+          554
+        ],
+        "failures": {
+          "A04": {
+            "ms": 580,
+            "reason": "Expected credit through 1, got G=0 R=0 ID=1"
+          },
+          "A05": {
+            "ms": 1950,
+            "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+          }
+        },
+        "home_ms": 662,
+        "limit_ms": 1350,
+        "passed": false
+      },
+      "recorded_inputs": 196,
+      "repair": {
+        "deposits": [
+          554
+        ],
+        "failures": {},
+        "home_ms": 662,
+        "limit_ms": 1350,
+        "passed": true
+      },
+      "signature": "loss",
+      "trace": "c024603e1d2cd802db9a62fe144697ee01a75f522e2c52fcc61522ba9b546f67"
+    },
+    "totals_first": {
+      "changed_scans": 138,
+      "controller_changed": true,
+      "earlier_or_smaller": 57,
+      "edited": "6110c0b5eb993a039b8ca5f253d28762e85a46e0adb6b029955eff114bd82079",
+      "first_change_ms": 580,
+      "original": {
+        "deposits": [
+          554
+        ],
+        "failures": {
+          "A04": {
+            "ms": 580,
+            "reason": "Expected credit through 1, got G=2 R=0 ID=1"
+          },
+          "A05": {
+            "ms": 1950,
+            "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+          }
+        },
+        "home_ms": 662,
+        "limit_ms": 1350,
+        "passed": false
+      },
+      "recorded_inputs": 196,
+      "repair": {
+        "deposits": [
+          554
+        ],
+        "failures": {},
+        "home_ms": 662,
+        "limit_ms": 1350,
+        "passed": true
+      },
+      "signature": "excess",
+      "trace": "22accdcb92c4a8e17d5ad9b600c2e435a4d580fb6ae5d1fadae4b8750ca25cc8"
+    },
+    "truncated": {
+      "changed_scans": 223,
+      "controller_changed": false,
+      "earlier_or_smaller": 123,
+      "edited": "7cf73d8df73cacfb29543e3722c94f362b5bd33095b15895c615f07fa6ee834b",
+      "first_change_ms": 1230,
+      "original": {
+        "deposits": [
+          554,
+          1214
+        ],
+        "failures": {
+          "A04": {
+            "ms": 1230,
+            "reason": "Expected credit through 2, got G=1 R=1 ID=2"
+          },
+          "A05": {
+            "ms": 3450,
+            "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+          }
+        },
+        "home_ms": 1322,
+        "limit_ms": 2550,
+        "passed": false
+      },
+      "recorded_inputs": 346,
+      "repair": {
+        "deposits": [
+          554,
+          1214
+        ],
+        "failures": {},
+        "home_ms": 1322,
+        "limit_ms": 2550,
+        "passed": true
+      },
+      "signature": "grade",
+      "trace": "9f6c4ca1249b6f11c993423f0424e3329a421f0160035893dd8ad913ed4da962"
+    },
+    "volatile": {
+      "changed_scans": 223,
+      "controller_changed": true,
+      "earlier_or_smaller": 123,
+      "edited": "8fcd540afc2d24aba0b13404a29991c3a8beca4d0248b551db51921dce57e3a7",
+      "first_change_ms": 1230,
+      "original": {
+        "deposits": [
+          554,
+          1214
+        ],
+        "failures": {
+          "A04": {
+            "ms": 1230,
+            "reason": "Expected credit through 2, got G=1 R=0 ID=2"
+          },
+          "A05": {
+            "ms": 3450,
+            "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+          }
+        },
+        "home_ms": 1322,
+        "limit_ms": 2550,
+        "passed": false
+      },
+      "recorded_inputs": 346,
+      "repair": {
+        "deposits": [
+          554,
+          1214
+        ],
+        "failures": {},
+        "home_ms": 1322,
+        "limit_ms": 2550,
+        "passed": true
+      },
+      "signature": "loss",
+      "trace": "f39c63b5d1776d44a3df9b3db0f760fda165a0ca3343db166475d94a970fe802"
+    }
+  },
+  "requirements": "2d5692fa33308e68ac0ad09dcdd1820d7d4597754ec50b10f8aa277b4eac705f"
+}

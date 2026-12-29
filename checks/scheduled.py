@@ -27,12 +27,24 @@ def fixture(job):
     )
 
 
-def build(source, case, name, version, *, camera=None):
+def build(source, case, name, version, *, camera=None, restart=None):
     lib = ROOT / ".work/matiec/lib"
     work = BUILD / name / version
     work.mkdir(parents=True, exist_ok=True)
     (work / "project.st").write_bytes(source)
     setup = fixture(case)
+    if restart is not None:
+        cut, mode = restart
+        require(
+            camera is None
+            and type(cut) is int
+            and case.scan <= cut <= case.deadline
+            and not cut % case.scan
+            and type(mode) is int
+            and 0 <= mode < 8,
+            "Invalid restart fixture",
+        )
+        setup += f"#define REBOOT_SCAN {cut // case.scan}\n#define REBOOT_MODE {mode}\n"
     if camera is not None:
         ms, width = camera
         require(

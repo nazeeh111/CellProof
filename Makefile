@@ -44,7 +44,7 @@ verify: bootstrap tcp
 find: bootstrap
 	$(PYTHON) -m cellproof find
 
-check: all parity lab
+check: all parity lab restart-demo restart-proof ticket-demo robot-readback
 	$(PYTHON) -m checks.job examples/compound.st evidence/compound --seed 759984838
 	$(PYTHON) -m checks.job examples/edge.st evidence/edge --seed 1797442087
 
@@ -62,7 +62,7 @@ parity: bootstrap
 	$(NODE) tests/motion.mjs
 	$(PYTHON) -m checks.parity
 
-paper: replay-paper inspection-paper
+paper: replay-paper inspection-paper restart-paper
 	$(PYTHON) -m tools.paper_data
 	$(PYTHON) -m tools.paper --render
 
@@ -226,3 +226,54 @@ lint:
 .PHONY: robot-readback
 robot-readback: recording
 	$(PYTHON) -m checks.live
+
+.PHONY: restart-demo restart-projects restart-proof restart-process restart-parity restarts
+restart-projects: bootstrap
+	$(PYTHON) -m checks.restart_tasks
+	cmp evidence/restarts/tasks.json out/iec/restart-validation.json
+
+restart-demo: bootstrap
+	$(PYTHON) -m checks.restart_record examples/restart-blackout.json --require tray --out out/restart-blackout.json
+	cmp evidence/restarts/blackout.json out/restart-blackout.json
+	$(PYTHON) -m checks.restart_archive demo
+	$(NODE) tests/restarts.mjs
+
+restart-proof: bootstrap
+	$(PYTHON) -m checks.restart_theory
+	cmp results/restarts/theory.json out/restart-theory.json
+	$(PYTHON) -m checks.restore_matrix
+	cmp evidence/restore-matrix.json out/restore-matrix.json
+
+restart-process: bootstrap tcp
+	$(PYTHON) -m checks.restart_archive process
+
+restart-parity:
+	$(NODE) tests/restarts.mjs --full
+
+restarts: restart-demo restart-proof restart-projects restart-process
+	$(PYTHON) -m checks.restart_archive experiments
+
+.PHONY: ticket-demo ticket-checks ticket-exports
+ticket-demo: bootstrap tcp
+	$(NODE) tests/imported.mjs
+	$(NODE) tests/ticket_controls.mjs
+	$(PYTHON) -m checks.imported --compare
+	$(NODE) output/regressions/SortLane-link.mjs --baseline
+	$(NODE) output/regressions/SortLane-link.mjs examples/independent/SortLaneFixed.st
+
+ticket-checks: bootstrap tcp
+	$(PYTHON) -m checks.imported --compare --challenge
+	$(PYTHON) -m checks.dropin output/regressions/SortLane-link.html --original examples/independent/SortLane.st --fix examples/independent/SortLaneFixed.st --wire --out out/sortlane-independent.json
+
+ticket-exports:
+	$(NODE) tools/ticket_examples.mjs
+	diff -r evidence/imported/ParcelStation out/ticket-examples/ParcelStation
+	diff -r evidence/imported/SortLane out/ticket-examples/SortLane
+	diff -r evidence/imported/Weiche out/ticket-examples/Weiche
+	diff -r output/regressions out/ticket-examples/regressions
+
+
+.PHONY: restart-paper
+restart-paper:
+	$(PYTHON) -m tools.restart_data
+	$(PYTHON) -m tools.paper --restart --render

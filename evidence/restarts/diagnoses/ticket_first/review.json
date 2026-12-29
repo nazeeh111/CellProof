@@ -1,0 +1,147 @@
+{
+  "actual": [
+    0,
+    0,
+    1
+  ],
+  "alternatives": [
+    {
+      "final": [
+        1,
+        0,
+        1
+      ],
+      "policy": "volatile",
+      "signature": null
+    },
+    {
+      "final": [
+        2,
+        0,
+        1
+      ],
+      "policy": "totals_first",
+      "signature": "excess"
+    },
+    {
+      "final": [
+        0,
+        0,
+        1
+      ],
+      "policy": "ticket_first",
+      "signature": "loss"
+    },
+    {
+      "final": [
+        1,
+        0,
+        1
+      ],
+      "policy": "blind",
+      "signature": null
+    },
+    {
+      "final": [
+        1,
+        0,
+        1
+      ],
+      "policy": "number",
+      "signature": null
+    },
+    {
+      "final": [
+        1,
+        0,
+        1
+      ],
+      "policy": "tray",
+      "signature": null
+    },
+    {
+      "final": [
+        1,
+        0,
+        1
+      ],
+      "policy": "late",
+      "signature": null
+    },
+    {
+      "final": [
+        1,
+        0,
+        1
+      ],
+      "policy": "truncated",
+      "signature": null
+    }
+  ],
+  "comparison": "6110c0b5eb993a039b8ca5f253d28762e85a46e0adb6b029955eff114bd82079",
+  "cost": {
+    "boundary_probes": 195,
+    "full_replays": 1,
+    "reference_jobs": 1
+  },
+  "cut_ms": 580,
+  "edit": "4df2d89ffe71ba46e7ebf03d92cd97a35d80b19ecc1c967ae648ea629efe8b09",
+  "explanation": "The saved ID already covers the receipt. The saved tray totals precede it, so the next scan skips a credit.",
+  "fault": "ticket_first",
+  "incident": "c024603e1d2cd802db9a62fe144697ee01a75f522e2c52fcc61522ba9b546f67",
+  "initial": {
+    "brake": 8,
+    "bus": 7,
+    "cycle": 360,
+    "dwell": 32,
+    "faults": [],
+    "lot": "G",
+    "mismatch": 0,
+    "offset": 0,
+    "rx": 4,
+    "scan": 10,
+    "speed": 1000,
+    "tx": 3
+  },
+  "initial_cut_ms": 580,
+  "observed": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1
+  ],
+  "patch": "9d92e1918aa64c123e4c41319d8d9dfe8e94d8bd583be062979d8142326e4eaa",
+  "previous": [
+    1,
+    0,
+    1
+  ],
+  "reduction_trials": 57,
+  "required": [
+    1,
+    0,
+    1
+  ],
+  "requires": {
+    "bits": 4,
+    "delay_scans": 0,
+    "survives": "Marker"
+  },
+  "restore": "number",
+  "source": "5e043a19bbe4857fa8d74c99dbfe3a0bb074842032a2d30d65a016c61954deb2",
+  "symptom": "loss",
+  "written_before": [
+    0,
+    1
+  ]
+}

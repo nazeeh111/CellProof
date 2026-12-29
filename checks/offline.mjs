@@ -53,7 +53,7 @@ const vm = require("node:vm");
 const crypto = require("node:crypto");
 const assert = require("node:assert/strict");
 const files = [...html.matchAll(/<script>([^]*?)<\/script>/g)];
-assert.equal(files.length, 8);
+assert.equal(files.length, 16);
 for (const [, s] of files) {
   const hash = crypto.createHash("sha256").update(s).digest("base64");
   assert(html.includes("'sha256-" + hash + "'"));
@@ -62,7 +62,7 @@ for (const [, s] of files) {
 await document.fonts.ready;
 assert.equal($("ledger").textContent, "Good121Reject000Total121");
 assert.equal(document.querySelectorAll(".windows button").length, 14);
-assert.equal(Object.keys(OfflineFiles).length, 29);
+assert.equal(Object.keys(OfflineFiles).length, 30);
 for (const [k, value] of Object.entries(OfflineFiles))
   assert.deepEqual(Buffer.from(value, "base64"), fs.readFileSync("studio/" + k));
 document.querySelector('[data-tab="causes"]').click();
@@ -258,4 +258,133 @@ cameraDoc.runs.two.wrong = 0;
 await openTiming(cameraDoc);
 assert.equal($("error").hidden, false);
 console.log("Single-file camera lab passed including the inclusive age limit and a late control");
-console.log("All single-file comparison checks passed");
+
+document.querySelector('[data-tab="restartLab"]').click();
+assert.match($("cutHeadline").textContent, /A04 at 660 ms/);
+assert.equal(document.querySelectorAll("#cutProof button").length, 12);
+assert.equal(document.querySelectorAll("#cutScores .cpStrip").length, 8);
+$("alwaysCut").checked = true;
+$("alwaysCut").onchange();
+assert.match($("cutFacts").textContent, /Receipt #1/);
+document.querySelector("#cutProof button").click();
+assert.match($("cutLabel").textContent, /3,900 ms/);
+const reset = JSON.parse(fs.readFileSync("examples/restart-blackout.json", "utf8"));
+await openTiming(reset);
+assert.match($("cutHeadline").textContent, /A04 at 660 ms/);
+assert.deepEqual(CellRestart.record(reset.case, reset.restart), reset);
+reset.modes.late.markers[0][1]++;
+await openTiming(reset);
+assert.equal($("error").hidden, false);
+console.log("Reset strips, identical inputs and an altered history checked");
+$("importSource").click();
+assert(!$("importLab").hidden);
+const asFile = (name, bytes) => ({
+  name,
+  size: bytes.length,
+  arrayBuffer: async () => Uint8Array.from(bytes).buffer,
+  text: async () => bytes.toString("utf8"),
+});
+const upload = async (id, name, raw) =>
+  $(id).onchange({ target: { files: [asFile(name, raw)], value: name } });
+const sample = (name) => fs.readFileSync("examples/independent/" + name + ".st");
+const input = sample("ParcelStation");
+await upload("sourceFile", "carton.st", input);
+assert.equal($("declaredSource").textContent, input.toString());
+assert.match($("mapTitle").textContent, /23 of 23/);
+assert(!$("findCredit").disabled);
+assert.match($("generatedCode").textContent, /RELEASENO.value = x\[13\]/);
+$("bind-booked").value = "";
+$("bind-booked").onchange();
+assert($("findCredit").disabled);
+await $("probeMap").onclick();
+assert.match($("mapAdvice").textContent, /1 \/ 1/);
+$("mapAdvice").querySelector("button").click();
+assert(!$("findCredit").disabled);
+const packet = await $("findCredit").onclick();
+assert(packet, $("intakeStatus").textContent);
+assert.match($("creditHeadline").textContent, /Ticket #2 landed.*#1/);
+assert.match($("creditPath").textContent, /PreviousSample/);
+assert.match($("proposalDiff").textContent, /LastPosted := ReleaseNo/);
+assert.match($("laneTotals").textContent, /12 \/ 12/);
+assert.equal($("atCredit").textContent, "1,240 ms");
+$("backCredit").click();
+assert.equal($("atCredit").textContent, "1,230 ms");
+$("toCredit").click();
+$("pasteEdit").click();
+assert.equal($("candidateST").value, input.toString());
+await $("runEdit").onclick();
+assert.match($("editStatus").textContent, /Rejected/);
+await upload("editedFile", "Repaired.st", sample("Corrected"));
+assert.match($("editStatus").textContent, /Passed.*150 \/ 150/);
+assert.match($("compareCredit").textContent, /Edit/);
+await upload("mapFile", "wiring.json", Buffer.from(JSON.stringify(packet.mapping)));
+assert($("ticketResults").hidden);
+await upload("file", "ticket.html", Buffer.from(CellTrial.portable(packet)));
+assert.match($("creditHeadline").textContent, /Ticket #2 landed/);
+assert.equal($("file").value, "");
+await upload("file", "alternate.st", sample("SortLane"));
+assert.match($("sourceHeading").textContent, /SortLane/);
+const demo = await $("laneExample").onclick();
+assert(demo, $("intakeStatus").textContent);
+assert.equal(demo.signature.kind, "link");
+assert.match($("creditDetail").textContent, /Even the final ID is correct/);
+await upload("editedFile", "Edit.st", sample("SortLaneFixed"));
+assert.match($("editStatus").textContent, /Passed.*162 \/ 162/);
+const timer = await $("timerExample").onclick();
+assert(timer, $("intakeStatus").textContent);
+assert.equal(timer.job.lot, "GRG");
+assert.equal(timer.search.shorter, 65);
+assert.equal($("bind-booked").value, "MELDUNG");
+assert.match($("proposalText").textContent, /all 504 order checks/);
+console.log(
+  "Unmodified FB and PROGRAM, mapped output, signal discovery, original and edited replays checked",
+);
+
+// Open the exported HTML in a fresh global context, without original studio state.
+async function portableTest(packet, valid) {
+  const html = CellTrial.portable(packet);
+  const { document: doc, window: w } = parseHTML(html);
+  const get = (id) => doc.getElementById(id);
+  const context = vm.createContext({
+    console,
+    window: w,
+    document: doc,
+    atob,
+    btoa,
+    TextDecoder,
+    TextEncoder,
+    setTimeout,
+    clearTimeout,
+    URL,
+    Blob,
+  });
+  const code = [...html.matchAll(/<script>([^]*?)<\/script>/g)];
+  assert.equal(code.length, 10);
+  assert(!html.includes(' src="'));
+  for (const [, js] of code) {
+    assert(html.includes("'sha256-" + crypto.createHash("sha256").update(js).digest("base64") + "'"));
+    vm.runInContext(js, context);
+  }
+  for (let j = 0; j < 5000 && !get("testStart").hidden && !get("testStart").classList.contains("bad"); j++)
+    await new Promise((resolve) => setTimeout(resolve, 10));
+  const msg = get("testStart").textContent;
+  if (!valid) {
+    assert.match(msg, /could not be reproduced/);
+    assert(get("ticketResults").hidden);
+    return;
+  }
+  assert(get("testStart").hidden, msg);
+  assert(get("regression").hidden);
+  assert.match(get("creditHeadline").textContent, /Ticket #2 landed/);
+  await doc.ondrop({
+    preventDefault() {},
+    dataTransfer: { files: [asFile("new.st", sample("SortLaneFixed"))] },
+  });
+  assert.match(get("editStatus").textContent, /Passed.*162 \/ 162/);
+}
+await portableTest(demo, true);
+demo.original.rows[0][3]++;
+await portableTest(demo, false);
+console.log(
+  "Standalone HTML recompiled the inputs, accepted the independent fix and rejected a changed trace",
+);

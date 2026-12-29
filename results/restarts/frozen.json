@@ -1,0 +1,16 @@
+{
+  "files": {
+    "cellproof/retention.py": "7a49fb9002474802025f23e4305232980783ceb9457ebe8b22b745a18b9d142c",
+    "checks/challenges.py": "f2bbdfda673aa4edeb5f49e24acdc8fd813ff2033269f7f7a042c5735a3b5efd",
+    "checks/contract.json": "2d5692fa33308e68ac0ad09dcdd1820d7d4597754ec50b10f8aa277b4eac705f",
+    "controllers/restart/blind.st": "93d1faf89a1ead13b13e55f89c46f030ef8cebefef5add32c316b33352775f25",
+    "controllers/restart/number.st": "4df2d89ffe71ba46e7ebf03d92cd97a35d80b19ecc1c967ae648ea629efe8b09",
+    "controllers/restart/tray.st": "d42ed1c4e63b26a5539657bebda0a4114121b9d28d04b3b1e2a50344d03c55f0",
+    "experiments/restarts.py": "a2cfab89a961100597c49e4494ffe3500cc8a78e2e5f5f55ed5ac53e348741d6",
+    "native/reboot.c": "77605ee3278774cc11dcf7e2f2232e98c01ccfc69a874afadac6265dcfed5604",
+    "native/reboot.h": "626f00b12f464a608bd802d129f2892dc3420bd131240539a08819804f46c75c"
+  },
+  "revision": "621f2933af788e60cb95ded3006b065a2bde21cb",
+  "seed": 254620412,
+  "utc": "2026-12-29T12:45:40.814544+00:00"
+}

@@ -121,6 +121,8 @@
   const last = (t) => t.rows.at(-1);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   let lab = null,
+    importer = null,
+    restartLab = null,
     camera = null;
   let frameHandle = 0,
     index = 0,
@@ -512,13 +514,23 @@
   function setTab(name) {
     stop();
     tab = name;
+    $("error").hidden = true;
     for (const button of document.querySelectorAll("[data-tab]")) {
       const active = button.dataset.tab === name;
       button.setAttribute("aria-pressed", active);
       $(button.dataset.tab).hidden = !active;
     }
-    document.querySelector(".heading").hidden = name === "timingLab" || name === "cameraLab";
-    if (name === "cameraLab") {
+    document.querySelector(".heading").hidden = name.endsWith("Lab");
+    if (name === "importLab") {
+      importer ??= CellImporter.mount(download);
+      $("runLabel").textContent = "Local source";
+      $("export").setAttribute("aria-label", "Export regression or signal map");
+    } else if (name === "restartLab") {
+      restartLab ??= CellRestart.mount(download, () => job);
+      wireDownloads();
+      $("runLabel").textContent = "Retained state";
+      $("export").setAttribute("aria-label", "Export restart comparison");
+    } else if (name === "cameraLab") {
       camera ??= CellCamera.mount(item.project === "edge" ? "edge" : "restart", download);
       wireDownloads();
       $("runLabel").textContent = "Camera comparison";
@@ -997,19 +1009,38 @@
     $("finding").textContent = "No failure found in " + tries + " tests. Other disturbances remain untested.";
   };
   $("export").onclick = () =>
-    tab === "cameraLab"
-      ? camera.save()
-      : tab === "timingLab"
-        ? lab.save()
-        : download(
-            "cellproof-" + item.project + ".json",
-            JSON.stringify({
-              project: item.project,
-              scenario: job,
-              original: traces[0],
-              proposed: traces[1],
-            }),
-          );
+    tab === "importLab"
+      ? importer.save()
+      : tab === "restartLab"
+        ? restartLab.save()
+        : tab === "cameraLab"
+          ? camera.save()
+          : tab === "timingLab"
+            ? lab.save()
+            : download(
+                "cellproof-" + item.project + ".json",
+                JSON.stringify({
+                  project: item.project,
+                  scenario: job,
+                  original: traces[0],
+                  proposed: traces[1],
+                }),
+              );
+  $("importSource").onclick = () => setTab("importLab");
+  document.addEventListener("dragover", (e) => {
+    if (e.dataTransfer?.types?.includes("Files")) e.preventDefault();
+  });
+  document.addEventListener("drop", async (e) => {
+    const file = e.dataTransfer?.files[0];
+    if (!file) return;
+    e.preventDefault();
+    if (e.target.closest?.("#ticketResults") && /\.(st|txt)$/i.test(file.name)) {
+      await importer.check(file);
+      return;
+    }
+    setTab("importLab");
+    await importer.open(file);
+  });
   $("importJob").onclick = () => {
     stop();
     $("file").click();
@@ -1018,10 +1049,25 @@
     try {
       const file = e.target.files[0];
       if (!file) return;
-      if (file.size > 4e6) throw new Error("Choose a JSON scenario smaller than 4 MB.");
+      if (/\.(st|txt|html?)$/i.test(file.name)) {
+        setTab("importLab");
+        await importer.open(file);
+        return;
+      }
+      if (file.size > 5e6) throw new Error("Choose a scenario smaller than 5 MB.");
       const doc = JSON.parse(await file.text()),
         src = doc.scenario || doc.case || doc;
       const n = cases.findIndex((c) => c.project === doc.project);
+      if (["cellproof.signals.v1", "cellproof.ticket.v1"].includes(doc.format)) {
+        setTab("importLab");
+        await importer.load(doc);
+        return;
+      }
+      if (doc.format === "cellproof.restart.v1") {
+        setTab("restartLab");
+        restartLab.load(doc);
+        return;
+      }
       if (doc.format === "cellproof.camera.v1") {
         const verified = CellCamera.restore(doc);
         choose(cases.findIndex((entry) => entry.project === verified.design));
@@ -1055,8 +1101,9 @@
       $("error").hidden = false;
       $("error").textContent =
         "Cannot verify this file. Check the project, timing, work order and any saved comparison.";
+    } finally {
+      e.target.value = "";
     }
-    e.target.value = "";
   };
   $("incidentList").innerHTML = cases
     .map((d, i) => '<button data-i="' + i + '">' + icon(d.project) + labels[i] + "</button>")

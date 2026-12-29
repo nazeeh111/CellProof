@@ -42,7 +42,8 @@ def transact(plc, pdu, image):
     return bytes([fn | 128, 1])
 
 
-def modbus_run(module, case):
+def modbus_run(module, case, *, controller=Controller):
+    """Move the same process image through lwIP, including on a process restart."""
     transport = c.CDLL(str(ROOT / "build/loopback.so"))
     transport.cp_open.argtypes = [Observer]
     transport.cp_send.argtypes = [c.c_int, c.c_char_p, c.c_int, c.c_void_p]
@@ -87,7 +88,7 @@ def modbus_run(module, case):
             errors.append(exc)
             return 1
 
-    with _session, Controller(module) as plc:
+    with _session, controller(module) as plc:
         try:
             rc = transport.cp_open(observe)
             if rc:

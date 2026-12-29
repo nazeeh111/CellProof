@@ -1,0 +1,187 @@
+{
+  "control": {
+    "deposits": [
+      606
+    ],
+    "failures": {},
+    "home_ms": 736,
+    "limit_ms": 1365,
+    "passed": true
+  },
+  "record": "1b6a83ffd25b2406683043a4b6441bd8115221b9b901f0c66ddbcca0f640db9f",
+  "requirements": "2d5692fa33308e68ac0ad09dcdd1820d7d4597754ec50b10f8aa277b4eac705f",
+  "verdicts": {
+    "blind": {
+      "deposits": [
+        606
+      ],
+      "failures": {},
+      "history": "473f701fed47e7fcc437b86fa5a8aa736e0b3e06b6a64cfe8c95dbfa23eaafe8",
+      "home_ms": 736,
+      "ledger": {
+        "deposits": 1,
+        "first_mismatch": {},
+        "misrouted": [],
+        "scans": 89
+      },
+      "limit_ms": 1365,
+      "passed": true,
+      "same_as_control": true
+    },
+    "late": {
+      "deposits": [
+        606
+      ],
+      "failures": {
+        "A04": {
+          "ms": 660,
+          "reason": "Expected credit through 1, got G=0 R=0 ID=0"
+        }
+      },
+      "history": "8450511f022c8d0451b285d1cae4bebd07a38a8f21f51608dd650b10ecb14144",
+      "home_ms": 736,
+      "ledger": {
+        "deposits": 1,
+        "first_mismatch": {
+          "credit": 660
+        },
+        "misrouted": [],
+        "scans": 89
+      },
+      "limit_ms": 1365,
+      "passed": false,
+      "same_as_control": false
+    },
+    "number": {
+      "deposits": [
+        606
+      ],
+      "failures": {},
+      "history": "473f701fed47e7fcc437b86fa5a8aa736e0b3e06b6a64cfe8c95dbfa23eaafe8",
+      "home_ms": 736,
+      "ledger": {
+        "deposits": 1,
+        "first_mismatch": {},
+        "misrouted": [],
+        "scans": 89
+      },
+      "limit_ms": 1365,
+      "passed": true,
+      "same_as_control": true
+    },
+    "ticket_first": {
+      "deposits": [
+        606
+      ],
+      "failures": {
+        "A04": {
+          "ms": 660,
+          "reason": "Expected credit through 1, got G=0 R=0 ID=1"
+        },
+        "A05": {
+          "ms": 1950,
+          "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+        }
+      },
+      "history": "c61aa21f28860084589a89e073fbb339c6ab30a540e667dd52e07bc2a4aabef3",
+      "home_ms": 736,
+      "ledger": {
+        "deposits": 1,
+        "first_mismatch": {
+          "credit": 660
+        },
+        "misrouted": [],
+        "scans": 89
+      },
+      "limit_ms": 1365,
+      "passed": false,
+      "same_as_control": false
+    },
+    "totals_first": {
+      "deposits": [
+        606
+      ],
+      "failures": {
+        "A04": {
+          "ms": 660,
+          "reason": "Expected credit through 1, got G=1 R=0 ID=0"
+        },
+        "A05": {
+          "ms": 1950,
+          "reason": "Unfinished lot, wrong counts, loss of throughput or no return to idle"
+        }
+      },
+      "history": "9b715f2196b6f7c46211d8b4587576dec60006606fd2719c3436ea69ef38cc26",
+      "home_ms": 736,
+      "ledger": {
+        "deposits": 1,
+        "first_mismatch": {
+          "credit": 660
+        },
+        "misrouted": [],
+        "scans": 89
+      },
+      "limit_ms": 1365,
+      "passed": false,
+      "same_as_control": false
+    },
+    "tray": {
+      "deposits": [
+        606
+      ],
+      "failures": {},
+      "history": "473f701fed47e7fcc437b86fa5a8aa736e0b3e06b6a64cfe8c95dbfa23eaafe8",
+      "home_ms": 736,
+      "ledger": {
+        "deposits": 1,
+        "first_mismatch": {},
+        "misrouted": [],
+        "scans": 89
+      },
+      "limit_ms": 1365,
+      "passed": true,
+      "same_as_control": true
+    },
+    "truncated": {
+      "deposits": [
+        606
+      ],
+      "failures": {},
+      "history": "473f701fed47e7fcc437b86fa5a8aa736e0b3e06b6a64cfe8c95dbfa23eaafe8",
+      "home_ms": 736,
+      "ledger": {
+        "deposits": 1,
+        "first_mismatch": {},
+        "misrouted": [],
+        "scans": 89
+      },
+      "limit_ms": 1365,
+      "passed": true,
+      "same_as_control": true
+    },
+    "volatile": {
+      "deposits": [
+        606
+      ],
+      "failures": {
+        "A04": {
+          "ms": 660,
+          "reason": "Expected credit through 1, got G=0 R=0 ID=0"
+        }
+      },
+      "history": "8450511f022c8d0451b285d1cae4bebd07a38a8f21f51608dd650b10ecb14144",
+      "home_ms": 736,
+      "ledger": {
+        "deposits": 1,
+        "first_mismatch": {
+          "credit": 660
+        },
+        "misrouted": [],
+        "scans": 89
+      },
+      "limit_ms": 1365,
+      "passed": false,
+      "same_as_control": false
+    }
+  }
+}

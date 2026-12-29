@@ -1,0 +1,11 @@
+--- a/ParcelStation.st
++++ b/ParcelStation.st
+@@ -29,7 +29,7 @@
+     (* Resume a pending transaction from the cached process image. *)
+     IF ReleaseNo > AccountedThrough THEN
+         IF Resuming THEN
+-            LastPosted := PreviousSample;
++            LastPosted := ReleaseNo;
+         ELSE
+             LastPosted := ReleaseNo;
+         END_IF;

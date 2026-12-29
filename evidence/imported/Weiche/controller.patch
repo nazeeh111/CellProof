@@ -1,0 +1,11 @@
+--- a/Weiche.st
++++ b/Weiche.st
+@@ -54,7 +54,7 @@
+         Normalmenge := Normalmenge + 1;
+     END_IF;
+     Laufend := Quittung;
+-    Meldung := SEL(Ersatz AND (Quittung > 2), Quittung, Vorher);
++    Meldung := Quittung;
+ END_IF;
+ Vorher := Quittung;
+ END_FUNCTION_BLOCK

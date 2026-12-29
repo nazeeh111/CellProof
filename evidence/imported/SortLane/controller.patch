@@ -1,0 +1,11 @@
+--- a/SortLane.st
++++ b/SortLane.st
+@@ -40,7 +40,7 @@
+         cursor := diAckID;
+         nLastPosted := cursor;
+         IF suspended THEN
+-            nLastPosted := lastImage;
++            nLastPosted := diAckID;
+         END_IF;
+     END_IF;
+     lastImage := diAckID;

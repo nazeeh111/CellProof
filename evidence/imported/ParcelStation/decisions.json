@@ -1,0 +1,168 @@
+{
+  "release": 1214,
+  "bin": "R",
+  "sample": 1232,
+  "visible": 2,
+  "scans": 346,
+  "conditions": [
+    {
+      "kind": "if",
+      "at": 1240,
+      "line": 28,
+      "value": 1,
+      "text": "RunEnable AND LinkHealthy",
+      "operands": [
+        {
+          "kind": "input",
+          "at": 1240,
+          "sample": null,
+          "role": "permit",
+          "name": "RunEnable",
+          "value": 1
+        },
+        {
+          "kind": "input",
+          "at": 1240,
+          "sample": null,
+          "role": "valid",
+          "name": "LinkHealthy",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "kind": "if",
+      "at": 1240,
+      "line": 30,
+      "value": 1,
+      "text": "ReleaseNo > AccountedThrough",
+      "operands": [
+        {
+          "kind": "input",
+          "at": 1240,
+          "sample": 1232,
+          "role": "receipt",
+          "name": "ReleaseNo",
+          "value": 2
+        },
+        {
+          "kind": "write",
+          "at": 570,
+          "name": "AccountedThrough",
+          "line": 41,
+          "value": 1,
+          "text": "AccountedThrough := ReleaseNo"
+        }
+      ]
+    },
+    {
+      "kind": "if",
+      "at": 1240,
+      "line": 31,
+      "value": 1,
+      "text": "Resuming",
+      "operands": [
+        {
+          "kind": "write",
+          "at": 1230,
+          "name": "Resuming",
+          "line": 68,
+          "value": 1,
+          "text": "Resuming := TRUE"
+        }
+      ]
+    },
+    {
+      "kind": "if",
+      "at": 1220,
+      "line": 28,
+      "value": 1,
+      "text": "RunEnable AND LinkHealthy",
+      "operands": [
+        {
+          "kind": "input",
+          "at": 1220,
+          "sample": null,
+          "role": "permit",
+          "name": "RunEnable",
+          "value": 1
+        },
+        {
+          "kind": "input",
+          "at": 1220,
+          "sample": null,
+          "role": "valid",
+          "name": "LinkHealthy",
+          "value": 1
+        }
+      ]
+    }
+  ],
+  "chain": [
+    {
+      "kind": "write",
+      "at": 1240,
+      "name": "LastPosted",
+      "line": 32,
+      "value": 1,
+      "text": "LastPosted := PreviousSample",
+      "site": 9
+    },
+    {
+      "kind": "write",
+      "at": 1220,
+      "name": "PreviousSample",
+      "line": 43,
+      "value": 1,
+      "text": "PreviousSample := ReleaseNo",
+      "site": 15
+    },
+    {
+      "kind": "input",
+      "at": 1220,
+      "sample": 1211,
+      "role": "receipt",
+      "name": "ReleaseNo",
+      "value": 1
+    }
+  ],
+  "experiments": [
+    {
+      "kind": "if",
+      "at": 1240,
+      "line": 31,
+      "value": 1,
+      "text": "Resuming",
+      "first": 1240,
+      "flipped": true,
+      "all_ids": true,
+      "other_outputs": true,
+      "isolates": true
+    },
+    {
+      "kind": "if",
+      "at": 1240,
+      "line": 30,
+      "value": 1,
+      "text": "ReleaseNo > AccountedThrough",
+      "first": 1240,
+      "flipped": true,
+      "all_ids": false,
+      "other_outputs": false,
+      "isolates": false
+    },
+    {
+      "kind": "if",
+      "at": 1240,
+      "line": 28,
+      "value": 1,
+      "text": "RunEnable AND LinkHealthy",
+      "first": 1240,
+      "flipped": true,
+      "all_ids": false,
+      "other_outputs": false,
+      "isolates": false
+    }
+  ],
+  "truncated": false
+}

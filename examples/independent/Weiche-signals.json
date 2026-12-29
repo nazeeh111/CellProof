@@ -1,0 +1,125 @@
+{
+  "format": "cellproof.signals.v1",
+  "pou": "Weiche",
+  "kind": "FUNCTION_BLOCK",
+  "constants": {
+    "Wartung": 0
+  },
+  "signals": {
+    "permit": {
+      "name": "Sperre",
+      "type": "BOOL",
+      "invert": true
+    },
+    "valid": {
+      "name": "KeineDaten",
+      "type": "BOOL",
+      "invert": true
+    },
+    "beam": {
+      "name": "Licht",
+      "type": "BOOL",
+      "invert": false
+    },
+    "seated": {
+      "name": "Anschlag",
+      "type": "BOOL",
+      "invert": false
+    },
+    "moving": {
+      "name": "Fahrt",
+      "type": "BOOL",
+      "invert": false
+    },
+    "image": {
+      "name": "Geprueft",
+      "type": "BOOL",
+      "invert": false
+    },
+    "reject": {
+      "name": "Schlecht",
+      "type": "BOOL",
+      "invert": false
+    },
+    "drive_ok": {
+      "name": "BandFehler",
+      "type": "BOOL",
+      "invert": true
+    },
+    "jammed": {
+      "name": "Stau",
+      "type": "BOOL",
+      "invert": false
+    },
+    "arm_ok": {
+      "name": "AchsFehler",
+      "type": "BOOL",
+      "invert": true
+    },
+    "busy": {
+      "name": "GreiferBelegt",
+      "type": "BOOL",
+      "invert": false
+    },
+    "receipt_reject": {
+      "name": "Unten",
+      "type": "BOOL",
+      "invert": false
+    },
+    "part": {
+      "name": "Marke",
+      "type": "UINT",
+      "invert": false
+    },
+    "receipt": {
+      "name": "Quittung",
+      "type": "UINT",
+      "invert": false
+    },
+    "conveyor": {
+      "name": "Vorschub",
+      "type": "BOOL",
+      "invert": false
+    },
+    "servo": {
+      "name": "Freigabe",
+      "type": "BOOL",
+      "invert": false
+    },
+    "pick": {
+      "name": "Greifen",
+      "type": "BOOL",
+      "invert": false
+    },
+    "divert": {
+      "name": "Ausschuss",
+      "type": "BOOL",
+      "invert": false
+    },
+    "ticket": {
+      "name": "Auftrag",
+      "type": "UINT",
+      "invert": false
+    },
+    "good": {
+      "name": "Normalmenge",
+      "type": "UINT",
+      "invert": false
+    },
+    "scrap": {
+      "name": "Restmenge",
+      "type": "UINT",
+      "invert": false
+    },
+    "booked": {
+      "name": "Meldung",
+      "type": "UINT",
+      "invert": false
+    },
+    "phase": {
+      "name": "Leer",
+      "type": "BOOL",
+      "invert": false
+    }
+  }
+}

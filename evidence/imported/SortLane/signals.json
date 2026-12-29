@@ -1,0 +1,123 @@
+{
+  "format": "cellproof.signals.v1",
+  "pou": "SortLane",
+  "kind": "PROGRAM",
+  "signals": {
+    "permit": {
+      "name": "qRunEnable",
+      "type": "BOOL",
+      "invert": false
+    },
+    "valid": {
+      "name": "qDataValid",
+      "type": "BOOL",
+      "invert": false
+    },
+    "beam": {
+      "name": "qPhotocell",
+      "type": "BOOL",
+      "invert": false
+    },
+    "seated": {
+      "name": "qInNest",
+      "type": "BOOL",
+      "invert": false
+    },
+    "moving": {
+      "name": "qRollersMoving",
+      "type": "BOOL",
+      "invert": false
+    },
+    "image": {
+      "name": "qInspectionDone",
+      "type": "BOOL",
+      "invert": false
+    },
+    "reject": {
+      "name": "qDefect",
+      "type": "BOOL",
+      "invert": false
+    },
+    "drive_ok": {
+      "name": "qDriveOK",
+      "type": "BOOL",
+      "invert": false
+    },
+    "jammed": {
+      "name": "qJammed",
+      "type": "BOOL",
+      "invert": false
+    },
+    "arm_ok": {
+      "name": "qServoReady",
+      "type": "BOOL",
+      "invert": false
+    },
+    "busy": {
+      "name": "qBusy",
+      "type": "BOOL",
+      "invert": false
+    },
+    "receipt_reject": {
+      "name": "qReceiptReject",
+      "type": "BOOL",
+      "invert": false
+    },
+    "part": {
+      "name": "diWorkpieceID",
+      "type": "DINT",
+      "invert": false
+    },
+    "receipt": {
+      "name": "diAckID",
+      "type": "DINT",
+      "invert": false
+    },
+    "conveyor": {
+      "name": "oDrive",
+      "type": "BOOL",
+      "invert": false
+    },
+    "servo": {
+      "name": "oRobotOn",
+      "type": "BOOL",
+      "invert": false
+    },
+    "pick": {
+      "name": "oPick",
+      "type": "BOOL",
+      "invert": false
+    },
+    "divert": {
+      "name": "oSortReject",
+      "type": "BOOL",
+      "invert": false
+    },
+    "ticket": {
+      "name": "nRequestID",
+      "type": "DINT",
+      "invert": false
+    },
+    "good": {
+      "name": "nCountGood",
+      "type": "DINT",
+      "invert": false
+    },
+    "scrap": {
+      "name": "nCountReject",
+      "type": "DINT",
+      "invert": false
+    },
+    "booked": {
+      "name": "nLastPosted",
+      "type": "DINT",
+      "invert": false
+    },
+    "phase": {
+      "name": "oIdle",
+      "type": "BOOL",
+      "invert": false
+    }
+  },
+  "constants": {}
+}

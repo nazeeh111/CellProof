@@ -1,0 +1,123 @@
+{
+  "format": "cellproof.signals.v1",
+  "pou": "ParcelStation",
+  "kind": "FUNCTION_BLOCK",
+  "signals": {
+    "permit": {
+      "name": "RunEnable",
+      "type": "BOOL",
+      "invert": false
+    },
+    "valid": {
+      "name": "LinkHealthy",
+      "type": "BOOL",
+      "invert": false
+    },
+    "beam": {
+      "name": "PhotoCell",
+      "type": "BOOL",
+      "invert": false
+    },
+    "seated": {
+      "name": "NestFull",
+      "type": "BOOL",
+      "invert": false
+    },
+    "moving": {
+      "name": "InMotion",
+      "type": "BOOL",
+      "invert": false
+    },
+    "image": {
+      "name": "ResultReady",
+      "type": "BOOL",
+      "invert": false
+    },
+    "reject": {
+      "name": "IsBad",
+      "type": "BOOL",
+      "invert": false
+    },
+    "drive_ok": {
+      "name": "DriveReady",
+      "type": "BOOL",
+      "invert": false
+    },
+    "jammed": {
+      "name": "Blockage",
+      "type": "BOOL",
+      "invert": false
+    },
+    "arm_ok": {
+      "name": "AxisReady",
+      "type": "BOOL",
+      "invert": false
+    },
+    "busy": {
+      "name": "Carrying",
+      "type": "BOOL",
+      "invert": false
+    },
+    "receipt_reject": {
+      "name": "ReleasedToReject",
+      "type": "BOOL",
+      "invert": false
+    },
+    "part": {
+      "name": "CarrierNo",
+      "type": "INT",
+      "invert": false
+    },
+    "receipt": {
+      "name": "ReleaseNo",
+      "type": "INT",
+      "invert": false
+    },
+    "conveyor": {
+      "name": "BeltRun",
+      "type": "BOOL",
+      "invert": false
+    },
+    "servo": {
+      "name": "AxisEnable",
+      "type": "BOOL",
+      "invert": false
+    },
+    "pick": {
+      "name": "GripRequest",
+      "type": "BOOL",
+      "invert": false
+    },
+    "divert": {
+      "name": "RejectLane",
+      "type": "BOOL",
+      "invert": false
+    },
+    "ticket": {
+      "name": "RequestNo",
+      "type": "INT",
+      "invert": false
+    },
+    "good": {
+      "name": "Accepted",
+      "type": "INT",
+      "invert": false
+    },
+    "scrap": {
+      "name": "Rejected",
+      "type": "INT",
+      "invert": false
+    },
+    "booked": {
+      "name": "LastPosted",
+      "type": "INT",
+      "invert": false
+    },
+    "phase": {
+      "name": "Status",
+      "type": "INT",
+      "invert": false
+    }
+  },
+  "constants": {}
+}

@@ -1,0 +1,152 @@
+{
+  "release": 1214,
+  "bin": "R",
+  "sample": 1260,
+  "visible": 2,
+  "scans": 346,
+  "conditions": [
+    {
+      "kind": "if",
+      "at": 1270,
+      "line": 33,
+      "value": 1,
+      "text": "active",
+      "operands": [
+        {
+          "kind": "write",
+          "at": 1270,
+          "name": "active",
+          "line": 19,
+          "value": 1,
+          "text": "active := qRunEnable AND qDataValid"
+        }
+      ]
+    },
+    {
+      "kind": "if",
+      "at": 1270,
+      "line": 34,
+      "value": 1,
+      "text": "diAckID > cursor",
+      "operands": [
+        {
+          "kind": "input",
+          "at": 1270,
+          "sample": 1260,
+          "role": "receipt",
+          "name": "diAckID",
+          "value": 2
+        },
+        {
+          "kind": "write",
+          "at": 570,
+          "name": "cursor",
+          "line": 40,
+          "value": 1,
+          "text": "cursor := diAckID"
+        }
+      ]
+    },
+    {
+      "kind": "if",
+      "at": 1270,
+      "line": 42,
+      "value": 1,
+      "text": "suspended",
+      "operands": [
+        {
+          "kind": "write",
+          "at": 1260,
+          "name": "suspended",
+          "line": 48,
+          "value": 1,
+          "text": "suspended := NOT active"
+        }
+      ]
+    },
+    {
+      "kind": "if",
+      "at": 1250,
+      "line": 33,
+      "value": 1,
+      "text": "active",
+      "operands": [
+        {
+          "kind": "write",
+          "at": 1250,
+          "name": "active",
+          "line": 19,
+          "value": 1,
+          "text": "active := qRunEnable AND qDataValid"
+        }
+      ]
+    }
+  ],
+  "chain": [
+    {
+      "kind": "write",
+      "at": 1270,
+      "name": "nLastPosted",
+      "line": 43,
+      "value": 1,
+      "text": "nLastPosted := lastImage",
+      "site": 18
+    },
+    {
+      "kind": "write",
+      "at": 1250,
+      "name": "lastImage",
+      "line": 46,
+      "value": 1,
+      "text": "lastImage := diAckID",
+      "site": 19
+    },
+    {
+      "kind": "input",
+      "at": 1250,
+      "sample": 1211,
+      "role": "receipt",
+      "name": "diAckID",
+      "value": 1
+    }
+  ],
+  "experiments": [
+    {
+      "kind": "if",
+      "at": 1270,
+      "line": 42,
+      "value": 1,
+      "text": "suspended",
+      "first": 1270,
+      "flipped": true,
+      "all_ids": true,
+      "other_outputs": true,
+      "isolates": true
+    },
+    {
+      "kind": "if",
+      "at": 1270,
+      "line": 34,
+      "value": 1,
+      "text": "diAckID > cursor",
+      "first": 1270,
+      "flipped": true,
+      "all_ids": false,
+      "other_outputs": false,
+      "isolates": false
+    },
+    {
+      "kind": "if",
+      "at": 1270,
+      "line": 33,
+      "value": 1,
+      "text": "active",
+      "first": 1270,
+      "flipped": true,
+      "all_ids": false,
+      "other_outputs": false,
+      "isolates": false
+    }
+  ],
+  "truncated": false
+}

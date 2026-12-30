@@ -7,8 +7,10 @@ from dataclasses import replace
 from cellproof.adapter import compile_mapped
 from cellproof.cases import Case
 from cellproof.runtime import canonical, simulate
+from cellproof.wire import modbus_run
 from checks import dropin, grades, orders
-from checks.order_results import EVIDENCE, INPUT, RESULTS, WIRING, read, summary
+from checks.order_results import EDITS, EVIDENCE, INPUT, RESULTS, WIRING, read, replay_edit, summary
+from checks.packets import audit_pcap
 
 
 class OrderChecks(unittest.TestCase):
@@ -39,6 +41,18 @@ class OrderChecks(unittest.TestCase):
                 )
                 self.assertEqual(canonical(result), canonical(read(d / "grade-context.json")))
                 self.assertEqual(result["baseline"]["releases"], result["exposure"]["releases"])
+
+    def test_warm_process_does_not_change_archived_wire_verdict(self):
+        # Reproduce the six preceding connections that exposed the problem.
+        case = Case.from_dict(read(EVIDENCE / "pause/record.json")["job"])
+        module = compile_mapped(INPUT.read_bytes().decode(), read(WIRING), case.scan)
+        for _ in range(6):
+            trace, packets = modbus_run(module, case)
+            self.assertEqual(audit_pcap(packets, trace)["transactions"], 1768)
+        report = replay_edit("link", "narrow", EDITS["narrow"])
+        self.assertFalse(report["accepted"])
+        self.assertEqual(report["grades"]["passed"], 88)
+        self.assertEqual(report, read(RESULTS / "link-narrow.json.gz"))
 
     def test_false_completion_and_tied_patterns(self):
         rows = [dict(lot=s, outcome="same" if "G" in s[:2] else "pass") for s in grades.words(3)]

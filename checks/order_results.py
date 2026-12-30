@@ -4,11 +4,13 @@ import argparse
 import difflib
 import gzip
 import json
+import subprocess
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from cellproof.runtime import ROOT, canonical, digest
-from checks import dropin, grades, mapping, orders, reserve
+from checks import grades, mapping, orders, reserve
 from checks.audit import EXPECTED
 from checks.verify import require
 
@@ -213,6 +215,48 @@ def summary():
     )
 
 
+def replay_edit(kind, label, path):
+    """Give each report the same fresh lwIP clock as its archived CLI run.
+
+    Opening another connection inside one process retains timer phase.
+    TCP acknowledgement counts can then differ even for identical Modbus
+    streams. Preserve every field, including packet totals, for comparison.
+    """
+    with TemporaryDirectory(prefix="cellproof-verdict-") as work:
+        out = Path(work) / "verdict.json"
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "checks.dropin",
+                EVIDENCE / kind / "record.json",
+                "--original",
+                INPUT,
+                "--fix",
+                path,
+                "--wire",
+                "--out",
+                out,
+            ],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+        expected = read(RESULTS / (kind + "-" + label + ".json.gz"))
+        require(
+            result.returncode == int(not expected["accepted"]) and out.is_file(),
+            f"{kind} {label} checker failed. {result.stderr[-500:]} {result.stdout[-300:]}",
+        )
+        verdict = read(out)
+    changed = sorted(
+        k
+        for k in verdict.keys() | expected.keys()
+        if k not in expected or k not in verdict or canonical(verdict[k]) != canonical(expected[k])
+    )
+    require(not changed, f"{kind} {label} changed fields {changed}")
+    return verdict
+
+
 def rerun():
     require(
         mapping.verify(INPUT, WIRING, 1) == read(RESULTS / "FirstCycle-startup.json.gz"),
@@ -225,11 +269,7 @@ def rerun():
         screen = orders.verify(source, read(WIRING), read(folder / "order-search.json"), doc)
         require(screen == read(RESULTS / (kind + "-screen.json")), "Changed screen")
         for label, path in {**EDITS, "proposed": folder / "proposed.st"}.items():
-            verdict = dropin.evaluate(doc, source, path.read_bytes().decode(), wire=True)
-            require(
-                canonical(verdict) == canonical(read(RESULTS / (kind + "-" + label + ".json.gz"))),
-                "Changed verdict",
-            )
+            verdict = replay_edit(kind, label, path)
             print(kind, label, verdict["grades"]["passed"], "grade checks passed", flush=True)
     seed = read(BASE / "freeze.json")["seed"]
     with TemporaryDirectory() as work:

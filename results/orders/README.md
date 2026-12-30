@@ -17,4 +17,6 @@ The [incomplete edit](../../tests/fixtures/narrow-fix.st) is a deliberate test o
 - `Drawbridge.jsonl.gz` and `FirstCycle.jsonl.gz` hold 352 additional paired trials each. The associated `*-challenge.json` files include the digests and per-panel outcomes. Both runs used seed 1905687963. The order sweep overlaps the default checks. These trials reuse one logic family and should not be pooled as independent samples.
 - The word `***R*` denotes all five-piece orders with a reject at position four. The [comparison](../../evidence/orders/link/grade-context.json) gives all 32 outcomes. This condition describes the reduced job at its recorded clocks.
 
+Each native verdict runs in a fresh process, matching its original recording. Reusing a process carries the lwIP timer phase forward. It can change acknowledgement packet counts even when all 1,768 request and response transactions match. The verifier compares the complete packet statistics and report for each fresh run.
+
 Run `make order-checks` with the [build prerequisites](../../docs/build.md) for the current checks. Run `python3 -m checks.order_results` to audit the saved results without compilation. The archived first-pass checker is historical. Its source can be inspected at the revision above. Run the current checker on the original regression before relying on a new edit.

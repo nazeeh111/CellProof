@@ -1,0 +1,60 @@
+{
+  "earlier_revision": "97c723688e53c63d987e9bbd898e0c4644177ebb",
+  "link": {
+    "at_ms": 3915,
+    "first_width": 77,
+    "original_wrong": 948,
+    "other_placements": 132246,
+    "raw_sha256": {
+      "engineer": "bd8f1b6ccd40658bdbcf1ad2ffd3b447849ca52252a61e0e92bd170ad9ce90f1",
+      "isolated": "bd8f1b6ccd40658bdbcf1ad2ffd3b447849ca52252a61e0e92bd170ad9ce90f1",
+      "proposed": "bd8f1b6ccd40658bdbcf1ad2ffd3b447849ca52252a61e0e92bd170ad9ce90f1",
+      "shifted": "1112cd57b1144be5a52d65faa154fb2ee18b339ff9848d11d63728f93b1875d3"
+    },
+    "shorter": 912,
+    "total": 2133,
+    "wrong": {
+      "engineer": 0,
+      "isolated": 0,
+      "proposed": 0,
+      "shifted": 480
+    }
+  },
+  "orders": 32,
+  "pause": {
+    "at_ms": 3888,
+    "first_width": 55,
+    "original_wrong": 1737,
+    "other_placements": 132246,
+    "raw_sha256": {
+      "engineer": "8a5e6661d55559a8dcad5331a289d0890d1a30d98aeaa338e93dbb045a65b400",
+      "isolated": "299e65dfe821b9a116d83d8e831ebc0cba0f3b7e668b2995d22c21ca093d94b8",
+      "proposed": "8a5e6661d55559a8dcad5331a289d0890d1a30d98aeaa338e93dbb045a65b400",
+      "shifted": "9e7f396a1df7b591925b088bbeabac658a67eebd71e096a03478e749ae9c124a"
+    },
+    "shorter": 1539,
+    "total": 2133,
+    "wrong": {
+      "engineer": 0,
+      "isolated": 162,
+      "proposed": 0,
+      "shifted": 1089
+    }
+  },
+  "per_edit": 136512,
+  "requirements": "2d5692fa33308e68ac0ad09dcdd1820d7d4597754ec50b10f8aa277b4eac705f",
+  "search": {
+    "at_ms": 3861,
+    "first": {
+      "at": 3816,
+      "kind": "pause",
+      "lot": "GGGRG",
+      "span": 37,
+      "ticket": 5
+    },
+    "orders": 31,
+    "placements": 76317,
+    "shorter": 702,
+    "simulations": 5432
+  }
+}

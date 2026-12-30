@@ -10,6 +10,7 @@ import "../studio/structured.js";
 import "../studio/adapter.js";
 import "../studio/inference.js";
 import "../studio/trial.js";
+import "../studio/return.js";
 import "../studio/orders.js";
 import "../studio/causes.js";
 
@@ -24,9 +25,9 @@ const help = [
   "Explore behavior without name hints and optionally compare a reviewed map",
   "  node tools/regression.mjs infer controller.st [signals.json] [--empty-scans 1]",
   "Find a wrong credit and write a new local directory",
-  "  node tools/regression.mjs find controller.st out/incident [--map signals.json] [--kind pause|link|either] [--lot GRGR | --orders] [--job case.json]",
+  "  node tools/regression.mjs find controller.st out/incident [--map signals.json] [--kind pause|link|either] [--lot GRGR | --orders] [--job case.json] [--sweep]",
   "Reproduce, or recompile an edit on the frozen map and check its behavior",
-  "  node tools/regression.mjs check regression.html|record.json [candidate.st]",
+  "  node tools/regression.mjs check regression.html|record.json [candidate.st [--follow-up new-directory]]",
 ].join("\n");
 // Keep the joint possibilities. Marginal choices alone would also
 // admit mappings that cannot hold together. The last column indexes
@@ -82,14 +83,21 @@ async function main() {
     allowPositionals: true,
     options: {
       ...Object.fromEntries(
-        ["map", "lot", "job", "kind", "empty-scans"].map((k) => [k, { type: "string" }]),
+        ["map", "lot", "job", "kind", "empty-scans", "follow-up"].map((k) => [k, { type: "string" }]),
       ),
       orders: { type: "boolean" },
+      sweep: { type: "boolean" },
     },
   });
   const [mode, path, arg] = positionals;
   const options =
-    mode === "find" ? ["map", "lot", "job", "kind", "orders"] : mode === "infer" ? ["empty-scans"] : [];
+    mode === "find"
+      ? ["map", "lot", "job", "kind", "orders", "sweep"]
+      : mode === "infer"
+        ? ["empty-scans"]
+        : mode === "check" && arg
+          ? ["follow-up"]
+          : [];
   if (!path || positionals.length > 3 || Object.keys(values).some((k) => !options.includes(k)))
     throw Error(help);
   if (mode === "map" && !arg) {
@@ -149,20 +157,39 @@ async function main() {
     if (values.lot) job.lot = values.lot;
     const plc = CellAdapter.setup(read(path), map);
     if (values.orders && values.lot !== undefined) throw Error("Use either --orders or --lot.");
-    const discovery = values.orders ? await CellOrders.search(plc, { job, kind: values.kind }) : null;
+    const discovery = values.sweep
+      ? await CellWindow.find(plc, { job, kind: values.kind, orders: values.orders })
+      : values.orders
+        ? await CellOrders.search(plc, { job, kind: values.kind })
+        : null;
+    const logName = values.sweep ? "timing-search.json" : "order-search.json";
     if (discovery && !discovery.doc) {
-      pathset(arg, { "order-search.json": json(discovery.log) });
-      console.log(CellOrders.describe(discovery.log));
+      pathset(arg, { [logName]: json(discovery.log) });
+      console.log(
+        values.sweep
+          ? "No matching wrong ID over " + discovery.log.placements + " return placements."
+          : CellOrders.describe(discovery.log),
+      );
       process.exitCode = 1;
       return;
     }
     const doc = discovery ? discovery.doc : await CellTrial.search(plc, { job, kind: values.kind });
     const files = diagnose(doc);
-    if (discovery) files["order-search.json"] = json(discovery.log);
+    if (discovery) files[logName] = json(discovery.log);
     pathset(arg, files);
     console.log(
       json({
-        ...(discovery ? { order_search: CellOrders.describe(discovery.log) } : {}),
+        ...(values.sweep
+          ? {
+              timing_search: {
+                orders: discovery.log.orders.length,
+                placements: discovery.log.placements,
+                hit: discovery.log.hit,
+              },
+            }
+          : discovery
+            ? { order_search: CellOrders.describe(discovery.log) }
+            : {}),
         signature: doc.signature,
         job: doc.job,
         reduction: doc.search,
@@ -178,7 +205,28 @@ async function main() {
       console.log(json({ reproduced: doc.signature }));
       return;
     }
-    const r = CellTrial.verify(doc, read(arg));
+    const source = read(arg);
+    const r = CellTrial.verify(doc, source);
+    const target = values["follow-up"];
+    const grid = Object.values(r.windows || {}).find((g) => g.remaining_wrong);
+    const other = r.crossed?.first;
+    if (target && (grid || other?.edit === "wrong")) {
+      const sketch = grid
+        ? CellWindow.template(doc, grid.kind)
+        : CellWindow.onOrder(doc, other.job.lot, other.job.faults[0].kind);
+      const next = await CellWindow.reduce(
+        sketch,
+        source,
+        grid ? CellWindow.example(sketch, grid) : other.job.faults[0],
+      );
+      pathset(target, diagnose(next));
+      r.follow_up = {
+        directory: target,
+        initial: next.initial,
+        job: next.job,
+        signature: next.signature,
+      };
+    }
     console.log(json(r));
     if (!r.accepted) process.exitCode = 1;
     return;

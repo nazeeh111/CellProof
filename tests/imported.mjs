@@ -7,6 +7,7 @@ import "../studio/engine.js";
 import "../studio/structured.js";
 import "../studio/adapter.js";
 import "../studio/trial.js";
+import "../studio/return.js";
 import "../studio/causes.js";
 import "../studio/wiring.js";
 

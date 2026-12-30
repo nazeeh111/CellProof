@@ -8,6 +8,7 @@ import "../studio/structured.js";
 import "../studio/adapter.js";
 import "../studio/inference.js";
 import "../studio/trial.js";
+import "../studio/return.js";
 import "../studio/orders.js";
 
 const read = (p) => readFileSync(p, "utf8");
@@ -78,6 +79,10 @@ for (const [kind, mode, expected, pulse, failed] of [
   const proposed = CellTrial.verify(doc, read(evidence + "proposed.st"));
   assert(proposed.accepted && proposed.motion);
   assert.deepEqual(proposed.grades, data(evidence + "verification.json"));
+  assert.deepEqual(proposed.windows, data(evidence + "windows.json"));
+  assert.deepEqual(proposed.window_replays, { pause: 261, link: 20 });
+  assert.equal(proposed.windows.pause.original_wrong, 1737);
+  assert.equal(proposed.windows.link.original_wrong, 948);
   const file = "output/orders/FirstCycle-" + kind;
   assert.equal(CellTrial.runner(doc), read(file + ".mjs"));
   assert.equal(CellTrial.portable(doc), read(file + ".html"));

@@ -37,7 +37,9 @@ subsets, including 17 programs with tied minimum explanations. A
 separate check of three source edits uses 1,056 additional comparisons.
 In these constructed programs, six or seven single-role questions
 resolve the signal map under an immediate-response model. Choosing
-the wrong monitor can hide the error.
+the wrong monitor can hide the error. In a separate five-piece case,
+we test whether edits merely shift a failure across 136,512 grade
+and timing combinations.
 \end{abstract}
 
 \section{A failure invisible at completion}
@@ -545,6 +547,117 @@ violated the booking rule despite matching motion. This retrospective
 test gives no estimate of prevalence.
 
 \clearpage
+\section{Did the edit just move the failure?}
+
+Increasing the threshold in the fallback from three inhibited scans to
+seven passes every test on the preceding page. It also passes 352
+additional jobs, some overlapping with the order panel. At the
+recorded pause start, 54\,ms now passes and 55\,ms fails. At the link
+start, 76\,ms passes and 77\,ms fails. An error confined to
+exactly five scans would defeat a search for a single threshold.
+
+\lead{Bounded question.}
+Let $d$ be the physical deposit time and $u$ the first eligible
+receipt scan on the healthy execution. The transfer lasts $D$ powered
+milliseconds and releases at powered tick $\lceil 7D/10\rceil$.
+The earliest possible return is $h=d+\lfloor 3D/10\rfloor$.
+For each interruption type consider all integer intervals
+\[
+       [s,e),\qquad d < s\leq u,\qquad s<e\leq h.
+\]
+Here $d=3807$, $u=3825$ and $h=3935$. There are
+$\sum_{s=3808}^{3825}(3935-s)=2133$ placements per type. We keep
+each order, clock and motion law fixed within a comparison. The scan
+and bus sample precede the motion update at the same millisecond.
+
+\lead{Which placements share a verdict?}
+Link loss acts solely by suppressing acquisitions. Equal sets of
+withheld sample times therefore induce identical PLC inputs.
+For a local pause, first match the set of inhibited scans. While
+the arm is busy after release, the input image cannot reveal partial
+return motion. The belt is unpowered, the receipt is held and no new
+piece loads before $h$. By induction on scans, the same mask gives
+the same controller states and commands up to $h$, including the
+command queue. Yet a pause strictly between scans can delay return.
+For each controller $j$, also match
+\[
+        L_j(s,e)=\sum_{t=s}^{e-1} a_j(t),
+\]
+where $a_j(t)$ indicates the servo command effective at the actuator,
+including output transport delay. Equal losses give equal return
+progress at $h$. With the same pending images and command queues,
+the remaining execution is deterministic. A command difference
+between versions already rejects the edit. Otherwise both versions
+have the same motion at each given placement. Different placements
+can have different intermediate motion samples.
+
+\lead{Deadlines.}
+The outage allowance increases with width up to a cap. We process
+shorter widths first and reuse a verdict only when neither run could
+be late under that allowance. In a boundary test with identical scan
+words, the arm returned at 2560\,ms. Widths 9 and 10\,ms gave limits
+of 2559 and 2560\,ms. The first failed and the second passed.
+
+\clearpage
+\section{What the wider test rejects}
+
+The figure holds the five-piece order GGGRG fixed. Each row gives a
+start time in milliseconds. The horizontal axis is duration in
+milliseconds. Gray means both versions pass. Teal marks a corrected
+failure, red a wrong credit retained by the seven-scan edit. White
+lies outside the return window. Each panel covers 2,133 placements.
+
+\begin{center}
+\begingroup\setlength{\unitlength}{1pt}\scriptsize
+\begin{picture}(418,107)
+\ReturnMap
+\end{picture}
+\endgroup
+\smallskip
+
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Wrong credits & Original & $\geq 7$ & $=5$ & Hand edit & Proposed\\
+\midrule
+\ReturnRows
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Finding a narrow interval.}
+The equality variant fails only for five consecutive inhibited scans
+under the other conditions in the original branch. A quick search of
+124 orders tried 992 disturbances without a hit. Sweeping final
+receipts in the same order found a 37\,ms pause at 3816\,ms on order
+31. The grouped search covered 76,317 placements with 5,432
+simulations including controls, before reduction. The native checker
+enumerated the raw intervals independently and found the same first
+hit. All 702 shorter nonempty subintervals failed to reproduce it.
+At start 3825\,ms only widths 37 through 45\,ms fail. A delayed
+receipt alone misses this variant entirely in the plotted domain.
+
+\lead{Crossing history with timing.}
+A third edit requires at least seven inhibited scans and a final reject.
+It passes both complete maps for GGGRG. On GGGRR, a 55\,ms pause at
+3816\,ms yields ticket four instead of five at 3879\,ms. The final
+counts still match, with three good and two rejected pieces. We
+therefore repeat both windows for every word of the reduced length.
+Only the original program supplies each word's timing anchors.
+
+\lead{Independent check.}
+For these 32 orders the anchors coincide, giving
+$32\times 2\times 2133=136{,}512$ placements per complete edit.
+Both the hand edit and the proposed substitution pass all placements.
+The native path runs both compiled versions at every placement,
+checks motion and counts, and compares the edit against the original
+input recording. It shares audits only for equal observations with
+the same deadline decision. Each failure stops the additional-order
+pass and is replayed separately. The three variants are retrospective
+controls. The domain covers one target receipt and one interruption
+at the recorded line settings. Its counts are not rates in service.
+
+\clearpage
 \section{Scope and reproducibility}
 
 \lead{A false pass.}
@@ -584,7 +697,7 @@ correctness, physical timing or certification follows.
 The accompanying source includes the per-scan records, exact controller
 sources, signal maps, input generator, per-subset observations and
 native verdicts. Run \texttt{make ticket-demo ticket-checks} for the examples and
-\texttt{make order-checks} for the late credit. Run
+\texttt{make order-checks return-checks} for the late credit and timing grids. Run
 \texttt{make state-challenge} for the Boolean family. The initial reserved draws use seed 517273456.
 The startup example and its immediate-response variant use seed
 1905687963 for follow-up draws. All experiments are simulated. No

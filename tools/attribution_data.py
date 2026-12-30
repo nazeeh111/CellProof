@@ -10,7 +10,9 @@ from cellproof.runtime import canonical, digest
 from checks.audit import EXPECTED
 from checks.imported import frozen
 from checks.mapping import minimum_questions
+from checks.order_results import read as read_native
 from checks.order_results import summary as order_summary
+from checks.return_results import summary as return_summary
 from checks.verify import require
 
 ARCHIVE = ROOT / "results/state"
@@ -193,6 +195,43 @@ def mapping_rows(key, label, doc):
     )
 
 
+def return_tables():
+    data = return_summary()
+    require(read(ROOT / "results/return-window/summary.json") == data, "Return study changed")
+    counts = []
+    picture = []
+    for kind, title, x in [("pause", "Pause", 42), ("link", "Link loss", 252)]:
+        summary = data[kind]
+        failures = summary["wrong"]
+        counts.append(
+            f"{title} & {summary['original_wrong']:,} & {failures['shifted']:,} & "
+            f"{failures['isolated']} & {failures['engineer']} & {failures['proposed']}"
+        )
+        panel = read_native(ROOT / f"results/return-window/{kind}-shifted-native.json.gz")["windows"][
+            kind
+        ]
+        require(len(panel["rows"]) == 18 and panel["total"] == 2133, "Unexpected timing map")
+
+        def put(a, b, what):
+            picture.append(f"\\put({a:g},{b:g}){{{what}}}%")
+
+        put(x + 79, 100, r"\makebox(0,0){\bfseries " + title + "}")
+        for i, row in enumerate(panel["rows"]):
+            y = 87 - 4 * i
+            if i in (0, 8, 17):
+                put(x - 4, y + 1.75, r"\makebox(0,0)[r]{" + f"{row['at']:,}" + "}")
+            for lo, hi, a, b in row["runs"]:
+                shade = "wrong" if b == "wrong" else ("ink" if a == "wrong" else "black!14")
+                put(
+                    x + 1.25 * (lo - 1),
+                    y,
+                    r"\color{" + shade + r"}\rule{" + f"{1.25 * (hi - lo + 1):g}pt" + "}{4pt}",
+                )
+        for w in (1, 32, 64, 96, 127):
+            put(x + 1.25 * (w - 0.5), 10, r"\makebox(0,0){" + str(w) + "}")
+    return macro("ReturnRows", counts) + "\\newcommand{\\ReturnMap}{%\n" + "\n".join(picture) + "\n}\n"
+
+
 def numeric_tables():
     sizes, directions = cases()
     late = order_summary()
@@ -300,6 +339,7 @@ def numeric_tables():
         + macro("WiringRows", contacts)
         + macro("ReadingRows", observations)
         + macro("ContextRows", crossed)
+        + return_tables()
         + macro(
             "SizeRows",
             [f"{n} & {sizes[n]} & {sum(sizes[k] for k in sizes if k <= n)}" for n in range(1, 4)],

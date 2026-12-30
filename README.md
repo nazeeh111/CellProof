@@ -18,6 +18,16 @@ Choose **Import ST → Unknown work order**. The four-piece example order passes
 
 The [deliberately incomplete edit](tests/fixtures/narrow-fix.st) passed 162 timing trials and 504 order checks. Changing the last grade at the recorded timing exposes the defect. The current checker rejects this edit on eight jobs for each trigger. The [hand edit](examples/independent/startup/FirstCycle/engineer.st) and the [proposed edit](evidence/orders/link/proposed.st) both pass. Older downloaded tests carry their own checker. Reopen them in this studio and export again for the expanded checks.
 
+## Did the edit just move the fault?
+
+In **Unknown work order**, select **Check my .st file** and try [the seven-scan edit](tests/fixtures/shifted-fix.st). It passes the original 19 ms pause. A **54 ms** pause also passes. At **55 ms** the next scan credits the wrong ticket. The timing map shows the first changed input, the affected scan and the final totals. **Reduce this failure** creates a second regression for the edited source.
+
+For a controller with unfamiliar timing, use **Sweep return timings**. Select **Include all orders** if the work order is unknown. A [five-scan example](tests/fixtures/isolated-fault.st) escaped 992 quick tests. The sweep found it at 37 ms. The native checker independently replayed the first 76,317 placements and agreed on the first hit.
+
+Every new regression tests both pauses and link loss on every grade sequence of the reduced length. On the five-piece example the hand edit and the proposed substitution each passed **136,512** simulated placements. Those results apply to one ticket and one interruption on this line.
+
+[Run the timing experiment](docs/return-window.md) · [Raw results and earlier false pass](results/return-window) · [Attribution paper](output/pdf/receipt-attribution.pdf)
+
 ## Trace a single bad scan
 
 Choose **Import ST → One-scan error after packet loss**. The robot releases ticket 2 at 1,214 ms. A 36 ms gap in bus sampling delays the first fresh receipt by 40 ms. At 1,270 ms the block credits ticket 1. The next scan fixes the display. Both final bin counts and even the last ID look right.
@@ -182,7 +192,8 @@ For any accepted row, [extract its replay and patch](docs/experiments.md#reading
 |---|---|---|---|
 | Which testing policies find a verified repair under matched budgets? | [Discovery](output/pdf/timing-repair.pdf) | [Source](output/timing-repair-arxiv.zip) | [Campaigns](docs/experiments.md) |
 | Which failures recur after motion and clocks change? | [Sensor replay](output/pdf/sensor-replay.pdf) | [Source](output/sensor-replay-arxiv.zip) | [Matched replays and pulse grids](docs/replay.md) |
-| When do repeated camera readings support a correct decision? | [Inspection](output/pdf/camera-reports.pdf) | [Source](output/camera-reports-arxiv.zip) | [Observation and throughput tests](docs/inspection.md) |\n| What state must survive a task restart? | [Restart state](output/pdf/restart-state.pdf) | [Source](output/restart-state-arxiv.zip) | [Recovery bounds and comparisons](docs/restarts.md) |
+| When do repeated camera readings support a correct decision? | [Inspection](output/pdf/camera-reports.pdf) | [Source](output/camera-reports-arxiv.zip) | [Observation and throughput tests](docs/inspection.md) |
+| What state must survive a task restart? | [Restart state](output/pdf/restart-state.pdf) | [Source](output/restart-state-arxiv.zip) | [Recovery bounds and comparisons](docs/restarts.md) |
 | Which field shows the wrong credit and which private values can move it between runs? | [Attribution](output/pdf/receipt-attribution.pdf) | [Source](output/receipt-attribution-arxiv.zip) | [State comparisons](docs/state.md) |
 
 The five studies ask different questions. Their counts and budgets should be interpreted separately. Each source package builds independently. Reference records for [discovery](paper/README.md), [replay](paper/replay/README.md), [inspection](paper/inspection/README.md), [restart state](paper/restart/README.md) and [attribution](paper/attribution/README.md) accompany the articles.

@@ -1,0 +1,120 @@
+{
+  "accepted": false,
+  "correction": [
+    4,
+    1,
+    5
+  ],
+  "first_change_ms": 3879,
+  "first_failure": {
+    "at_ms": 3861,
+    "credited": 4,
+    "edit": "wrong",
+    "final": [
+      4,
+      1
+    ],
+    "home_ms": 3986,
+    "job": {
+      "brake": 8,
+      "bus": 11,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 3816,
+          "kind": "pause",
+          "span": 37
+        }
+      ],
+      "lot": "GGGRG",
+      "mismatch": 1,
+      "offset": 3,
+      "rx": 3,
+      "scan": 9,
+      "speed": 920,
+      "tx": 6
+    },
+    "limit_ms": 6187,
+    "original": "wrong",
+    "physical": [
+      4,
+      1
+    ]
+  },
+  "grade_checks": {
+    "passed": 96,
+    "total": 96
+  },
+  "motion_unchanged": true,
+  "order_checks": {
+    "passed": 504,
+    "total": 504
+  },
+  "original": {
+    "at": 3879,
+    "credited": 4,
+    "kind": "link",
+    "lag": {
+      "delay_ms": 54,
+      "normal": 3825,
+      "observed": 3879,
+      "same_release": true
+    },
+    "ticket": 5
+  },
+  "other_orders": null,
+  "passed": 162,
+  "return_windows": {
+    "link": {
+      "at_recorded_start": null,
+      "passed": 2133,
+      "regressions": 0,
+      "remaining_wrong": 0,
+      "total": 2133
+    },
+    "pause": {
+      "at_recorded_start": {
+        "at_ms": 3870,
+        "credited": 4,
+        "edit": "wrong",
+        "final": [
+          4,
+          1
+        ],
+        "home_ms": 3992,
+        "job": {
+          "brake": 8,
+          "bus": 11,
+          "cycle": 360,
+          "dwell": 32,
+          "faults": [
+            {
+              "at": 3819,
+              "kind": "pause",
+              "span": 43
+            }
+          ],
+          "lot": "GGGRG",
+          "mismatch": 1,
+          "offset": 3,
+          "rx": 3,
+          "scan": 9,
+          "speed": 920,
+          "tx": 6
+        },
+        "limit_ms": 6193,
+        "original": "wrong",
+        "physical": [
+          4,
+          1
+        ]
+      },
+      "passed": 1971,
+      "regressions": 0,
+      "remaining_wrong": 162,
+      "total": 2133
+    }
+  },
+  "total": 162
+}

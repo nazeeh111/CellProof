@@ -119,6 +119,23 @@ def issue(kind):
             and all(t["passed"] for t in v["orders"]["tests"]),
             "Earlier panels did not pass",
         )
+        crossed = read(folder / "crossed.json")
+        require(
+            crossed["complete"]
+            and len(crossed["orders"]) == 31
+            and crossed["checked"] == 132246
+            and not crossed["first"],
+            "Missing grade and return placements",
+        )
+        windows = read(folder / "windows.json")
+        require(
+            set(windows) == {"pause", "link"}
+            and all(
+                grid["passed"] == grid["total"] == 2133 and grid["kind"] == mode
+                for mode, grid in windows.items()
+            ),
+            "Missing return placements",
+        )
         g = v["grades"]
         failed = [r for r in g["tests"] if not r["passed"]]
         expected = 64 if kind == "pause" else 96
@@ -145,7 +162,27 @@ def issue(kind):
             require(
                 portable["first_failure"] == g["first"]
                 and portable["accepted"] == v["accepted"]
-                and portable["grade_checks"] == dict(passed=g["passed"], total=g["total"]),
+                and portable["other_orders"]
+                == (None if failed else dict(complete=True, checked=crossed["checked"]))
+                and portable["grade_checks"] == dict(passed=g["passed"], total=g["total"])
+                and portable["return_windows"]
+                == (
+                    None
+                    if failed
+                    else {
+                        mode: {
+                            key: grid[key]
+                            for key in (
+                                "passed",
+                                "total",
+                                "remaining_wrong",
+                                "regressions",
+                                "at_recorded_start",
+                            )
+                        }
+                        for mode, grid in windows.items()
+                    }
+                ),
                 "Portable verdict differs",
             )
         verdicts[role] = g["passed"]
@@ -243,6 +280,9 @@ def replay_edit(kind, label, path):
             text=True,
         )
         expected = read(RESULTS / (kind + "-" + label + ".json.gz"))
+        if expected["accepted"]:
+            expected["windows"] = read(EVIDENCE / kind / "windows.json")
+            expected["crossed"] = read(EVIDENCE / kind / "crossed.json")
         require(
             result.returncode == int(not expected["accepted"]) and out.is_file(),
             f"{kind} {label} checker failed. {result.stderr[-500:]} {result.stdout[-300:]}",

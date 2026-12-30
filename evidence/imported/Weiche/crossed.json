@@ -1,0 +1,63 @@
+{
+  "complete": true,
+  "checked": 8778,
+  "first": null,
+  "orders": [
+    {
+      "lot": "GGG",
+      "release_ms": 1874,
+      "eligible_ms": 1880,
+      "end_ms": 1982,
+      "pause": 627,
+      "link": 627
+    },
+    {
+      "lot": "GGR",
+      "release_ms": 1874,
+      "eligible_ms": 1880,
+      "end_ms": 1982,
+      "pause": 627,
+      "link": 627
+    },
+    {
+      "lot": "GRR",
+      "release_ms": 1874,
+      "eligible_ms": 1880,
+      "end_ms": 1982,
+      "pause": 627,
+      "link": 627
+    },
+    {
+      "lot": "RGG",
+      "release_ms": 1874,
+      "eligible_ms": 1880,
+      "end_ms": 1982,
+      "pause": 627,
+      "link": 627
+    },
+    {
+      "lot": "RGR",
+      "release_ms": 1874,
+      "eligible_ms": 1880,
+      "end_ms": 1982,
+      "pause": 627,
+      "link": 627
+    },
+    {
+      "lot": "RRG",
+      "release_ms": 1874,
+      "eligible_ms": 1880,
+      "end_ms": 1982,
+      "pause": 627,
+      "link": 627
+    },
+    {
+      "lot": "RRR",
+      "release_ms": 1874,
+      "eligible_ms": 1880,
+      "end_ms": 1982,
+      "pause": 627,
+      "link": 627
+    }
+  ]
+}

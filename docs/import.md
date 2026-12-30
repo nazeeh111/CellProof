@@ -93,6 +93,8 @@ Use `--challenge-seed` with a fresh integer for further draws. The 352 paired ch
 
 Every new regression compares the reduced case with all grade sequences of that length. The comparison reports a different timing separately from an actual pass. For acceptance, the checker tests all sequences at the recorded initial and reduced lengths, under both the corresponding pulse and an undisturbed control. It removes duplicate jobs and preserves movement, phase, commands and replayed inputs for each case. This check follows the timing panel and 504 standard order checks. It also runs in exported Node files and the native checker.
 
+The [return timing grid](return-window.md) then checks both interruption types across the complete set of grades at the reduced length. If the quick search misses a brief error, use **Sweep return timings**. Select **Include all orders** when you do not know the sequence. The status reports tested placements and actual simulations separately. Use **Reduce this failure** on a rejected credit to save a test against that edit.
+
 A [late-credit example](orders.md) passed the earlier panels yet failed when a single grade changed. To update an older export, open its HTML or JSON in the current studio and export it again. Existing files are self-contained and do not update themselves.
 
 ## What the tests missed

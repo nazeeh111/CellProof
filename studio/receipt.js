@@ -44,6 +44,18 @@
     el.append(th, tbody);
     root.replaceChildren(el);
   }
+  const { checking, maps } = CellReturnView({
+    $,
+    put,
+    node,
+    action,
+    time,
+    ticket,
+    tally,
+    json,
+    table,
+    wait,
+  });
   function render(e, doc, save, options = {}) {
     const mask = doc.job.faults[0],
       sig = doc.signature,
@@ -123,6 +135,8 @@
         <button id="closeEdit">Close editor</button></div></div>
         <div class="cpResult" id="editStatus" role="status" hidden></div>
         <div class="cpActions" id="editActions"></div>
+        <div id="orderMap" class="cpActions" hidden></div>
+        <section id="returnPanel" hidden></section>
         <details id="testDetails" hidden><summary>Individual results</summary>
           <div class="cpScroll" id="editRows"></div></details>
         <details id="suggestion" open><summary>Review a proposed edit</summary>
@@ -627,23 +641,34 @@ node regression.mjs my-fix.st</pre>
       "testScope",
       "Replay the original " +
         original.rows.length +
-        " inputs and rerun the cell. Check the timing panel, then every order of one to six pieces with and without a final interruption under both plant laws. Cross every grade order with the initial and reduced timing. A stopped line fails.",
+        " inputs and rerun the cell. Check the timing panel, then every order of one to six pieces with and without a final interruption under both plant laws. Cross every grade order with the initial and reduced timing. Sweep both pauses and link gaps on every order of the reduced length. A stopped line fails.",
     );
     function clearVerdict() {
       approved = null;
       seek(chosen);
       $("testDetails").hidden = true;
       $("editActions").replaceChildren();
+      $("orderMap").replaceChildren();
+      $("orderMap").hidden = true;
+      $("returnPanel").hidden = true;
+      $("returnPanel").replaceChildren();
     }
     function finish(source, r, label) {
-      const failed = r.tests.find((v) => !v.passed) || r.orders?.first || r.grades?.first;
+      const failed =
+        r.tests.find((v) => !v.passed) ||
+        r.orders?.first ||
+        r.grades?.first ||
+        Object.values(r.windows || {}).find((g) => g.first)?.first ||
+        r.crossed?.first;
       const tail = failed
         ? " First failure on " +
           failed.job.lot +
           " with a " +
           time(failed.job.scan) +
           " scan. " +
-          (failed.rules || "Credit history") +
+          (failed.rules ||
+            (failed.edit === "wrong" ? "Wrong ticket" : failed.edit) ||
+            "Credit history") +
           "."
         : "";
       const msg =
@@ -656,6 +681,12 @@ node regression.mjs my-fix.st</pre>
         " timing tests. " +
         (r.orders ? r.orders.passed + " / " + r.orders.total + " order checks. " : "") +
         (r.grades ? r.grades.passed + " / " + r.grades.total + " grade and timing combinations. " : "") +
+        Object.values(r.windows || {})
+          .map((g) => g.passed + " / " + g.total + (g.kind === "pause" ? " pauses. " : " link gaps. "))
+          .join("") +
+        (r.crossed
+          ? r.crossed.checked.toLocaleString("en-US") + " placements checked on other orders. "
+          : "") +
         (r.motion
           ? "Motion and recorded inputs match. "
           : "The recorded motion, phase or inputs changed. ") +
@@ -663,6 +694,7 @@ node regression.mjs my-fix.st</pre>
           ? "First changed output at " + time(r.changed[0]) + "."
           : "All outputs are unchanged.") +
         tail;
+      if (r.windows) maps(doc, source, r, label, save, options.standalone);
       status(msg, r.accepted ? "ok" : "bad");
       if (r.accepted) {
         approved = CellTrial.check(source, doc.mapping, doc.job).trace;
@@ -697,12 +729,29 @@ node regression.mjs my-fix.st</pre>
         const src = typeof value === "string" ? value : await CellTrial.input(value);
         await wait();
         if (epoch !== editing || !canvas.isConnected) return;
-        const r = CellTrial.verify(doc, src);
+        const stop = action("Cancel check", () => {
+          editing++;
+          clearVerdict();
+          status("Check cancelled. This edit has no verdict.");
+        });
+        stop.id = "cancelEdit";
+        $("editActions").replaceChildren(stop);
+        const live = () => epoch === editing && canvas.isConnected;
+        const r = await CellTrial.interactive(CellTrial.verification(doc, src), async (progress) => {
+          if (!live()) throw Error("Cancelled.");
+          status(checking(progress));
+          await wait();
+          if (!live()) throw Error("Cancelled.");
+        });
+        if (!live()) return;
+        $("editActions").replaceChildren();
         finish(src, r, label);
         return r;
       } catch (err) {
-        if (epoch === editing && canvas.isConnected)
+        if (epoch === editing && canvas.isConnected) {
+          clearVerdict();
           status("Cannot test this edit. " + err.message, "bad");
+        }
       }
     }
     $("chooseEdit").onclick = () => $("editedFile").click();
@@ -725,47 +774,83 @@ node regression.mjs my-fix.st</pre>
       clearVerdict();
       status("This working copy has untested changes.");
     };
-    const proposal = options.proposal;
-    if (proposal?.candidate) {
-      const r = proposal.verdict;
-      put(
-        "proposalText",
-        "Line " +
-          proposal.line +
-          " · Replace the expression with the mapped receipt. This candidate passed " +
-          r.passed +
-          " / " +
-          r.total +
-          " local trials and all " +
-          r.orders.total +
-          " order checks, plus " +
-          r.grades.total +
-          " grade and timing combinations. It preserved the recorded movement. Review the edit before using it.",
-      );
-      $("proposalDiff").hidden = false;
-      put("proposalDiff", proposal.patch);
-      $("candidateActions").append(
-        action("Compare on trace", () => check(proposal.candidate, "Proposed edit")),
-        action("Download patch", () => write(tag + ".patch", proposal.patch)),
-        action("Proposed ST", () => write("proposed.st", proposal.candidate)),
-      );
-    } else put("proposalText", proposal?.reason || "No edit available for this trace.");
-    renderTransfer(
-      proposal?.verdict?.transport ||
-        CellTrial.transfer(CellAdapter.setup(doc.source, doc.mapping), doc),
-    );
-    return { check, save: saveHtml };
+    function display(proposal) {
+      if (proposal?.candidate) {
+        const r = proposal.verdict;
+        put(
+          "proposalText",
+          "Line " +
+            proposal.line +
+            " · Replace the expression with the mapped receipt. This candidate passed " +
+            r.passed +
+            " / " +
+            r.total +
+            " local trials and all " +
+            r.orders.total +
+            " order checks, plus " +
+            r.grades.total +
+            " grade and timing combinations and " +
+            (r.windows.link.total + r.windows.pause.total + r.crossed.checked).toLocaleString("en-US") +
+            " return placements. It preserved the recorded movement. Review the edit before using it.",
+        );
+        if (!editing) maps(doc, proposal.candidate, r, "Proposed edit", save, options.standalone);
+        $("proposalDiff").hidden = false;
+        put("proposalDiff", proposal.patch);
+        $("candidateActions").append(
+          action("Compare on trace", () => {
+            editing++;
+            clearVerdict();
+            finish(proposal.candidate, r, "Proposed edit");
+            return r;
+          }),
+          action("Download patch", () => write(tag + ".patch", proposal.patch)),
+          action("Proposed ST", () => write("proposed.st", proposal.candidate)),
+        );
+      } else put("proposalText", proposal?.reason || "No edit available for this trace.");
+    }
+    renderTransfer(CellTrial.transfer(CellAdapter.setup(doc.source, doc.mapping), doc));
+    let cancelled = false;
+    const ready = (async () => {
+      try {
+        if (!why) throw Error(options.traceError || "Source trace unavailable.");
+        put("proposalText", "Testing a candidate against the recorded inputs…");
+        await wait();
+        const live = () => !cancelled && canvas.isConnected;
+        if (!live()) return;
+        const proposal = await CellTrial.interactive(
+          CellCauses.suggestions(doc, why),
+          async (progress) => {
+            if (!live()) throw Error("Cancelled.");
+            put("proposalText", checking(progress));
+            await wait();
+            if (!live()) throw Error("Cancelled.");
+          },
+        );
+        if (live()) display(proposal);
+      } catch (error) {
+        if (!cancelled && canvas.isConnected)
+          display({ reason: "No verified proposal. " + error.message });
+      }
+    })();
+    return {
+      check,
+      save: saveHtml,
+      ready,
+      cancel: () => {
+        cancelled = true;
+        if (canvas.isConnected)
+          put("proposalText", "Proposal check cancelled. The original regression is available.");
+      },
+    };
   }
   function review(e, doc, save, standalone = false) {
-    let why, traceError, proposal;
+    let why, traceError;
     try {
       why = CellCauses.explain(doc);
-      proposal = CellCauses.suggest(doc, why);
     } catch (error) {
       traceError = error.message;
-      proposal = { reason: "No verified proposal. " + traceError };
     }
-    return render(e, doc, save, { standalone, why, traceError, proposal });
+    return render(e, doc, save, { standalone, why, traceError });
   }
   globalThis.CellReceipt = Object.freeze({ review, node, action, table, wait, put });
 })();

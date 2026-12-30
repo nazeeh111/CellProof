@@ -18,6 +18,7 @@ from checks.audit import EXPECTED, contract, inspect
 from checks.grades import context, verification
 from checks.receipts import reconcile
 from checks.verify import original_tape, require
+from checks.window import verification as return_window
 
 
 def read(path):
@@ -287,6 +288,12 @@ def evaluate(doc, original, fixed=None, wire=False):
         and doc["request"]["kind"] in ("either", sig["kind"]),
         "Search parameters differ",
     )
+    if "seed" in doc["request"]:
+        require(
+            doc["request"]["seed"] == doc["initial"]["faults"][0]
+            and doc["request"]["kind"] == sig["kind"],
+            "The selected timing differs from the initial fault",
+        )
     end = max(sig["ticket"], sig["credited"])
     require(c.lot[:end] == initial.lot[:end], "Reduction changed workpiece grades")
     prior = failure(simulate(old, request), simulate(old, initial))
@@ -368,6 +375,20 @@ def evaluate(doc, original, fixed=None, wire=False):
             panel = verification(old, candidate, c, initial)
             report["grades"] = panel
             report["accepted"] = panel["passed"] == panel["total"]
+        if report["accepted"]:
+            windows = {}
+            other = "link" if sig["kind"] == "pause" else "pause"
+            for kind in (sig["kind"], other):
+                job = replace(c, faults=(replace(c.faults[0], kind=kind),))
+                windows[kind] = return_window(old, candidate, job, control, sig["ticket"])
+            report["windows"] = windows
+            report["accepted"] = all(g["passed"] == g["total"] for g in windows.values())
+        if report["accepted"]:
+            from checks.grade_return import verify as cross
+
+            panel = cross(old, candidate, c, sig["ticket"])
+            report["crossed"] = panel
+            report["accepted"] = panel["complete"] and not panel["first"]
     return report
 
 
@@ -394,6 +415,19 @@ if __name__ == "__main__":
     if "grades" in result:
         cross = result["grades"]
         print("Grade and timing combinations", cross["passed"], "of", cross["total"], flush=True)
+    for mode, grid in result.get("windows", {}).items():
+        print("Return placements", mode, grid["passed"], "of", grid["total"], flush=True)
+        anchor = grid["at_recorded_start"]
+        if anchor:
+            print("First rejection at the recorded start", anchor["job"]["faults"][0], anchor["edit"])
+    if "crossed" in result:
+        history = result["crossed"]
+        print(
+            "Placements on other grade orders",
+            history["checked"],
+            "complete" if history["complete"] else "stopped at first rejection",
+            flush=True,
+        )
     if options.challenge_seed is not None:
         from checks.reserve import evaluate as challenge
 
@@ -411,8 +445,12 @@ if __name__ == "__main__":
         if not result["accepted"]:
             failed = next((v for v in result["tests"] if not v["passed"]), None)
             failed = (
-                failed or result.get("orders", {}).get("first") or result.get("grades", {}).get("first")
+                failed
+                or result.get("orders", {}).get("first")
+                or result.get("grades", {}).get("first")
+                or next((g["first"] for g in result.get("windows", {}).values() if g["first"]), None)
             )
+            failed = failed or result.get("crossed", {}).get("first")
             if failed:
                 job = failed.get("job") or failed.get("case")
                 if job:

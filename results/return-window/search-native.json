@@ -1,0 +1,17 @@
+{
+  "first": {
+    "at": 3816,
+    "kind": "pause",
+    "lot": "GGGRG",
+    "span": 37,
+    "ticket": 5
+  },
+  "healthy": 31,
+  "log_sha256": "c45a04dbf06c1624d34f1502549f46e6c6156fe2d95de7beee3bc32c55e42eb2",
+  "mapping_sha256": "6057176c9cd25fc1b3eb30213d146bc509f68fdf7464ce0948af723d4072ce1e",
+  "orders": 31,
+  "placements": 76317,
+  "requirements": "2d5692fa33308e68ac0ad09dcdd1820d7d4597754ec50b10f8aa277b4eac705f",
+  "source_sha256": "9e13fdba690a98d4ff2405301a9a9e1217063a752b73b652421d0101a9e3e51e",
+  "windows": 61
+}

@@ -226,19 +226,35 @@
           ". Check the map and source before attributing a timing fault.",
       );
     let target, first;
-    find: for (const mode of choice === "either" ? ["pause", "link"] : [choice]) {
-      for (const variant of perturbations(calm, mode)) {
-        const evidence = run(variant);
-        attempts++;
-        const found = hit(calm, evidence);
-        if (found) {
-          target = found;
-          first = variant;
-          break find;
+    const seed = settings.seed;
+    if (seed !== undefined) {
+      first = { ...job, faults: [seed] };
+      schema(first);
+      require(seed.kind === choice &&
+        choice !== "either" &&
+        Number.isInteger(seed.at) &&
+        Number.isInteger(seed.span) &&
+        seed.at >= 0 &&
+        seed.span > 0 &&
+        seed.span < Math.floor(((job.cycle + 69 * job.mismatch) * 3) / 10) &&
+        seed.at + seed.span <= 1500 * job.lot.length + 450, "Invalid selected timing.");
+      target = hit(calm, run(first));
+      attempts++;
+      require(target, "This timing has no wrong ID with matching final counts.");
+    } else
+      find: for (const mode of choice === "either" ? ["pause", "link"] : [choice]) {
+        for (const variant of perturbations(calm, mode)) {
+          const evidence = run(variant);
+          attempts++;
+          const found = hit(calm, evidence);
+          if (found) {
+            target = found;
+            first = variant;
+            break find;
+          }
+          if (attempts % 8 === 0) await update({ step: "search", simulations, attempts });
         }
-        if (attempts % 8 === 0) await update({ step: "search", simulations, attempts });
       }
-    }
     if (!target)
       throw Error(
         "No wrong-ticket credit with matching final counts in " +
@@ -341,7 +357,7 @@
       source: plc.block.source,
       mapping: plc.map,
       job: small,
-      request: { job, kind: choice },
+      request: { job, kind: choice, ...(seed ? { seed } : {}) },
       initial: first,
       search: { simulations, attempts, neighbors: shrunk, shorter },
       signature,
@@ -511,6 +527,9 @@
       same({ ...plain(doc.job), lot: doc.initial.lot }, doc.request.job) &&
       doc.initial.faults.length === 1 &&
       ["either", doc.signature.kind].includes(doc.request.kind), "Changed search settings.");
+    if ("seed" in doc.request)
+      require(same(doc.request.seed, doc.initial.faults[0]) &&
+        doc.request.kind === doc.signature.kind, "Changed selected timing.");
     const ctl = evaluate(plc, plain(doc.job)),
       a = evaluate(plc, doc.job);
     require(same(a.trace, doc.original) &&
@@ -700,8 +719,8 @@
     return { passed, total: tests.length, tests, first: tests.find((t) => !t.passed) ?? null };
   }
 
-  function verify(doc, source) {
-    const { plc, incident } = validate(doc);
+  function* verification(doc, source) {
+    const { plc, incident, control } = validate(doc);
     const fix = CellAdapter.setup(source, doc.mapping);
     const run = evaluate(fix, doc.job);
     const outputs = fix.tape(doc.job, doc.original.rows);
@@ -730,10 +749,20 @@
     });
     const passed = results.filter((r) => r.passed).length;
     const initial = !!(motion && changed.length && passed === tests.length && run.pass);
+    if (initial) yield { step: "orders" };
     const all = initial ? orders(plc, fix) : null;
     const context = all && all.total === 504 && all.passed === all.total ? grades(plc, fix, doc) : null;
+    if (context && context.passed === context.total) yield { step: "grid" };
+    const sweep =
+      context && context.passed === context.total ? CellWindow.both(plc, fix, doc, control) : null;
+    const cross = sweep?.passed
+      ? yield* CellWindow.cross(plc, fix, doc, strings(doc.job.lot.length))
+      : null;
     return {
-      accepted: !!context && context.passed === context.total,
+      accepted: !!cross?.complete,
+      crossed: cross,
+      windows: sweep?.reports ?? null,
+      window_replays: sweep?.replays ?? null,
       grades: context,
       orders: all,
       passed,
@@ -749,6 +778,25 @@
         32,
       ),
     };
+  }
+  // The headless and interactive modes consume the same verification stream.
+  function finish(iterator) {
+    let step;
+    do {
+      step = iterator.next();
+    } while (!step.done);
+    return step.value;
+  }
+  async function interactive(iterator, progress) {
+    let step = iterator.next();
+    while (!step.done) {
+      await progress(step.value);
+      step = iterator.next();
+    }
+    return step.value;
+  }
+  function verify(doc, source) {
+    return finish(verification(doc, source));
   }
   function to64(text) {
     const bytes = new TextEncoder().encode(text);
@@ -785,6 +833,9 @@
     hit,
     validate,
     reproduce,
+    verification,
+    finish,
+    interactive,
     verify,
     gradeContext,
     orders,

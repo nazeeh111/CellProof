@@ -1,0 +1,155 @@
+{
+  "accepted": false,
+  "correction": [
+    4,
+    1,
+    5
+  ],
+  "first_change_ms": 3879,
+  "first_failure": {
+    "at_ms": 3915,
+    "credited": 4,
+    "edit": "wrong",
+    "final": [
+      4,
+      1
+    ],
+    "home_ms": 3998,
+    "job": {
+      "brake": 8,
+      "bus": 11,
+      "cycle": 360,
+      "dwell": 32,
+      "faults": [
+        {
+          "at": 3819,
+          "kind": "link",
+          "span": 77
+        }
+      ],
+      "lot": "GGGRG",
+      "mismatch": 1,
+      "offset": 3,
+      "rx": 3,
+      "scan": 9,
+      "speed": 920,
+      "tx": 6
+    },
+    "limit_ms": 6227,
+    "original": "wrong",
+    "physical": [
+      4,
+      1
+    ]
+  },
+  "grade_checks": {
+    "passed": 96,
+    "total": 96
+  },
+  "motion_unchanged": true,
+  "order_checks": {
+    "passed": 504,
+    "total": 504
+  },
+  "original": {
+    "at": 3879,
+    "credited": 4,
+    "kind": "link",
+    "lag": {
+      "delay_ms": 54,
+      "normal": 3825,
+      "observed": 3879,
+      "same_release": true
+    },
+    "ticket": 5
+  },
+  "other_orders": null,
+  "passed": 162,
+  "return_windows": {
+    "link": {
+      "at_recorded_start": {
+        "at_ms": 3915,
+        "credited": 4,
+        "edit": "wrong",
+        "final": [
+          4,
+          1
+        ],
+        "home_ms": 3998,
+        "job": {
+          "brake": 8,
+          "bus": 11,
+          "cycle": 360,
+          "dwell": 32,
+          "faults": [
+            {
+              "at": 3819,
+              "kind": "link",
+              "span": 77
+            }
+          ],
+          "lot": "GGGRG",
+          "mismatch": 1,
+          "offset": 3,
+          "rx": 3,
+          "scan": 9,
+          "speed": 920,
+          "tx": 6
+        },
+        "limit_ms": 6227,
+        "original": "wrong",
+        "physical": [
+          4,
+          1
+        ]
+      },
+      "passed": 1653,
+      "regressions": 0,
+      "remaining_wrong": 480,
+      "total": 2133
+    },
+    "pause": {
+      "at_recorded_start": {
+        "at_ms": 3888,
+        "credited": 4,
+        "edit": "wrong",
+        "final": [
+          4,
+          1
+        ],
+        "home_ms": 4010,
+        "job": {
+          "brake": 8,
+          "bus": 11,
+          "cycle": 360,
+          "dwell": 32,
+          "faults": [
+            {
+              "at": 3819,
+              "kind": "pause",
+              "span": 61
+            }
+          ],
+          "lot": "GGGRG",
+          "mismatch": 1,
+          "offset": 3,
+          "rx": 3,
+          "scan": 9,
+          "speed": 920,
+          "tx": 6
+        },
+        "limit_ms": 6211,
+        "original": "wrong",
+        "physical": [
+          4,
+          1
+        ]
+      },
+      "passed": 1044,
+      "regressions": 0,
+      "remaining_wrong": 1089,
+      "total": 2133
+    }
+  },
+  "total": 162
+}

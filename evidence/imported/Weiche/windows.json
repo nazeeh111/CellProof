@@ -1,0 +1,214 @@
+{
+  "pause": {
+    "kind": "pause",
+    "ticket": 3,
+    "release_ms": 1874,
+    "eligible_ms": 1880,
+    "end_ms": 1982,
+    "total": 627,
+    "passed": 627,
+    "original_wrong": 552,
+    "remaining_wrong": 0,
+    "regressions": 0,
+    "first": null,
+    "at_recorded_start": null,
+    "rows": [
+      {
+        "at": 1875,
+        "runs": [
+          [
+            1,
+            15,
+            "pass",
+            "pass"
+          ],
+          [
+            16,
+            107,
+            "wrong",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1876,
+        "runs": [
+          [
+            1,
+            14,
+            "pass",
+            "pass"
+          ],
+          [
+            15,
+            106,
+            "wrong",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1877,
+        "runs": [
+          [
+            1,
+            13,
+            "pass",
+            "pass"
+          ],
+          [
+            14,
+            105,
+            "wrong",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1878,
+        "runs": [
+          [
+            1,
+            12,
+            "pass",
+            "pass"
+          ],
+          [
+            13,
+            104,
+            "wrong",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1879,
+        "runs": [
+          [
+            1,
+            11,
+            "pass",
+            "pass"
+          ],
+          [
+            12,
+            103,
+            "wrong",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1880,
+        "runs": [
+          [
+            1,
+            10,
+            "pass",
+            "pass"
+          ],
+          [
+            11,
+            102,
+            "wrong",
+            "pass"
+          ]
+        ]
+      }
+    ]
+  },
+  "link": {
+    "kind": "link",
+    "ticket": 3,
+    "release_ms": 1874,
+    "eligible_ms": 1880,
+    "end_ms": 1982,
+    "total": 627,
+    "passed": 627,
+    "original_wrong": 114,
+    "remaining_wrong": 0,
+    "regressions": 0,
+    "first": null,
+    "at_recorded_start": null,
+    "rows": [
+      {
+        "at": 1875,
+        "runs": [
+          [
+            1,
+            50,
+            "pass",
+            "pass"
+          ],
+          [
+            51,
+            107,
+            "wrong",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1876,
+        "runs": [
+          [
+            1,
+            49,
+            "pass",
+            "pass"
+          ],
+          [
+            50,
+            106,
+            "wrong",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1877,
+        "runs": [
+          [
+            1,
+            105,
+            "pass",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1878,
+        "runs": [
+          [
+            1,
+            104,
+            "pass",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1879,
+        "runs": [
+          [
+            1,
+            103,
+            "pass",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1880,
+        "runs": [
+          [
+            1,
+            102,
+            "pass",
+            "pass"
+          ]
+        ]
+      }
+    ]
+  }
+}

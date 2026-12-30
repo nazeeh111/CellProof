@@ -84,5 +84,5 @@
         : "No matching last-receipt error in the tested windows. Other timings and earlier receipts remain open.")
     );
   }
-  globalThis.CellOrders = Object.freeze({ search, describe });
+  globalThis.CellOrders = Object.freeze({ search, describe, lots });
 })();

@@ -1,0 +1,1 @@
+{"accepted":true,"passed":162,"total":162,"order_checks":{"passed":504,"total":504},"grade_checks":{"passed":64,"total":64},"original":{"kind":"pause","ticket":5,"credited":4,"at":3852,"lag":{"normal":3825,"observed":3825,"same_release":true,"delay_ms":0}},"correction":[4,1,5],"motion_unchanged":true,"first_change_ms":3852,"first_failure":null}

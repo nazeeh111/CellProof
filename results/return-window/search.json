@@ -1,0 +1,765 @@
+{
+  "format": "cellproof.windows.v1",
+  "job": {
+    "faults": [],
+    "scan": 9,
+    "bus": 11,
+    "rx": 3,
+    "tx": 6,
+    "speed": 920,
+    "brake": 8,
+    "dwell": 32,
+    "cycle": 360,
+    "mismatch": 1,
+    "offset": 3
+  },
+  "kind": "either",
+  "all": true,
+  "placements": 76317,
+  "simulations": 5432,
+  "orders": [
+    {
+      "lot": "GG",
+      "healthy": true
+    },
+    {
+      "lot": "GR",
+      "healthy": true
+    },
+    {
+      "lot": "RG",
+      "healthy": true
+    },
+    {
+      "lot": "RR",
+      "healthy": true
+    },
+    {
+      "lot": "GGG",
+      "healthy": true
+    },
+    {
+      "lot": "GGR",
+      "healthy": true
+    },
+    {
+      "lot": "GRG",
+      "healthy": true
+    },
+    {
+      "lot": "GRR",
+      "healthy": true
+    },
+    {
+      "lot": "RGG",
+      "healthy": true
+    },
+    {
+      "lot": "RGR",
+      "healthy": true
+    },
+    {
+      "lot": "RRG",
+      "healthy": true
+    },
+    {
+      "lot": "RRR",
+      "healthy": true
+    },
+    {
+      "lot": "GGGG",
+      "healthy": true
+    },
+    {
+      "lot": "GGGR",
+      "healthy": true
+    },
+    {
+      "lot": "GGRG",
+      "healthy": true
+    },
+    {
+      "lot": "GGRR",
+      "healthy": true
+    },
+    {
+      "lot": "GRGG",
+      "healthy": true
+    },
+    {
+      "lot": "GRGR",
+      "healthy": true
+    },
+    {
+      "lot": "GRRG",
+      "healthy": true
+    },
+    {
+      "lot": "GRRR",
+      "healthy": true
+    },
+    {
+      "lot": "RGGG",
+      "healthy": true
+    },
+    {
+      "lot": "RGGR",
+      "healthy": true
+    },
+    {
+      "lot": "RGRG",
+      "healthy": true
+    },
+    {
+      "lot": "RGRR",
+      "healthy": true
+    },
+    {
+      "lot": "RRGG",
+      "healthy": true
+    },
+    {
+      "lot": "RRGR",
+      "healthy": true
+    },
+    {
+      "lot": "RRRG",
+      "healthy": true
+    },
+    {
+      "lot": "RRRR",
+      "healthy": true
+    },
+    {
+      "lot": "GGGGG",
+      "healthy": true
+    },
+    {
+      "lot": "GGGGR",
+      "healthy": true
+    },
+    {
+      "lot": "GGGRG",
+      "healthy": true
+    }
+  ],
+  "windows": [
+    {
+      "lot": "GG",
+      "kind": "pause",
+      "ticket": 2,
+      "release_ms": 1449,
+      "eligible_ms": 1467,
+      "end_ms": 1577,
+      "placements": 2133,
+      "simulations": 261
+    },
+    {
+      "lot": "GG",
+      "kind": "link",
+      "ticket": 2,
+      "release_ms": 1449,
+      "eligible_ms": 1467,
+      "end_ms": 1577,
+      "placements": 2133,
+      "simulations": 20
+    },
+    {
+      "lot": "GR",
+      "kind": "pause",
+      "ticket": 2,
+      "release_ms": 1449,
+      "eligible_ms": 1467,
+      "end_ms": 1577,
+      "placements": 2133,
+      "simulations": 261
+    },
+    {
+      "lot": "GR",
+      "kind": "link",
+      "ticket": 2,
+      "release_ms": 1449,
+      "eligible_ms": 1467,
+      "end_ms": 1577,
+      "placements": 2133,
+      "simulations": 20
+    },
+    {
+      "lot": "RG",
+      "kind": "pause",
+      "ticket": 2,
+      "release_ms": 1449,
+      "eligible_ms": 1467,
+      "end_ms": 1577,
+      "placements": 2133,
+      "simulations": 261
+    },
+    {
+      "lot": "RG",
+      "kind": "link",
+      "ticket": 2,
+      "release_ms": 1449,
+      "eligible_ms": 1467,
+      "end_ms": 1577,
+      "placements": 2133,
+      "simulations": 20
+    },
+    {
+      "lot": "RR",
+      "kind": "pause",
+      "ticket": 2,
+      "release_ms": 1449,
+      "eligible_ms": 1467,
+      "end_ms": 1577,
+      "placements": 2133,
+      "simulations": 261
+    },
+    {
+      "lot": "RR",
+      "kind": "link",
+      "ticket": 2,
+      "release_ms": 1449,
+      "eligible_ms": 1467,
+      "end_ms": 1577,
+      "placements": 2133,
+      "simulations": 20
+    },
+    {
+      "lot": "GGG",
+      "kind": "pause",
+      "ticket": 3,
+      "release_ms": 2218,
+      "eligible_ms": 2232,
+      "end_ms": 2332,
+      "placements": 1491,
+      "simulations": 191
+    },
+    {
+      "lot": "GGG",
+      "kind": "link",
+      "ticket": 3,
+      "release_ms": 2218,
+      "eligible_ms": 2232,
+      "end_ms": 2332,
+      "placements": 1491,
+      "simulations": 18
+    },
+    {
+      "lot": "GGR",
+      "kind": "pause",
+      "ticket": 3,
+      "release_ms": 2218,
+      "eligible_ms": 2232,
+      "end_ms": 2332,
+      "placements": 1491,
+      "simulations": 191
+    },
+    {
+      "lot": "GGR",
+      "kind": "link",
+      "ticket": 3,
+      "release_ms": 2218,
+      "eligible_ms": 2232,
+      "end_ms": 2332,
+      "placements": 1491,
+      "simulations": 18
+    },
+    {
+      "lot": "GRG",
+      "kind": "pause",
+      "ticket": 3,
+      "release_ms": 2218,
+      "eligible_ms": 2232,
+      "end_ms": 2332,
+      "placements": 1491,
+      "simulations": 191
+    },
+    {
+      "lot": "GRG",
+      "kind": "link",
+      "ticket": 3,
+      "release_ms": 2218,
+      "eligible_ms": 2232,
+      "end_ms": 2332,
+      "placements": 1491,
+      "simulations": 18
+    },
+    {
+      "lot": "GRR",
+      "kind": "pause",
+      "ticket": 3,
+      "release_ms": 2218,
+      "eligible_ms": 2232,
+      "end_ms": 2332,
+      "placements": 1491,
+      "simulations": 191
+    },
+    {
+      "lot": "GRR",
+      "kind": "link",
+      "ticket": 3,
+      "release_ms": 2218,
+      "eligible_ms": 2232,
+      "end_ms": 2332,
+      "placements": 1491,
+      "simulations": 18
+    },
+    {
+      "lot": "RGG",
+      "kind": "pause",
+      "ticket": 3,
+      "release_ms": 2218,
+      "eligible_ms": 2232,
+      "end_ms": 2332,
+      "placements": 1491,
+      "simulations": 191
+    },
+    {
+      "lot": "RGG",
+      "kind": "link",
+      "ticket": 3,
+      "release_ms": 2218,
+      "eligible_ms": 2232,
+      "end_ms": 2332,
+      "placements": 1491,
+      "simulations": 18
+    },
+    {
+      "lot": "RGR",
+      "kind": "pause",
+      "ticket": 3,
+      "release_ms": 2218,
+      "eligible_ms": 2232,
+      "end_ms": 2332,
+      "placements": 1491,
+      "simulations": 191
+    },
+    {
+      "lot": "RGR",
+      "kind": "link",
+      "ticket": 3,
+      "release_ms": 2218,
+      "eligible_ms": 2232,
+      "end_ms": 2332,
+      "placements": 1491,
+      "simulations": 18
+    },
+    {
+      "lot": "RRG",
+      "kind": "pause",
+      "ticket": 3,
+      "release_ms": 2218,
+      "eligible_ms": 2232,
+      "end_ms": 2332,
+      "placements": 1491,
+      "simulations": 191
+    },
+    {
+      "lot": "RRG",
+      "kind": "link",
+      "ticket": 3,
+      "release_ms": 2218,
+      "eligible_ms": 2232,
+      "end_ms": 2332,
+      "placements": 1491,
+      "simulations": 18
+    },
+    {
+      "lot": "RRR",
+      "kind": "pause",
+      "ticket": 3,
+      "release_ms": 2218,
+      "eligible_ms": 2232,
+      "end_ms": 2332,
+      "placements": 1491,
+      "simulations": 191
+    },
+    {
+      "lot": "RRR",
+      "kind": "link",
+      "ticket": 3,
+      "release_ms": 2218,
+      "eligible_ms": 2232,
+      "end_ms": 2332,
+      "placements": 1491,
+      "simulations": 18
+    },
+    {
+      "lot": "GGGG",
+      "kind": "pause",
+      "ticket": 4,
+      "release_ms": 3008,
+      "eligible_ms": 3015,
+      "end_ms": 3129,
+      "placements": 819,
+      "simulations": 102
+    },
+    {
+      "lot": "GGGG",
+      "kind": "link",
+      "ticket": 4,
+      "release_ms": 3008,
+      "eligible_ms": 3015,
+      "end_ms": 3129,
+      "placements": 819,
+      "simulations": 20
+    },
+    {
+      "lot": "GGGR",
+      "kind": "pause",
+      "ticket": 4,
+      "release_ms": 3008,
+      "eligible_ms": 3015,
+      "end_ms": 3129,
+      "placements": 819,
+      "simulations": 102
+    },
+    {
+      "lot": "GGGR",
+      "kind": "link",
+      "ticket": 4,
+      "release_ms": 3008,
+      "eligible_ms": 3015,
+      "end_ms": 3129,
+      "placements": 819,
+      "simulations": 20
+    },
+    {
+      "lot": "GGRG",
+      "kind": "pause",
+      "ticket": 4,
+      "release_ms": 3008,
+      "eligible_ms": 3015,
+      "end_ms": 3129,
+      "placements": 819,
+      "simulations": 102
+    },
+    {
+      "lot": "GGRG",
+      "kind": "link",
+      "ticket": 4,
+      "release_ms": 3008,
+      "eligible_ms": 3015,
+      "end_ms": 3129,
+      "placements": 819,
+      "simulations": 20
+    },
+    {
+      "lot": "GGRR",
+      "kind": "pause",
+      "ticket": 4,
+      "release_ms": 3008,
+      "eligible_ms": 3015,
+      "end_ms": 3129,
+      "placements": 819,
+      "simulations": 102
+    },
+    {
+      "lot": "GGRR",
+      "kind": "link",
+      "ticket": 4,
+      "release_ms": 3008,
+      "eligible_ms": 3015,
+      "end_ms": 3129,
+      "placements": 819,
+      "simulations": 20
+    },
+    {
+      "lot": "GRGG",
+      "kind": "pause",
+      "ticket": 4,
+      "release_ms": 3008,
+      "eligible_ms": 3015,
+      "end_ms": 3129,
+      "placements": 819,
+      "simulations": 102
+    },
+    {
+      "lot": "GRGG",
+      "kind": "link",
+      "ticket": 4,
+      "release_ms": 3008,
+      "eligible_ms": 3015,
+      "end_ms": 3129,
+      "placements": 819,
+      "simulations": 20
+    },
+    {
+      "lot": "GRGR",
+      "kind": "pause",
+      "ticket": 4,
+      "release_ms": 3008,
+      "eligible_ms": 3015,
+      "end_ms": 3129,
+      "placements": 819,
+      "simulations": 102
+    },
+    {
+      "lot": "GRGR",
+      "kind": "link",
+      "ticket": 4,
+      "release_ms": 3008,
+      "eligible_ms": 3015,
+      "end_ms": 3129,
+      "placements": 819,
+      "simulations": 20
+    },
+    {
+      "lot": "GRRG",
+      "kind": "pause",
+      "ticket": 4,
+      "release_ms": 3008,
+      "eligible_ms": 3015,
+      "end_ms": 3129,
+      "placements": 819,
+      "simulations": 102
+    },
+    {
+      "lot": "GRRG",
+      "kind": "link",
+      "ticket": 4,
+      "release_ms": 3008,
+      "eligible_ms": 3015,
+      "end_ms": 3129,
+      "placements": 819,
+      "simulations": 20
+    },
+    {
+      "lot": "GRRR",
+      "kind": "pause",
+      "ticket": 4,
+      "release_ms": 3008,
+      "eligible_ms": 3015,
+      "end_ms": 3129,
+      "placements": 819,
+      "simulations": 102
+    },
+    {
+      "lot": "GRRR",
+      "kind": "link",
+      "ticket": 4,
+      "release_ms": 3008,
+      "eligible_ms": 3015,
+      "end_ms": 3129,
+      "placements": 819,
+      "simulations": 20
+    },
+    {
+      "lot": "RGGG",
+      "kind": "pause",
+      "ticket": 4,
+      "release_ms": 3008,
+      "eligible_ms": 3015,
+      "end_ms": 3129,
+      "placements": 819,
+      "simulations": 102
+    },
+    {
+      "lot": "RGGG",
+      "kind": "link",
+      "ticket": 4,
+      "release_ms": 3008,
+      "eligible_ms": 3015,
+      "end_ms": 3129,
+      "placements": 819,
+      "simulations": 20
+    },
+    {
+      "lot": "RGGR",
+      "kind": "pause",
+      "ticket": 4,
+      "release_ms": 3008,
+      "eligible_ms": 3015,
+      "end_ms": 3129,
+      "placements": 819,
+      "simulations": 102
+    },
+    {
+      "lot": "RGGR",
+      "kind": "link",
+      "ticket": 4,
+      "release_ms": 3008,
+      "eligible_ms": 3015,
+      "end_ms": 3129,
+      "placements": 819,
+      "simulations": 20
+    },
+    {
+      "lot": "RGRG",
+      "kind": "pause",
+      "ticket": 4,
+      "release_ms": 3008,
+      "eligible_ms": 3015,
+      "end_ms": 3129,
+      "placements": 819,
+      "simulations": 102
+    },
+    {
+      "lot": "RGRG",
+      "kind": "link",
+      "ticket": 4,
+      "release_ms": 3008,
+      "eligible_ms": 3015,
+      "end_ms": 3129,
+      "placements": 819,
+      "simulations": 20
+    },
+    {
+      "lot": "RGRR",
+      "kind": "pause",
+      "ticket": 4,
+      "release_ms": 3008,
+      "eligible_ms": 3015,
+      "end_ms": 3129,
+      "placements": 819,
+      "simulations": 102
+    },
+    {
+      "lot": "RGRR",
+      "kind": "link",
+      "ticket": 4,
+      "release_ms": 3008,
+      "eligible_ms": 3015,
+      "end_ms": 3129,
+      "placements": 819,
+      "simulations": 20
+    },
+    {
+      "lot": "RRGG",
+      "kind": "pause",
+      "ticket": 4,
+      "release_ms": 3008,
+      "eligible_ms": 3015,
+      "end_ms": 3129,
+      "placements": 819,
+      "simulations": 102
+    },
+    {
+      "lot": "RRGG",
+      "kind": "link",
+      "ticket": 4,
+      "release_ms": 3008,
+      "eligible_ms": 3015,
+      "end_ms": 3129,
+      "placements": 819,
+      "simulations": 20
+    },
+    {
+      "lot": "RRGR",
+      "kind": "pause",
+      "ticket": 4,
+      "release_ms": 3008,
+      "eligible_ms": 3015,
+      "end_ms": 3129,
+      "placements": 819,
+      "simulations": 102
+    },
+    {
+      "lot": "RRGR",
+      "kind": "link",
+      "ticket": 4,
+      "release_ms": 3008,
+      "eligible_ms": 3015,
+      "end_ms": 3129,
+      "placements": 819,
+      "simulations": 20
+    },
+    {
+      "lot": "RRRG",
+      "kind": "pause",
+      "ticket": 4,
+      "release_ms": 3008,
+      "eligible_ms": 3015,
+      "end_ms": 3129,
+      "placements": 819,
+      "simulations": 102
+    },
+    {
+      "lot": "RRRG",
+      "kind": "link",
+      "ticket": 4,
+      "release_ms": 3008,
+      "eligible_ms": 3015,
+      "end_ms": 3129,
+      "placements": 819,
+      "simulations": 20
+    },
+    {
+      "lot": "RRRR",
+      "kind": "pause",
+      "ticket": 4,
+      "release_ms": 3008,
+      "eligible_ms": 3015,
+      "end_ms": 3129,
+      "placements": 819,
+      "simulations": 102
+    },
+    {
+      "lot": "RRRR",
+      "kind": "link",
+      "ticket": 4,
+      "release_ms": 3008,
+      "eligible_ms": 3015,
+      "end_ms": 3129,
+      "placements": 819,
+      "simulations": 20
+    },
+    {
+      "lot": "GGGGG",
+      "kind": "pause",
+      "ticket": 5,
+      "release_ms": 3807,
+      "eligible_ms": 3825,
+      "end_ms": 3935,
+      "placements": 2133,
+      "simulations": 261
+    },
+    {
+      "lot": "GGGGG",
+      "kind": "link",
+      "ticket": 5,
+      "release_ms": 3807,
+      "eligible_ms": 3825,
+      "end_ms": 3935,
+      "placements": 2133,
+      "simulations": 20
+    },
+    {
+      "lot": "GGGGR",
+      "kind": "pause",
+      "ticket": 5,
+      "release_ms": 3807,
+      "eligible_ms": 3825,
+      "end_ms": 3935,
+      "placements": 2133,
+      "simulations": 261
+    },
+    {
+      "lot": "GGGGR",
+      "kind": "link",
+      "ticket": 5,
+      "release_ms": 3807,
+      "eligible_ms": 3825,
+      "end_ms": 3935,
+      "placements": 2133,
+      "simulations": 20
+    },
+    {
+      "lot": "GGGRG",
+      "kind": "pause",
+      "ticket": 5,
+      "release_ms": 3807,
+      "eligible_ms": 3825,
+      "end_ms": 3935,
+      "placements": 657,
+      "simulations": 91
+    }
+  ],
+  "hit": {
+    "lot": "GGGRG",
+    "ticket": 5,
+    "kind": "pause",
+    "at": 3816,
+    "span": 37
+  }
+}

@@ -67,6 +67,9 @@
         </div>
         <div class="cpActions"><button id="discoverOrder">Find a failing order</button>
           <span class="note">Try final receipts on up to 124 orders, shortest first. Keeps the line settings and trigger.</span></div>
+        <div class="cpActions"><button id="sweepReturn">Sweep return timings</button>
+          <label class="toggle"><input id="sweepOrders" type="checkbox"> Include all orders</label>
+          <span class="note">Check starts and durations to the millisecond. Try final receipts first. Stop at the first wrong ID. Larger sweeps may take a few minutes.</span></div>
         <details id="dynamics"><summary>Motion, network and phase</summary>
           <div id="extraSettings" class="cpSettings"></div>
           <label class="toggle"><input id="importLaw" type="checkbox"> Alternate motion and network dynamics</label>
@@ -127,7 +130,10 @@
     }
     function busy(working) {
       $("stopCredit").hidden = !working;
-      $("findCredit").disabled = $("discoverOrder").disabled = working || $("saveMap").disabled;
+      $("findCredit").disabled =
+        $("discoverOrder").disabled =
+        $("sweepReturn").disabled =
+          working || $("saveMap").disabled;
       $("probeMap").disabled = $("inferMap").disabled = working;
     }
     function invalidate() {
@@ -234,6 +240,7 @@
         $("saveMap").disabled =
         $("findCredit").disabled =
         $("discoverOrder").disabled =
+        $("sweepReturn").disabled =
           !ready;
       $("probeMap").hidden = ready;
     }
@@ -269,6 +276,7 @@
     const phase = {
       orders: "Trying other work orders",
       search: "Trying receipt timings",
+      sweep: "Sweeping return timings",
       reduce: "Reducing the order and interval",
       certify: "Checking shorter outages",
     };
@@ -286,6 +294,7 @@
         const doc = await operation((x) =>
           tick(
             phase[x.step] +
+              (x.ticket ? " · #" + x.ticket + " · " + x.placements + " placements" : "") +
               (x.lot ? " · " + x.lot + " · " + x.orders + " / 124" : "") +
               " · " +
               x.simulations +
@@ -297,12 +306,17 @@
           source(doc.source, doc.mapping);
           settings(doc.request.job, doc.request.kind);
         }
-        report = CellReceipt.review($("ticketResults"), doc, save);
+        const review = CellReceipt.review($("ticketResults"), doc, save);
+        report = review;
+        const active = epoch;
+        message("Reproduced the failure. You can inspect the trace while the proposed edit is tested.");
+        $("ticketResults").scrollIntoView?.({ block: "start" });
+        await review.ready;
+        if (report !== review || epoch !== active) return;
         message(
           "Reproduced on " + doc.original.rows.length + " scans. The healthy control passes.",
           "ok",
         );
-        $("ticketResults").scrollIntoView?.({ block: "start" });
         return doc;
       } catch (err) {
         if (id === epoch) message(err.message, "bad");
@@ -319,6 +333,42 @@
           update,
         ),
       );
+    }
+    async function sweep() {
+      invalidate();
+      return run(async (update) => {
+        const { doc, log } = await CellWindow.find(
+          CellAdapter.setup(block.source, map),
+          { job: job(), kind: $("importFault").value, orders: $("sweepOrders").checked },
+          update,
+        );
+        if (doc) $("importLot").value = doc.request.job.lot;
+        const text =
+          (log.all
+            ? log.orders.length +
+              " orders · " +
+              log.orders.filter((o) => !o.healthy).length +
+              " failed controls · "
+            : "") +
+          log.placements +
+          " placements through " +
+          log.windows.length +
+          (log.windows.length === 1 ? " return window" : " return windows") +
+          " · " +
+          log.simulations +
+          " simulations before reduction";
+        $("orderEvidence").replaceChildren(
+          node("span", text, "note"),
+          action("Save timing search", () =>
+            save(block.name + "-return.json", JSON.stringify(log, null, 2) + "\n"),
+          ),
+        );
+        if (!doc)
+          throw Error(
+            "No matching wrong credit in the completed return windows. Check failed controls and other timings separately.",
+          );
+        return doc;
+      });
     }
     async function discover() {
       invalidate();
@@ -811,14 +861,18 @@
     };
     $("findCredit").onclick = search;
     $("discoverOrder").onclick = discover;
+    $("sweepReturn").onclick = sweep;
     $("stopCredit").onclick = () => {
+      report?.cancel();
       epoch++;
       busy(false);
       message("Test cancelled.");
       $("inferenceReview").replaceChildren();
       $("mapAdvice").replaceChildren();
     };
-    for (const field of root.querySelectorAll("#dynamics input,.cpSettings input,#importFault"))
+    for (const field of root.querySelectorAll(
+      "#dynamics input,.cpSettings input,#importFault,#sweepOrders",
+    ))
       field.oninput = invalidate;
     return {
       load,

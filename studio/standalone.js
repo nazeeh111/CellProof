@@ -17,19 +17,22 @@
         Uint8Array.from(atob(s), (c) => c.charCodeAt(0)),
       );
       const doc = await CellTrial.reproduce(JSON.parse(raw), async (x) => {
-        $("testStart").textContent = "Checking the original failure · " + x.simulations + " simulations…";
+        $("testStart").textContent =
+          "Checking the original failure · " + x.simulations + " simulations…";
         await CellReceipt.wait();
       });
       $("testStart").textContent = "Tracing the controller and checking the repair…";
       await CellReceipt.wait();
       const r = CellReceipt.review($("ticketResults"), doc, save, true);
-      $("testStart").hidden = true;
+      $("testStart").textContent = "Failure reproduced. The proposed edit is being tested below.";
       document.ondragover = (e) => e.preventDefault();
       document.ondrop = (e) => {
         e.preventDefault();
         const file = e.dataTransfer?.files[0];
         if (file) return r.check(file, file.name);
       };
+      await r.ready;
+      $("testStart").hidden = true;
     } catch (error) {
       $("ticketResults").hidden = true;
       $("testStart").textContent = "Regression could not be reproduced. " + error.message;

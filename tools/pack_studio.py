@@ -51,7 +51,7 @@ def make_page():
         return ""
 
     doc, n = re.subn(r'<script src="([a-z]+\.js)"></script>', collect, doc)
-    if n != 17 or any("</script" in s.lower() for s in scripts):
+    if n != 19 or any("</script" in s.lower() for s in scripts):
         raise ValueError("Unexpected script or end tag")
     hashes = " ".join("'sha256-" + encode(hashlib.sha256(s.encode()).digest()) + "'" for s in scripts)
     doc = doc.replace(

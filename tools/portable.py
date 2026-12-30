@@ -46,7 +46,10 @@ def portable(data):
     bundle = [
         "// Local, simulated CellProof regression · run with Node 18 or newer.",
         "globalThis.CellData=" + json.dumps(test, separators=(",", ":")) + ";",
-        *((WEB / (name + ".js")).read_text() for name in "engine structured adapter trial".split()),
+        *(
+            (WEB / (name + ".js")).read_text()
+            for name in "engine structured adapter trial return".split()
+        ),
         (ROOT / "tools/ci_entry.mjs").read_text(),
     ]
     runner = "\n".join(bundle)
@@ -57,7 +60,7 @@ def portable(data):
         "globalThis.CellData=" + json.dumps(test, separators=(",", ":")) + ";",
         *(
             (WEB / (name + ".js")).read_text()
-            for name in "assembly engine scene structured adapter trial causes receipt standalone".split()
+            for name in "assembly engine scene structured adapter trial return causes returnview receipt standalone".split()
         ),
     ]
     if any("</script" in source.lower() or "REPLACE_TICKET_DATA" in source for source in scripts):

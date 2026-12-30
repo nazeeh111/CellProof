@@ -1,0 +1,31 @@
+{
+  "complete": true,
+  "checked": 9552,
+  "first": null,
+  "orders": [
+    {
+      "lot": "GG",
+      "release_ms": 1214,
+      "eligible_ms": 1230,
+      "end_ms": 1322,
+      "pause": 1592,
+      "link": 1592
+    },
+    {
+      "lot": "RG",
+      "release_ms": 1214,
+      "eligible_ms": 1230,
+      "end_ms": 1322,
+      "pause": 1592,
+      "link": 1592
+    },
+    {
+      "lot": "RR",
+      "release_ms": 1214,
+      "eligible_ms": 1230,
+      "end_ms": 1322,
+      "pause": 1592,
+      "link": 1592
+    }
+  ]
+}

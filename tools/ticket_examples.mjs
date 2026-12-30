@@ -8,6 +8,7 @@ import "../studio/engine.js";
 import "../studio/structured.js";
 import "../studio/adapter.js";
 import "../studio/trial.js";
+import "../studio/return.js";
 import "../studio/causes.js";
 
 const root = process.argv[2] || "out/ticket-examples";
@@ -40,7 +41,17 @@ for (const [name, kind, lot, signals] of examples) {
   write("proposed.st", suggestion.candidate);
   write("controller.patch", suggestion.patch);
   // Full verdict rows are regenerated from native execution separately.
-  const { tests, transport, orders, grades, ...summary } = suggestion.verdict;
+  const { tests, transport, orders, grades, windows, window_replays, crossed, ...summary } =
+    suggestion.verdict;
+  for (const mode of ["pause", "link"])
+    assert(
+      windows[mode].total > 0 &&
+        windows[mode].passed === windows[mode].total &&
+        window_replays[mode] > 0,
+    );
+  assert(crossed.complete && !crossed.first);
+  write("crossed.json", plain(crossed));
+  write("windows.json", plain(windows));
   assert.equal(orders.passed, 504);
   assert.equal(grades.passed, grades.total);
   write("grades.json", plain({ comparison: CellTrial.gradeContext(doc), verification: grades }));

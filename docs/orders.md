@@ -61,6 +61,10 @@ The current acceptance check crosses every grade string at each recorded length 
 
 An older self-contained test keeps the checker it was exported with. Open the old HTML as a regression in the current studio and export it again to get the stronger check. The [current portable verdicts](../results/orders/link-node.json) include `grade_checks` and the first failed job. Files contain controller source. Keep private exports local.
 
+## What if the edit only delays the failure?
+
+Raising the threshold to seven inhibited scans passes even the combined checks above. The [return-window experiment](return-window.md) shows where the failure returns. New tests sweep both triggers on all same-length grade sequences. The exported verdict reports both full maps for the recorded order and the number of placements checked on other orders.
+
 ## Run without the studio
 
 The portable Node files require no packages. The incomplete edit below is expected to exit with status 1.

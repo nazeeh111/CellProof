@@ -259,6 +259,7 @@ mapping: bootstrap
 	$(PYTHON) -m checks.mapping --compare
 
 order-demo:
+	$(PYTHON) -m checks.return_results
 	$(NODE) tests/orders.mjs
 	$(PYTHON) -m checks.order_results
 
@@ -267,6 +268,18 @@ order-exports:
 
 order-checks: bootstrap tcp order-demo order-exports
 	$(PYTHON) -m checks.order_results --rerun
+
+# Full return grids execute every millisecond pair natively. The fast
+# archive reader above runs with the ordinary checks.
+.PHONY: return-demo return-checks
+return-demo:
+	$(PYTHON) -m checks.return_results
+	$(NODE) tests/return.mjs
+
+return-checks: bootstrap tcp
+	$(PYTHON) -m checks.return_results --rerun
+	$(PYTHON) -m experiments.return_window --compare
+	$(NODE) tests/return.mjs --exports
 
 ticket-demo: bootstrap tcp mapping order-demo
 	$(NODE) tests/imported.mjs

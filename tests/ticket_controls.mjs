@@ -7,6 +7,7 @@ import "../studio/engine.js";
 import "../studio/structured.js";
 import "../studio/adapter.js";
 import "../studio/trial.js";
+import "../studio/return.js";
 
 const read = (f) => readFileSync(f, "utf8");
 const path = "evidence/imported/ParcelStation/";

@@ -23,12 +23,32 @@ try {
         total: r.total,
         order_checks: r.orders ? { passed: r.orders.passed, total: r.orders.total } : null,
         grade_checks: r.grades ? { passed: r.grades.passed, total: r.grades.total } : null,
+        other_orders: r.crossed ? { checked: r.crossed.checked, complete: r.crossed.complete } : null,
+        return_windows: r.windows
+          ? Object.fromEntries(
+              Object.entries(r.windows).map(([kind, g]) => [
+                kind,
+                {
+                  passed: g.passed,
+                  total: g.total,
+                  remaining_wrong: g.remaining_wrong,
+                  regressions: g.regressions,
+                  at_recorded_start: g.at_recorded_start,
+                },
+              ]),
+            )
+          : null,
         original: doc.signature,
         correction: r.trigger,
         motion_unchanged: r.motion,
         first_change_ms: r.changed[0] ?? null,
         first_failure:
-          r.tests.find((test) => !test.passed) ?? r.orders?.first ?? r.grades?.first ?? null,
+          r.tests.find((test) => !test.passed) ??
+          r.orders?.first ??
+          r.grades?.first ??
+          Object.values(r.windows || {}).find((g) => g.first)?.first ??
+          r.crossed?.first ??
+          null,
       }),
     );
     if (!r.accepted) process.exitCode = 1;

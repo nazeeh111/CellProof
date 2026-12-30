@@ -99,6 +99,16 @@ def main(name, seed, out, additional):
     require(
         canonical(grade_report) == canonical(expected_grades), "Crossed grade and timing checks differ"
     )
+    cross = verdict.pop("crossed")
+    require(
+        canonical(cross) == canonical(json.loads((FIXTURES / name / "crossed.json").read_bytes())),
+        "Grade and return windows differ",
+    )
+    save(out / (name + "-crossed.json"), cross)
+    window = verdict.pop("windows")
+    expected_window = json.loads((FIXTURES / name / "windows.json").read_bytes())
+    require(canonical(window) == canonical(expected_window), "Return placements differ")
+    save(out / (name + "-windows.json"), window)
     save(out / (name + "-grades.json"), grade_report)
     save(out / (name + "-native.json"), verdict)
     print(

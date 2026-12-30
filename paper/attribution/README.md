@@ -8,7 +8,9 @@ Use `make state-challenge` for the two compiler runs. The [data check](../../too
 
 The later [mapping experiment](../../docs/mapping.md) uses the same three programs. It removes name hints, enumerates the complete assignment relation and checks all default question branches. Run `make mapping` to replay the independent minimum-depth calculation, the 200,704 native reset scans per reviewed map and the disputed readings. The result is retrospective and limited to the stated terminal questions.
 
-The last experiment [crosses grade sequences and exposure schedules](../../docs/orders.md). The new controller and partial edit are constructed controls. The initial prediction of 288 maps missed two mirrored commands. The [raw comparisons](../../results/orders) preserve the original false pass and the corrected checker independently of the paper tables.
+A later experiment [crosses grade sequences and exposure schedules](../../docs/orders.md). The new controller and partial edit are constructed controls. The initial prediction of 288 maps missed two mirrored commands. The [raw comparisons](../../results/orders) preserve the original false pass and the corrected checker independently of the paper tables.
+
+The [return timing experiment](../../docs/return-window.md) considers a single interrupted return with both pause and link-loss schedules. Run `make return-checks` to repeat the discovery, negative controls, raw observations and standalone verdicts. Run `make order-checks` to verify both complete edits natively. The figure is generated from the interval runs, with its row counts independently checked against all individual observations.
 
 ## Reference checks
 

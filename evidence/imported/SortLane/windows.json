@@ -1,0 +1,494 @@
+{
+  "link": {
+    "kind": "link",
+    "ticket": 2,
+    "release_ms": 1214,
+    "eligible_ms": 1230,
+    "end_ms": 1322,
+    "total": 1592,
+    "passed": 1592,
+    "original_wrong": 276,
+    "remaining_wrong": 0,
+    "regressions": 0,
+    "first": null,
+    "at_recorded_start": null,
+    "rows": [
+      {
+        "at": 1215,
+        "runs": [
+          [
+            1,
+            38,
+            "pass",
+            "pass"
+          ],
+          [
+            39,
+            107,
+            "wrong",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1216,
+        "runs": [
+          [
+            1,
+            37,
+            "pass",
+            "pass"
+          ],
+          [
+            38,
+            106,
+            "wrong",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1217,
+        "runs": [
+          [
+            1,
+            36,
+            "pass",
+            "pass"
+          ],
+          [
+            37,
+            105,
+            "wrong",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1218,
+        "runs": [
+          [
+            1,
+            35,
+            "pass",
+            "pass"
+          ],
+          [
+            36,
+            104,
+            "wrong",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1219,
+        "runs": [
+          [
+            1,
+            103,
+            "pass",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1220,
+        "runs": [
+          [
+            1,
+            102,
+            "pass",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1221,
+        "runs": [
+          [
+            1,
+            101,
+            "pass",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1222,
+        "runs": [
+          [
+            1,
+            100,
+            "pass",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1223,
+        "runs": [
+          [
+            1,
+            99,
+            "pass",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1224,
+        "runs": [
+          [
+            1,
+            98,
+            "pass",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1225,
+        "runs": [
+          [
+            1,
+            97,
+            "pass",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1226,
+        "runs": [
+          [
+            1,
+            96,
+            "pass",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1227,
+        "runs": [
+          [
+            1,
+            95,
+            "pass",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1228,
+        "runs": [
+          [
+            1,
+            94,
+            "pass",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1229,
+        "runs": [
+          [
+            1,
+            93,
+            "pass",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1230,
+        "runs": [
+          [
+            1,
+            92,
+            "pass",
+            "pass"
+          ]
+        ]
+      }
+    ]
+  },
+  "pause": {
+    "kind": "pause",
+    "ticket": 2,
+    "release_ms": 1214,
+    "eligible_ms": 1230,
+    "end_ms": 1322,
+    "total": 1592,
+    "passed": 1592,
+    "original_wrong": 1532,
+    "remaining_wrong": 0,
+    "regressions": 0,
+    "first": null,
+    "at_recorded_start": null,
+    "rows": [
+      {
+        "at": 1215,
+        "runs": [
+          [
+            1,
+            5,
+            "pass",
+            "pass"
+          ],
+          [
+            6,
+            107,
+            "wrong",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1216,
+        "runs": [
+          [
+            1,
+            4,
+            "pass",
+            "pass"
+          ],
+          [
+            5,
+            106,
+            "wrong",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1217,
+        "runs": [
+          [
+            1,
+            3,
+            "pass",
+            "pass"
+          ],
+          [
+            4,
+            105,
+            "wrong",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1218,
+        "runs": [
+          [
+            1,
+            2,
+            "pass",
+            "pass"
+          ],
+          [
+            3,
+            104,
+            "wrong",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1219,
+        "runs": [
+          [
+            1,
+            1,
+            "pass",
+            "pass"
+          ],
+          [
+            2,
+            103,
+            "wrong",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1220,
+        "runs": [
+          [
+            1,
+            102,
+            "wrong",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1221,
+        "runs": [
+          [
+            1,
+            9,
+            "pass",
+            "pass"
+          ],
+          [
+            10,
+            101,
+            "wrong",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1222,
+        "runs": [
+          [
+            1,
+            8,
+            "pass",
+            "pass"
+          ],
+          [
+            9,
+            100,
+            "wrong",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1223,
+        "runs": [
+          [
+            1,
+            7,
+            "pass",
+            "pass"
+          ],
+          [
+            8,
+            99,
+            "wrong",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1224,
+        "runs": [
+          [
+            1,
+            6,
+            "pass",
+            "pass"
+          ],
+          [
+            7,
+            98,
+            "wrong",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1225,
+        "runs": [
+          [
+            1,
+            5,
+            "pass",
+            "pass"
+          ],
+          [
+            6,
+            97,
+            "wrong",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1226,
+        "runs": [
+          [
+            1,
+            4,
+            "pass",
+            "pass"
+          ],
+          [
+            5,
+            96,
+            "wrong",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1227,
+        "runs": [
+          [
+            1,
+            3,
+            "pass",
+            "pass"
+          ],
+          [
+            4,
+            95,
+            "wrong",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1228,
+        "runs": [
+          [
+            1,
+            2,
+            "pass",
+            "pass"
+          ],
+          [
+            3,
+            94,
+            "wrong",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1229,
+        "runs": [
+          [
+            1,
+            1,
+            "pass",
+            "pass"
+          ],
+          [
+            2,
+            93,
+            "wrong",
+            "pass"
+          ]
+        ]
+      },
+      {
+        "at": 1230,
+        "runs": [
+          [
+            1,
+            92,
+            "wrong",
+            "pass"
+          ]
+        ]
+      }
+    ]
+  }
+}

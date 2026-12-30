@@ -45,6 +45,12 @@ def build(destination=None):
             (work / "verification.json").write_text(
                 json.dumps(report["grades"], sort_keys=True, indent=2) + "\n"
             )
+            (work / "crossed.json").write_text(
+                json.dumps(report["crossed"], sort_keys=True, indent=2) + "\n"
+            )
+            (work / "windows.json").write_text(
+                json.dumps(report["windows"], sort_keys=True, indent=2) + "\n"
+            )
             outputs = {
                 f"output/orders/FirstCycle-{kind}.{ext}": work / ("regression." + ext)
                 for ext in ("html", "mjs")
@@ -57,6 +63,8 @@ def build(destination=None):
                 "proposed.st",
                 "state.json",
                 "verification.json",
+                "crossed.json",
+                "windows.json",
             ):
                 outputs["evidence/orders/" + kind + "/" + name] = work / name
             for name, src in outputs.items():

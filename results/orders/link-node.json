@@ -29,7 +29,27 @@
       },
       "ticket": 5
     },
+    "other_orders": {
+      "checked": 132246,
+      "complete": true
+    },
     "passed": 162,
+    "return_windows": {
+      "link": {
+        "at_recorded_start": null,
+        "passed": 2133,
+        "regressions": 0,
+        "remaining_wrong": 0,
+        "total": 2133
+      },
+      "pause": {
+        "at_recorded_start": null,
+        "passed": 2133,
+        "regressions": 0,
+        "remaining_wrong": 0,
+        "total": 2133
+      }
+    },
     "total": 162
   },
   "incomplete": {
@@ -88,7 +108,9 @@
       },
       "ticket": 5
     },
+    "other_orders": null,
     "passed": 162,
+    "return_windows": null,
     "total": 162
   }
 }

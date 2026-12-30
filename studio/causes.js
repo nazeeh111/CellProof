@@ -99,7 +99,8 @@
             });
           }
         }
-        if (plc.exports.scan(0, 0, 56) !== 0) throw Error("Instrumented replay exceeded the loop budget.");
+        if (plc.exports.scan(0, 0, 56) !== 0)
+          throw Error("Instrumented replay exceeded the loop budget.");
         const y = Array.from(io.subarray(14));
         if (!intervene && !equal(y, r.slice(24)))
           throw Error("Trace instrumentation changed scan " + at + ".");
@@ -212,7 +213,10 @@
       part(a.slice(a.length - j, a.length - after), " ")
     );
   }
-  function suggest(doc, why = explain(doc)) {
+  function suggest(doc, why) {
+    return CellTrial.finish(suggestions(doc, why));
+  }
+  function* suggestions(doc, why = explain(doc)) {
     const { block, links } = recorder(doc),
       input = links.inputs.find((x) => x.role === 13);
     const tried = [],
@@ -230,7 +234,7 @@
       if (src.slice(site.rhs, site.end).toUpperCase() === expression.toUpperCase()) continue;
       const candidate = src.slice(0, site.rhs) + expression + src.slice(site.end);
       try {
-        const result = CellTrial.verify(doc, candidate);
+        const result = yield* CellTrial.verification(doc, candidate);
         tried.push({
           line: site.line,
           expression,
@@ -322,7 +326,11 @@
       bad = run(1);
     const delta = watches.flatMap((_, i) => (good[i] !== bad[i] ? [i] : []));
     function attempt(positions) {
-      const changes = positions.map((i) => ({ field: watches[i].key, healthy: good[i], incident: bad[i] }));
+      const changes = positions.map((i) => ({
+        field: watches[i].key,
+        healthy: good[i],
+        incident: bad[i],
+      }));
       try {
         const restore = run(1, positions, good),
           introduce = run(0, positions, bad);
@@ -362,5 +370,5 @@
       tests: rows,
     };
   }
-  globalThis.CellCauses = Object.freeze({ explain, suggest, patch, transfer });
+  globalThis.CellCauses = Object.freeze({ explain, suggest, suggestions, patch, transfer });
 })();

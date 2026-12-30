@@ -200,10 +200,24 @@
     const failures = Array.from(bad.keys()).sort();
     const first =
       failures.map((code) => ({ code, ms: bad.get(code) })).sort((a, b) => a.ms - b.ms)[0] || null;
-    return { failures: failures.join(","), first, home: drops.length === n ? home : null, limit: cutoff };
+    return {
+      failures: failures.join(","),
+      first,
+      home: drops.length === n ? home : null,
+      limit: cutoff,
+    };
   }
 
-  function execute(program, c, rule, full, ledger = false, camera = null, restart = null, custom = null) {
+  function execute(
+    program,
+    c,
+    rule,
+    full,
+    ledger = false,
+    camera = null,
+    restart = null,
+    custom = null,
+  ) {
     if (
       !Number.isInteger(program) ||
       program < 0 ||
@@ -250,6 +264,11 @@
         ? { ...c, faults: [...c.faults, { kind: rule.kind, at: onset, span: rule.span }] }
         : c;
     result.audit = audit(rows, events, actual);
+    // Receipt discovery only needs full rows when A04 could qualify.
+    // Keep a copy of the power history for between-scan pauses.
+    if (full === "receipt" && !result.audit.failures.includes("A04"))
+      return { audit: result.audit, flat: rows.slice() };
+    if (full === "flat") return { audit: result.audit, flat: rows.slice(), events: events.slice() };
     if (custom && !full) {
       // A final-receipt challenge needs just two times from the healthy
       // original. Avoid allocating hundreds of full arrays of scan rows.
@@ -320,7 +339,8 @@
     for (let id = 1; id <= job.lot.length; id++) {
       const trace = execute(program, job, null, true).trace;
       const scan = trace.rows.find(
-        (r) => r[11] && (window === "receipt" ? r[23] === id : r[20] && r[22] === id && r[23] === id - 1),
+        (r) =>
+          r[11] && (window === "receipt" ? r[23] === id : r[20] && r[22] === id && r[23] === id - 1),
       );
       if (!scan) throw new Error("The next workpiece was not reached");
       job = { ...job, faults: [...job.faults, { kind: "pause", at: scan[0], span: 1 }] };
@@ -366,7 +386,50 @@
       return Array.from(io.subarray(14, 23));
     });
   }
+  // The crossed panel needs only the verdict and effective servo history.
+  // Keep the scratch rows flat. Execute the candidate once more on a
+  // fresh instance with the original fourteen-word input image at each scan.
+  function pair(original, edit, job) {
+    const load = (program) => {
+      const result = execute(0, job, null, "flat", false, null, null, program);
+      return { audit: result.audit, trace: { case: job, flat: result.flat }, events: result.events };
+    };
+    const a = load(original),
+      b = load(edit);
+    const old = a.trace.flat,
+      current = b.trace.flat;
+    let same =
+      old.length === current.length &&
+      a.events.length === b.events.length &&
+      a.events.every((v, i) => v === b.events[i]);
+    if (same) {
+      const instance = new WebAssembly.Instance(edit, { cell: { memory: native.memory } });
+      const base = native.args(),
+        io = new Int32Array(native.memory.buffer, base, 23);
+      scans: for (let i = 0; i < old.length; i += 33) {
+        for (let j = 0; j < 29; j++)
+          if (old[i + j] !== current[i + j]) {
+            same = false;
+            break scans;
+          }
+        if (old[i + 32] !== current[i + 32]) {
+          same = false;
+          break;
+        }
+        for (let j = 0; j < 14; j++) io[j] = old[i + 10 + j];
+        if (instance.exports.scan(0, base, base + 56) !== 0)
+          throw Error("Scan exceeded the loop budget.");
+        for (let j = 0; j < 9; j++)
+          if (io[14 + j] !== current[i + 24 + j]) {
+            same = false;
+            break scans;
+          }
+      }
+    }
+    return { a, b, result: same && !b.audit.failures };
+  }
   globalThis.CellSim = {
+    pair,
     custom: (module, job, full = true) => execute(0, job, null, full, false, null, null, module),
     scanTape,
     reboot,

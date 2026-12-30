@@ -1,0 +1,11 @@
+--- a/FirstCycle.st
++++ b/FirstCycle.st
+@@ -48,7 +48,7 @@
+             W730 := W730 + 1;
+         END_IF;
+         IF PreviousRed AND (InhibitedTicks >= 3) AND (W924 = 4) THEN
+-            W924 := IndexWord - 38;
++            W924 := W301;
+         ELSE
+             W924 := IndexWord - 37;
+         END_IF;

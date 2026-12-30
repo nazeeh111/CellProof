@@ -1,0 +1,94 @@
+{
+  "engineer": {
+    "accepted": true,
+    "correction": [
+      4,
+      1,
+      5
+    ],
+    "first_change_ms": 3879,
+    "first_failure": null,
+    "grade_checks": {
+      "passed": 96,
+      "total": 96
+    },
+    "motion_unchanged": true,
+    "order_checks": {
+      "passed": 504,
+      "total": 504
+    },
+    "original": {
+      "at": 3879,
+      "credited": 4,
+      "kind": "link",
+      "lag": {
+        "delay_ms": 54,
+        "normal": 3825,
+        "observed": 3879,
+        "same_release": true
+      },
+      "ticket": 5
+    },
+    "passed": 162,
+    "total": 162
+  },
+  "incomplete": {
+    "accepted": false,
+    "correction": [
+      4,
+      1,
+      5
+    ],
+    "first_change_ms": 3879,
+    "first_failure": {
+      "home_ms": 3962,
+      "job": {
+        "brake": 8,
+        "bus": 11,
+        "cycle": 360,
+        "dwell": 32,
+        "faults": [
+          {
+            "at": 3819,
+            "kind": "link",
+            "span": 38
+          }
+        ],
+        "lot": "GGGRR",
+        "mismatch": 1,
+        "offset": 3,
+        "rx": 3,
+        "scan": 9,
+        "speed": 920,
+        "tx": 6
+      },
+      "limit_ms": 6188,
+      "motion": true,
+      "passed": false,
+      "rules": "A04"
+    },
+    "grade_checks": {
+      "passed": 88,
+      "total": 96
+    },
+    "motion_unchanged": true,
+    "order_checks": {
+      "passed": 504,
+      "total": 504
+    },
+    "original": {
+      "at": 3879,
+      "credited": 4,
+      "kind": "link",
+      "lag": {
+        "delay_ms": 54,
+        "normal": 3825,
+        "observed": 3879,
+        "same_release": true
+      },
+      "ticket": 5
+    },
+    "passed": 162,
+    "total": 162
+  }
+}

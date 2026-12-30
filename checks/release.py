@@ -115,9 +115,12 @@ def verify():
     from checks.live import verify as readback
 
     frozen()
-    for name in NAMES:
-        doc, _, _ = rebuild(name)
-
+    fixtures = [(ROOT / "output/regressions", name, rebuild(name)[0]) for name in NAMES]
+    for trigger in ("pause", "link"):
+        late = json.loads((ROOT / "evidence/orders" / trigger / "record.json").read_bytes())
+        need(late["signature"]["kind"] == trigger, "Wrong order regression")
+        fixtures.append((ROOT / "output/orders", "FirstCycle", late))
+    for directory, name, doc in fixtures:
         fixture = base64.b64encode(
             json.dumps(doc, ensure_ascii=False, separators=(",", ":")).encode()
         ).decode()
@@ -126,7 +129,7 @@ def verify():
             ("mjs", "ci", "REPLACE_CI_DATA"),
         ]:
             src = base64.b64decode(bundle[template]).decode()
-            path = ROOT / "output/regressions" / (name + "-" + doc["signature"]["kind"] + "." + suffix)
+            path = directory / (name + "-" + doc["signature"]["kind"] + "." + suffix)
             need(
                 src.count(marker) == 1 and path.read_text() == src.replace(marker, fixture),
                 "Stale standalone test " + name,
@@ -186,7 +189,7 @@ def verify():
         "MCAP drift",
     )
     print(
-        "Verified seven benchmark edits, the optical diagnosis, two example chains, configured IEC projects, five papers, offline studio, three source regressions, middleware readbacks and MCAP digest."
+        "Verified seven benchmark edits, the optical diagnosis, two example chains, configured IEC projects, five papers, offline studio, five source regressions, middleware readbacks and MCAP digest."
     )
 
 

@@ -41,7 +41,7 @@ The [usual importer](import.md) supports a wider set of controllers. This shortc
 
 The first-scan engine tries all Boolean patterns and four ID pairs in declaration order, (0, 0), (2, 0), (0, 3) and (4, 6). It finds the required high and low bits shared by every image that asserts a contact. If there are d remaining free bits, the assertion must cover all 2 to the power d possible patterns. Even one missing image disqualifies that conjunction. Integer outputs must also return the specified values. Only complete matches enter the guide.
 
-The limit is 64 candidate outputs, 160 scalar fields, 250,000 search steps and 2,048 maps. A limit or an unmatched profile leaves the existing wiring intact. For a controller that needs a start sequence, preloads counters or uses a different timing convention, keep the manual assignments. **Test remaining choices** can still try up to 192 compatible bindings on two simulated jobs.
+The limit is 64 candidate outputs, 160 scalar fields, 250,000 search steps and 2,048 maps. A limit or an unmatched profile leaves the existing wiring intact. After a failed first scan, **Probe after startup** can present an empty ID pair for one to eight scans with the same Boolean pattern before measuring. See the [startup example](orders.md) for signed command aliases and a case where the cold profile must abstain. For other start sequences, preloaded counters or different timing conventions, keep the manual assignments. **Test remaining choices** can still try up to 192 compatible bindings on two simulated jobs.
 
 ## Where the questions come from
 
@@ -55,7 +55,7 @@ The example contacts form groups. Swapping permission and fresh data leaves thei
 
 For each example a [separate calculation](../checks/mapping.py) tries every single-role question at every reachable subset of maps. It minimizes the largest number of additional answers required on any branch. A question gives the signed terminal for one role, or the value of one input already known to be unused. The [tests](../tests/inference.mjs) also enumerate the expected signed permutations and compare the full set. The bound assumes no other information. It measures neither clicks nor human time. A saved assignment or a diagram that reveals several roles together can resolve the same map sooner.
 
-Each result contains the common signals, possible readings, two controls and the complete candidate relation. In `inference.joint.rows`, read columns in the order in `joint.roles`. Each number is a zero-based index into that role's `uncertain` array. The final column indexes `joint.constants`. The separate native check instantiates the reviewed map afresh for all 4,096 logical patterns and all 49 pairs of ticket IDs from zero through six. The table digest covers the 14 inputs followed by the nine outputs as bytes in ascending lexicographic input order. Phase is reduced to the idle predicate.
+Each result contains the common signals, possible readings, two controls and the complete candidate relation. In `inference.joint.rows`, read columns in the order in `joint.roles`. Each number is a zero-based index into that role's `uncertain` array. The final column indexes `joint.constants`. The Python verifier reports the minimum number of questions for up to 2,048 maps and 50,000 visited subsets. Exhausting that budget yields no optimum. The separate native check instantiates the reviewed map afresh for all 4,096 logical patterns and all 49 pairs of ticket IDs from zero through six. The table digest covers the 14 inputs followed by the nine outputs as bytes in ascending lexicographic input order. Phase is reduced to the idle predicate.
 
 ## Reproduce the comparison
 
@@ -64,6 +64,7 @@ The source CLI needs Node 18 or newer. Omit the final JSON argument to inspect t
 ~~~sh
 node tools/regression.mjs infer examples/independent/Weiche.st
 node tools/regression.mjs infer examples/independent/Weiche.st examples/independent/Weiche-signals.json
+node tools/regression.mjs infer examples/independent/startup/FirstCycle/FirstCycle.st --empty-scans 1
 ~~~
 
 For a **trusted** controller, the native checker uses MATIEC to test the reviewed map and recompile each disputed observation independently. It checks the true release and recomputes the verdict. Every plant event, input and other output must agree. Native compilation is only for source you trust.

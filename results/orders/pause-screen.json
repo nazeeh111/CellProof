@@ -1,0 +1,35 @@
+{
+  "disturbances": 243,
+  "healthy": 31,
+  "log_sha256": "200238ab45d614b9f20a65119e269dab5dae448e37f1e16925224d5d62685c99",
+  "mapping_sha256": "6057176c9cd25fc1b3eb30213d146bc509f68fdf7464ce0948af723d4072ce1e",
+  "orders": 31,
+  "reduced": {
+    "at": 3852,
+    "credited": 4,
+    "kind": "pause",
+    "lag": {
+      "delay_ms": 0,
+      "normal": 3825,
+      "observed": 3825,
+      "same_release": true
+    },
+    "ticket": 5
+  },
+  "requirements": "2d5692fa33308e68ac0ad09dcdd1820d7d4597754ec50b10f8aa277b4eac705f",
+  "screen": {
+    "at": 3852,
+    "credited": 4,
+    "kind": "pause",
+    "lag": {
+      "delay_ms": 0,
+      "normal": 3825,
+      "observed": 3825,
+      "same_release": true
+    },
+    "lot": "GGGRG",
+    "ticket": 5
+  },
+  "source_sha256": "45b3b6872534b40b20b17a2e14486ccd7d217ffc8a3cca145321582030ef8016",
+  "trace": "ba2bf9172d58cdaac2ff783596ddfaa9be751439ce0ce39fef6c31eda7dd4c4e"
+}

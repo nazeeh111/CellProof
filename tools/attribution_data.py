@@ -10,6 +10,7 @@ from cellproof.runtime import canonical, digest
 from checks.audit import EXPECTED
 from checks.imported import frozen
 from checks.mapping import minimum_questions
+from checks.order_results import summary as order_summary
 from checks.verify import require
 
 ARCHIVE = ROOT / "results/state"
@@ -194,6 +195,17 @@ def mapping_rows(key, label, doc):
 
 def numeric_tables():
     sizes, directions = cases()
+    late = order_summary()
+    crossed = []
+    for kind, name in (("pause", "Pause"), ("link", "Link loss")):
+        row = late[kind]
+        counts = row["passed"]
+        require(counts["proposed"] == counts["engineer"] == row["crossed"], "Unverified late edit")
+        crossed.append(
+            f"{name} & {row['width']} & {row['at']:,} & {row['shorter']} & "
+            f"{counts['narrow']} / {row['crossed']} & {counts['proposed']} / {row['crossed']}"
+        )
+
     meta = frozen()
     contacts = []
     observations = []
@@ -287,6 +299,7 @@ def numeric_tables():
         + macro("PanelRows", holdout)
         + macro("WiringRows", contacts)
         + macro("ReadingRows", observations)
+        + macro("ContextRows", crossed)
         + macro(
             "SizeRows",
             [f"{n} & {sizes[n]} & {sum(sizes[k] for k in sizes if k <= n)}" for n in range(1, 4)],

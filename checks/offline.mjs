@@ -55,7 +55,7 @@ const vm = require("node:vm");
 const crypto = require("node:crypto");
 const assert = require("node:assert/strict");
 const files = [...html.matchAll(/<script>([^]*?)<\/script>/g)];
-assert.equal(files.length, 17);
+assert.equal(files.length, 18);
 for (const [, s] of files) {
   const hash = crypto.createHash("sha256").update(s).digest("base64");
   assert(html.includes("'sha256-" + hash + "'"));
@@ -436,6 +436,89 @@ assert.deepEqual(tied.original, three.original);
 assert.deepEqual(tied.control, three.control);
 assert.match($("stateSummary").textContent, /2 tested alternatives/);
 console.log("Equal I/O challenge recovered a three-value exchange and tied single-value explanations");
+
+// Start from the frozen source with no name matches or preloaded wiring.
+// Its first scan deliberately ignores the contacts. The startup prefix
+// belongs to the measurement only. A job is always run from reset.
+const startup = "examples/independent/startup/FirstCycle/";
+const late = fs.readFileSync(startup + "FirstCycle.st");
+await upload("sourceFile", "unknown.st", late);
+assert.equal($("declaredSource").textContent, late.toString());
+assert.match($("mapTitle").textContent, /0 of 23/);
+await $("inferMap").onclick();
+assert.match(panel.textContent, /No exact first-scan match/);
+assert($("findCredit").disabled && $("discoverOrder").disabled);
+assert.equal($("startupCount").value, "1");
+await $("retryStartup").onclick();
+assert.match(panel.textContent, /1152 possible maps/);
+assert.match(panel.textContent, /8 choices from scratch/);
+assert.match(panel.textContent, /Keeps 288 possible maps/);
+await $("commandPins").onclick();
+assert.match(panel.textContent, /288 possible maps/);
+for (const answer of [
+  "W730",
+  "W935 · inverted",
+  "W498 · inverted",
+  "W458 · inverted",
+  "W910 · inverted",
+  "W384",
+])
+  await choose(answer);
+assert.equal(panel.dataset.question, "review");
+assert($("discoverOrder").disabled);
+$("applyInferred").click();
+assert.equal($("bind-booked").value, "W924");
+assert(!$("discoverOrder").disabled);
+$("importLot").value = "GRGR";
+$("importFault").value = "either";
+assert.equal(await $("findCredit").onclick(), undefined);
+assert.match($("intakeStatus").textContent, /No wrong-ticket credit/);
+const discovered = await $("discoverOrder").onclick();
+assert(discovered, $("intakeStatus").textContent);
+assert.equal(discovered.source, late.toString());
+assert.equal($("importLot").value, "GGGRG");
+assert.equal(discovered.signature.ticket, 5);
+assert.equal(discovered.signature.credited, 4);
+assert.match($("orderEvidence").textContent, /31 orders tried.*243 timing tests/);
+assert.match($("stateSummary").textContent, /INHIBITEDTICKS/);
+assert.deepEqual(
+  JSON.parse(JSON.stringify(discovered.mapping)),
+  JSON.parse(fs.readFileSync(startup + "map.json", "utf8")),
+);
+const fromExample = await $("lateExample").onclick();
+assert(fromExample, $("intakeStatus").textContent);
+assert.equal(fromExample.job.lot, "GGGRG");
+assert.equal(fromExample.job.scan, 9);
+assert.equal(fromExample.signature.at, 3852);
+assert.equal(fromExample.job.faults[0].span, 19);
+assert.equal(fromExample.search.shorter, 189);
+assert.match($("gradeOutcome").textContent, /exactly when ticket #4 is reject.*16 \/ 32/);
+assert.match($("gradePatterns").textContent, /\*\*\*R\*/);
+$("passingOrder").click();
+assert.match($("compareCredit").textContent, /GGGGG/);
+$("nextCredit").click();
+assert.match($("compareCredit").textContent, /GGGGG/);
+$("clearOrder").click();
+assert(!/GGGGG/.test($("compareCredit").textContent));
+await upload("editedFile", "partial.st", fs.readFileSync("tests/fixtures/narrow-fix.st"));
+assert.match($("editStatus").textContent, /Rejected.*162 \/ 162.*504 \/ 504.*56 \/ 64.*GGGRR/);
+await upload("editedFile", "engineer.st", fs.readFileSync(startup + "engineer.st"));
+assert.match($("editStatus").textContent, /Passed.*162 \/ 162/);
+$("importFault").value = "link";
+$("importFault").oninput();
+assert.equal($("orderEvidence").textContent, "");
+assert($("ticketResults").hidden);
+const delayed = await $("discoverOrder").onclick();
+assert(delayed, $("intakeStatus").textContent);
+assert.equal(delayed.signature.at, 3879);
+assert.equal(delayed.signature.lag.delay_ms, 54);
+assert.equal(delayed.job.faults[0].span, 38);
+assert.match($("gradeContrast").textContent, /Compare GGGRG with GGGGG/);
+assert.match($("proposalText").textContent, /96 grade and timing combinations/);
+assert.match($("orderEvidence").textContent, /123 timing tests/);
+console.log(
+  "Unlabelled startup, confirmed command outputs, unknown-order discovery, late credit, link transfer and hand fix passed",
+);
 
 // Open the exported HTML in a fresh global context, without original studio state.
 async function portableTest(packet, valid) {

@@ -15,6 +15,7 @@ from cellproof.adapter import compile_mapped, generate
 from cellproof.cases import Case, Fault
 from cellproof.runtime import ROOT, canonical, digest, save, simulate
 from checks.audit import EXPECTED, contract, inspect
+from checks.grades import context, verification
 from checks.receipts import reconcile
 from checks.verify import original_tape, require
 
@@ -311,6 +312,7 @@ def evaluate(doc, original, fixed=None, wire=False):
         shorter_intervals=counts[1],
         recorded_inputs=len(raw),
         original=inspect(incident),
+        grade_context=context(old, c, control, incident, sig, failure),
     )
     if wire:
         from cellproof.wire import modbus_run
@@ -354,6 +356,18 @@ def evaluate(doc, original, fixed=None, wire=False):
             candidate_sha256=digest(fixed),
             candidate_adapter=digest(generate(fixed, mapping)[0]),
         )
+        if report["accepted"]:
+            # Keep the complete acceptance gate in the callable checker as
+            # well as the CLI. A timing-only success must not imply acceptance.
+            from checks.reserve import all_orders
+
+            sweep = all_orders(original, fixed, mapping)
+            report["orders"] = sweep
+            report["accepted"] = sweep["passed"] == sweep["total"] == 504
+        if report["accepted"]:
+            panel = verification(old, candidate, c, initial)
+            report["grades"] = panel
+            report["accepted"] = panel["passed"] == panel["total"]
     return report
 
 
@@ -374,13 +388,12 @@ if __name__ == "__main__":
     fix = options.fix.read_bytes().decode("utf-8") if options.fix else None
     document = read(options.regression)
     result = evaluate(document, src, fix, options.wire)
-    if fix is not None and result["accepted"]:
-        from checks.reserve import all_orders
-
-        sweep = all_orders(src, fix, document["mapping"])
-        result["orders"] = sweep
-        result["accepted"] &= sweep["passed"] == sweep["total"]
+    if "orders" in result:
+        sweep = result["orders"]
         print("All work orders", sweep["passed"], "of", sweep["total"], flush=True)
+    if "grades" in result:
+        cross = result["grades"]
+        print("Grade and timing combinations", cross["passed"], "of", cross["total"], flush=True)
     if options.challenge_seed is not None:
         from checks.reserve import evaluate as challenge
 
@@ -394,12 +407,16 @@ if __name__ == "__main__":
     save(options.out, result)
     print("Reproduced", result["wrong_credit"], "on", result["recorded_inputs"], "inputs")
     if fix is not None:
-        print(
-            "Accepted" if result["accepted"] else "Rejected",
-            result["passed"],
-            "of",
-            len(result["tests"]),
-            "jobs",
-        )
+        print("Timing tests", result["passed"], "of", len(result["tests"]))
         if not result["accepted"]:
+            failed = next((v for v in result["tests"] if not v["passed"]), None)
+            failed = (
+                failed or result.get("orders", {}).get("first") or result.get("grades", {}).get("first")
+            )
+            if failed:
+                job = failed.get("job") or failed.get("case")
+                if job:
+                    print("First failed order", job["lot"], "scan", job["scan"], "ms", job["faults"])
+            print("Repair rejected")
             raise SystemExit(1)
+        print("Repair accepted for the tested simulations")

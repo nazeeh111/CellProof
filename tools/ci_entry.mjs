@@ -12,7 +12,9 @@ try {
     console.log(JSON.stringify({ reproduced: doc.signature, scans: doc.original.rows.length }));
   } else {
     if (statSync(input).size > 262144) throw Error("Expected a single ST unit up to 256 KiB.");
-    const source = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(readFileSync(input));
+    const source = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(
+      readFileSync(input),
+    );
     const r = CellTrial.verify(doc, source);
     console.log(
       JSON.stringify({
@@ -20,11 +22,13 @@ try {
         passed: r.passed,
         total: r.total,
         order_checks: r.orders ? { passed: r.orders.passed, total: r.orders.total } : null,
+        grade_checks: r.grades ? { passed: r.grades.passed, total: r.grades.total } : null,
         original: doc.signature,
         correction: r.trigger,
         motion_unchanged: r.motion,
         first_change_ms: r.changed[0] ?? null,
-        first_failure: r.tests.find((test) => !test.passed) ?? r.orders?.first ?? null,
+        first_failure:
+          r.tests.find((test) => !test.passed) ?? r.orders?.first ?? r.grades?.first ?? null,
       }),
     );
     if (!r.accepted) process.exitCode = 1;

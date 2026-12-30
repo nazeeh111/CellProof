@@ -10,6 +10,7 @@ import "../studio/structured.js";
 import "../studio/adapter.js";
 import "../studio/inference.js";
 import "../studio/trial.js";
+import "../studio/orders.js";
 import "../studio/causes.js";
 
 const read = (path, max = 262144) => {
@@ -21,9 +22,9 @@ const help = [
   "Read declarations and suggest bindings",
   "  node tools/regression.mjs map controller.st",
   "Explore behavior without name hints and optionally compare a reviewed map",
-  "  node tools/regression.mjs infer controller.st [signals.json]",
+  "  node tools/regression.mjs infer controller.st [signals.json] [--empty-scans 1]",
   "Find a wrong credit and write a new local directory",
-  "  node tools/regression.mjs find controller.st out/incident [--map signals.json] [--kind pause|link|either] [--lot GRGR] [--job case.json]",
+  "  node tools/regression.mjs find controller.st out/incident [--map signals.json] [--kind pause|link|either] [--lot GRGR | --orders] [--job case.json]",
   "Reproduce, or recompile an edit on the frozen map and check its behavior",
   "  node tools/regression.mjs check regression.html|record.json [candidate.st]",
 ].join("\n");
@@ -63,6 +64,7 @@ function diagnose(doc) {
     "regression.html": CellTrial.portable(doc),
     "regression.mjs": CellTrial.runner(doc),
     "decisions.json": json(why),
+    "grade-context.json": json(CellTrial.gradeContext(doc)),
     "state.json": json(CellCauses.transfer(doc)),
     "timing.json": json(transfer),
     "attempts.json": json(edit.tried),
@@ -78,10 +80,17 @@ function diagnose(doc) {
 async function main() {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
-    options: Object.fromEntries(["map", "lot", "job", "kind"].map((k) => [k, { type: "string" }])),
+    options: {
+      ...Object.fromEntries(
+        ["map", "lot", "job", "kind", "empty-scans"].map((k) => [k, { type: "string" }]),
+      ),
+      orders: { type: "boolean" },
+    },
   });
   const [mode, path, arg] = positionals;
-  if (!path || positionals.length > 3 || (mode !== "find" && Object.keys(values).length))
+  const options =
+    mode === "find" ? ["map", "lot", "job", "kind", "orders"] : mode === "infer" ? ["empty-scans"] : [];
+  if (!path || positionals.length > 3 || Object.keys(values).some((k) => !options.includes(k)))
     throw Error(help);
   if (mode === "map" && !arg) {
     const block = CellST.parse(read(path));
@@ -92,7 +101,9 @@ async function main() {
   if (mode === "infer") {
     const block = CellST.parse(read(path));
     const job = { ...CellData.defaults, lot: "GRGR" };
-    const { scans, maps } = await CellInference.infer(block, job.scan);
+    const prefix = values["empty-scans"] ?? "0";
+    if (!/^[0-8]$/.test(prefix)) throw Error("Choose zero to eight empty startup scans.");
+    const { scans, maps } = await CellInference.infer(block, job.scan, undefined, +prefix);
     const result = {
       format: "cellproof.mapping.v1",
       pou: block.name,
@@ -103,6 +114,19 @@ async function main() {
       caution:
         "The first-scan response model cannot identify the actual wires. Review the diagram and the credited field.",
     };
+    if (+prefix) {
+      delete result.first_scans;
+      result.empty_scans = +prefix;
+      result.measured_images = scans;
+      result.caution =
+        "Startup probes use artificial images. Production checks restart from the original state. Review every connection.";
+    }
+    const explicit = CellInference.commandPins(block, maps);
+    if (explicit.length && explicit.length < maps.length)
+      result.declared_commands = {
+        remaining: explicit.length,
+        default_questions: CellInference.prompts(explicit),
+      };
     result.joint = relation(maps, result.uncertain);
     if (arg) {
       const known = CellTrial.read(read(arg));
@@ -124,11 +148,21 @@ async function main() {
     const job = values.job ? CellTrial.read(read(values.job)) : {};
     if (values.lot) job.lot = values.lot;
     const plc = CellAdapter.setup(read(path), map);
-    const doc = await CellTrial.search(plc, { job, kind: values.kind });
+    if (values.orders && values.lot !== undefined) throw Error("Use either --orders or --lot.");
+    const discovery = values.orders ? await CellOrders.search(plc, { job, kind: values.kind }) : null;
+    if (discovery && !discovery.doc) {
+      pathset(arg, { "order-search.json": json(discovery.log) });
+      console.log(CellOrders.describe(discovery.log));
+      process.exitCode = 1;
+      return;
+    }
+    const doc = discovery ? discovery.doc : await CellTrial.search(plc, { job, kind: values.kind });
     const files = diagnose(doc);
+    if (discovery) files["order-search.json"] = json(discovery.log);
     pathset(arg, files);
     console.log(
       json({
+        ...(discovery ? { order_search: CellOrders.describe(discovery.log) } : {}),
         signature: doc.signature,
         job: doc.job,
         reduction: doc.search,

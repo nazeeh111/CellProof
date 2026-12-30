@@ -15,6 +15,15 @@ def sample_programs():
         for name in ("ParcelStation", "SortLane", "Weiche")
     ]
     examples[2]["mapping"] = json.loads((ROOT / "examples/independent/Weiche-signals.json").read_text())
+    late = ROOT / "examples/independent/startup"
+    examples.append(
+        {
+            "name": "FirstCycle",
+            "source": (late / "FirstCycle/FirstCycle.st").read_bytes().decode(),
+            "mapping": json.loads((late / "FirstCycle/map.json").read_bytes()),
+            "parameters": dict(json.loads((late / "order.json").read_bytes()), lot="GRGR"),
+        }
+    )
     return examples
 
 

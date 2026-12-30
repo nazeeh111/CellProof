@@ -40,8 +40,10 @@ for (const [name, kind, lot, signals] of examples) {
   write("proposed.st", suggestion.candidate);
   write("controller.patch", suggestion.patch);
   // Full verdict rows are regenerated from native execution separately.
-  const { tests, transport, orders, ...summary } = suggestion.verdict;
+  const { tests, transport, orders, grades, ...summary } = suggestion.verdict;
   assert.equal(orders.passed, 504);
+  assert.equal(grades.passed, grades.total);
+  write("grades.json", plain({ comparison: CellTrial.gradeContext(doc), verification: grades }));
   write("local.json", plain({ ...summary, transfer: transport.cells }));
   const stem = join(root, "regressions", name + "-" + kind);
   writeFileSync(stem + ".html", CellTrial.portable(doc));

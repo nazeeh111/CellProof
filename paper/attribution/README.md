@@ -8,8 +8,11 @@ Use `make state-challenge` for the two compiler runs. The [data check](../../too
 
 The later [mapping experiment](../../docs/mapping.md) uses the same three programs. It removes name hints, enumerates the complete assignment relation and checks all default question branches. Run `make mapping` to replay the independent minimum-depth calculation, the 200,704 native reset scans per reviewed map and the disputed readings. The result is retrospective and limited to the stated terminal questions.
 
+The last experiment [crosses grade sequences and exposure schedules](../../docs/orders.md). The new controller and partial edit are constructed controls. The initial prediction of 288 maps missed two mirrored commands. The [raw comparisons](../../results/orders) preserve the original false pass and the corrected checker independently of the paper tables.
+
 ## Reference checks
 
+- [Kuhn, Kacker and Lei](https://csrc.nist.gov/pubs/sp/800/142/final) motivate interaction testing. The new acceptance panel is an exhaustive cross at the recorded schedules.
 - [Mohnke and Malik](https://www.sciencedirect.com/science/article/pii/016792609390041A) treat Boolean comparison with unknown permutations and input polarities. The first-scan experiment adds integer forwarding, multiple outputs and a choice of observed field.
 
 - The [Saarland publication record](https://www.st.cs.uni-saarland.de/papers/fse2002/) describes intervention on state differences across a passing and a failing execution. We do not claim to have invented state substitution.

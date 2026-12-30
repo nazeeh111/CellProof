@@ -1,0 +1,1080 @@
+{
+  "comparison": {
+    "job": {
+      "faults": [
+        {
+          "kind": "pause",
+          "at": 1230,
+          "span": 1
+        }
+      ],
+      "scan": 10,
+      "bus": 7,
+      "rx": 4,
+      "tx": 3,
+      "speed": 1000,
+      "brake": 8,
+      "dwell": 32,
+      "cycle": 360,
+      "mismatch": 0,
+      "lot": "GR",
+      "offset": 0
+    },
+    "signature": {
+      "kind": "pause",
+      "ticket": 2,
+      "credited": 1,
+      "at": 1240,
+      "lag": {
+        "normal": 1230,
+        "observed": 1230,
+        "same_release": true,
+        "delay_ms": 0
+      }
+    },
+    "baseline": {
+      "releases": [
+        [
+          1,
+          554
+        ],
+        [
+          2,
+          1214
+        ]
+      ],
+      "receipts": [
+        [
+          1,
+          570
+        ],
+        [
+          2,
+          1230
+        ]
+      ],
+      "home": 1322
+    },
+    "exposure": {
+      "releases": [
+        [
+          1,
+          554
+        ],
+        [
+          2,
+          1214
+        ]
+      ],
+      "receipts": [
+        [
+          1,
+          570
+        ],
+        [
+          2,
+          1240
+        ]
+      ],
+      "home": 1333
+    },
+    "rows": [
+      {
+        "lot": "GG",
+        "outcome": "same",
+        "credited": 1
+      },
+      {
+        "lot": "GR",
+        "outcome": "same",
+        "credited": 1
+      },
+      {
+        "lot": "RG",
+        "outcome": "same",
+        "credited": 1
+      },
+      {
+        "lot": "RR",
+        "outcome": "same",
+        "credited": 1
+      }
+    ],
+    "matches": 4,
+    "passing": 0,
+    "other": 0,
+    "supports": [
+      "**"
+    ],
+    "minimum": 0,
+    "exact": true,
+    "nearest": null
+  },
+  "verification": {
+    "passed": 40,
+    "total": 40,
+    "tests": [
+      {
+        "job": {
+          "faults": [],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "GG",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 1322,
+        "limit_ms": 2550
+      },
+      {
+        "job": {
+          "faults": [
+            {
+              "kind": "pause",
+              "at": 1230,
+              "span": 1
+            }
+          ],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "GG",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 1333,
+        "limit_ms": 2551
+      },
+      {
+        "job": {
+          "faults": [],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "GR",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 1322,
+        "limit_ms": 2550
+      },
+      {
+        "job": {
+          "faults": [
+            {
+              "kind": "pause",
+              "at": 1230,
+              "span": 1
+            }
+          ],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "GR",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 1333,
+        "limit_ms": 2551
+      },
+      {
+        "job": {
+          "faults": [],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "RG",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 1322,
+        "limit_ms": 2550
+      },
+      {
+        "job": {
+          "faults": [
+            {
+              "kind": "pause",
+              "at": 1230,
+              "span": 1
+            }
+          ],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "RG",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 1333,
+        "limit_ms": 2551
+      },
+      {
+        "job": {
+          "faults": [],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "RR",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 1322,
+        "limit_ms": 2550
+      },
+      {
+        "job": {
+          "faults": [
+            {
+              "kind": "pause",
+              "at": 1230,
+              "span": 1
+            }
+          ],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "RR",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 1333,
+        "limit_ms": 2551
+      },
+      {
+        "job": {
+          "faults": [],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "GGGG",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 2652,
+        "limit_ms": 4950
+      },
+      {
+        "job": {
+          "faults": [
+            {
+              "kind": "pause",
+              "at": 1230,
+              "span": 10
+            }
+          ],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "GGGG",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 2672,
+        "limit_ms": 4960
+      },
+      {
+        "job": {
+          "faults": [],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "GGGR",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 2652,
+        "limit_ms": 4950
+      },
+      {
+        "job": {
+          "faults": [
+            {
+              "kind": "pause",
+              "at": 1230,
+              "span": 10
+            }
+          ],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "GGGR",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 2672,
+        "limit_ms": 4960
+      },
+      {
+        "job": {
+          "faults": [],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "GGRG",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 2652,
+        "limit_ms": 4950
+      },
+      {
+        "job": {
+          "faults": [
+            {
+              "kind": "pause",
+              "at": 1230,
+              "span": 10
+            }
+          ],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "GGRG",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 2672,
+        "limit_ms": 4960
+      },
+      {
+        "job": {
+          "faults": [],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "GGRR",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 2652,
+        "limit_ms": 4950
+      },
+      {
+        "job": {
+          "faults": [
+            {
+              "kind": "pause",
+              "at": 1230,
+              "span": 10
+            }
+          ],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "GGRR",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 2672,
+        "limit_ms": 4960
+      },
+      {
+        "job": {
+          "faults": [],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "GRGG",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 2652,
+        "limit_ms": 4950
+      },
+      {
+        "job": {
+          "faults": [
+            {
+              "kind": "pause",
+              "at": 1230,
+              "span": 10
+            }
+          ],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "GRGG",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 2672,
+        "limit_ms": 4960
+      },
+      {
+        "job": {
+          "faults": [],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "GRGR",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 2652,
+        "limit_ms": 4950
+      },
+      {
+        "job": {
+          "faults": [
+            {
+              "kind": "pause",
+              "at": 1230,
+              "span": 10
+            }
+          ],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "GRGR",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 2672,
+        "limit_ms": 4960
+      },
+      {
+        "job": {
+          "faults": [],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "GRRG",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 2652,
+        "limit_ms": 4950
+      },
+      {
+        "job": {
+          "faults": [
+            {
+              "kind": "pause",
+              "at": 1230,
+              "span": 10
+            }
+          ],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "GRRG",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 2672,
+        "limit_ms": 4960
+      },
+      {
+        "job": {
+          "faults": [],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "GRRR",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 2652,
+        "limit_ms": 4950
+      },
+      {
+        "job": {
+          "faults": [
+            {
+              "kind": "pause",
+              "at": 1230,
+              "span": 10
+            }
+          ],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "GRRR",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 2672,
+        "limit_ms": 4960
+      },
+      {
+        "job": {
+          "faults": [],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "RGGG",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 2652,
+        "limit_ms": 4950
+      },
+      {
+        "job": {
+          "faults": [
+            {
+              "kind": "pause",
+              "at": 1230,
+              "span": 10
+            }
+          ],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "RGGG",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 2672,
+        "limit_ms": 4960
+      },
+      {
+        "job": {
+          "faults": [],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "RGGR",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 2652,
+        "limit_ms": 4950
+      },
+      {
+        "job": {
+          "faults": [
+            {
+              "kind": "pause",
+              "at": 1230,
+              "span": 10
+            }
+          ],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "RGGR",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 2672,
+        "limit_ms": 4960
+      },
+      {
+        "job": {
+          "faults": [],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "RGRG",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 2652,
+        "limit_ms": 4950
+      },
+      {
+        "job": {
+          "faults": [
+            {
+              "kind": "pause",
+              "at": 1230,
+              "span": 10
+            }
+          ],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "RGRG",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 2672,
+        "limit_ms": 4960
+      },
+      {
+        "job": {
+          "faults": [],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "RGRR",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 2652,
+        "limit_ms": 4950
+      },
+      {
+        "job": {
+          "faults": [
+            {
+              "kind": "pause",
+              "at": 1230,
+              "span": 10
+            }
+          ],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "RGRR",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 2672,
+        "limit_ms": 4960
+      },
+      {
+        "job": {
+          "faults": [],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "RRGG",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 2652,
+        "limit_ms": 4950
+      },
+      {
+        "job": {
+          "faults": [
+            {
+              "kind": "pause",
+              "at": 1230,
+              "span": 10
+            }
+          ],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "RRGG",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 2672,
+        "limit_ms": 4960
+      },
+      {
+        "job": {
+          "faults": [],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "RRGR",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 2652,
+        "limit_ms": 4950
+      },
+      {
+        "job": {
+          "faults": [
+            {
+              "kind": "pause",
+              "at": 1230,
+              "span": 10
+            }
+          ],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "RRGR",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 2672,
+        "limit_ms": 4960
+      },
+      {
+        "job": {
+          "faults": [],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "RRRG",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 2652,
+        "limit_ms": 4950
+      },
+      {
+        "job": {
+          "faults": [
+            {
+              "kind": "pause",
+              "at": 1230,
+              "span": 10
+            }
+          ],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "RRRG",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 2672,
+        "limit_ms": 4960
+      },
+      {
+        "job": {
+          "faults": [],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "RRRR",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 2652,
+        "limit_ms": 4950
+      },
+      {
+        "job": {
+          "faults": [
+            {
+              "kind": "pause",
+              "at": 1230,
+              "span": 10
+            }
+          ],
+          "scan": 10,
+          "bus": 7,
+          "rx": 4,
+          "tx": 3,
+          "speed": 1000,
+          "brake": 8,
+          "dwell": 32,
+          "cycle": 360,
+          "mismatch": 0,
+          "lot": "RRRR",
+          "offset": 0
+        },
+        "motion": true,
+        "passed": true,
+        "rules": "",
+        "home_ms": 2672,
+        "limit_ms": 4960
+      }
+    ],
+    "first": null
+  }
+}

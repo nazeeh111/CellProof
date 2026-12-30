@@ -486,6 +486,65 @@ fails both undisturbed production checks. A timing regression still
 requires a reviewed map, useful operation and the original contract.
 
 \clearpage
+\section{An order that exposes a false pass}
+
+We added a deliberately difficult case after the preceding experiments.
+Its first scan initializes a flag. After one synthetic scan with both
+IDs at zero, the terminal experiment retains 1,152 assignments.
+We had predicted 288. Two private command flags mirror inverted
+outputs, each doubling the count. Confirming that the five commands
+use declared outputs removes these fourfold alternatives. No warm-up
+scans are added to the production tests.
+
+\lead{Finding an order.}
+At a 9\,ms scan and 11\,ms bus period the four-piece control cannot
+reach the fault. We enumerate orders of length two through six,
+shorter first, with good before reject. Each healthy completion gives
+the release and receipt anchors for up to eight disturbances on the
+last piece. In both searches the first witness is order 31, GGGRG.
+The combined search tries 243 disturbances before and including the
+hit. The link-only search tries 123. The ordinary reducer then works
+on the selected order. Times below are in milliseconds.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Exposure & Width & Credit & Shorter trials & Partial edit & Direct edit\\
+\midrule
+\ContextRows
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Which earlier grades matter?}
+Run every word of the same length with and without the reduced pulse.
+Require each release, eligible receipt and return time to match its
+respective reference. Let $H$ contain only words with the same wrong
+credit at that time. For witness $w$, a set $S$ of positions suffices if
+\[
+ \{v\in\{\mathrm G,\mathrm R\}^{|w|}:v_i=w_i\ \text{for all }i\in S\}
+ \subseteq H .
+\]
+We test every subset, retaining all smallest ones. Unmatched timings
+cannot support an inference. Here all times matched. For both pulses
+the 16 orders with a reject at position four credited item four
+instead of five. The other 16 passed. Changing only the fourth grade
+to good therefore gives a passing comparison.
+
+\lead{Why separate panels missed it.}
+A constructed partial edit retained the error for consecutive rejects
+after three inhibited scans if a 19\,ms timer had yet to expire. The
+three scans span 18\,ms at the witness clock and 20\,ms at the
+standard clock. It passed 162 timing trials and 504 separate order
+trials on each regression. Following the interaction-testing principle
+\cite{joint}, we now cross each recorded length with every grade
+sequence at the initial and reduced schedules and their controls,
+removing duplicates. The last two columns count passes. Each failure
+violated the booking rule despite matching motion. This retrospective
+test gives no estimate of prevalence.
+
+\clearpage
 \section{Scope and reproducibility}
 
 \lead{A false pass.}
@@ -494,8 +553,8 @@ receipt above four. It passed all 150 original visible checks of the
 cached example. We subsequently added a mandatory sweep over every
 one-to-six-piece order under two motion laws, clean and challenged
 at the last receipt. The variant fails 384 of 504 checks. The 252
-disturbed cases overlap with the preceding panel and are no longer
-unseen. A separate edit memorizing ticket two passed its witness but
+disturbed cases overlap with the 1,056 comparisons in Section 6
+and are no longer unseen. A separate edit memorizing ticket two passed its witness but
 failed 64 of the earlier 150 tests. A stopped line failed the production
 contract.
 
@@ -513,7 +572,7 @@ how often one-field tests must miss a two-way explanation in the
 constructed family.
 
 \lead{Limits.}
-The three controllers are project fixtures. The 64 variants are an
+All controllers are project fixtures. The 64 variants are an
 exhaustive enumeration within a small Boolean construction. None
 was sampled from an industrial corpus. The two compilers share a plant and an interpretation
 of the signal map. A mislabeled internal field can falsify an
@@ -524,11 +583,12 @@ correctness, physical timing or certification follows.
 \lead{Reproduction.}
 The accompanying source includes the per-scan records, exact controller
 sources, signal maps, input generator, per-subset observations and
-native verdicts. Run \texttt{make ticket-demo} and
-\texttt{make ticket-checks} for the examples. Run
-\texttt{make state-challenge} for the Boolean family. The recorded
-seed for the reserved draws is 517273456. All inputs and interventions
-are simulated. No external controller is connected.
+native verdicts. Run \texttt{make ticket-demo ticket-checks} for the examples and
+\texttt{make order-checks} for the late credit. Run
+\texttt{make state-challenge} for the Boolean family. The initial reserved draws use seed 517273456.
+The startup example and its immediate-response variant use seed
+1905687963 for follow-up draws. All experiments are simulated. No
+external controller is connected.
 
 \begin{thebibliography}{9}\small\raggedright
 \bibitem{state} A. Zeller.
@@ -546,5 +606,8 @@ In \emph{ESEC/FSE}, 532--543, 2015.
 \bibitem{matching} J. Mohnke and S. Malik.
 \href{https://doi.org/10.1016/0167-9260(93)90041-A}{Permutation and phase independent Boolean comparison}.
 \emph{Integration} 16(2), 109--129, 1993.
+\bibitem{joint} D. R. Kuhn, R. N. Kacker and Y. Lei.
+\href{https://doi.org/10.6028/NIST.SP.800-142}{Practical combinatorial testing}.
+NIST Special Publication 800-142, 2010.
 \end{thebibliography}
 \end{document}

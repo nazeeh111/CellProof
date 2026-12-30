@@ -1,0 +1,41 @@
+{
+  "revision_before_changes": "9b97b3c5c9602e3c95a14aea5a1b60ecdae57879",
+  "seed": 1905687963,
+  "scope": "Retrospective synthetic control. The two programs share sorting logic.",
+  "pause": {
+    "orders": 31,
+    "disturbances": 243,
+    "width": 19,
+    "at": 3852,
+    "shorter": 189,
+    "matches": 16,
+    "passing": 16,
+    "pattern": "***R*",
+    "timing": 162,
+    "standard_orders": 504,
+    "crossed": 64,
+    "passed": {
+      "narrow": 56,
+      "engineer": 64,
+      "proposed": 64
+    }
+  },
+  "link": {
+    "orders": 31,
+    "disturbances": 123,
+    "width": 38,
+    "at": 3879,
+    "shorter": 444,
+    "matches": 16,
+    "passing": 16,
+    "pattern": "***R*",
+    "timing": 162,
+    "standard_orders": 504,
+    "crossed": 96,
+    "passed": {
+      "narrow": 88,
+      "engineer": 96,
+      "proposed": 96
+    }
+  }
+}

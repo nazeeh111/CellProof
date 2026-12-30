@@ -10,6 +10,16 @@ Save the HTML file and open it locally in a modern WebAssembly-capable browser. 
 
 ## Try it without a toolchain
 
+Choose **Import ST → Unknown work order**. The four-piece example order passes. The studio tries other orders and finds a failure on the fifth item. A 19 ms pause makes the controller credit ticket 4 for ticket 5. The counters finish correctly. So does the displayed ticket.
+
+**Which grades matter at this timing?** compares all 32 five-piece orders. All 16 with a reject in position four fail. All 16 with a good item there pass. Click **Compare passing order GGGGG** and step one scan forward to see the discrepancy disappear.
+
+[Walk through the case](docs/orders.md) · [Standalone pause test](output/orders/FirstCycle-pause.html) · [Delayed receipt test](output/orders/FirstCycle-link.html) · [One-line change](evidence/orders/link/controller.patch) · [Raw comparisons](results/orders)
+
+The [deliberately incomplete edit](tests/fixtures/narrow-fix.st) passed 162 timing trials and 504 order checks. Changing the last grade at the recorded timing exposes the defect. The current checker rejects this edit on eight jobs for each trigger. The [hand edit](examples/independent/startup/FirstCycle/engineer.st) and the [proposed edit](evidence/orders/link/proposed.st) both pass. Older downloaded tests carry their own checker. Reopen them in this studio and export again for the expanded checks.
+
+## Trace a single bad scan
+
 Choose **Import ST → One-scan error after packet loss**. The robot releases ticket 2 at 1,214 ms. A 36 ms gap in bus sampling delays the first fresh receipt by 40 ms. At 1,270 ms the block credits ticket 1. The next scan fixes the display. Both final bin counts and even the last ID look right.
 
 [Open the standalone regression](output/regressions/SortLane-link.html) · [Read the controller](examples/independent/SortLane.st) · [Review the one-line patch](evidence/imported/SortLane/controller.patch) · [Check your own code](docs/import.md)
@@ -23,7 +33,7 @@ node output/regressions/SortLane-link.mjs examples/independent/SortLaneFixed.st
 
 **Check my .st file** preserves the binding, timing and original input trace. A candidate must complete production, preserve the original movement and pass both the timing tests and 504 checks covering all supported orders. A deliberately incorrect fifth-ticket edit passed the [earlier tests](results/imported/controls.json) and is rejected by the new sweep.
 
-The three new [example controllers](examples/independent) were written for this project. Their names, layouts and logic differ from the original library. One uses a private booking field, an on-delay timer, a rising edge and four inverted contacts. Their frozen edits passed 1,056 [additional native comparisons](results/imported), including 72 runs on a separately implemented conveyor. These are targeted simulations. The [import guide](docs/import.md) describes the supported language subset, signal contract and limits of the evidence.
+The three original [import examples](examples/independent) were written for this project. Their names, layouts and logic differ from the original library. One uses a private booking field, an on-delay timer, a rising edge and four inverted contacts. Their frozen edits passed 1,056 [additional native comparisons](results/imported), including 72 runs on a separately implemented conveyor. These are targeted simulations. The [import guide](docs/import.md) describes the supported language subset, signal contract and limits of the evidence.
 
 ## What if the tags are unfamiliar?
 
@@ -31,7 +41,7 @@ Choose **Import ST → Unknown terminals**. Start with no assignments and use th
 
 The last choice matters. At 1,900 ms the timer example increments the correct tray for item 3. Its panel field reads **2**. Both other plausible fields read **3**, and monitoring either of them makes the same faulty run pass. Compare all three before applying the map. Review the [terminal walkthrough](docs/mapping.md), [independent native results](results/mapping) and [question bound](output/pdf/receipt-attribution.pdf).
 
-For your own block, expand **Review signal assignments → Infer from behavior**. The shortcut assumes an immediate response on startup. Ordinary mapping remains available for other supported programs.
+For your own block, expand **Review signal assignments → Infer from behavior**. The shortcut looks for an immediate sorting response. For a controller that first initializes its state, **Probe after startup** can supply one to eight empty scans during signal discovery. Ordinary jobs still run from reset. Manual mapping remains available.
 
 ## Which stored value carried the error?
 

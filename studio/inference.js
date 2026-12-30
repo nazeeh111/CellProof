@@ -41,7 +41,7 @@
       bits(c.mask ^ base.mask).length === n
     );
   }
-  async function observe(block, period, tick) {
+  async function observe(block, period, tick, emptyScans) {
     const bools = block.ports.filter((v) => canBind(v, role.permit));
     const words = block.ports.filter((v) => canBind(v, role.part));
     const inputs = bools.concat(words);
@@ -75,11 +75,20 @@
     const reset = block.vars.map((v, i) => [exports["local" + i], v.initial]);
     const columns = outputs.map(() => new Int32Array(total));
     const ids = words.map(() => new Int32Array(total));
+    const stride = Math.floor(1024 / (emptyScans + 1));
     for (let i = 0; i < total; ++i) {
-      if (i % 1024 === 0) await tick(i, total);
+      if (i % stride === 0) await tick(i, total);
       // Reset all globals, including private flags, the clock and FB internals.
       for (let j = 0; j < reset.length; ++j) reset[j][0].value = reset[j][1];
       for (let j = 0; j < bools.length; ++j) raw[j] = (i >>> j) & 1;
+      // Optional synthetic prelude. Keep this pattern of raw contacts,
+      // present no part and no receipt, then measure exactly one scan.
+      // An ordinary job always starts from the unaltered initial state.
+      if (emptyScans) {
+        raw[bools.length] = raw[bools.length + 1] = 0;
+        for (let step = 0; step < emptyScans; step++)
+          ensure(exports.scan(0, 0, 256) === 0, "The startup probe exceeded its execution budget.");
+      }
       raw[bools.length] = ids[0][i] = i & first ? (i & second ? 4 : 2) : 0;
       raw[bools.length + 1] = ids[1][i] = i & second ? (i & first ? 6 : 3) : 0;
       ensure(exports.scan(0, 0, 256) === 0, "A synthetic scan exceeded its execution budget.");
@@ -294,15 +303,41 @@
         }
     }
     charge();
-    ensure(
-      maps.length,
-      "No exact first-scan match. This shortcut expects immediate sorting and credit. Keep the manual bindings and check the block's start-up behavior.",
-    );
+    if (!maps.length) {
+      const error = Error(
+        "No exact first-scan match. This shortcut expects immediate sorting and credit. Keep the manual bindings or check startup.",
+      );
+      error.unmatched = true;
+      throw error;
+    }
     return maps;
   }
-  async function infer(block, period = 10, tick = () => {}) {
-    const table = await observe(block, period, tick);
-    return { scans: table.total, maps: solve(block, table) };
+  async function infer(block, period = 10, tick = () => {}, emptyScans = 0) {
+    ensure(
+      Number.isInteger(emptyScans) && emptyScans >= 0 && emptyScans <= 8,
+      "Choose zero to eight empty startup scans.",
+    );
+    const table = await observe(block, period, tick, emptyScans);
+    try {
+      return { scans: table.total, emptyScans, maps: solve(block, table) };
+    } catch (error) {
+      if (error.unmatched && emptyScans)
+        error.message =
+          "No exact match after " +
+          emptyScans +
+          " empty startup scans. Other startup histories are untested.";
+      throw error;
+    }
+  }
+  // Use only as an explicit answer from the engineer. A program can
+  // legitimately publish counts or its credited ID through a local.
+  function commandPins(block, maps) {
+    const outputs = new Set(block.ports.filter((v) => v.scope === "VAR_OUTPUT").map((v) => v.key));
+    return maps.filter((m) =>
+      ["conveyor", "servo", "pick", "divert", "ticket"].every((k) =>
+        outputs.has(m.signals[k].name.toUpperCase()),
+      ),
+    );
   }
   // Never resolve a symmetry by source order, spelling, or which credit
   // happens to pass. Present the correlated alternatives as one choice.
@@ -448,6 +483,7 @@
     retain,
     summary,
     prompts,
+    commandPins,
     question,
     control,
     distinguish,

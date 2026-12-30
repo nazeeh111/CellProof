@@ -54,7 +54,8 @@
         };
         claims.push(claim);
       }
-      if (booking[0] !== earned[0] || booking[1] !== earned[1] || booking[2] !== cursor) mismatches.push(i);
+      if (booking[0] !== earned[0] || booking[1] !== earned[1] || booking[2] !== cursor)
+        mismatches.push(i);
       prev = booking;
     }
     const last = trace.rows.at(-1);
@@ -92,7 +93,12 @@
   function evaluate(plc, job) {
     const r = plc.run(job);
     const ledger = inspect(r.trace);
-    return { trace: r.trace, audit: r.audit, ledger, pass: !r.audit.failures && !ledger.mismatches.length };
+    return {
+      trace: r.trace,
+      audit: r.audit,
+      ledger,
+      pass: !r.audit.failures && !ledger.mismatches.length,
+    };
   }
   function indexAt(t, id) {
     return t.rows.findIndex((r) => r[23] === id && r[11]);
@@ -130,7 +136,10 @@
     )
       return null;
     const lag = shift(control, incident, c.ticket);
-    if (fault.kind === "link" && (!lag || !lag.same_release || lag.delay_ms <= 0 || fault.at <= c.deposit))
+    if (
+      fault.kind === "link" &&
+      (!lag || !lag.same_release || lag.delay_ms <= 0 || fault.at <= c.deposit)
+    )
       return null;
     if (
       fault.kind === "pause" &&
@@ -244,7 +253,9 @@
       considered.add(id);
       const base = baseline(c);
       return (
-        base.pass && equal(fingerprint(hit(base, run(c))), fingerprint(target)) && sameOrder(job, c, target)
+        base.pass &&
+        equal(fingerprint(hit(base, run(c))), fingerprint(target)) &&
+        sameOrder(job, c, target)
       );
     }
     let small = first;
@@ -389,7 +400,8 @@
           let expired = null,
             span = null;
           if (doc.signature.kind === "link" && drop !== undefined) {
-            const stale = (Math.floor((drop + CellData.contract.oldest_valid_sample_ms) / scan) + 1) * scan;
+            const stale =
+              (Math.floor((drop + CellData.contract.oldest_valid_sample_ms) / scan) + 1) * scan;
             const width = stale - job.rx - drop;
             if (drop + 1 + width <= job.lot.length * 1500 + 450) {
               span = width;
@@ -525,7 +537,10 @@
     for (const c of neighbors(doc.job)) {
       const base = evaluate(plc, plain(c));
       if (!c.faults.length || !base.pass || !sameOrder(c, doc.job, fact)) continue;
-      require(!equal(fingerprint(hit(base, evaluate(plc, c))), fingerprint(fact)), "Nonminimal witness.");
+      require(!equal(
+        fingerprint(hit(base, evaluate(plc, c))),
+        fingerprint(fact),
+      ), "Nonminimal witness.");
     }
     return { plc, incident: a, control: ctl };
   }
@@ -565,6 +580,126 @@
     const passed = tests.filter((t) => t.passed).length;
     return { passed, total: tests.length, tests, first: tests.find((t) => !t.passed) || null };
   }
+  // Keep the job clocks, motion law, exposure and length fixed. Vary
+  // only the grades. Count a timing change separately from a passing
+  // comparison so a missed trigger cannot become a healthy contrast.
+  function* strings(length) {
+    for (let i = 0; i < 1 << length; i++)
+      yield i.toString(2).padStart(length, "0").replaceAll("0", "G").replaceAll("1", "R");
+  }
+  function timeline(result) {
+    return {
+      releases: result.trace.events.filter((e) => e[1] === "deposit").map((e) => [e[2], e[0]]),
+      receipts: result.ledger.claims.map((c) => [c.ticket, c.at]),
+      home: result.audit.home,
+    };
+  }
+  function gradeContext(doc) {
+    const { plc, incident, control } = validate(doc);
+    const { job, signature } = doc;
+    const baseline = timeline(control),
+      exposure = timeline(incident);
+    const rows = [];
+    for (const lot of strings(job.lot.length)) {
+      const c = { ...job, lot };
+      let healthy, challenge;
+      try {
+        healthy = evaluate(plc, plain(c));
+        challenge = evaluate(plc, c);
+      } catch (error) {
+        if (lot === job.lot) throw error;
+        // A trap in a different history must not erase the original
+        // diagnosis. It also cannot support a pattern or pass a repair.
+        rows.push({ lot, outcome: "unavailable", credited: null });
+        continue;
+      }
+      const h = hit(healthy, challenge);
+      let outcome = "other";
+      if (!healthy.pass) outcome = "control";
+      else if (h || challenge.pass) {
+        if (!equal(timeline(healthy), baseline) || !equal(timeline(challenge), exposure))
+          outcome = "shifted";
+        else if (challenge.pass) outcome = "pass";
+        else if (same(h, signature)) outcome = "same";
+      }
+      const ticket = challenge.ledger.claims.find((c) => c.ticket === signature.ticket);
+      rows.push({ lot, outcome, credited: ticket?.credited ?? null });
+    }
+    // A pattern fixes a subset of witness positions. Test every completion
+    // and preserve all tied smallest patterns. A shifted or unclassified
+    // history blocks a generalization just like a counterexample does.
+    const supports = [];
+    const distance = (lot) => [...lot].filter((x, i) => x !== job.lot[i]).length;
+    let minimum = job.lot.length;
+    for (let mask = 0; mask < 1 << job.lot.length; mask++) {
+      const pattern = [...job.lot].map((x, i) => (mask & (1 << i) ? x : "*"));
+      const size = pattern.filter((x) => x !== "*").length;
+      if (size > minimum) continue;
+      const covers = (lot) => pattern.every((x, i) => x === "*" || x === lot[i]);
+      if (rows.some((r) => covers(r.lot) && r.outcome !== "same")) continue;
+      if (size < minimum) supports.length = 0;
+      supports.push(pattern.join(""));
+      minimum = size;
+    }
+    supports.sort();
+    require(supports.length, "Original order did not reproduce on the grade panel.");
+    const matches = rows.filter((r) => r.outcome === "same").length;
+    const passing = rows.filter((r) => r.outcome === "pass");
+    const other = rows.length - matches - passing.length;
+    const exact = !other && matches === 2 ** (job.lot.length - minimum);
+    const nearest = passing.sort((a, b) => distance(a.lot) - distance(b.lot))[0]?.lot ?? null;
+    return {
+      job,
+      signature,
+      baseline,
+      exposure,
+      rows,
+      matches,
+      passing: passing.length,
+      other,
+      supports,
+      minimum,
+      exact,
+      nearest,
+    };
+  }
+
+  // An edit can pass the default order sweep yet fail at the actual scan
+  // period on a neighboring order. Exercise both the unreduced and reduced
+  // schedules and their controls. Do not count duplicate jobs twice.
+  function grades(plc, fix, doc) {
+    const tests = [],
+      seen = new Set();
+    for (const base of [doc.job, doc.initial])
+      for (const lot of strings(base.lot.length))
+        for (const faults of [[], base.faults]) {
+          const key = JSON.stringify([lot, faults.map((f) => [f.kind, f.at, f.span])]);
+          if (seen.has(key)) continue;
+          seen.add(key);
+          const job = { ...base, lot, faults };
+          const old = evaluate(plc, job).trace;
+          const now = evaluate(fix, job);
+          const tape = fix.tape(job, old.rows);
+          const motion =
+            equal(old.events, now.trace.events) &&
+            now.trace.rows.every(
+              (r, i) =>
+                r.every((x, k) => (k >= 29 && k <= 31) || x === old.rows[i][k]) &&
+                tape[i].every((x, k) => x === r[k + 24]),
+            );
+          tests.push({
+            job,
+            motion,
+            passed: motion && now.pass,
+            rules: motion ? now.audit.failures : "Changed motion or inputs",
+            home_ms: now.audit.home,
+            limit_ms: now.audit.limit,
+          });
+        }
+    const passed = tests.filter((t) => t.passed).length;
+    return { passed, total: tests.length, tests, first: tests.find((t) => !t.passed) ?? null };
+  }
+
   function verify(doc, source) {
     const { plc, incident } = validate(doc);
     const fix = CellAdapter.setup(source, doc.mapping);
@@ -577,7 +712,9 @@
       equal(doc.original.events, run.trace.events) &&
       run.trace.rows.every((r, i) => {
         const old = doc.original.rows[i];
-        return equal(r.slice(0, 29), old.slice(0, 29)) && r[32] === old[32] && equal(outputs[i], r.slice(24));
+        return (
+          equal(r.slice(0, 29), old.slice(0, 29)) && r[32] === old[32] && equal(outputs[i], r.slice(24))
+        );
       });
     const transport = transfer(plc, doc);
     const tests = [plain(doc.job), doc.job, ...suite(plc, doc), ...transport.cases];
@@ -594,8 +731,10 @@
     const passed = results.filter((r) => r.passed).length;
     const initial = !!(motion && changed.length && passed === tests.length && run.pass);
     const all = initial ? orders(plc, fix) : null;
+    const context = all && all.total === 504 && all.passed === all.total ? grades(plc, fix, doc) : null;
     return {
-      accepted: initial && all.total === 504 && all.passed === all.total,
+      accepted: !!context && context.passed === context.total,
+      grades: context,
       orders: all,
       passed,
       total: tests.length,
@@ -605,13 +744,17 @@
       transport,
       wrong: incident.ledger.wrong,
       repaired: run.ledger,
-      trigger: run.trace.rows[doc.original.rows.findIndex((r) => r[0] === doc.signature.at)].slice(29, 32),
+      trigger: run.trace.rows[doc.original.rows.findIndex((r) => r[0] === doc.signature.at)].slice(
+        29,
+        32,
+      ),
     };
   }
   function to64(text) {
     const bytes = new TextEncoder().encode(text);
     let raw = "";
-    for (let i = 0; i < bytes.length; i += 8192) raw += String.fromCharCode(...bytes.subarray(i, i + 8192));
+    for (let i = 0; i < bytes.length; i += 8192)
+      raw += String.fromCharCode(...bytes.subarray(i, i + 8192));
     return btoa(raw);
   }
   const from64 = (s) =>
@@ -623,7 +766,9 @@
   const runner = (doc) => from64(CellData.ci).replace("REPLACE_" + "CI_DATA", to64(JSON.stringify(doc)));
   function read(text) {
     const matches = Array.from(
-      text.matchAll(/<script id="ticket-data" type="application\/octet-stream">([A-Za-z0-9+/=]+)<\/script>/g),
+      text.matchAll(
+        /<script id="ticket-data" type="application\/octet-stream">([A-Za-z0-9+/=]+)<\/script>/g,
+      ),
     );
     require(matches.length <= 1, "Expected a unique regression.");
     const match = matches[0];
@@ -641,6 +786,7 @@
     validate,
     reproduce,
     verify,
+    gradeContext,
     orders,
     suite,
     transfer,

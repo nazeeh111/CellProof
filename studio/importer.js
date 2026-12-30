@@ -23,7 +23,8 @@
         <button id="parcelExample" class="text">Pause on receipt</button>
         <button id="laneExample" class="text">One-scan error after packet loss</button>
         <button id="timerExample" class="text">Timer with saved map</button>
-        <button id="unknownExample" class="text">Unknown terminals</button></div>
+        <button id="unknownExample" class="text">Unknown terminals</button>
+        <button id="lateExample" class="text">Unknown work order</button></div>
        </div>
        <div id="pastePanel" hidden><label for="sourceText">Structured Text</label>
         <textarea id="sourceText" rows="10" spellcheck="false" autocapitalize="off"></textarea>
@@ -64,6 +65,8 @@
          <label>Bus · ms<input type="number" id="importBus" value="7" min="2" max="21"></label>
          <button class="primary" id="findCredit">Find wrong credit</button>
         </div>
+        <div class="cpActions"><button id="discoverOrder">Find a failing order</button>
+          <span class="note">Try final receipts on up to 124 orders, shortest first. Keeps the line settings and trigger.</span></div>
         <details id="dynamics"><summary>Motion, network and phase</summary>
           <div id="extraSettings" class="cpSettings"></div>
           <label class="toggle"><input id="importLaw" type="checkbox"> Alternate motion and network dynamics</label>
@@ -72,6 +75,7 @@
       </section>
       <div class="cpActions" id="ticketProgress"><p role="status" id="intakeStatus"></p>
         <button id="stopCredit" hidden>Cancel</button></div>
+      <div id="orderEvidence" role="status" class="cpActions"></div>
       <div id="ticketResults" class="cpFlow" hidden></div>`;
     let block = null,
       map = null,
@@ -123,12 +127,13 @@
     }
     function busy(working) {
       $("stopCredit").hidden = !working;
-      $("findCredit").disabled = working || $("saveMap").disabled;
+      $("findCredit").disabled = $("discoverOrder").disabled = working || $("saveMap").disabled;
       $("probeMap").disabled = $("inferMap").disabled = working;
     }
     function invalidate() {
       epoch++;
       report = null;
+      $("orderEvidence").replaceChildren();
       $("ticketResults").hidden = true;
       $("ticketResults").replaceChildren();
       $("mapAdvice").replaceChildren();
@@ -225,7 +230,11 @@
         put("generatedCode", "Complete the binding to generate the adapter.");
         $("mapDetails").open = true;
       }
-      $("adapterFile").disabled = $("saveMap").disabled = $("findCredit").disabled = !ready;
+      $("adapterFile").disabled =
+        $("saveMap").disabled =
+        $("findCredit").disabled =
+        $("discoverOrder").disabled =
+          !ready;
       $("probeMap").hidden = ready;
     }
     function source(text, mapping = null, filename = "", reuse = true) {
@@ -258,6 +267,7 @@
       redraw();
     }
     const phase = {
+      orders: "Trying other work orders",
       search: "Trying receipt timings",
       reduce: "Reducing the order and interval",
       certify: "Checking shorter outages",
@@ -273,7 +283,15 @@
       };
       try {
         await tick("Compiling the controller locally…");
-        const doc = await operation((x) => tick(phase[x.step] + " · " + x.simulations + " simulations"));
+        const doc = await operation((x) =>
+          tick(
+            phase[x.step] +
+              (x.lot ? " · " + x.lot + " · " + x.orders + " / 124" : "") +
+              " · " +
+              x.simulations +
+              " simulations",
+          ),
+        );
         await tick("Tracing the credit and testing candidate edits…");
         if (doc.source !== block?.source || doc.mapping !== map) {
           source(doc.source, doc.mapping);
@@ -301,6 +319,23 @@
           update,
         ),
       );
+    }
+    async function discover() {
+      invalidate();
+      return run(async (update) => {
+        const { doc, log } = await CellOrders.search(
+          CellAdapter.setup(block.source, map),
+          { job: job(), kind: $("importFault").value },
+          update,
+        );
+        const download = action("Save order tests", () =>
+          save(block.name + "-orders.json", JSON.stringify(log, null, 2) + "\n"),
+        );
+        $("orderEvidence").replaceChildren(node("span", CellOrders.describe(log), "note"), download);
+        if (!doc) throw Error("Order search inconclusive. Review the tested windows.");
+        $("importLot").value = doc.request.job.lot;
+        return doc;
+      });
     }
     async function load(doc) {
       if (doc.format === "cellproof.signals.v1") {
@@ -356,6 +391,12 @@
       };
     }
     $("timerExample").onclick = () => useExample(2);
+    $("lateExample").onclick = () => {
+      const sample = CellData.importExamples[3];
+      source(sample.source, structuredClone(sample.mapping), sample.name + ".st", false);
+      settings({ ...CellData.defaults, ...sample.parameters }, "either");
+      return discover();
+    };
     $("unknownExample").onclick = () => {
       const example = CellData.importExamples[2];
       source(example.source, null, example.name + ".st", false);
@@ -387,7 +428,8 @@
       map = CellAdapter.propose(block);
       redraw();
     };
-    $("inferMap").onclick = async () => {
+    $("inferMap").onclick = () => inferMap(0);
+    async function inferMap(emptyScans) {
       const id = ++epoch;
       const box = $("inferenceReview"),
         analysis = CellInference;
@@ -496,6 +538,31 @@
         if (!current()) return;
         busy(false);
         box.replaceChildren(node("p", error.message, "bad"), action("Close", cancel));
+        if (error.unmatched) {
+          const row = node("div", null, "cpActions");
+          const count = node("select", null);
+          count.id = "startupCount";
+          count.setAttribute("aria-label", "Empty scans before measurement");
+          for (let n = 1; n <= 8; n++) {
+            const option = node("option", n + " empty scan" + (n === 1 ? "" : "s"));
+            option.value = String(n);
+            count.append(option);
+          }
+          count.value = String(Math.min(emptyScans + 1, 8));
+          const retry = action("Probe after startup", () => {
+            if (current()) return inferMap(+count.value);
+          });
+          retry.id = "retryStartup";
+          row.append(count, retry);
+          box.append(
+            node(
+              "p",
+              "If the first scans are for initialization, hold each contact pattern with both IDs at zero before probing. This changes only the wiring experiment.",
+              "note",
+            ),
+            row,
+          );
+        }
       }
       async function show(probe, settings) {
         if (!current()) return;
@@ -539,7 +606,13 @@
           node(
             "p",
             probe.scans.toLocaleString("en-US") +
-              " synthetic first scans · " +
+              (emptyScans
+                ? " images after " +
+                  emptyScans +
+                  " empty startup scan" +
+                  (emptyScans === 1 ? "" : "s") +
+                  " · "
+                : " synthetic first scans · ") +
               probe.maps.length +
               " maps fit the immediate sorting model · " +
               probe.count +
@@ -571,6 +644,23 @@
                   "bad",
                 ),
               );
+          }
+          if (levels.length === 1) {
+            const external = analysis.commandPins(block, maps);
+            if (external.length && external.length < maps.length) {
+              const pins = action("All five commands use VAR_OUTPUT", () => advance(external));
+              pins.id = "commandPins";
+              box.append(
+                pins,
+                node(
+                  "p",
+                  "Choose only if the belt, servo, grip, route and ticket commands all leave through declared outputs. Keeps " +
+                    external.length +
+                    " possible maps. Other readings may still be local.",
+                  "note",
+                ),
+              );
+            }
           }
           box.dataset.question = q.key;
           const prompt =
@@ -654,8 +744,17 @@
       $("mapAdvice").replaceChildren();
       try {
         const settings = job();
-        const probe = await analysis.infer(block, settings.scan, (n, total) =>
-          tick("Checking synthetic first scans · " + n + " / " + total),
+        const probe = await analysis.infer(
+          block,
+          settings.scan,
+          (n, total) =>
+            tick(
+              (emptyScans ? "Checking after startup · " : "Checking synthetic first scans · ") +
+                n +
+                " / " +
+                total,
+            ),
+          emptyScans,
         );
         if (!current()) return;
         const depths = Object.keys(analysis.prompts(probe.maps));
@@ -665,7 +764,7 @@
       } catch (error) {
         problem(error);
       }
-    };
+    }
     $("probeMap").onclick = async () => {
       $("inferenceReview").replaceChildren();
       const id = ++epoch;
@@ -711,6 +810,7 @@
       }
     };
     $("findCredit").onclick = search;
+    $("discoverOrder").onclick = discover;
     $("stopCredit").onclick = () => {
       epoch++;
       busy(false);

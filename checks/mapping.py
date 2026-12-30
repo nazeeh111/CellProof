@@ -91,7 +91,7 @@ def minimum_questions(probe):
                 parts[tie] |= 1 << j
         if all(parts):
             partitions.add(tuple(sorted(parts)))
-    if n > 512:
+    if n > 2048:
         return None
     seen = {}
 
@@ -123,7 +123,7 @@ def minimum_questions(probe):
     return {"worst_case": answer, "subsets": len(seen)}
 
 
-def first_scans(module):
+def first_scans(module, empty_scans=0):
     """Instantiate afresh for each input. Only the phase-5 predicate is specified."""
     checksum = sha256()
     count = 0
@@ -131,6 +131,8 @@ def first_scans(module):
         for part, receipt in itertools.product(range(7), repeat=2):
             x = [*bits, part, receipt]
             with Controller(module) as plc:
+                for _ in range(empty_scans):
+                    plc.scan([*bits, 0, 0])
                 y = plc.scan(x)
             y[8] = int(y[8] == 5)
             want = expected(bits, part, receipt)
@@ -213,14 +215,25 @@ def split(source, mapping, report):
     return {"histories": histories, "other_columns_and_events": observations, "verdicts": verdicts}
 
 
-def verify(path, signals):
+def verify(path, signals, empty_scans=0):
+    require(type(empty_scans) is int and 0 <= empty_scans <= 8, "Expected zero to eight empty scans")
     source = path.read_bytes().decode("utf-8")
     mapping = json.loads(signals.read_bytes())
     data = subprocess.check_output(
-        ["node", "tools/regression.mjs", "infer", path.resolve(), signals.resolve()], cwd=ROOT
+        [
+            "node",
+            "tools/regression.mjs",
+            "infer",
+            path.resolve(),
+            signals.resolve(),
+            "--empty-scans",
+            str(empty_scans),
+        ],
+        cwd=ROOT,
     )
     probe = json.loads(data)
     review = probe["review"]
+    require(probe.get("empty_scans", 0) == empty_scans, "Different synthetic prefix")
     require(review["matches"] == 1, "The reviewed map did not survive the first-scan inference")
     cases = (Case(lot="GRGR"), Case(lot="RGGR", mismatch=1))
     module = compile_mapped(source, mapping, 10)
@@ -238,7 +251,7 @@ def verify(path, signals):
     if review.get("comparison", {}).get("fields"):
         result["split"] = split(source, mapping, probe)
     result["optimum"] = minimum_questions(probe)
-    result["native"] = first_scans(module)
+    result["native"] = first_scans(module, empty_scans)
     return result
 
 
@@ -247,8 +260,15 @@ def main():
     parser.add_argument("source", type=Path, nargs="?")
     parser.add_argument("signals", type=Path, nargs="?")
     parser.add_argument("--compare", action="store_true", help="Check the archived project examples")
+    parser.add_argument(
+        "--empty-scans",
+        type=int,
+        choices=range(9),
+        default=0,
+        help="Empty synthetic scans before measuring each combination",
+    )
     args = parser.parse_args()
-    if args.compare and not (args.source or args.signals):
+    if args.compare and not (args.source or args.signals or args.empty_scans):
         for name in ("ParcelStation", "SortLane", "Weiche"):
             result = verify(
                 ROOT / "examples/independent" / f"{name}.st",
@@ -263,7 +283,7 @@ def main():
                 flush=True,
             )
     elif args.source and args.signals and not args.compare:
-        print(json.dumps(verify(args.source, args.signals), sort_keys=True, indent=2))
+        print(json.dumps(verify(args.source, args.signals, args.empty_scans), sort_keys=True, indent=2))
     else:
         parser.error("Choose a trusted source and its reviewed signal map, or --compare.")
 

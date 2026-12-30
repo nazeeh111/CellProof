@@ -9,7 +9,7 @@ import subprocess
 from pathlib import Path
 
 from cellproof.adapter import generate
-from cellproof.runtime import ROOT, digest, save
+from cellproof.runtime import ROOT, canonical, digest, save
 from checks.dropin import evaluate, read
 from checks.reserve import evaluate as challenge
 from checks.state_transfer import audit as transfer_state
@@ -90,6 +90,16 @@ def main(name, seed, out, additional):
         and verdict["first_change_ms"] == local["changed"][0],
         "Edited results disagree",
     )
+    # Keep the original, published timing report comparable byte for byte.
+    # Check the separate post-study panels before projecting that report.
+    baseline = verdict.pop("orders")
+    require(baseline["passed"] == baseline["total"] == 504, "Order sweep failed")
+    grade_report = {"comparison": verdict.pop("grade_context"), "verification": verdict.pop("grades")}
+    expected_grades = json.loads((FIXTURES / name / "grades.json").read_bytes())
+    require(
+        canonical(grade_report) == canonical(expected_grades), "Crossed grade and timing checks differ"
+    )
+    save(out / (name + "-grades.json"), grade_report)
     save(out / (name + "-native.json"), verdict)
     print(
         name, verdict["wrong_credit"], verdict["passed"], "local checks reproduced natively", flush=True

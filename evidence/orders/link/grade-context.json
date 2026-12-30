@@ -1,0 +1,299 @@
+{
+  "job": {
+    "faults": [
+      {
+        "kind": "link",
+        "at": 3819,
+        "span": 38
+      }
+    ],
+    "scan": 9,
+    "bus": 11,
+    "rx": 3,
+    "tx": 6,
+    "speed": 920,
+    "brake": 8,
+    "dwell": 32,
+    "cycle": 360,
+    "mismatch": 1,
+    "lot": "GGGRG",
+    "offset": 3
+  },
+  "signature": {
+    "kind": "link",
+    "ticket": 5,
+    "credited": 4,
+    "at": 3879,
+    "lag": {
+      "normal": 3825,
+      "observed": 3879,
+      "same_release": true,
+      "delay_ms": 54
+    }
+  },
+  "baseline": {
+    "releases": [
+      [
+        1,
+        659
+      ],
+      [
+        2,
+        1449
+      ],
+      [
+        3,
+        2218
+      ],
+      [
+        4,
+        3008
+      ],
+      [
+        5,
+        3807
+      ]
+    ],
+    "receipts": [
+      [
+        1,
+        675
+      ],
+      [
+        2,
+        1467
+      ],
+      [
+        3,
+        2232
+      ],
+      [
+        4,
+        3015
+      ],
+      [
+        5,
+        3825
+      ]
+    ],
+    "home": 3935
+  },
+  "exposure": {
+    "releases": [
+      [
+        1,
+        659
+      ],
+      [
+        2,
+        1449
+      ],
+      [
+        3,
+        2218
+      ],
+      [
+        4,
+        3008
+      ],
+      [
+        5,
+        3807
+      ]
+    ],
+    "receipts": [
+      [
+        1,
+        675
+      ],
+      [
+        2,
+        1467
+      ],
+      [
+        3,
+        2232
+      ],
+      [
+        4,
+        3015
+      ],
+      [
+        5,
+        3879
+      ]
+    ],
+    "home": 3962
+  },
+  "rows": [
+    {
+      "lot": "GGGGG",
+      "outcome": "pass",
+      "credited": 5
+    },
+    {
+      "lot": "GGGGR",
+      "outcome": "pass",
+      "credited": 5
+    },
+    {
+      "lot": "GGGRG",
+      "outcome": "same",
+      "credited": 4
+    },
+    {
+      "lot": "GGGRR",
+      "outcome": "same",
+      "credited": 4
+    },
+    {
+      "lot": "GGRGG",
+      "outcome": "pass",
+      "credited": 5
+    },
+    {
+      "lot": "GGRGR",
+      "outcome": "pass",
+      "credited": 5
+    },
+    {
+      "lot": "GGRRG",
+      "outcome": "same",
+      "credited": 4
+    },
+    {
+      "lot": "GGRRR",
+      "outcome": "same",
+      "credited": 4
+    },
+    {
+      "lot": "GRGGG",
+      "outcome": "pass",
+      "credited": 5
+    },
+    {
+      "lot": "GRGGR",
+      "outcome": "pass",
+      "credited": 5
+    },
+    {
+      "lot": "GRGRG",
+      "outcome": "same",
+      "credited": 4
+    },
+    {
+      "lot": "GRGRR",
+      "outcome": "same",
+      "credited": 4
+    },
+    {
+      "lot": "GRRGG",
+      "outcome": "pass",
+      "credited": 5
+    },
+    {
+      "lot": "GRRGR",
+      "outcome": "pass",
+      "credited": 5
+    },
+    {
+      "lot": "GRRRG",
+      "outcome": "same",
+      "credited": 4
+    },
+    {
+      "lot": "GRRRR",
+      "outcome": "same",
+      "credited": 4
+    },
+    {
+      "lot": "RGGGG",
+      "outcome": "pass",
+      "credited": 5
+    },
+    {
+      "lot": "RGGGR",
+      "outcome": "pass",
+      "credited": 5
+    },
+    {
+      "lot": "RGGRG",
+      "outcome": "same",
+      "credited": 4
+    },
+    {
+      "lot": "RGGRR",
+      "outcome": "same",
+      "credited": 4
+    },
+    {
+      "lot": "RGRGG",
+      "outcome": "pass",
+      "credited": 5
+    },
+    {
+      "lot": "RGRGR",
+      "outcome": "pass",
+      "credited": 5
+    },
+    {
+      "lot": "RGRRG",
+      "outcome": "same",
+      "credited": 4
+    },
+    {
+      "lot": "RGRRR",
+      "outcome": "same",
+      "credited": 4
+    },
+    {
+      "lot": "RRGGG",
+      "outcome": "pass",
+      "credited": 5
+    },
+    {
+      "lot": "RRGGR",
+      "outcome": "pass",
+      "credited": 5
+    },
+    {
+      "lot": "RRGRG",
+      "outcome": "same",
+      "credited": 4
+    },
+    {
+      "lot": "RRGRR",
+      "outcome": "same",
+      "credited": 4
+    },
+    {
+      "lot": "RRRGG",
+      "outcome": "pass",
+      "credited": 5
+    },
+    {
+      "lot": "RRRGR",
+      "outcome": "pass",
+      "credited": 5
+    },
+    {
+      "lot": "RRRRG",
+      "outcome": "same",
+      "credited": 4
+    },
+    {
+      "lot": "RRRRR",
+      "outcome": "same",
+      "credited": 4
+    }
+  ],
+  "matches": 16,
+  "passing": 16,
+  "other": 0,
+  "supports": [
+    "***R*"
+  ],
+  "minimum": 1,
+  "exact": true,
+  "nearest": "GGGGG"
+}

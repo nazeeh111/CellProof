@@ -1,0 +1,1019 @@
+{
+  "format": "cellproof.orders.v1",
+  "settings": {
+    "scan": 9,
+    "bus": 11,
+    "rx": 3,
+    "tx": 6,
+    "speed": 920,
+    "brake": 8,
+    "dwell": 32,
+    "cycle": 360,
+    "mismatch": 1,
+    "offset": 3
+  },
+  "kind": "link",
+  "healthy": 31,
+  "disturbances": 123,
+  "orders": [
+    {
+      "lot": "GG",
+      "healthy": true,
+      "tests": [
+        {
+          "kind": "link",
+          "at": 1450,
+          "span": 1,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 1450,
+          "span": 20,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 1450,
+          "span": 62,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 1450,
+          "span": 85,
+          "passed": true
+        }
+      ],
+      "release": 1449,
+      "visible": 1467
+    },
+    {
+      "lot": "GR",
+      "healthy": true,
+      "tests": [
+        {
+          "kind": "link",
+          "at": 1450,
+          "span": 1,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 1450,
+          "span": 20,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 1450,
+          "span": 62,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 1450,
+          "span": 85,
+          "passed": true
+        }
+      ],
+      "release": 1449,
+      "visible": 1467
+    },
+    {
+      "lot": "RG",
+      "healthy": true,
+      "tests": [
+        {
+          "kind": "link",
+          "at": 1450,
+          "span": 1,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 1450,
+          "span": 20,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 1450,
+          "span": 62,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 1450,
+          "span": 85,
+          "passed": true
+        }
+      ],
+      "release": 1449,
+      "visible": 1467
+    },
+    {
+      "lot": "RR",
+      "healthy": true,
+      "tests": [
+        {
+          "kind": "link",
+          "at": 1450,
+          "span": 1,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 1450,
+          "span": 20,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 1450,
+          "span": 62,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 1450,
+          "span": 85,
+          "passed": true
+        }
+      ],
+      "release": 1449,
+      "visible": 1467
+    },
+    {
+      "lot": "GGG",
+      "healthy": true,
+      "tests": [
+        {
+          "kind": "link",
+          "at": 2219,
+          "span": 1,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 2219,
+          "span": 20,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 2219,
+          "span": 62,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 2219,
+          "span": 85,
+          "passed": true
+        }
+      ],
+      "release": 2218,
+      "visible": 2232
+    },
+    {
+      "lot": "GGR",
+      "healthy": true,
+      "tests": [
+        {
+          "kind": "link",
+          "at": 2219,
+          "span": 1,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 2219,
+          "span": 20,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 2219,
+          "span": 62,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 2219,
+          "span": 85,
+          "passed": true
+        }
+      ],
+      "release": 2218,
+      "visible": 2232
+    },
+    {
+      "lot": "GRG",
+      "healthy": true,
+      "tests": [
+        {
+          "kind": "link",
+          "at": 2219,
+          "span": 1,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 2219,
+          "span": 20,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 2219,
+          "span": 62,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 2219,
+          "span": 85,
+          "passed": true
+        }
+      ],
+      "release": 2218,
+      "visible": 2232
+    },
+    {
+      "lot": "GRR",
+      "healthy": true,
+      "tests": [
+        {
+          "kind": "link",
+          "at": 2219,
+          "span": 1,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 2219,
+          "span": 20,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 2219,
+          "span": 62,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 2219,
+          "span": 85,
+          "passed": true
+        }
+      ],
+      "release": 2218,
+      "visible": 2232
+    },
+    {
+      "lot": "RGG",
+      "healthy": true,
+      "tests": [
+        {
+          "kind": "link",
+          "at": 2219,
+          "span": 1,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 2219,
+          "span": 20,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 2219,
+          "span": 62,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 2219,
+          "span": 85,
+          "passed": true
+        }
+      ],
+      "release": 2218,
+      "visible": 2232
+    },
+    {
+      "lot": "RGR",
+      "healthy": true,
+      "tests": [
+        {
+          "kind": "link",
+          "at": 2219,
+          "span": 1,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 2219,
+          "span": 20,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 2219,
+          "span": 62,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 2219,
+          "span": 85,
+          "passed": true
+        }
+      ],
+      "release": 2218,
+      "visible": 2232
+    },
+    {
+      "lot": "RRG",
+      "healthy": true,
+      "tests": [
+        {
+          "kind": "link",
+          "at": 2219,
+          "span": 1,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 2219,
+          "span": 20,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 2219,
+          "span": 62,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 2219,
+          "span": 85,
+          "passed": true
+        }
+      ],
+      "release": 2218,
+      "visible": 2232
+    },
+    {
+      "lot": "RRR",
+      "healthy": true,
+      "tests": [
+        {
+          "kind": "link",
+          "at": 2219,
+          "span": 1,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 2219,
+          "span": 20,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 2219,
+          "span": 62,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 2219,
+          "span": 85,
+          "passed": true
+        }
+      ],
+      "release": 2218,
+      "visible": 2232
+    },
+    {
+      "lot": "GGGG",
+      "healthy": true,
+      "tests": [
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 1,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 20,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 62,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 85,
+          "passed": true
+        }
+      ],
+      "release": 3008,
+      "visible": 3015
+    },
+    {
+      "lot": "GGGR",
+      "healthy": true,
+      "tests": [
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 1,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 20,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 62,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 85,
+          "passed": true
+        }
+      ],
+      "release": 3008,
+      "visible": 3015
+    },
+    {
+      "lot": "GGRG",
+      "healthy": true,
+      "tests": [
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 1,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 20,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 62,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 85,
+          "passed": true
+        }
+      ],
+      "release": 3008,
+      "visible": 3015
+    },
+    {
+      "lot": "GGRR",
+      "healthy": true,
+      "tests": [
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 1,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 20,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 62,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 85,
+          "passed": true
+        }
+      ],
+      "release": 3008,
+      "visible": 3015
+    },
+    {
+      "lot": "GRGG",
+      "healthy": true,
+      "tests": [
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 1,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 20,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 62,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 85,
+          "passed": true
+        }
+      ],
+      "release": 3008,
+      "visible": 3015
+    },
+    {
+      "lot": "GRGR",
+      "healthy": true,
+      "tests": [
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 1,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 20,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 62,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 85,
+          "passed": true
+        }
+      ],
+      "release": 3008,
+      "visible": 3015
+    },
+    {
+      "lot": "GRRG",
+      "healthy": true,
+      "tests": [
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 1,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 20,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 62,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 85,
+          "passed": true
+        }
+      ],
+      "release": 3008,
+      "visible": 3015
+    },
+    {
+      "lot": "GRRR",
+      "healthy": true,
+      "tests": [
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 1,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 20,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 62,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 85,
+          "passed": true
+        }
+      ],
+      "release": 3008,
+      "visible": 3015
+    },
+    {
+      "lot": "RGGG",
+      "healthy": true,
+      "tests": [
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 1,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 20,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 62,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 85,
+          "passed": true
+        }
+      ],
+      "release": 3008,
+      "visible": 3015
+    },
+    {
+      "lot": "RGGR",
+      "healthy": true,
+      "tests": [
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 1,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 20,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 62,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 85,
+          "passed": true
+        }
+      ],
+      "release": 3008,
+      "visible": 3015
+    },
+    {
+      "lot": "RGRG",
+      "healthy": true,
+      "tests": [
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 1,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 20,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 62,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 85,
+          "passed": true
+        }
+      ],
+      "release": 3008,
+      "visible": 3015
+    },
+    {
+      "lot": "RGRR",
+      "healthy": true,
+      "tests": [
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 1,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 20,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 62,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 85,
+          "passed": true
+        }
+      ],
+      "release": 3008,
+      "visible": 3015
+    },
+    {
+      "lot": "RRGG",
+      "healthy": true,
+      "tests": [
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 1,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 20,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 62,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 85,
+          "passed": true
+        }
+      ],
+      "release": 3008,
+      "visible": 3015
+    },
+    {
+      "lot": "RRGR",
+      "healthy": true,
+      "tests": [
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 1,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 20,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 62,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 85,
+          "passed": true
+        }
+      ],
+      "release": 3008,
+      "visible": 3015
+    },
+    {
+      "lot": "RRRG",
+      "healthy": true,
+      "tests": [
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 1,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 20,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 62,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 85,
+          "passed": true
+        }
+      ],
+      "release": 3008,
+      "visible": 3015
+    },
+    {
+      "lot": "RRRR",
+      "healthy": true,
+      "tests": [
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 1,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 20,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 62,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3009,
+          "span": 85,
+          "passed": true
+        }
+      ],
+      "release": 3008,
+      "visible": 3015
+    },
+    {
+      "lot": "GGGGG",
+      "healthy": true,
+      "tests": [
+        {
+          "kind": "link",
+          "at": 3808,
+          "span": 1,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3808,
+          "span": 20,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3808,
+          "span": 62,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3808,
+          "span": 85,
+          "passed": true
+        }
+      ],
+      "release": 3807,
+      "visible": 3825
+    },
+    {
+      "lot": "GGGGR",
+      "healthy": true,
+      "tests": [
+        {
+          "kind": "link",
+          "at": 3808,
+          "span": 1,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3808,
+          "span": 20,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3808,
+          "span": 62,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3808,
+          "span": 85,
+          "passed": true
+        }
+      ],
+      "release": 3807,
+      "visible": 3825
+    },
+    {
+      "lot": "GGGRG",
+      "healthy": true,
+      "tests": [
+        {
+          "kind": "link",
+          "at": 3808,
+          "span": 1,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3808,
+          "span": 20,
+          "passed": true
+        },
+        {
+          "kind": "link",
+          "at": 3808,
+          "span": 62,
+          "passed": false
+        }
+      ],
+      "release": 3807,
+      "visible": 3825
+    }
+  ],
+  "hit": {
+    "lot": "GGGRG",
+    "kind": "link",
+    "ticket": 5,
+    "credited": 4,
+    "at": 3888,
+    "lag": {
+      "normal": 3825,
+      "observed": 3888,
+      "same_release": true,
+      "delay_ms": 63
+    }
+  }
+}

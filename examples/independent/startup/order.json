@@ -1,0 +1,10 @@
+{
+  "bus": 11,
+  "lot": "GGRRGR",
+  "mismatch": 1,
+  "offset": 3,
+  "rx": 3,
+  "scan": 9,
+  "speed": 920,
+  "tx": 6
+}

@@ -1,0 +1,58 @@
+{
+  "ticket": 5,
+  "healthy_ms": 3825,
+  "incident_ms": 3879,
+  "private_words": 9,
+  "differences": 2,
+  "pairs": 0,
+  "tests": [
+    {
+      "changes": [
+        {
+          "field": "ACTIVERACK",
+          "healthy": 1,
+          "incident": 0
+        }
+      ],
+      "restore": {
+        "first_ms": null,
+        "changed_scans": 0,
+        "credited": 4,
+        "all_ids": false,
+        "other_outputs": true
+      },
+      "introduce": {
+        "first_ms": null,
+        "changed_scans": 0,
+        "credited": 5,
+        "all_ids": true,
+        "other_outputs": true
+      },
+      "bidirectional": false
+    },
+    {
+      "changes": [
+        {
+          "field": "INHIBITEDTICKS",
+          "healthy": 0,
+          "incident": 3
+        }
+      ],
+      "restore": {
+        "first_ms": 3879,
+        "changed_scans": 1,
+        "credited": 5,
+        "all_ids": true,
+        "other_outputs": true
+      },
+      "introduce": {
+        "first_ms": 3825,
+        "changed_scans": 1,
+        "credited": 4,
+        "all_ids": false,
+        "other_outputs": true
+      },
+      "bidirectional": true
+    }
+  ]
+}

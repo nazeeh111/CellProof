@@ -86,6 +86,15 @@
        </section>
       </div>
       <section class="panel inner">
+        <h2>Which grades matter at this timing?</h2>
+        <p id="gradeOutcome" class="summary"></p>
+        <p id="gradeContrast" class="note"></p><div id="gradeActions" class="cpActions"></div>
+        <details><summary>Review every order of this length</summary>
+          <p id="gradePatterns"></p>
+          <div id="gradeRows" class="cpScroll"></div>
+        </details>
+      </section>
+      <section class="panel inner">
         <h2>Which stored value carried the error?</h2>
         <p id="stateSummary" class="summary"></p>
         <p class="note" id="stateScope"></p>
@@ -158,7 +167,9 @@ node regression.mjs my-fix.st</pre>
       "Both finish with " +
         tally(a.final) +
         ". " +
-        (end[31] === doc.job.lot.length ? "Even the final ID is correct." : "The final ID is still wrong.") +
+        (end[31] === doc.job.lot.length
+          ? "Even the final ID is correct."
+          : "The final ID is still wrong.") +
         " The original violates the credit rule on " +
         a.mismatches.length +
         " scan" +
@@ -181,7 +192,8 @@ node regression.mjs my-fix.st</pre>
     }
     const range = $("seekCredit");
     range.max = String(original.rows.length - 1);
-    let chosen = i;
+    let chosen = i,
+      comparison = null;
     function seek(j) {
       chosen = Math.max(0, Math.min(j, original.rows.length - 1));
       range.value = String(chosen);
@@ -199,6 +211,7 @@ node regression.mjs my-fix.st</pre>
         ticket(r[31]),
       ];
       const rows = [vals("No fault", ctl), vals("Original", row)];
+      if (comparison) rows.push(vals(comparison.case.lot, comparison.rows[chosen]));
       if (approved) rows.push(vals("Edit", approved.rows[chosen]));
       table(
         $("compareCredit"),
@@ -358,7 +371,13 @@ node regression.mjs my-fix.st</pre>
               g.operands
                 .map(
                   (v) =>
-                    "   " + v.name + " = " + v.value + "  ·  " + (v.text ? v.text + " · " : "") + time(v.at),
+                    "   " +
+                    v.name +
+                    " = " +
+                    v.value +
+                    "  ·  " +
+                    (v.text ? v.text + " · " : "") +
+                    time(v.at),
                 )
                 .join("\n"),
           )
@@ -388,7 +407,9 @@ node regression.mjs my-fix.st</pre>
           ". " +
           analysis.differences +
           " differed. Each trial exchanges only observed values between new copies of the two recordings. Inputs and mapped outputs cannot be exchanged. " +
-          (analysis.pairs ? "All " + analysis.pairs + " pairs of differing values were also tested. " : "") +
+          (analysis.pairs
+            ? "All " + analysis.pairs + " pairs of differing values were also tested. "
+            : "") +
           (analysis.differences > 24 ? "Only the first 24 differences were tried. " : "") +
           (analysis.tests.some((t) => t.changes.length > 2)
             ? "Larger sets were tested through size " +
@@ -403,7 +424,10 @@ node regression.mjs my-fix.st</pre>
         put(
           "stateDirection",
           r.changes
-            .map((v) => v.field + "   " + v.healthy + " healthy   /   " + v.incident + " after interruption")
+            .map(
+              (v) =>
+                v.field + "   " + v.healthy + " healthy   /   " + v.incident + " after interruption",
+            )
             .join("\n"),
         );
         for (const [el, result, at, expected] of [
@@ -422,7 +446,9 @@ node regression.mjs my-fix.st</pre>
           b.append(
             node(
               "span",
-              (restore ? "Fault with healthy value" : "Control with interrupted value") + " · " + time(at),
+              (restore ? "Fault with healthy value" : "Control with interrupted value") +
+                " · " +
+                time(at),
             ),
             node("strong", "Credit " + ticket(result.credited)),
             node(
@@ -453,8 +479,13 @@ node regression.mjs my-fix.st</pre>
           "Matched input tapes with observed private values exchanged",
         );
       } else $("stateExchange").hidden = true;
-      $("saveParts").append(action("State comparisons", () => save(tag + "-state.json", json(analysis))));
-      put("stateCommand", "python3 -m checks.state_transfer " + tag + ".json --original " + originalName);
+      $("saveParts").append(
+        action("State comparisons", () => save(tag + "-state.json", json(analysis))),
+      );
+      put(
+        "stateCommand",
+        "python3 -m checks.state_transfer " + tag + ".json --original " + originalName,
+      );
     }
     try {
       showSwaps(CellCauses.transfer(doc));
@@ -477,7 +508,11 @@ node regression.mjs my-fix.st</pre>
       );
       for (const [name, count, detail] of stats) {
         const b = node("div", null);
-        b.append(node("span", name), node("strong", count + " / " + t.cells.length), node("small", detail));
+        b.append(
+          node("span", name),
+          node("strong", count + " / " + t.cells.length),
+          node("small", detail),
+        );
         $("laneTotals").append(b);
       }
       put(
@@ -510,6 +545,79 @@ node regression.mjs my-fix.st</pre>
       );
       $("saveParts").append(action("Timing results", () => save(tag + "-clocks.json", json(t))));
     }
+    const grades = CellTrial.gradeContext(doc);
+    const pattern = grades.supports[0];
+    const pins = [...pattern].flatMap((x, i) =>
+      x === "*" ? [] : ["ticket #" + (i + 1) + " is " + (x === "G" ? "good" : "reject")],
+    );
+    const condition = !pins.length
+      ? "Every order of this length reproduced the error."
+      : (grades.exact ? "The error appeared exactly when " : "One sufficient combination is when ") +
+        pins.join(" and ") +
+        ".";
+    put(
+      "gradeOutcome",
+      condition +
+        " " +
+        grades.matches +
+        " / " +
+        grades.rows.length +
+        " orders reproduced this credit at the same time.",
+    );
+    put(
+      "gradeContrast",
+      (grades.nearest ? "Compare " + doc.job.lot + " with " + grades.nearest + ", which passed. " : "") +
+        "Release, eligible receipt and return times must match the corresponding healthy and disturbed runs. " +
+        grades.other +
+        " orders were inconclusive.",
+    );
+    put(
+      "gradePatterns",
+      "Smallest patterns covering this failure · " +
+        grades.supports.join(" or ") +
+        ". An asterisk allows either grade. The comparison holds the recorded clocks and pulse fixed.",
+    );
+    function compareOrder(lot) {
+      comparison = lot ? CellTrial.check(doc.source, doc.mapping, { ...doc.job, lot }).trace : null;
+      seek(i);
+      $("compareCredit").scrollIntoView?.({ block: "center" });
+    }
+    const clearOrder = action("Remove comparison", () => {
+      compareOrder(null);
+      clearOrder.hidden = true;
+    });
+    clearOrder.hidden = true;
+    clearOrder.id = "clearOrder";
+    const compare = (label, lot) =>
+      action(label, () => {
+        compareOrder(lot);
+        clearOrder.hidden = false;
+      });
+    if (grades.nearest) {
+      const b = compare("Compare passing order " + grades.nearest, grades.nearest);
+      b.id = "passingOrder";
+      $("gradeActions").append(b);
+    }
+    $("gradeActions").append(clearOrder);
+    const outcomes = {
+      same: "Same wrong credit",
+      pass: "Passed",
+      control: "Control failed",
+      shifted: "Timing shifted",
+      other: "Other failure",
+      unavailable: "Could not execute",
+    };
+    table(
+      $("gradeRows"),
+      ["Order", "Credited ID", "Result"],
+      grades.rows.map((r) => [
+        r.lot === doc.job.lot || !["pass", "same"].includes(r.outcome) ? r.lot : compare(r.lot, r.lot),
+        r.credited ?? "—",
+        outcomes[r.outcome],
+      ]),
+      "All grade orders at the recorded timing",
+    );
+    $("saveParts").append(action("Grade comparison", () => save(tag + "-grades.json", json(grades))));
     function status(s, kind = "") {
       $("editStatus").hidden = false;
       $("editStatus").className = "cpResult " + kind;
@@ -519,7 +627,7 @@ node regression.mjs my-fix.st</pre>
       "testScope",
       "Replay the original " +
         original.rows.length +
-        " inputs and rerun the cell. Check the timing panel, then every order of one to six pieces with and without a final interruption under both plant laws. A stopped line fails.",
+        " inputs and rerun the cell. Check the timing panel, then every order of one to six pieces with and without a final interruption under both plant laws. Cross every grade order with the initial and reduced timing. A stopped line fails.",
     );
     function clearVerdict() {
       approved = null;
@@ -528,7 +636,7 @@ node regression.mjs my-fix.st</pre>
       $("editActions").replaceChildren();
     }
     function finish(source, r, label) {
-      const failed = r.tests.find((v) => !v.passed) || r.orders?.first;
+      const failed = r.tests.find((v) => !v.passed) || r.orders?.first || r.grades?.first;
       const tail = failed
         ? " First failure on " +
           failed.job.lot +
@@ -547,7 +655,10 @@ node regression.mjs my-fix.st</pre>
         r.total +
         " timing tests. " +
         (r.orders ? r.orders.passed + " / " + r.orders.total + " order checks. " : "") +
-        (r.motion ? "Motion and recorded inputs match. " : "The recorded motion, phase or inputs changed. ") +
+        (r.grades ? r.grades.passed + " / " + r.grades.total + " grade and timing combinations. " : "") +
+        (r.motion
+          ? "Motion and recorded inputs match. "
+          : "The recorded motion, phase or inputs changed. ") +
         (r.changed.length
           ? "First changed output at " + time(r.changed[0]) + "."
           : "All outputs are unchanged.") +
@@ -566,7 +677,7 @@ node regression.mjs my-fix.st</pre>
         $("editRows"),
         ["Order", "Law", "Scan / bus", "Fault · start + duration", "Home / limit", "Rules"],
         r.tests
-          .concat(r.orders?.tests || [])
+          .concat(r.orders?.tests || [], r.grades?.tests || [])
           .map((v) => [
             v.job.lot,
             v.job.mismatch ? "Alternate" : "Nominal",
@@ -590,7 +701,8 @@ node regression.mjs my-fix.st</pre>
         finish(src, r, label);
         return r;
       } catch (err) {
-        if (epoch === editing && canvas.isConnected) status("Cannot test this edit. " + err.message, "bad");
+        if (epoch === editing && canvas.isConnected)
+          status("Cannot test this edit. " + err.message, "bad");
       }
     }
     $("chooseEdit").onclick = () => $("editedFile").click();
@@ -626,7 +738,9 @@ node regression.mjs my-fix.st</pre>
           r.total +
           " local trials and all " +
           r.orders.total +
-          " order checks. It preserved the recorded movement. Review the edit before using it.",
+          " order checks, plus " +
+          r.grades.total +
+          " grade and timing combinations. It preserved the recorded movement. Review the edit before using it.",
       );
       $("proposalDiff").hidden = false;
       put("proposalDiff", proposal.patch);
@@ -637,7 +751,8 @@ node regression.mjs my-fix.st</pre>
       );
     } else put("proposalText", proposal?.reason || "No edit available for this trace.");
     renderTransfer(
-      proposal?.verdict?.transport || CellTrial.transfer(CellAdapter.setup(doc.source, doc.mapping), doc),
+      proposal?.verdict?.transport ||
+        CellTrial.transfer(CellAdapter.setup(doc.source, doc.mapping), doc),
     );
     return { check, save: saveHtml };
   }

@@ -1,0 +1,126 @@
+{
+  "constants": {
+    "W353": 0,
+    "W678": 1
+  },
+  "format": "cellproof.signals.v1",
+  "kind": "FUNCTION_BLOCK",
+  "pou": "FirstCycle",
+  "signals": {
+    "arm_ok": {
+      "invert": true,
+      "name": "W383",
+      "type": "BOOL"
+    },
+    "beam": {
+      "invert": true,
+      "name": "W910",
+      "type": "BOOL"
+    },
+    "booked": {
+      "invert": false,
+      "name": "W924",
+      "type": "INT"
+    },
+    "busy": {
+      "invert": false,
+      "name": "W870",
+      "type": "BOOL"
+    },
+    "conveyor": {
+      "invert": true,
+      "name": "W826",
+      "type": "BOOL"
+    },
+    "divert": {
+      "invert": false,
+      "name": "W170",
+      "type": "BOOL"
+    },
+    "drive_ok": {
+      "invert": true,
+      "name": "W458",
+      "type": "BOOL"
+    },
+    "good": {
+      "invert": false,
+      "name": "W730",
+      "type": "INT"
+    },
+    "image": {
+      "invert": false,
+      "name": "W384",
+      "type": "BOOL"
+    },
+    "jammed": {
+      "invert": false,
+      "name": "W977",
+      "type": "BOOL"
+    },
+    "moving": {
+      "invert": false,
+      "name": "W290",
+      "type": "BOOL"
+    },
+    "part": {
+      "invert": false,
+      "name": "W732",
+      "type": "INT"
+    },
+    "permit": {
+      "invert": true,
+      "name": "W935",
+      "type": "BOOL"
+    },
+    "phase": {
+      "invert": false,
+      "name": "W579",
+      "type": "INT"
+    },
+    "pick": {
+      "invert": true,
+      "name": "W884",
+      "type": "BOOL"
+    },
+    "receipt": {
+      "invert": false,
+      "name": "W301",
+      "type": "INT"
+    },
+    "receipt_reject": {
+      "invert": true,
+      "name": "W733",
+      "type": "BOOL"
+    },
+    "reject": {
+      "invert": false,
+      "name": "W460",
+      "type": "BOOL"
+    },
+    "scrap": {
+      "invert": false,
+      "name": "W277",
+      "type": "INT"
+    },
+    "seated": {
+      "invert": true,
+      "name": "W456",
+      "type": "BOOL"
+    },
+    "servo": {
+      "invert": false,
+      "name": "W182",
+      "type": "BOOL"
+    },
+    "ticket": {
+      "invert": false,
+      "name": "W549",
+      "type": "INT"
+    },
+    "valid": {
+      "invert": true,
+      "name": "W498",
+      "type": "BOOL"
+    }
+  }
+}

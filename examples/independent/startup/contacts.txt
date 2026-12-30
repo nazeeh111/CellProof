@@ -1,0 +1,24 @@
+permit  W935  active low
+valid  W498  active low
+beam  W910  active low
+seated  W456  active low
+moving  W290
+image  W384
+reject  W460
+drive_ok  W458  active low
+jammed  W977
+arm_ok  W383  active low
+busy  W870
+receipt_reject  W733  active low
+part  W732
+receipt  W301
+conveyor  W826  active low
+servo  W182
+pick  W884  active low
+divert  W170
+ticket  W549
+good  W730
+scrap  W277
+booked  W924
+phase  W579
+Automatic service contacts  W678=1 and W353=0

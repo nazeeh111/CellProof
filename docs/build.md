@@ -43,9 +43,12 @@ From the repository root, `make replay` bootstraps the two native dependencies u
 | make attribution-paper | Same as make paper | Recompute state explanations, intervention outcomes and timing tables before packaging |
 | make state-challenge | Node 22+ | Compare all 64 generated controller variants in two compilers against a Boolean oracle |
 | make restart-paper | Same as make paper | Build the state recovery article and compare its data with the raw records |
+| make order-demo | Node 18+ | Check startup probing, unknown orders, controls and acceptance at the recorded clocks |
+| make order-exports | Node 18+ | Recreate both fifth-item exports and the order evidence in a temporary directory, then compare bytes |
+| make order-checks | Node 18+ and the native toolchain | Run both targets above, recompile the startup profile, audit every trial and repeat the grade and timing study |
 | make mapping | Node 18+ | Infer 23 roles, enumerate tied bindings, verify the question bound and compare readings over complete native histories |
-| make ticket-demo | Node 22+ | Recompile imported examples, apply edits, check identity, source decisions and negative controls |
-| make ticket-exports | Node 22+ | Rebuild the three portable HTML and Node tests and evidence, then compare bytes |
+| make ticket-demo | Node 22+ | Recompile imported examples, run mapping and order demos, check identity, source decisions and negative controls |
+| make ticket-exports | Node 22+ | Rebuild the three original portable HTML and Node tests and evidence, then compare bytes |
 | make ticket-checks | None | Run 1,056 extra native comparisons and check a separate correction on the original tape |
 | make restart-demo | Node 22+ | Reproduce five minimized resets, apply each patch and check a communication outage |
 | make restart-proof | None | Enumerate the marker formulas through 64 and test the three six-part decoders in compiled code |

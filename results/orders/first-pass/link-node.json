@@ -1,0 +1,29 @@
+{
+  "accepted": true,
+  "correction": [
+    4,
+    1,
+    5
+  ],
+  "first_change_ms": 3879,
+  "first_failure": null,
+  "motion_unchanged": true,
+  "order_checks": {
+    "passed": 504,
+    "total": 504
+  },
+  "original": {
+    "at": 3879,
+    "credited": 4,
+    "kind": "link",
+    "lag": {
+      "delay_ms": 54,
+      "normal": 3825,
+      "observed": 3879,
+      "same_release": true
+    },
+    "ticket": 5
+  },
+  "passed": 162,
+  "total": 162
+}

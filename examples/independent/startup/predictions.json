@@ -1,0 +1,5 @@
+{
+  "Drawbridge": "Expect zero direct labels, 288 possible maps and 6 single-role choices with a unique credited field. The reset sweep should pass with the reviewed map.",
+  "FirstCycle": "Expect cold probing to abstain. The supplied map must still work for ordinary commissioning.",
+  "timing": "A pause or link gap covering three inhibited scans at the fifth receipt should credit item four for item five when the fourth went to reject. Earlier tickets and a good fourth item are controls. The new source should preserve all motion."
+}

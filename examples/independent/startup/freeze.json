@@ -1,0 +1,16 @@
+{
+  "inputs": {
+    "Drawbridge/Drawbridge.st": "44eaa85ec63c28e3c153f16b781de957fd7150934b40565e7bdda93df563517d",
+    "Drawbridge/engineer.st": "7583b41a608a95584e4ece05558e7d3474e26c4ca3ab5924ae633d5cf89b77bb",
+    "Drawbridge/map.json": "59c16ef7fd08e5f9e8894ccd31fc9cc1aa14307299e1c6f42fa5917efb7de6ed",
+    "FirstCycle/FirstCycle.st": "45b3b6872534b40b20b17a2e14486ccd7d217ffc8a3cca145321582030ef8016",
+    "FirstCycle/engineer.st": "449b66adf2cf9987e99d89399c2f0a7a30769cf70d164e99e52813db5220e4f0",
+    "FirstCycle/map.json": "b3dc564cd1456f6b1345cee1b6b84feffb213bb6d08343333739dafdddeb5629",
+    "contacts.txt": "d4dc17396a450cdd7fdf6398bc3e0b5fb3335c56ae54671e88ab36f9621454c4",
+    "draw.json": "faca2e77a238c4fb3e4a460c1c4596a90b5c746f89a41168a6324a92789a50a3",
+    "order.json": "6960de4c046999747e134e0dbbd3baa1ca0524a659b09cc31b31259d03d95925",
+    "predictions.json": "869fbf4151ba78c115823aea8438924a736c863b365d91dc47cd998a063526c9"
+  },
+  "revision": "9b97b3c5c9602e3c95a14aea5a1b60ecdae57879",
+  "seed": 1905687963
+}

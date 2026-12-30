@@ -253,8 +253,12 @@ restart-parity:
 restarts: restart-demo restart-proof restart-projects restart-process
 	$(PYTHON) -m checks.restart_archive experiments
 
-.PHONY: ticket-demo ticket-checks ticket-exports
-ticket-demo: bootstrap tcp
+.PHONY: ticket-demo ticket-checks ticket-exports mapping
+mapping: bootstrap
+	$(NODE) tests/inference.mjs
+	$(PYTHON) -m checks.mapping --compare
+
+ticket-demo: bootstrap tcp mapping
 	$(NODE) tests/imported.mjs
 	$(NODE) tests/ticket_controls.mjs
 	$(PYTHON) -m checks.imported --compare

@@ -21,6 +21,30 @@
   src: url(fonts/PlexMono-Regular.woff2) format("woff2");
   font-display: swap;
 }
+/* Only the studio has the import wizard. Standalone regressions
+   use the shared styles from the root variables onward. */
+#inferenceReview:not(:empty) {
+  margin: 12px 0 16px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+#inferenceReview h3 {
+  margin: 14px 0 6px;
+}
+#inferenceReview .cpTitle h3 {
+  margin: 0;
+}
+#inferenceReview select,
+#inferenceReview button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+#inferenceReview details {
+  margin-top: 12px;
+}
 :root {
   --ink: #152228;
   --dim: #516168;

@@ -22,7 +22,8 @@
         <div class="cpActions" id="examples"><span class="note">Try an example</span>
         <button id="parcelExample" class="text">Pause on receipt</button>
         <button id="laneExample" class="text">One-scan error after packet loss</button>
-        <button id="timerExample" class="text">Timer with saved map</button></div>
+        <button id="timerExample" class="text">Timer with saved map</button>
+        <button id="unknownExample" class="text">Unknown terminals</button></div>
        </div>
        <div id="pastePanel" hidden><label for="sourceText">Structured Text</label>
         <textarea id="sourceText" rows="10" spellcheck="false" autocapitalize="off"></textarea>
@@ -45,6 +46,10 @@
           <button id="saveMap">Save map</button><button id="adapterFile">Adapter C</button></div>
         </div>
         <details id="mapDetails"><summary>Review signal assignments</summary>
+          <div class="cpActions"><button id="inferMap">Infer from behavior</button>
+            <span class="note">No tag names needed. Probe a sorter with immediate grip and credit logic.</span></div>
+          <p id="terminalList" hidden class="note"><strong>Example terminal list</strong> · Normalmenge counts good pieces. Sperre inhibits operation. KeineDaten means stale data. BandFehler is a drive fault. Licht is the photoeye. Geprueft indicates a completed inspection. Wartung stays at 0. The panel reads Meldung.</p>
+          <div id="inferenceReview" role="status"></div>
           <p class="note">Map by meaning. Check polarity and units. Leave unused plant signals open. For extra declared inputs choose a constant. At the outputs an inverted idle flag means busy.</p>
           <div class="cpMap"><div><h3>Cell to PLC</h3><div id="bindInputs"></div></div>
             <div><h3>PLC to cell</h3><div id="bindOutputs"></div><div id="tieOff"></div></div></div>
@@ -119,7 +124,7 @@
     function busy(working) {
       $("stopCredit").hidden = !working;
       $("findCredit").disabled = working || $("saveMap").disabled;
-      $("probeMap").disabled = working;
+      $("probeMap").disabled = $("inferMap").disabled = working;
     }
     function invalidate() {
       epoch++;
@@ -127,6 +132,7 @@
       $("ticketResults").hidden = true;
       $("ticketResults").replaceChildren();
       $("mapAdvice").replaceChildren();
+      $("inferenceReview").replaceChildren();
       message("");
       busy(false);
     }
@@ -234,6 +240,7 @@
           reused = true;
         } catch {}
       }
+      $("terminalList").hidden = true;
       block = parsed;
       map = next || CellAdapter.propose(block);
       $("pastePanel").hidden = true;
@@ -273,7 +280,10 @@
           settings(doc.request.job, doc.request.kind);
         }
         report = CellReceipt.review($("ticketResults"), doc, save);
-        message("Reproduced on " + doc.original.rows.length + " scans. The healthy control passes.", "ok");
+        message(
+          "Reproduced on " + doc.original.rows.length + " scans. The healthy control passes.",
+          "ok",
+        );
         $("ticketResults").scrollIntoView?.({ block: "start" });
         return doc;
       } catch (err) {
@@ -323,7 +333,10 @@
         example.name + ".st",
         false,
       );
-      settings({ ...CellData.defaults, lot: index === 2 ? "GRGRR" : "GRGR" }, index === 1 ? "link" : "pause");
+      settings(
+        { ...CellData.defaults, lot: index === 2 ? "GRGRR" : "GRGR" },
+        index === 1 ? "link" : "pause",
+      );
       return search();
     }
     for (const id of ["sourceFile", "mapFile", "ticketFile"]) {
@@ -343,6 +356,14 @@
       };
     }
     $("timerExample").onclick = () => useExample(2);
+    $("unknownExample").onclick = () => {
+      const example = CellData.importExamples[2];
+      source(example.source, null, example.name + ".st", false);
+      settings({ ...CellData.defaults, lot: "GRGR" }, "pause");
+      $("mapDetails").open = true;
+      $("terminalList").hidden = false;
+      return $("inferMap").onclick();
+    };
     $("chooseSource").onclick = () => $("sourceFile").click();
     $("openTicket").onclick = () => $("ticketFile").click();
     $("pasteSource").onclick = () => {
@@ -366,7 +387,287 @@
       map = CellAdapter.propose(block);
       redraw();
     };
+    $("inferMap").onclick = async () => {
+      const id = ++epoch;
+      const box = $("inferenceReview"),
+        analysis = CellInference;
+      const levels = [];
+      const current = () => id === epoch;
+      const tick = async (s) => {
+        if (!current()) throw Error("Cancelled.");
+        box.replaceChildren(
+          node("p", s),
+          action("Cancel", () => $("stopCredit").click()),
+        );
+        await wait();
+        if (!current()) throw Error("Cancelled.");
+      };
+      const cancel = () => {
+        if (!current()) return;
+        epoch++;
+        box.replaceChildren();
+        busy(false);
+      };
+      function trace(w) {
+        if (!w) return;
+        if (!w.fields.length) {
+          box.append(
+            node(
+              "p",
+              "The fields agreed at the observed credits in " +
+                w.runs +
+                " short runs. Other histories can differ.",
+              "note",
+            ),
+          );
+          return;
+        }
+        const f = w.job.faults[0];
+        const what = !f
+          ? "Undisturbed order"
+          : f.span + " ms " + (f.kind === "pause" ? "pause" : "link gap") + " at " + f.at + " ms";
+        const view = node("div", null, "cpScroll");
+        box.append(
+          node("h3", "Same inputs, different credited IDs"),
+          node(
+            "p",
+            what +
+              ". Ticket #" +
+              w.ticket +
+              " reached the " +
+              (w.bin === "G" ? "good" : "reject") +
+              " tray at " +
+              w.deposit +
+              " ms. Compare the credit at " +
+              w.at +
+              " ms.",
+          ),
+          view,
+        );
+        CellReceipt.table(
+          view,
+          ["Field", "Prior scan", "At credit", "Next scan"],
+          w.fields.map((v) => [v.name, v.before ?? "—", v.value, v.after ?? "—"]),
+          "Candidate ticket fields on the same scan history",
+        );
+        box.append(
+          node(
+            "p",
+            "Use the field the downstream system actually reads. Choosing another one can hide a wrong credit.",
+            "note",
+          ),
+        );
+      }
+      function preview(match) {
+        const agreed = analysis.summary(match);
+        const details = node("details", null),
+          view = node("div", null, "cpScroll");
+        const rows = CellAdapter.roles
+          .filter((r) => agreed.fixed[r.key])
+          .map((r) => {
+            const v = agreed.fixed[r.key],
+              old = map.signals[r.key];
+            return [r.label, analysis.describe(v), old ? analysis.describe(old) : "—"];
+          });
+        const count = rows.length;
+        for (const [key, value] of Object.entries(match[0].constants))
+          if (match.every((m) => Object.hasOwn(m.constants, key) && m.constants[key] === value))
+            rows.push([
+              key,
+              "Constant " + value,
+              Object.hasOwn(map.constants, key) ? String(map.constants[key]) : "—",
+            ]);
+        details.append(
+          node(
+            "summary",
+            count + " of 23 signals in common" + (rows.length > count ? " · includes fixed inputs" : ""),
+          ),
+          view,
+        );
+        CellReceipt.table(
+          view,
+          ["Meaning", "Proposed", "Current"],
+          rows,
+          "Common choices before applying a map",
+        );
+        box.append(details);
+      }
+      function problem(error) {
+        if (!current()) return;
+        busy(false);
+        box.replaceChildren(node("p", error.message, "bad"), action("Close", cancel));
+      }
+      async function show(probe, settings) {
+        if (!current()) return;
+        const { maps, history } = levels.at(-1);
+        const q = analysis.question(maps, levels.at(-1).preferred);
+        let evidence = history;
+        busy(true);
+        if (q?.key === "booked" && !evidence) {
+          try {
+            evidence = await analysis.distinguish(
+              block,
+              maps,
+              settings,
+              (n) => tick("Comparing potential credit fields on recording " + n + "…"),
+              $("importFault").value,
+            );
+          } catch (error) {
+            if (!current()) return;
+            evidence = { error: error.message };
+          }
+        }
+        if (!current()) return;
+        busy(false);
+        const back = node("div", null, "cpActions");
+        if (levels.length > 1)
+          back.append(
+            action("Back", () => {
+              if (!current()) return;
+              levels.pop();
+              return show(probe, settings).catch(problem);
+            }),
+          );
+        back.append(action("Close", cancel));
+        const title = node("div", null, "cpTitle");
+        title.append(
+          node("h3", maps.length === 1 ? "Review the proposed map" : maps.length + " possible maps"),
+          back,
+        );
+        box.replaceChildren(
+          title,
+          node(
+            "p",
+            probe.scans.toLocaleString("en-US") +
+              " synthetic first scans · " +
+              probe.maps.length +
+              " maps fit the immediate sorting model · " +
+              probe.count +
+              " choices from scratch. Your map stays in place until you apply a proposal.",
+            "note",
+          ),
+        );
+        const advance = (selected) => {
+          if (!current()) return;
+          levels.push({ maps: selected, history: evidence });
+          return show(probe, settings).catch(problem);
+        };
+        if (evidence?.error) box.append(node("p", evidence.error, "bad"));
+        else trace(evidence);
+        const buttons = node("div", null, "cpActions");
+        if (q) {
+          if (
+            levels.length === 1 &&
+            (Object.keys(map.signals).length || Object.keys(map.constants).length)
+          ) {
+            const match = analysis.retain(maps, map, true);
+            if (match.length && match.length < maps.length)
+              box.append(action("Keep current choices except credited ID", () => advance(match)));
+            if (!match.length)
+              box.append(
+                node(
+                  "p",
+                  "The other current assignments conflict with every match. Review the probe assumptions and terminal list before changing anything.",
+                  "bad",
+                ),
+              );
+          }
+          box.dataset.question = q.key;
+          const prompt =
+            q.key === "booked"
+              ? "Which field records the credit?"
+              : q.key === "constant"
+                ? "Which fixed value should " + q.label + " receive?"
+                : "Which terminal means “" + q.label + "”?";
+          const ask = node("div", null, "cpTitle");
+          ask.append(node("h3", prompt));
+          // Let someone who knows the complementary contact (for
+          // example reject instead of good) answer in their own terms.
+          const alternatives = Object.keys(analysis.summary(maps).uncertain).filter(
+            (k) => k !== "booked" && k !== q.key,
+          );
+          if (alternatives.length) {
+            const other = node("select", null);
+            other.id = "chooseMeaning";
+            other.setAttribute("aria-label", "Answer a different signal");
+            const label = node("option", "I know a different signal");
+            label.value = "";
+            other.append(label);
+            for (const k of alternatives) {
+              const opt = node("option", CellAdapter.roles.find((r) => r.key === k).label);
+              opt.value = k;
+              other.append(opt);
+            }
+            other.onchange = () => {
+              if (!current() || !other.value) return;
+              levels.at(-1).preferred = other.value;
+              return show(probe, settings).catch(problem);
+            };
+            ask.append(other);
+          }
+          box.append(ask);
+          for (const choice of q.options)
+            buttons.append(action(choice.text, () => advance(choice.maps)));
+          box.append(
+            buttons,
+            node(
+              "p",
+              "Check the actual signal list. Inverted means a zero represents an active signal.",
+              "note",
+            ),
+          );
+          preview(maps);
+        } else {
+          box.dataset.question = "review";
+          const controls = analysis.control(block, maps[0], settings);
+          preview(maps);
+          box.querySelector("details").open = true;
+          if (controls.every((c) => c.passed)) {
+            box.append(
+              node(
+                "p",
+                "Two undisturbed orders passed on different plant models. Confirm all assignments, including constants and polarity.",
+                "ok",
+              ),
+            );
+            const accept = action("Apply reviewed map", () => {
+              if (!current()) return;
+              map = JSON.parse(JSON.stringify(maps[0]));
+              redraw();
+              $("mapDetails").open = false;
+              message("Reviewed map applied. Save it for reuse or find a wrong credit.", "ok");
+            });
+            accept.id = "applyInferred";
+            accept.className = "primary";
+            box.append(accept);
+          } else
+            box.append(
+              node(
+                "p",
+                "A healthy control failed. Review the wiring or controller. No map was applied.",
+                "bad",
+              ),
+            );
+        }
+      }
+      busy(true);
+      $("mapAdvice").replaceChildren();
+      try {
+        const settings = job();
+        const probe = await analysis.infer(block, settings.scan, (n, total) =>
+          tick("Checking synthetic first scans · " + n + " / " + total),
+        );
+        if (!current()) return;
+        const depths = Object.keys(analysis.prompts(probe.maps));
+        probe.count = depths.length === 1 ? depths[0] : depths[0] + " to " + depths.at(-1);
+        levels.push({ maps: probe.maps, history: null });
+        await show(probe, settings);
+      } catch (error) {
+        problem(error);
+      }
+    };
     $("probeMap").onclick = async () => {
+      $("inferenceReview").replaceChildren();
       const id = ++epoch;
       busy(true);
       const e = $("mapAdvice");
@@ -414,6 +715,7 @@
       epoch++;
       busy(false);
       message("Test cancelled.");
+      $("inferenceReview").replaceChildren();
       $("mapAdvice").replaceChildren();
     };
     for (const field of root.querySelectorAll("#dynamics input,.cpSettings input,#importFault"))

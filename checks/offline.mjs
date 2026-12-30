@@ -46,14 +46,16 @@ Object.defineProperty(select, "value", {
 });
 Object.defineProperty($("params"), "elements", {
   get() {
-    return Object.fromEntries([...this.querySelectorAll("[name]")].map((e) => [e.getAttribute("name"), e]));
+    return Object.fromEntries(
+      [...this.querySelectorAll("[name]")].map((e) => [e.getAttribute("name"), e]),
+    );
   },
 });
 const vm = require("node:vm");
 const crypto = require("node:crypto");
 const assert = require("node:assert/strict");
 const files = [...html.matchAll(/<script>([^]*?)<\/script>/g)];
-assert.equal(files.length, 16);
+assert.equal(files.length, 17);
 for (const [, s] of files) {
   const hash = crypto.createHash("sha256").update(s).digest("base64");
   assert(html.includes("'sha256-" + hash + "'"));
@@ -203,7 +205,9 @@ const buttons = Array.from(document.querySelectorAll("#incidentList button"));
 buttons[1].click();
 lab();
 await gridReady();
-const loss = CellData.comparisons.cases.beam.findIndex((d) => d[0] === 1215 && d[2] === 120 && d[3] === 15);
+const loss = CellData.comparisons.cases.beam.findIndex(
+  (d) => d[0] === 1215 && d[2] === 120 && d[3] === 15,
+);
 assert(loss >= 0);
 $("studyCase").value = String(loss);
 $("studyCase").onchange();
@@ -322,6 +326,83 @@ assert($("ticketResults").hidden);
 await upload("file", "ticket.html", Buffer.from(CellTrial.portable(packet)));
 assert.match($("creditHeadline").textContent, /Ticket #2 landed/);
 assert.equal($("file").value, "");
+// Infer the opaque timer wiring from a bare file. The terminal list is
+// supplied by the human in this test, never passed into the probe.
+await upload("sourceFile", "foreign.st", sample("Weiche"));
+assert($("findCredit").disabled);
+assert.match($("mapTitle").textContent, /0 of 23/);
+const panel = $("inferenceReview");
+const choose = async (label) => {
+  const button = Array.from(panel.querySelectorAll("button")).find((b) => b.textContent === label);
+  assert(button, label + " · " + panel.textContent.slice(-900));
+  await button.onclick();
+};
+const aborted = $("inferMap").onclick();
+$("stopCredit").click();
+await aborted;
+assert.equal(panel.textContent, "");
+assert($("findCredit").disabled);
+await $("unknownExample").onclick();
+assert(!$("terminalList").hidden);
+assert.match($("mapTitle").textContent, /0 of 23/);
+assert.match(panel.textContent, /432 possible maps/);
+assert.match(panel.textContent, /12 of 23 signals in common/);
+assert.match(panel.textContent, /7 choices from scratch/);
+$("chooseMeaning").value = "scrap";
+await $("chooseMeaning").onchange();
+assert.equal(panel.dataset.question, "scrap");
+await choose("Restmenge");
+await choose("Back");
+assert.equal(panel.dataset.question, "scrap");
+$("chooseMeaning").value = "good";
+await $("chooseMeaning").onchange();
+await choose("Normalmenge");
+await choose("Back");
+assert.equal(panel.dataset.question, "good");
+for (const label of [
+  "Normalmenge",
+  "Sperre · inverted",
+  "KeineDaten · inverted",
+  "BandFehler · inverted",
+  "Licht",
+  "Geprueft",
+])
+  await choose(label);
+assert.equal(panel.dataset.question, "booked");
+assert.match(panel.textContent, /Same inputs, different credited IDs/);
+assert.match(panel.textContent, /Meldung223/);
+assert.match(panel.textContent, /Laufend233/);
+assert($("findCredit").disabled);
+await choose("Meldung");
+assert.equal(panel.dataset.question, "review");
+assert.match(panel.textContent, /WartungConstant 0/);
+assert.match(panel.textContent, /Two undisturbed orders passed/);
+assert($("findCredit").disabled);
+$("applyInferred").click();
+assert(!$("findCredit").disabled);
+assert.equal($("bind-booked").value, "MELDUNG");
+assert.match($("generatedCode").textContent, /WARTUNG.value = 0/);
+const probed = await $("findCredit").onclick();
+assert(probed, $("intakeStatus").textContent);
+assert.equal(probed.signature.ticket, 3);
+assert.equal(probed.signature.credited, 2);
+assert.deepEqual(
+  JSON.parse(JSON.stringify(probed.mapping)),
+  JSON.parse(fs.readFileSync("examples/independent/Weiche-signals.json", "utf8")),
+);
+await upload("sourceFile", "copy.st", sample("Weiche"));
+assert($("terminalList").hidden);
+assert.match($("sourceDetail").textContent, /Reused signal map/);
+await $("inferMap").onclick();
+await choose("Keep current choices except credited ID");
+assert.equal(panel.dataset.question, "booked");
+await choose("Close");
+assert.equal($("bind-booked").value, "MELDUNG");
+assert.equal(panel.textContent, "");
+console.log(
+  "Opaque first-scan inference, deliberate choices, disagreement, application, failure and map reuse passed",
+);
+
 await upload("file", "alternate.st", sample("SortLane"));
 assert.match($("sourceHeading").textContent, /SortLane/);
 const demo = await $("laneExample").onclick();
@@ -381,7 +462,11 @@ async function portableTest(packet, valid) {
     assert(html.includes("'sha256-" + crypto.createHash("sha256").update(js).digest("base64") + "'"));
     vm.runInContext(js, context);
   }
-  for (let j = 0; j < 5000 && !get("testStart").hidden && !get("testStart").classList.contains("bad"); j++)
+  for (
+    let j = 0;
+    j < 5000 && !get("testStart").hidden && !get("testStart").classList.contains("bad");
+    j++
+  )
     await new Promise((resolve) => setTimeout(resolve, 10));
   const msg = get("testStart").textContent;
   if (!valid) {

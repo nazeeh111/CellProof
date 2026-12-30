@@ -6,7 +6,11 @@ The article separates three tests. It asks whether a timing change reproduces th
 
 Use `make state-challenge` for the two compiler runs. The [data check](../../tools/attribution_data.py) independently enumerates complementary truth-table entries, verifies all minimum sets and recomputes the tables. Run `make attribution-paper` to produce the two-file archive, compile the extracted copy three times and render all pages. The paper is prepared for submission. It has not been submitted or peer reviewed.
 
+The later [mapping experiment](../../docs/mapping.md) uses the same three programs. It removes name hints, enumerates the complete assignment relation and checks all default question branches. Run `make mapping` to replay the independent minimum-depth calculation, the 200,704 native reset scans per reviewed map and the disputed readings. The result is retrospective and limited to the stated terminal questions.
+
 ## Reference checks
+
+- [Mohnke and Malik](https://www.sciencedirect.com/science/article/pii/016792609390041A) treat Boolean comparison with unknown permutations and input polarities. The first-scan experiment adds integer forwarding, multiple outputs and a choice of observed field.
 
 - The [Saarland publication record](https://www.st.cs.uni-saarland.de/papers/fse2002/) describes intervention on state differences across a passing and a failing execution. We do not claim to have invented state substitution.
 - [Zeller and Hildebrandt](https://www.st.cs.uni-saarland.de/publications/details/zeller-tse-2002/) describe reduction of failure-inducing inputs. The implemented neighborhoods for timing and workpieces have their own limits.

@@ -6,9 +6,10 @@ from collections import Counter
 from itertools import combinations
 
 from cellproof.cases import ROOT
-from cellproof.runtime import digest
+from cellproof.runtime import canonical, digest
 from checks.audit import EXPECTED
 from checks.imported import frozen
+from checks.mapping import minimum_questions
 from checks.verify import require
 
 ARCHIVE = ROOT / "results/state"
@@ -89,9 +90,113 @@ def macro(name, rows):
     return "\\newcommand{\\" + name + "}{%\n" + "\\\\\n".join(rows) + "\\\\%\n}\n"
 
 
+def mapping_rows(key, label, doc):
+    """Check the whole signed permutation family and the question bound."""
+    data = read(ROOT / "results/mapping" / (key + ".json"))
+    raw = data["inference"]
+    known = doc["mapping"]
+    expected = known["signals"]
+    require(
+        data["source_sha256"] == digest(doc["source"])
+        and data["mapping_sha256"] == digest(canonical(known)),
+        "Wrong source or reviewed map for the terminal experiment",
+    )
+    q = minimum_questions(raw)
+    require(q and q == data["optimum"], "Question bound changed")
+    g = 2 + len(known["constants"])
+    total = g * (g - 1) * 2 * 6 * 2 * 3
+    require(
+        raw["total"] == total and len(raw["fixed"]) == 12 and raw["first_scans"] == 2 ** (12 + g),
+        "Unexpected first-scan model",
+    )
+    require(
+        q["worst_case"] == g + 4 and raw["default_questions"] == {str(g + 4): total},
+        "Default questions and worst-case optimum differ",
+    )
+    require(all(expected[k] == v for k, v in raw["fixed"].items()), "Wrong common assignment")
+    table = raw["joint"]
+    review = raw["review"]
+    readings = review["possible_credits"]
+    require(
+        review["matches"] == 1
+        and len(set(readings)) == 3
+        and set(readings) == {v["name"] for v in raw["uncertain"]["booked"]},
+        "Missing alternative field",
+    )
+    negative = {"moving", "jammed"}
+
+    def signed(s, keys):
+        return [(s[k]["name"], s[k]["invert"] ^ (k in negative)) for k in keys]
+
+    def factors(s, c):
+        gates = signed(s, ("permit", "valid")) + [(k, not v) for k, v in c.items()]
+        return [
+            sorted(gates),
+            sorted(signed(s, ("drive_ok", "jammed"))),
+            sorted(signed(s, ("beam", "image", "moving"))),
+        ]
+
+    truth = factors(expected, known["constants"])
+    actual = set()
+    for row in table["rows"]:
+        s = {
+            **raw["fixed"],
+            **{k: raw["uncertain"][k][i] for k, i in zip(table["roles"], row[:-1], strict=True)},
+        }
+        c = table["constants"][row[-1]]
+        require(factors(s, c) == truth, "Invented contact permutation")
+        swap = s["good"] != expected["good"]
+        require(
+            s["good"] == expected["scrap" if swap else "good"]
+            and s["scrap"] == expected["good" if swap else "scrap"]
+            and s["receipt_reject"]
+            == dict(expected["receipt_reject"], invert=expected["receipt_reject"]["invert"] ^ swap),
+            "Uncoupled tray assignments",
+        )
+        require(s["booked"]["name"] in readings and not s["booked"]["invert"], "Invalid reading")
+        actual.add(canonical([c, [(k, v["name"], v["invert"]) for k, v in sorted(s.items())]]))
+    require(len(actual) == total, "Missing unique assignment")
+    require(
+        data["native"]["inputs"] == 4096 * 49
+        and data["native"]["normalized_table_sha256"]
+        == "298a30fd2aa3e431134a2626d8a1610d708ec1d62e9bd0b5a95f972bc53137a7",
+        "Wrong normalized reset table",
+    )
+    observed = review["comparison"]
+    f = observed["job"]["faults"][0]
+    require(
+        observed["job"]["lot"] == "GRGR"
+        and f["kind"] == "pause"
+        and all(v["passed"] for v in review["controls"])
+        and len(review["controls"]) == 2,
+        "Incorrect control or comparison",
+    )
+    selected = expected["booked"]["name"]
+    values = {item["name"]: item["value"] for item in observed["fields"]}
+    require(
+        set(values) == set(data["split"]["histories"]) == set(readings)
+        and observed["ticket"] == values[selected] + 1,
+        "Missing disagreement",
+    )
+    for name in readings:
+        require(
+            data["split"]["verdicts"][name]
+            == dict(passed=name != selected, rules=[] if name != selected else ["A04"])
+            and values[name] == observed["ticket"] - (name == selected),
+            "Changed verdict or incorrect reading",
+        )
+    return (
+        f"{label} & {g} & {raw['first_scans']:,} & {total} & {q['subsets']:,} & {g + 4}",
+        f"{label} & {f['at']:,} & {f['span']} & {observed['at']:,} & {observed['ticket']} & "
+        f"{values[selected]} & {observed['ticket']}, {observed['ticket']}",
+    )
+
+
 def numeric_tables():
     sizes, directions = cases()
     meta = frozen()
+    contacts = []
+    observations = []
     event_rows = []
     timing_rows = []
     holdout = []
@@ -99,6 +204,9 @@ def numeric_tables():
     for key, label in zip(names, ("Cached", "One scan", "Timed"), strict=True):
         base = EXAMPLES / key
         doc = read(base / "record.json")
+        contacts_row, observed_row = mapping_rows(key, label, doc)
+        contacts.append(contacts_row)
+        observations.append(observed_row)
         data = read(base / "state.json")
         source = (ROOT / "examples/independent" / (key + ".st")).read_bytes()
         require(doc["source"].encode() == source, "Original source changed")
@@ -177,6 +285,8 @@ def numeric_tables():
         + macro("ExampleRows", event_rows)
         + macro("TimingRows", timing_rows)
         + macro("PanelRows", holdout)
+        + macro("WiringRows", contacts)
+        + macro("ReadingRows", observations)
         + macro(
             "SizeRows",
             [f"{n} & {sizes[n]} & {sum(sizes[k] for k in sizes if k <= n)}" for n in range(1, 4)],

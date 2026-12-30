@@ -25,6 +25,14 @@ node output/regressions/SortLane-link.mjs examples/independent/SortLaneFixed.st
 
 The three new [example controllers](examples/independent) were written for this project. Their names, layouts and logic differ from the original library. One uses a private booking field, an on-delay timer, a rising edge and four inverted contacts. Their frozen edits passed 1,056 [additional native comparisons](results/imported), including 72 runs on a separately implemented conveyor. These are targeted simulations. The [import guide](docs/import.md) describes the supported language subset, signal contract and limits of the evidence.
 
+## What if the tags are unfamiliar?
+
+Choose **Import ST → Unknown terminals**. Start with no assignments and use the example terminal list. The studio finds 432 possible maps from 32,768 synthetic first scans. Twelve of the 23 roles agree across every map. Seven answers identify the rest. You can answer a different signal if you know the reject counter but have no label for the good counter.
+
+The last choice matters. At 1,900 ms the timer example increments the correct tray for item 3. Its panel field reads **2**. Both other plausible fields read **3**, and monitoring either of them makes the same faulty run pass. Compare all three before applying the map. Review the [terminal walkthrough](docs/mapping.md), [independent native results](results/mapping) and [question bound](output/pdf/receipt-attribution.pdf).
+
+For your own block, expand **Review signal assignments → Infer from behavior**. The shortcut assumes an immediate response on startup. Ordinary mapping remains available for other supported programs.
+
 ## Which stored value carried the error?
 
 Choose **My controller → Same signals, different causes**. All four programs show the same one-scan mistake, even though the smallest set of internal values that can move the mistake differs. Try Logic C for three interacting values, then Logic D for two equally small explanations.
@@ -165,7 +173,7 @@ For any accepted row, [extract its replay and patch](docs/experiments.md#reading
 | Which testing policies find a verified repair under matched budgets? | [Discovery](output/pdf/timing-repair.pdf) | [Source](output/timing-repair-arxiv.zip) | [Campaigns](docs/experiments.md) |
 | Which failures recur after motion and clocks change? | [Sensor replay](output/pdf/sensor-replay.pdf) | [Source](output/sensor-replay-arxiv.zip) | [Matched replays and pulse grids](docs/replay.md) |
 | When do repeated camera readings support a correct decision? | [Inspection](output/pdf/camera-reports.pdf) | [Source](output/camera-reports-arxiv.zip) | [Observation and throughput tests](docs/inspection.md) |\n| What state must survive a task restart? | [Restart state](output/pdf/restart-state.pdf) | [Source](output/restart-state-arxiv.zip) | [Recovery bounds and comparisons](docs/restarts.md) |
-| Which private values can move a wrong credit between otherwise fixed runs? | [Attribution](output/pdf/receipt-attribution.pdf) | [Source](output/receipt-attribution-arxiv.zip) | [State comparisons](docs/state.md) |
+| Which field shows the wrong credit and which private values can move it between runs? | [Attribution](output/pdf/receipt-attribution.pdf) | [Source](output/receipt-attribution-arxiv.zip) | [State comparisons](docs/state.md) |
 
 The five studies ask different questions. Their counts and budgets should be interpreted separately. Each source package builds independently. Reference records for [discovery](paper/README.md), [replay](paper/replay/README.md), [inspection](paper/inspection/README.md), [restart state](paper/restart/README.md) and [attribution](paper/attribution/README.md) accompany the articles.
 

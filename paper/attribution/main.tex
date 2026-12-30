@@ -35,8 +35,9 @@ ordinary input--output behavior and derive the distribution of the
 minimum exchange size. Two compiler paths agree with all 450 tested
 subsets, including 17 programs with tied minimum explanations. A
 separate check of three source edits uses 1,056 additional comparisons.
-The examples are constructed, and the exchanges identify sensitivities
-of recorded runs under stated interventions.
+In these constructed programs, six or seven single-role questions
+resolve the signal map under an immediate-response model. Choosing
+the wrong monitor can hide the error.
 \end{abstract}
 
 \section{A failure invisible at completion}
@@ -368,6 +369,123 @@ criterion. All 1,056 edited runs preserved the motion and matched
 the edited program on the original inputs.
 
 \clearpage
+\section{Which terminal is being tested?}
+The preceding experiments fix the observation map. We next remove the
+names as clues and ask what the program alone can tell us about the
+23 signal roles. This is a retrospective experiment on the same three
+examples. Matching Boolean functions under input permutation and
+polarity changes has a long history in logic verification \cite{matching}.
+Here the uncertainty includes which stored integer an operator reads.
+
+\lead{Reset experiment.}
+Compile the original program and restore all declared initial values
+before each synthetic first scan. Sweep every Boolean input pattern.
+In declaration order the two integer inputs take values
+$(0,0),(2,0),(0,3),(4,6)$. Each combination encodes two presence bits.
+The distinct positive values also test which input an output forwards.
+Some images cannot arise on a moving line.
+
+We assume immediate responses. A common enable requires permission
+and fresh data. A third inhibit, where present, must be clear.
+Under this enable a ready robot is powered, a free robot with no
+part signals idle, and a new receipt is credited with one bin increment.
+With a part and a free robot, the belt requires a healthy drive, no
+jam and an empty stop. A grip requires a ready robot, a blocked beam,
+a seated part, a stopped belt and a completed inspection. It forwards
+the part ID and routes by inspection. The idle test reads a Boolean or
+the predicate that the phase equals five.
+
+\lead{Finding all matching assignments.}
+For each candidate contact polarity take the set $T$ of images where
+the contact is asserted. Keep the coordinates fixed across $T$ and
+let $d$ count the rest. A nonempty $T$ is exactly the conjunction
+of those fixed literals if and only if $|T|=2^d$. Indeed it is
+contained in that set of $2^d$ images. Equality excludes even a
+single missing pattern. Apply the same test to nonzero integer
+responses, separately checking the values they return.
+
+The two count responses must extend a common credit condition by
+opposite values of one bit. The belt and grip conditions share one
+opposite literal for seating. Matching these and the other response
+relations leaves twelve roles fixed in each example. The remaining
+choices are coupled. For example, exchanging the counts requires
+reversing the delivered-bin contact.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Program & Enables $g$ & First scans & Maps & Subsets visited & Questions\\
+\midrule
+\WiringRows
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Subsets here are remaining sets of maps in the decision
+calculation on the next page. They are distinct from the private
+state subsets in the intervention experiment.
+
+\clearpage
+\section{How many terminal questions are necessary?}
+Assume no labels or other side information. One answer gives the
+terminal and polarity for one named role, or the value of one input
+already known to be unused. An engineer must identify the actual
+monitor even if observing another variable makes every check pass.
+
+\lead{Exact count for the three programs.}
+Choose two ordered enables from $g$ contacts, holding any remaining
+inhibit clear. Permute the two signed drive conditions, the three
+signed sensor conditions (beam, stopped belt, inspection ready), and
+the coupled tray pair. Choose one of three fields that copy the
+receipt at reset. We checked equality of the entire set of assignments
+with this product. Write $N$ for its size. Then
+\[
+  N=g(g-1)\cdot 2!\cdot 3!\cdot 2\cdot 3,\qquad
+  Q=(g-1)+1+2+1+1=g+4,\quad g\in\{2,3\}.
+\]
+Here $Q$ is the minimum worst-case number of questions. With two
+unassigned positions in a permutation, exchanging them preserves
+every answer so far. Each permutation of $k$ positions therefore
+requires $k-1$ answers, which also suffice. The tray pair and the
+observed ID each require one. No single role distinguishes choices
+in two factors.
+
+Independently, let $S_{q,a}$ retain just the maps in $S$ that answer
+question $q$ with $a$. Evaluate
+\[
+ D(\{m\})=0,\qquad
+ D(S)=1+\min_q\max_{a:\,S_{q,a}\ne\varnothing}D(S_{q,a}).
+\]
+Only questions partitioning $S$ into at least two nonempty sets are
+allowed. The recurrence considers every first choice and its hardest
+answer. It gives $Q$ in all three cases. The default question order
+attains this depth on every branch.
+
+\lead{A disagreement that changes the verdict.}
+Under the reviewed map a second compiler checks every combination
+of twelve logical bits and two IDs from zero to six, or 200,704 fresh
+starts per program. We then run the order GRGR with the pauses below.
+Times and widths are in milliseconds. Due is the released ticket and
+observed is the reading chosen by the original map.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Program & Onset & Width & Credit time & Due & Observed & Alternatives\\
+\midrule
+\ReadingRows
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Recompiling with either alternative as the monitor gives a
+passing run in each case. All other outputs, inputs and events agree.
+The choice needs external confirmation. Conversely, a test program
+that disables the belt on part one fits the sparse first scans but
+fails both undisturbed production checks. A timing regression still
+requires a reviewed map, useful operation and the original contract.
+
+\clearpage
 \section{Scope and reproducibility}
 
 \lead{A false pass.}
@@ -425,5 +543,8 @@ In \emph{ACM SIGSOFT FSE-10}, 2002.
 \bibitem{overfit} E. K. Smith, E. Barr, C. Le Goues and Y. Brun.
 \href{https://doi.org/10.1145/2786805.2786825}{Is the cure worse than the disease? Overfitting in automated program repair}.
 In \emph{ESEC/FSE}, 532--543, 2015.
+\bibitem{matching} J. Mohnke and S. Malik.
+\href{https://doi.org/10.1016/0167-9260(93)90041-A}{Permutation and phase independent Boolean comparison}.
+\emph{Integration} 16(2), 109--129, 1993.
 \end{thebibliography}
 \end{document}
